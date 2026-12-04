@@ -217,7 +217,9 @@ export class PrizmInputLayoutTimeComponent extends PrizmInputNgControl<PrizmTime
 
     const time = PrizmTime.correctTime(PrizmTime.fromString(value));
 
-    this.updateValue(this.strict ? this.findNearestTimeFromItems(time) : time);
+    const correctedTime = this.strict ? (this.findNearestTimeFromItems(time) ?? time) : time;
+    this.nativeValue = correctedTime.toString(this.mode);
+    this.updateValue(correctedTime);
   }
 
   public onArrowUp(event: Event): void {
@@ -270,11 +272,14 @@ export class PrizmInputLayoutTimeComponent extends PrizmInputNgControl<PrizmTime
   }
 
   private findNearestTimeFromItems(value: PrizmTime): PrizmTime | null {
-    return this.items.reduce((previous, current) =>
-      Math.abs(current.toAbsoluteMilliseconds() - value.toAbsoluteMilliseconds()) <
-      Math.abs(previous.toAbsoluteMilliseconds() - value.toAbsoluteMilliseconds())
-        ? current
-        : previous
+    return this.items.reduce<PrizmTime | null>(
+      (previous, current) =>
+        !previous ||
+        Math.abs(current.toAbsoluteMilliseconds() - value.toAbsoluteMilliseconds()) <
+          Math.abs(previous.toAbsoluteMilliseconds() - value.toAbsoluteMilliseconds())
+          ? current
+          : previous,
+      null
     );
   }
 
