@@ -255,9 +255,13 @@ export class PrizmPaginatorComponent extends PrizmAbstractTestId implements OnIn
 
   public changeRows(rows: null | number): void {
     if (this.rows === rows) return;
+    const previousPage = this.currentPage;
     this.rows = rows;
     this.paginationGenerator();
     this.rowsChange.emit(this.rows);
+    if (this.currentPage !== previousPage) {
+      this.pageChange.emit(this.currentPage);
+    }
     this.emitPaginatorChanges();
   }
 }

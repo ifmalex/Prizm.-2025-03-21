@@ -46,7 +46,7 @@
     >
       <button
         class="control control_left"
-        *ngIf="paginatorOptions.noToFirstPageBtn ?? true"
+        *ngIf="!paginatorOptions.noToFirstPageBtn"
         [icon]="'chevrons-double-left'"
         [disabled]="disabled || currentPage === 1"
         (click)="toFirstPage()"
@@ -168,7 +168,7 @@
 
       <button
         class="control control_right"
-        *ngIf="paginatorOptions.noToLastPageBtn ?? true"
+        *ngIf="!paginatorOptions.noToLastPageBtn"
         [icon]="'chevrons-double-right'"
         [disabled]="disabled || (currentPage === pagesCount ?? currentPage === 0)"
         (click)="toLastPage()"
