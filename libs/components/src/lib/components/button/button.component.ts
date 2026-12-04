@@ -60,6 +60,9 @@ import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 })
 export class PrizmButtonComponent extends AbstractPrizmInteractive implements PrizmFocusableElementAccessor {
   @Input()
+  tabindex: string | number | null = null;
+
+  @Input()
   @HostBinding('attr.data-size')
   @prizmDefaultProp()
   size: PrizmSize = this.options.size;
@@ -103,7 +106,7 @@ export class PrizmButtonComponent extends AbstractPrizmInteractive implements Pr
 
   @HostBinding('tabIndex')
   get tabIndex(): number {
-    return this.focusable ? 0 : -1;
+    return this.focusable && this.nativeDisabled === null ? Number(this.tabindex ?? 0) : -1;
   }
 
   override get generateMainTestId() {
