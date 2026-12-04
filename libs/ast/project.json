@@ -22,11 +22,10 @@
       "defaultConfiguration": "production"
     },
     "test": {
-      "executor": "@nx/jest:jest",
+      "executor": "nx:run-commands",
       "outputs": ["{workspaceRoot}/coverage/libs/ast"],
       "options": {
-        "jestConfig": "libs/ast/jest.config.ts",
-        "passWithNoTests": true
+        "command": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./libs/ast/jest.config.ts --runInBand"
       }
     },
     "lint": {

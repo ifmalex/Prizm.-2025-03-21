@@ -1,4 +1,4 @@
-import { ApplicationRef, ComponentFactoryResolver, inject, Injectable, Injector } from '@angular/core';
+import { inject, Injectable, Injector } from '@angular/core';
 import { PrizmOverlayDefaultConfig } from './config';
 import {
   PrizmOverlayConfig,
@@ -85,7 +85,6 @@ export class PrizmOverlayService {
         },
         {
           provide: PrizmOverlayControl,
-          deps: [ApplicationRef, ComponentFactoryResolver, Injector],
         },
       ],
       parent: parentInjector ?? this.injector,

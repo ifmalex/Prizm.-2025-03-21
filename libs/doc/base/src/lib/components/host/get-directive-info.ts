@@ -1,4 +1,4 @@
-import { Type } from '@angular/core';
+import { reflectComponentType, Type } from '@angular/core';
 
 interface PrizmDirectiveInfo {
   className: string;
@@ -8,19 +8,37 @@ interface PrizmDirectiveInfo {
 }
 
 export function prizmGetListDirectiveInputsOutputs<T>(classRef: Type<T>): PrizmDirectiveInfo | null {
+  const component = reflectComponentType(classRef);
+  if (component) {
+    return {
+      className: classRef.name,
+      selector: component.selector,
+      inputs: component.inputs.map(input => input.propName),
+      outputs: component.outputs.map(output => output.propName),
+    };
+  }
+
   const inputs: string[] = [];
   const outputs: string[] = [];
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore
-  const metadata = classRef['ɵcmp'] || classRef['ɵdir'];
+  // Angular 18 has no public equivalent of reflectComponentType for directives.
+  // Keep the compatibility read isolated and never mutate Angular's metadata.
+  const metadata = (
+    classRef as Type<T> & {
+      ɵdir?: {
+        selectors: readonly (readonly string[])[];
+        inputs: Record<string, string | readonly [string, ...unknown[]]>;
+        outputs: Record<string, string>;
+      };
+    }
+  ).ɵdir;
   let selector = '';
   if (metadata) {
     const className = classRef.name;
     const selectors = [...(metadata.selectors?.[0] ?? [])];
-    if (selectors?.[0]) selector += metadata.selectors?.[0].shift();
+    if (selectors?.[0]) selector += selectors.shift();
     if (selectors?.[1])
-      selector += metadata.selectors?.[0]
+      selector += selectors
         .filter(Boolean)
         .map((i: string) => `[${i}]`)
         .join();
@@ -28,7 +46,8 @@ export function prizmGetListDirectiveInputsOutputs<T>(classRef: Type<T>): PrizmD
     const outputProperties = metadata.outputs;
 
     for (const input in inputProperties) {
-      inputs.push(inputProperties[input]);
+      const property = inputProperties[input];
+      inputs.push(typeof property === 'string' ? property : property[0]);
     }
 
     for (const output in outputProperties) {

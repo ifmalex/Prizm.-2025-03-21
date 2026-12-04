@@ -1,8 +1,8 @@
 import {
   ApplicationRef,
-  ComponentFactory,
-  ComponentFactoryResolver,
   ComponentRef,
+  createComponent,
+  EnvironmentInjector,
   inject,
   Injectable,
   Injector,
@@ -49,11 +49,10 @@ export class PrizmOverlayControl {
 
   public viewEl!: HTMLElement | null;
   isOpen = false;
-  private compFac!: ComponentFactory<PrizmOverlayComponent>;
   private readonly destroy$$ = new Subject<void>();
   public readonly onDestroy$ = this.destroy$$.asObservable();
   private readonly appRef: ApplicationRef = inject(ApplicationRef);
-  private readonly compResolver = inject(ComponentFactoryResolver);
+  private readonly environmentInjector = inject(EnvironmentInjector);
   private readonly injector = inject(Injector);
   private readonly window = inject(WINDOW);
 
@@ -199,8 +198,10 @@ export class PrizmOverlayControl {
 
   private attach(): void {
     /* create component */
-    this.compFac = this.compResolver.resolveComponentFactory(PrizmOverlayComponent);
-    this.compRef = this.compFac.create(this.injector);
+    this.compRef = createComponent(PrizmOverlayComponent, {
+      environmentInjector: this.environmentInjector,
+      elementInjector: this.injector,
+    });
     this.comp = this.compRef.instance;
 
     /* assign props */

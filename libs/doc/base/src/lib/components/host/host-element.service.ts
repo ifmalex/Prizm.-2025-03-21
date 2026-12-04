@@ -1,11 +1,4 @@
-import {
-  ComponentFactoryResolver,
-  ElementRef,
-  Injectable,
-  OnDestroy,
-  OutputEmitterRef,
-  Type,
-} from '@angular/core';
+import { ElementRef, Injectable, OnDestroy, OutputEmitterRef, Type } from '@angular/core';
 import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 import { PrizmDocumentationPropertyType } from '../../types/pages';
 import { debounceTime, takeUntil, tap } from 'rxjs/operators';
@@ -301,7 +294,6 @@ export class PrizmDocHostElementService implements OnDestroy {
 
   constructor(
     private readonly prizmPageService: PrizmPageService,
-    private readonly componentFactoryResolver: ComponentFactoryResolver,
     private readonly prizmDocHostElementListenerService: PrizmDocHostElementListenerService
   ) {
     this.initChecker();
