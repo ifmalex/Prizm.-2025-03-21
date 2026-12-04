@@ -3,13 +3,13 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  ComponentFactoryResolver,
   ElementRef,
   HostBinding,
   Injector,
   Input,
   OnDestroy,
   OnInit,
+  Type,
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
@@ -61,7 +61,6 @@ export class PrizmOverlayComponent implements OnInit, AfterViewInit, OnDestroy {
     public readonly theme: PrizmThemeService,
     private readonly cd: ChangeDetectorRef,
     private readonly destroy$: PrizmDestroyService,
-    private readonly compResolver: ComponentFactoryResolver,
     private readonly overlayElRef: ElementRef<HTMLElement>
   ) {
     this.parentInjector = Injector;
@@ -102,9 +101,7 @@ export class PrizmOverlayComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   public setComponent(props: Record<string, unknown>): Record<string, any> {
-    const compRef = this.compOutlet.createComponent(
-      this.compResolver.resolveComponentFactory(this.content.data as any)
-    );
+    const compRef = this.compOutlet.createComponent(this.content.data as Type<unknown>);
     Object.assign(compRef.instance as any, props);
     compRef.changeDetectorRef.detectChanges();
     return compRef.instance as any;

@@ -58,9 +58,9 @@ describe('prizmAstUpdateProjectVersions', () => {
     ];
   });
 
-  it('should update version in package.json for each project', () => {
+  it('should update version in package.json for each project', async () => {
     const newVersion = '3.0.0';
-    prizmAstUpdateProjectVersions(tree, projects, newVersion);
+    await prizmAstUpdateProjectVersions(tree, projects, newVersion);
 
     projects.forEach(project => {
       const packageJsonPath = `${project.root}/package.json`;
@@ -71,9 +71,9 @@ describe('prizmAstUpdateProjectVersions', () => {
     });
   });
 
-  it('should update version in package.json for each project with dependencies', () => {
+  it('should update version in package.json for each project with dependencies', async () => {
     const newVersion = '3.0.0';
-    prizmAstUpdateProjectVersions(tree, projects, newVersion, undefined, true);
+    await prizmAstUpdateProjectVersions(tree, projects, newVersion, undefined, true);
 
     expect(!!projects.find(i => i.root === '/projects/project3')).toBeTruthy();
     projects.forEach(project => {

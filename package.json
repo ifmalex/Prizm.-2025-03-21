@@ -37,7 +37,7 @@
     "doc:e2e:watch": "nx e2e doc-e2e --watch",
     "check-next-doc": "npm run lint:doc && npm run test:doc && npm run lint:next && npm run test:next && npm run build:next && npm run doc:e2e",
     "lint": "npm run lint:libs",
-    "test": "nx affected:test --all",
+    "test": "nx run-many --target=test --all --parallel=1 --runInBand",
     "all": "npm run lint && npm run build",
     "prepare": "husky install"
   },
@@ -171,9 +171,14 @@
     "ts-node": "10.9.1",
     "tslib": "^2.3.0",
     "typescript": "5.5.4",
-    "webpack-bundle-analyzer": "^4.10.1"
+    "webpack-bundle-analyzer": "^4.10.1",
+    "@playwright/test": "1.65.2"
   },
   "volta": {
-    "node": "18.19.0"
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  },
+  "overrides": {
+    "nwsapi": "2.2.16"
   }
 }

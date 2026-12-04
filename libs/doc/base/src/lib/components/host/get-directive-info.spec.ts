@@ -1,6 +1,7 @@
 /* eslint-disable @angular-eslint/directive-selector  */
 /* eslint-disable @angular-eslint/component-selector */
-import { Component, Directive, EventEmitter, Input, Output } from '@angular/core';
+/* eslint-disable @angular-eslint/no-input-rename, @angular-eslint/no-output-rename -- Alias regression fixtures. */
+import { Component, Directive, EventEmitter, input, Input, output, Output } from '@angular/core';
 import { prizmGetListDirectiveInputsOutputs } from './get-directive-info';
 
 // Test components and directives
@@ -32,8 +33,43 @@ class NoInputOutputComponent {}
 })
 class NoInputOutputDirective {}
 
+@Component({ selector: 'app-aliased-component', template: '' })
+class AliasedComponent {
+  @Input('externalInput') internalInput!: string;
+  @Output('externalOutput') internalOutput = new EventEmitter<void>();
+  signalInput = input('', { alias: 'externalSignalInput' });
+  signalOutput = output<void>({ alias: 'externalSignalOutput' });
+}
+
+@Directive({ selector: '[appAliasedDirective]' })
+class AliasedDirective {
+  @Input('externalInput') internalInput!: string;
+  @Output('externalOutput') internalOutput = new EventEmitter<void>();
+}
+
 // Test cases
 describe('prizmGetListDirectiveInputsOutputs', () => {
+  test('preserves component property names for aliases and signal bindings', () => {
+    const result = prizmGetListDirectiveInputsOutputs(AliasedComponent);
+    expect(result?.inputs).toEqual(['internalInput', 'signalInput']);
+    expect(result?.outputs).toEqual(['internalOutput', 'signalOutput']);
+  });
+
+  test('reads directive aliases without changing metadata across repeated calls', () => {
+    const expected = {
+      className: 'AliasedDirective',
+      selector: '[appAliasedDirective]',
+      inputs: ['internalInput'],
+      outputs: ['internalOutput'],
+    };
+    expect(prizmGetListDirectiveInputsOutputs(AliasedDirective)).toEqual(expected);
+    expect(prizmGetListDirectiveInputsOutputs(AliasedDirective)).toEqual(expected);
+  });
+
+  test('returns a stable component selector across repeated calls', () => {
+    expect(prizmGetListDirectiveInputsOutputs(TestComponent)?.selector).toBe('app-test-component');
+    expect(prizmGetListDirectiveInputsOutputs(TestComponent)?.selector).toBe('app-test-component');
+  });
   test('should return correct data for a component with inputs and outputs', () => {
     const result = prizmGetListDirectiveInputsOutputs(TestComponent);
 

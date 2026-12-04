@@ -5,24 +5,26 @@
   "projectType": "application",
   "targets": {
     "e2e": {
-      "executor": "@mands/nx-playwright:playwright-executor",
+      "executor": "nx:run-commands",
       "options": {
-        "e2eFolder": "apps/doc-pw-e2e",
-        "devServerTarget": "doc:serve",
-        "packageRunner": "yarn"
+        "command": "playwright test --config apps/doc-pw-e2e/playwright.config.ts"
       },
       "configurations": {
-        "production": {
-          "devServerTarget": "doc:serve:production"
+        "production": {}
+      },
+      "dependsOn": [
+        {
+          "target": "build",
+          "projects": ["doc"]
         }
-      }
+      ]
     },
     "ts-check": {
       "executor": "nx:run-commands",
       "options": {
         "commands": [
           {
-            "command": "tsc --build --force --verbose apps/doc-e2e/tsconfig.json"
+            "command": "tsc --project apps/doc-pw-e2e/tsconfig.e2e.json --noEmit"
           }
         ]
       }

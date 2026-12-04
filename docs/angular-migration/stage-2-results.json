@@ -1,0 +1,191 @@
+{
+  "stage": 2,
+  "baseRevision": "3d8c7fbd4653bdc84ede211ff4ee73373860018a",
+  "branch": "codex/angular-upgrade-stage2",
+  "environment": {
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  },
+  "angular": "18.1.3",
+  "nx": "19.5.6",
+  "typescript": "5.5.4",
+  "cleanInstall": {
+    "exitCode": 0,
+    "command": "npm ci --no-audit --no-fund",
+    "packagesAdded": 2729,
+    "manualNodeModulesChanges": false
+  },
+  "checks": [
+    {
+      "label": "builds-complete",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 138.02,
+      "log": "builds-complete.log"
+    },
+    {
+      "label": "lint-verified",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 9.96,
+      "log": "lint-verified.log"
+    },
+    {
+      "label": "unit-verified",
+      "command": ["npm", "test", "--", "--skip-nx-cache"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 26.79,
+      "log": "unit-verified.log"
+    },
+    {
+      "label": "nx-browser-complete",
+      "command": ["npm", "run", "doc:e2e:pw"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 14.47,
+      "log": "nx-browser-complete.log"
+    },
+    {
+      "label": "nx-e2e-types",
+      "command": ["node", "node_modules/nx/bin/nx.js", "run", "doc-pw-e2e:ts-check", "--skip-nx-cache"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.67,
+      "log": "nx-e2e-types.log"
+    }
+  ],
+  "unitSummary": {
+    "totals": {
+      "passed": 337,
+      "failed": 0,
+      "skipped": 17
+    },
+    "projects": [
+      {
+        "project": "core",
+        "tests": "14 passed, 14 total",
+        "suites": "2 passed, 2 total"
+      },
+      {
+        "project": "helpers",
+        "tests": "106 passed, 106 total",
+        "suites": "16 passed, 16 total"
+      },
+      {
+        "project": "icons",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "theme",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "i18n",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "components",
+        "tests": "16 skipped, 101 passed, 117 total",
+        "suites": "4 skipped, 35 passed, 35 of 39 total"
+      },
+      {
+        "project": "ast",
+        "tests": "1 skipped, 80 passed, 81 total",
+        "suites": "25 passed, 25 total"
+      },
+      {
+        "project": "query-builder",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "icons-loader",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "charts-base",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "flag-icons",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "doc-base",
+        "tests": "10 passed, 10 total",
+        "suites": "2 passed, 2 total"
+      },
+      {
+        "project": "doc",
+        "tests": "24 passed, 24 total",
+        "suites": "18 passed, 18 total"
+      },
+      {
+        "project": "plugin",
+        "tests": "1 passed, 1 total",
+        "suites": "1 passed, 1 total"
+      },
+      {
+        "project": "schematics",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "nxmv",
+        "tests": "1 passed, 1 total",
+        "suites": "1 passed, 1 total"
+      },
+      {
+        "project": "test",
+        "tests": "none",
+        "suites": "none"
+      },
+      {
+        "project": "local",
+        "tests": "none",
+        "suites": "none"
+      }
+    ]
+  },
+  "browser": {
+    "engine": "Chromium",
+    "testsPassed": 6,
+    "retries": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "buildDependencies": "12 previously validated cached tasks; test task executed"
+  },
+  "newUnitTests": 9,
+  "packageLockSha256": "fad265e42da343aad934af009a64e6189ab8fb4fb376c6048929a3931a790842",
+  "privateApiFollowUp": {
+    "animation": "libs/components/src/lib/tokens/removed-element.ts",
+    "hostReflection": "libs/doc/base/src/lib/components/host/host-element.service.ts",
+    "directiveReflection": "libs/doc/base/src/lib/components/host/get-directive-info.ts"
+  },
+  "stage3Started": false
+}

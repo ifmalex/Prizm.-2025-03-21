@@ -49,7 +49,6 @@
           "apps/doc/src/styles.less",
           "node_modules/@taiga-ui/core/styles/taiga-ui-theme.less",
           "node_modules/@taiga-ui/core/styles/taiga-ui-fonts.less",
-
           "libs/components/src/styles/styles.less",
           "libs/theme/src/styles/styles.less",
           "libs/icons/flags/src/styles/styles.less",
@@ -58,15 +57,12 @@
           "libs/icons/base/src/styles/styles.less",
           "libs/icons/base/src/styles/icons-base/prizm-base-icons.css",
           "libs/icons/base/src/styles/icons-base/prizm-base-icons-location.css",
-
           "libs/icons/base/src/styles/icons-full/prizm-full-icons.css",
           "libs/icons/base/src/styles/icons-full/prizm-full-icons-location.css",
-
           "node_modules/prismjs/themes/prism-okaidia.css",
           "node_modules/prismjs/plugins/line-numbers/prism-line-numbers.css"
         ],
         "scripts": [
-          "node_modules/marked/bin/marked.js",
           "node_modules/prismjs/prism.js",
           "node_modules/prismjs/components/prism-less.min.js",
           "node_modules/prismjs/components/prism-markup.min.js",
