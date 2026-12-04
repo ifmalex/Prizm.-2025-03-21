@@ -138,7 +138,7 @@ export class PrizmOverlayControl {
 
   public onWindowResize(): Observable<any> {
     const onResize = fromEvent(window, 'resize');
-    const onScroll = fromEvent(window, 'scroll', { passive: true });
+    const onScroll = fromEvent(window, 'scroll', { passive: true, capture: true });
     return mergeObs(onResize, onScroll).pipe(
       skipWhile(() => !this.config.listenWindowEvents),
       takeUntil(this.destroy$$),
