@@ -6,6 +6,7 @@ import {
   ElementRef,
   EventEmitter,
   HostBinding,
+  inject,
   Input,
   OnDestroy,
   OnInit,
@@ -44,6 +45,7 @@ import { PrizmIconTabsPipe } from './pipes/icon-tabs.pipe';
 import { prizmIsTextOverflow$ } from '../../util';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
+import { PrizmI18nService } from '@prizm-ui/i18n';
 import {
   prizmIconsAngleLeft,
   prizmIconsAngleRight,
@@ -56,7 +58,7 @@ import {
   templateUrl: './tabs.component.html',
   styleUrls: ['./tabs.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmTabsService, PrizmDestroyService],
+  providers: [PrizmTabsService, PrizmDestroyService, PrizmI18nService],
   standalone: true,
   imports: [
     CommonModule,
@@ -76,6 +78,7 @@ import {
   ],
 })
 export class PrizmTabsComponent extends PrizmAbstractTestId implements OnInit, OnDestroy {
+  readonly closeText$ = inject(PrizmI18nService).extract('close');
   @Input() @HostBinding('attr.data-size') public size: PrizmTabSize = 'adaptive';
   @Input() public set activeTabIndex(idx: number) {
     this.activeTabIndexLastChanged = idx;
@@ -213,7 +216,10 @@ export class PrizmTabsComponent extends PrizmAbstractTestId implements OnInit, O
 
   public clickTab(index: number): void {
     this.openLeft = this.openRight = false;
-    this.tabClickHandler(index);
+    const tab = this.tabsService.getTabByIdx(index);
+    if (tab && !tab.disabled) {
+      this.tabsService.selectTab(tab);
+    }
   }
 
   public scrollItemIntoView(tabIndex: number): boolean {

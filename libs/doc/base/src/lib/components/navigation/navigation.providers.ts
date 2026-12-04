@@ -1,8 +1,8 @@
 import { InjectionToken, Provider } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { TuiDestroyService, tuiIsPresent } from '@taiga-ui/cdk';
 import { Observable } from 'rxjs';
-import { filter, map, mergeMap, takeUntil, tap } from 'rxjs/operators';
+import { filter, map, takeUntil } from 'rxjs/operators';
 
 import { PRIZM_DOC_PAGES } from '../../tokens/pages';
 import { PRIZM_DOC_TITLE } from '../../tokens/title';
@@ -29,10 +29,15 @@ export const NAVIGATION_PROVIDERS: Provider[] = [
     ): Observable<string> => {
       return router.events.pipe(
         filter(event => event instanceof NavigationEnd),
-        map(() => activatedRoute.firstChild),
-        filter(tuiIsPresent),
-        mergeMap(({ data }) => data),
-        map(({ title }) => titlePrefix + title),
+        map(() => {
+          let route: ActivatedRouteSnapshot | null = activatedRoute.snapshot;
+          let title = '';
+          while (route) {
+            title = route.data['title'] ?? title;
+            route = route.firstChild;
+          }
+          return titlePrefix + title;
+        }),
         takeUntil(destroy$)
       );
     },

@@ -1,4 +1,9 @@
-<button class="chips-list__item" [disabled]="disabled" [class.chips-list__item_selected]="selected">
+<button
+  class="chips-list__item"
+  [disabled]="disabled"
+  [class.chips-list__item_selected]="selected"
+  type="button"
+>
   <div
     class="chips-name"
     #div
@@ -8,7 +13,13 @@
   >
     <ng-content></ng-content>
   </div>
-  <button class="chips-cancel" *ngIf="deletable" [disabled]="disabled" (click)="deleted.emit($event)">
+  <button
+    class="chips-cancel"
+    *ngIf="deletable"
+    [disabled]="disabled"
+    (click)="deleted.emit($event)"
+    type="button"
+  >
     <prizm-icons [size]="16" name="xmark-mini"></prizm-icons>
   </button>
 </button>

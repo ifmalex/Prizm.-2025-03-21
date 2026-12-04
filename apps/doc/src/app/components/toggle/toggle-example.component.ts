@@ -36,7 +36,7 @@ export class ToggleExampleComponent {
 
   singleColor = false;
 
-  readonly sizeVariants: ReadonlyArray<PrizmSizeL | PrizmSizeM> = ['m', 'l'];
+  readonly sizeVariants: ReadonlyArray<PrizmSizeL | PrizmSizeM> = ['m'];
   size: PrizmSizeL | PrizmSizeM = this.sizeVariants[0];
 
   readonly iconVariants: ReadonlyArray<PolymorphContent<PrizmContextWithImplicit<PrizmSizeL | PrizmSizeM>>> =

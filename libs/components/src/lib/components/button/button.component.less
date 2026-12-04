@@ -4,6 +4,10 @@
   outline: none;
   position: relative;
   display: inline-block;
+
+  &[hidden]:not([hidden='until-found']) {
+    display: none;
+  }
   flex-shrink: 0;
   vertical-align: top;
   border: 0;

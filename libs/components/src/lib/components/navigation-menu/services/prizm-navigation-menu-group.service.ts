@@ -54,9 +54,7 @@ export class PrizmNavigationMenuGroupService<
 
   private folderItem$$ = new BehaviorSubject<InternalPrizmNavigationMenuItem<UserItem | null> | null>(null);
 
-  private persistentExpandedItemsMap$$ = new BehaviorSubject<
-    Map<InternalPrizmNavigationMenuItem<UserItem>, boolean>
-  >(this.menuService.internalExpandedItemsMap);
+  private persistentExpandedItemsMap$ = this.menuService.internalExpandedItemsMap$;
 
   private temporaryExpandedItemsMap: Map<InternalPrizmNavigationMenuItem<UserItem>, boolean> = new Map();
 
@@ -127,7 +125,7 @@ export class PrizmNavigationMenuGroupService<
   expandedItemsMap$: Observable<Map<InternalPrizmNavigationMenuItem<UserItem>, boolean>> = combineLatest([
     this.viewMode$$,
     this.searchState$$,
-    this.persistentExpandedItemsMap$$,
+    this.persistentExpandedItemsMap$,
   ]).pipe(
     map(([viewMode, searchState, persistentExpandedItemsMap]) => {
       return viewMode === 'folder' || viewMode === 'rubricator' || searchState.enabled

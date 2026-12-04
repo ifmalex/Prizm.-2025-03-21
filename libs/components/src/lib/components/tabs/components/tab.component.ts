@@ -4,6 +4,7 @@ import {
   ElementRef,
   EventEmitter,
   HostBinding,
+  inject,
   Input,
   OnDestroy,
   OnInit,
@@ -12,7 +13,8 @@ import {
 } from '@angular/core';
 import { PrizmTabCounterOptions, PrizmTabType } from '../tabs.interface';
 import { PrizmTabsService } from '../tabs.service';
-import { PolymorphContent, PolymorphOutletDirective } from '../../../directives';
+import { PolymorphContent, PolymorphOutletDirective, PrizmHintDirective } from '../../../directives';
+import { PrizmI18nService } from '@prizm-ui/i18n';
 import { combineLatest, fromEvent, Observable, of, switchMap, timeout } from 'rxjs';
 import { Compare, PrizmDestroyService, PrizmLetContextService } from '@prizm-ui/helpers';
 import { PrizmTabContext, PrizmTabMenuContext } from '../tabs.model';
@@ -28,11 +30,18 @@ import { PrizmIconsFullComponent } from '@prizm-ui/icons';
   templateUrl: './tab.component.html',
   styleUrls: ['./tab.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
-  imports: [CommonModule, PolymorphOutletDirective, PrizmCounterComponent, PrizmIconsFullComponent],
+  providers: [PrizmDestroyService, PrizmI18nService],
+  imports: [
+    CommonModule,
+    PolymorphOutletDirective,
+    PrizmCounterComponent,
+    PrizmIconsFullComponent,
+    PrizmHintDirective,
+  ],
   standalone: true,
 })
 export class PrizmTabComponent extends PrizmAbstractTestId implements OnInit, OnDestroy {
+  readonly closeText$ = inject(PrizmI18nService).extract('close');
   @Input() @HostBinding('attr.tab-type') public type: PrizmTabType = 'line';
   @Input() icon: PolymorphContent<PrizmTabContext> | null = null;
   @Input() content: PolymorphContent<PrizmTabContext> | null = null;

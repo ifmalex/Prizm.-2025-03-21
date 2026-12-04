@@ -14,8 +14,8 @@ export class CheckboxExampleComponent {
   public disabled = false;
   public indeterminate = false;
 
-  public sizeVariants: TCheckboxSize[] = ['l', 's'];
-  public size: TCheckboxSize = this.sizeVariants[1];
+  public sizeVariants: TCheckboxSize[] = ['s'];
+  public size: TCheckboxSize = this.sizeVariants[0];
 
   readonly exampleBasicCheckbox: TuiDocExample = {
     TypeScript: import('./examples/checkbox-basic-example/checkbox-basic-example.component?raw'),

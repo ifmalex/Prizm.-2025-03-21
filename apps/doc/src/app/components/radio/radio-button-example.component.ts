@@ -15,8 +15,8 @@ export class ExamplesRadioButtonComponent {
   public name = 'name';
   public disabled = false;
   public control = new UntypedFormControl();
-  public sizeVariants: TRadioButtonSize[] = ['m', 'l', 's'];
-  public size: TRadioButtonSize = this.sizeVariants[1];
+  public sizeVariants: TRadioButtonSize[] = ['m', 's'];
+  public size: TRadioButtonSize = this.sizeVariants[0];
 
   readonly exampleBasicRadio: TuiDocExample = {
     TypeScript: import('./examples/radio-button-basic-example/radio-button-basic-example.component?raw'),

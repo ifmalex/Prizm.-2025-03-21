@@ -221,7 +221,10 @@ export class PrizmInputLayoutDateTimeComponent
       .pipe(
         debounceTime(0),
         filterTruthy(),
-        tap(() => this.completeDateIfAreNotPending()),
+        tap(() => {
+          this.completeDateIfAreNotPending();
+          this.markAsTouched();
+        }),
         takeUntil(this.destroy$)
       )
       .subscribe();
@@ -253,9 +256,8 @@ export class PrizmInputLayoutDateTimeComponent
       ? PrizmDay.normalizeParse(dateValue, this.dateFormat)
       : new PrizmDay(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
 
-    const parsedTime = PrizmTime.correctTime(
-      timeValue ? PrizmTime.fromString(timeValue) : new PrizmTime(0, 0)
-    );
+    let parsedTime = PrizmTime.correctTime(timeValue ? PrizmTime.fromString(timeValue) : new PrizmTime(0, 0));
+    if (this.timeStrict) parsedTime = this.findNearestTimeFromItems(parsedTime) ?? parsedTime;
 
     this.nativeValue$$.next([parsedDate.toString(this.dateFormat), parsedTime.toString(this.timeMode)]);
 
@@ -369,21 +371,32 @@ export class PrizmInputLayoutDateTimeComponent
     this.focusableElement?.updateNativeValues(
       {
         idx: 0,
-        value: date?.toString() ?? '',
+        value: date?.toString(this.dateFormat, this.dateSeparator) ?? '',
       },
       {
         idx: 1,
-        value: time?.toString() ?? '',
+        value: time?.toString(this.timeMode) ?? '',
       }
     );
 
     // force update native value
     this.nativeValue$$.next([
-      date?.toString() ?? this.nativeValue$$.value[0],
-      time?.toString() ?? this.nativeValue$$.value[1],
+      date?.toString(this.dateFormat, this.dateSeparator) ?? this.nativeValue$$.value[0],
+      time?.toString(this.timeMode) ?? this.nativeValue$$.value[1],
     ]);
 
     this.updateValue([date, time]);
+  }
+
+  protected override valueIdenticalComparator(
+    oldValue: [PrizmDay | null, PrizmTime | null] | null,
+    newValue: [PrizmDay | null, PrizmTime | null] | null
+  ): boolean {
+    const sameDate =
+      oldValue?.[0] === newValue?.[0] || (!!newValue?.[0] && !!oldValue?.[0]?.daySame(newValue[0]));
+    const sameTime =
+      oldValue?.[1] === newValue?.[1] || (!!newValue?.[1] && !!oldValue?.[1]?.isSameTime(newValue[1]));
+    return sameDate && sameTime;
   }
 
   private limitTime(date: PrizmDay, time: PrizmTime | null, dateMin: PrizmDay, dateMax: PrizmDay) {
@@ -409,18 +422,14 @@ export class PrizmInputLayoutDateTimeComponent
 
     if (parsedTime) parsedTime = PrizmTime.correctTime(parsedTime);
 
-    // TODO later add correct time as in nearest time
-    // const match = parsedTime && this.getMatch(time);
+    if (parsedTime && this.timeStrict) {
+      parsedTime = this.findNearestTimeFromItems(parsedTime) ?? parsedTime;
+    }
 
     // hide sidebar
     this.open = false;
 
-    this.updateWithCorrectDateAndTime([
-      this.value?.[0] ?? null,
-      parsedTime,
-      // TODO later add correct time as in nearest time
-      // || (this.timeStrict ? this.findNearestTimeFromItems(parsedTime) : parsedTime),
-    ]);
+    this.updateWithCorrectDateAndTime([this.value?.[0] ?? null, parsedTime]);
   }
 
   public timeLimit(value: [PrizmDay, PrizmTime] | null): PrizmTime | null {
@@ -507,11 +516,14 @@ export class PrizmInputLayoutDateTimeComponent
   }
 
   private findNearestTimeFromItems(value: PrizmTime): PrizmTime | null {
-    return this.timeItems.reduce((previous, current) =>
-      Math.abs(current.toAbsoluteMilliseconds() - value.toAbsoluteMilliseconds()) <
-      Math.abs(previous.toAbsoluteMilliseconds() - value.toAbsoluteMilliseconds())
-        ? current
-        : previous
+    return this.timeItems.reduce<PrizmTime | null>(
+      (previous, current) =>
+        !previous ||
+        Math.abs(current.toAbsoluteMilliseconds() - value.toAbsoluteMilliseconds()) <
+          Math.abs(previous.toAbsoluteMilliseconds() - value.toAbsoluteMilliseconds())
+          ? current
+          : previous,
+      null
     );
   }
 

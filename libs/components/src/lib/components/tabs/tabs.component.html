@@ -66,7 +66,7 @@
     <prizm-data-list>
       <div class="tabs-column prizm-tab-menu-container" *prizmLet="tabElements | prizmIconTabs as hasIcons">
         <ng-container *ngFor="let tabElement of tabElements; let i = index">
-          <ng-container *ngIf="tabElement as tab">
+          <div *ngIf="tabElement as tab" [style.cursor]="tab.disabled ? 'not-allowed' : null">
             <prizm-listing-item
               [disabled]="$any(tab.disabled)"
               [selected]="activeTabIndex === i"
@@ -110,11 +110,12 @@
                   [class.hidden]="!tab.closable"
                   [name]="'xmark'"
                   [size]="16"
+                  [prizmHint]="closeText$ | async"
                   (click)="closeTab(tabElement.idx!)"
                 ></prizm-icons-full>
               </ng-container>
             </prizm-listing-item>
-          </ng-container>
+          </div>
         </ng-container>
       </div>
     </prizm-data-list>

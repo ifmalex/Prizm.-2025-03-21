@@ -7,7 +7,7 @@ button {
   outline: none;
   background: transparent;
 
-  cursor: pointer;
+  cursor: default;
 
   &:disabled {
     cursor: not-allowed;
@@ -38,7 +38,7 @@ button {
   line-height: 16px;
   color: var(--prizm-chips-item-color, var(--prizm-status-none-primary-default));
 
-  cursor: pointer;
+  cursor: default;
 
   .chips-name {
     white-space: nowrap;
@@ -47,6 +47,7 @@ button {
   }
 
   .chips-cancel {
+    cursor: pointer;
     height: 16px;
     width: 16px;
 
