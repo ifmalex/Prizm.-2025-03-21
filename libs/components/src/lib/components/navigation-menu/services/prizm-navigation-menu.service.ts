@@ -44,6 +44,10 @@ export class PrizmNavigationMenuService<
     this.activeItem$$.asObservable();
 
   internalExpandedItemsMap: Map<InternalPrizmNavigationMenuItem<UserItem>, boolean> = new Map();
+  private readonly expandedItemsChanged$$ = new BehaviorSubject<void>(undefined);
+  readonly internalExpandedItemsMap$ = this.expandedItemsChanged$$.pipe(
+    map(() => new Map(this.internalExpandedItemsMap))
+  );
 
   itemKeyName = 'id';
 
@@ -151,6 +155,7 @@ export class PrizmNavigationMenuService<
 
   public registerExpandedItemsMap(expandedItemsMap: Map<UserItem, boolean>): void {
     this.userExpandedItemsMap$$.next(expandedItemsMap);
+    this.fillInternalExpandedItemsMapWithUser();
   }
 
   public registerExpandedGroupsMap(expandedGroupsMap: Map<string, boolean>): void {
@@ -167,6 +172,8 @@ export class PrizmNavigationMenuService<
   }): void {
     const userItem = this.getUserItem(event.item);
     this.userExpandedItemsMap$$.value.set(userItem, event.isExpanded);
+    this.internalExpandedItemsMap.set(event.item, event.isExpanded);
+    this.expandedItemsChanged$$.next();
     this.itemExpandedChangedEvent$.next({
       item: userItem,
       isExpanded: event.isExpanded,
@@ -192,6 +199,7 @@ export class PrizmNavigationMenuService<
       this.internalExpandedItemsMap.clear();
       this.userExpandedItemsMap$$.value.clear();
     }
+    this.expandedItemsChanged$$.next();
     this.expandedItemsMapChangedEvent$.next(this.userExpandedItemsMap$$.value);
   }
 
@@ -245,11 +253,13 @@ export class PrizmNavigationMenuService<
 
   private fillInternalExpandedItemsMapWithUser(): void {
     const entries = this.userExpandedItemsMap$$.value.entries();
+    this.internalExpandedItemsMap.clear();
 
     for (const [userItem, isExpanded] of entries) {
       const internalItem = this.getInternalItem(userItem);
-      this.internalExpandedItemsMap.set(internalItem, isExpanded);
+      if (internalItem) this.internalExpandedItemsMap.set(internalItem, isExpanded);
     }
+    this.expandedItemsChanged$$.next();
   }
 
   private mapToInternalItemsAndUpdateSetMap(
