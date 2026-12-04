@@ -1,0 +1,776 @@
+{
+  "revision": "46ea28acebd3a3cd3850a7cc7042107683930210",
+  "trackedFiles": 14071,
+  "activeTsFiles": 5897,
+  "activeHtmlFiles": 684,
+  "specFiles": 105,
+  "packages": [
+    {
+      "path": "libs/addons/query-builder/package.json",
+      "name": "@prizm-ui/addon-query-builder",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3",
+        "@angular/cdk": "^18.1.3"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/ast/package.json",
+      "name": "@prizm-ui/ast",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "lodash": "^4.17.15"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/charts/base/package.json",
+      "name": "@prizm-ui/charts",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3",
+        "@prizm-ui/theme": "^5.8.0",
+        "@prizm-ui/helpers": "^5.8.0"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/components/package.json",
+      "name": "@prizm-ui/components",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3",
+        "@angular/cdk": "^18.1.3",
+        "@prizm-ui/helpers": "^5.8.0",
+        "@prizm-ui/core": "^5.8.0",
+        "@prizm-ui/i18n": "^5.8.0",
+        "@prizm-ui/theme": "^5.8.0",
+        "@prizm-ui/icons": "^5.8.0"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/core/package.json",
+      "name": "@prizm-ui/core",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/helpers/package.json",
+      "name": "@prizm-ui/helpers",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/forms": "^18.1.3",
+        "@angular/core": "^18.1.3"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/i18n/package.json",
+      "name": "@prizm-ui/i18n",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/icons/base/package.json",
+      "name": "@prizm-ui/icons",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3",
+        "@prizm-ui/core": "^5.8.0"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/icons/flags/package.json",
+      "name": "@prizm-ui/flag-icons",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3",
+        "@prizm-ui/core": "^5.8.0"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/icons/loader/package.json",
+      "name": "@prizm-ui/icons-loader",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3",
+        "@prizm-ui/icons": "^5.8.0"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/nxmv/package.json",
+      "name": "@prizm-ui/nx-mv",
+      "version": "5.8.0",
+      "peerDependencies": {},
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/plugin/package.json",
+      "name": "@prizm-ui/nx-plugin",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@prizm-ui/ast": "^5.8.0"
+      },
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/schematics/package.json",
+      "name": "@prizm-ui/install",
+      "version": "5.8.0",
+      "peerDependencies": {},
+      "exports": null,
+      "ng-add": null
+    },
+    {
+      "path": "libs/theme/package.json",
+      "name": "@prizm-ui/theme",
+      "version": "5.8.0",
+      "peerDependencies": {
+        "@angular/common": "^18.1.3",
+        "@angular/core": "^18.1.3",
+        "@prizm-ui/core": "^5.8.0",
+        "@prizm-ui/helpers": "^5.8.0"
+      },
+      "exports": null,
+      "ng-add": null
+    }
+  ],
+  "projects": [
+    {
+      "name": "doc-e2e",
+      "path": "apps/doc-e2e/project.json",
+      "targets": ["e2e", "lint"]
+    },
+    {
+      "name": "doc-pw-e2e",
+      "path": "apps/doc-pw-e2e/project.json",
+      "targets": ["e2e", "ts-check", "lint"]
+    },
+    {
+      "name": "doc",
+      "path": "apps/doc/project.json",
+      "targets": ["deploy", "build", "serve", "extract-i18n", "lint", "test"]
+    },
+    {
+      "name": "plugin-e2e",
+      "path": "apps/plugin-e2e/project.json",
+      "targets": ["e2e"]
+    },
+    {
+      "name": "query-builder",
+      "path": "libs/addons/query-builder/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "ast",
+      "path": "libs/ast/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "charts-base",
+      "path": "libs/charts/base/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "components",
+      "path": "libs/components/project.json",
+      "targets": ["build", "test", "lint", "build-icons", "build-icons-16"]
+    },
+    {
+      "name": "core",
+      "path": "libs/core/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "doc-base",
+      "path": "libs/doc/base/project.json",
+      "targets": ["test", "lint"]
+    },
+    {
+      "name": "helpers",
+      "path": "libs/helpers/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "i18n",
+      "path": "libs/i18n/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "icons",
+      "path": "libs/icons/base/project.json",
+      "targets": [
+        "generate-icons-24",
+        "generate-icons-16",
+        "build",
+        "test",
+        "lint",
+        "svg-to-font",
+        "svg-16-to-font",
+        "build-icons-24",
+        "build-icons-16",
+        "build-icons",
+        "icons-to-lazy",
+        "icons-16-to-lazy"
+      ]
+    },
+    {
+      "name": "flag-icons",
+      "path": "libs/icons/flags/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "icons-loader",
+      "path": "libs/icons/loader/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "nxmv",
+      "path": "libs/nxmv/project.json",
+      "targets": ["lint", "test", "build"]
+    },
+    {
+      "name": "plugin",
+      "path": "libs/plugin/project.json",
+      "targets": ["lint", "test", "build"]
+    },
+    {
+      "name": "schematics",
+      "path": "libs/schematics/project.json",
+      "targets": ["prebuild", "build", "postbuild", "test", "lint"]
+    },
+    {
+      "name": "test",
+      "path": "libs/test/project.json",
+      "targets": ["test", "lint"]
+    },
+    {
+      "name": "theme",
+      "path": "libs/theme/project.json",
+      "targets": ["build", "test", "lint"]
+    },
+    {
+      "name": "local",
+      "path": "local/project.json",
+      "targets": ["build", "lint", "test", "icons-to-lazy"]
+    }
+  ],
+  "stylesEntryFiles": [
+    "libs/components/src/styles/styles.less",
+    "libs/icons/base/src/styles/styles.less",
+    "libs/icons/flags/src/styles/styles.less",
+    "libs/theme/src/styles/styles.less"
+  ],
+  "sourceHashes": {
+    "package.json": "c0758a9ddfaaceb49696e5ed55b0ae6b97f8892b9e54f672d4305fe6561b473a",
+    "package-lock.json": "d83dbd46f22a7efcd74ad976a24e2e8fe2f625bc53c0917e65196c9438b99bbd",
+    "nx.json": "0ac6cc35af159024881a7b32e92c107e26b9ef9761a57e48748d6ed620d7688f",
+    "nxmv.json": "04eabe3be9fba4c4247ac05ea8eeed7a3f9bbdaf56473cbc94357078838d3481",
+    "tsconfig.base.json": "f269238a89472bbb0d1935174fd7f995f13368eca319b7e6fed62da09bd5845f"
+  },
+  "publicSourceAggregateSha256": "7e0d849d1d1e5ba6824a69041870801fce674524c1268697c34eb4be4bbc2129",
+  "publicSourceCount": 3933,
+  "builtPackages": [
+    {
+      "name": "@prizm-ui/core",
+      "version": "5.8.0",
+      "output": "dist/libs/core",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 24,
+      "declarationsSha256": "4d4ce5ff3ce98ce7f0fce370925d40f0a79adfc2bc8f25f1e128cbf9d810de55",
+      "mjsFiles": 26,
+      "mjsBytes": 66045,
+      "fesm2022Bytes": 13013
+    },
+    {
+      "name": "@prizm-ui/addon-query-builder",
+      "version": "5.8.0",
+      "output": "dist/libs/addons/query-builder",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 12,
+      "declarationsSha256": "cb341e978ed7a169678e6fbb7f4768453502265024bdf08cbd065a48f5837a31",
+      "mjsFiles": 14,
+      "mjsBytes": 126295,
+      "fesm2022Bytes": 35685
+    },
+    {
+      "name": "@prizm-ui/charts",
+      "version": "5.8.0",
+      "output": "dist/libs/charts",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 43,
+      "declarationsSha256": "d5f414039a88fac2537fac60e43b6d9505f3ec1388ecc9b9b1d0316107b4bfb2",
+      "mjsFiles": 45,
+      "mjsBytes": 342026,
+      "fesm2022Bytes": 83047
+    },
+    {
+      "name": "@prizm-ui/components",
+      "version": "5.8.0",
+      "output": "dist/libs/components",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 828,
+      "declarationsSha256": "fa8dc63573a83e1f3ba81f2cb5043cd1b381d30d1a427422c37c7a4e0fe53c06",
+      "mjsFiles": 830,
+      "mjsBytes": 12850394,
+      "fesm2022Bytes": 4498246
+    },
+    {
+      "name": "@prizm-ui/theme",
+      "version": "5.8.0",
+      "output": "dist/libs/theme",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 16,
+      "declarationsSha256": "f83286757b536c081eb7cc45c7429a27abbb02d7e33d12954d7b1617b4386cfc",
+      "mjsFiles": 18,
+      "mjsBytes": 251198,
+      "fesm2022Bytes": 63659
+    },
+    {
+      "name": "@prizm-ui/flag-icons",
+      "version": "5.8.0",
+      "output": "dist/libs/icons/flags",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 5,
+      "declarationsSha256": "e676fa6b22463c0a01e8ddc277d791e3b3cae13357e9e2b3baaaf4750ec97ec9",
+      "mjsFiles": 7,
+      "mjsBytes": 2776069,
+      "fesm2022Bytes": 796750
+    },
+    {
+      "name": "@prizm-ui/icons-loader",
+      "version": "5.8.0",
+      "output": "dist/libs/icons/loader",
+      "typings": "index.d.ts",
+      "exportsCount": 4,
+      "exportPaths": ["./package.json", ".", "./full", "./full/src"],
+      "declarationFiles": 10,
+      "declarationsSha256": "1179f5b4e476153f2169dd3ed2cb579fd6f316f6661c8ea9bdf66852f543391c",
+      "mjsFiles": 16,
+      "mjsBytes": 1528448,
+      "fesm2022Bytes": 327092
+    },
+    {
+      "name": "@prizm-ui/icons",
+      "version": "5.8.0",
+      "output": "dist/libs/icons/base",
+      "typings": "index.d.ts",
+      "exportsCount": 1809,
+      "exportPaths": [
+        "./package.json",
+        ".",
+        "./base",
+        "./full",
+        "./core",
+        "./base/names",
+        "./full/names",
+        "./full/source",
+        "./base/source",
+        "./full/source/airplane-side-view",
+        "./full/source/agenda-fill",
+        "./full/source/alarm-plus",
+        "./full/source/align-bottom",
+        "./full/source/alarm-clock",
+        "./full/source/airplane-top-view"
+      ],
+      "declarationFiles": 3622,
+      "declarationsSha256": "2af782e795ecb291157986739d50655c48e81d1b3105f94c682626d1436f925b",
+      "mjsFiles": 7238,
+      "mjsBytes": 10651126,
+      "fesm2022Bytes": 3143190
+    },
+    {
+      "name": "@prizm-ui/ast",
+      "version": "5.8.0",
+      "output": "dist/libs/ast",
+      "typings": "index.d.ts",
+      "exportsCount": 6,
+      "exportPaths": [
+        "./package.json",
+        ".",
+        "./cb3-code-examples",
+        "./code",
+        "./cb3-template-examples",
+        "./schematics-helpers"
+      ],
+      "declarationFiles": 152,
+      "declarationsSha256": "f1cec283f5a64125aec66adaeac9a847890fb2ecf5cc7b9a1a37e2e000dacd68",
+      "mjsFiles": 162,
+      "mjsBytes": 911793,
+      "fesm2022Bytes": 1324
+    },
+    {
+      "name": "@prizm-ui/i18n",
+      "version": "5.8.0",
+      "output": "dist/libs/i18n",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 56,
+      "declarationsSha256": "6340d2775e0bdcfbdaddccbde74c0201e6b0c87882b9e50374adc3d0ac15ba0e",
+      "mjsFiles": 58,
+      "mjsBytes": 272597,
+      "fesm2022Bytes": 56245
+    },
+    {
+      "name": "@prizm-ui/install",
+      "version": "5.8.0",
+      "output": "dist/libs/schematics",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 10,
+      "declarationsSha256": "23c9f5a8486603c8e527998b1bdff9ea0ccbcf448390caff4d9898294f0f8bb6",
+      "mjsFiles": 3,
+      "mjsBytes": 1008,
+      "fesm2022Bytes": 138
+    },
+    {
+      "name": "@prizm-ui/helpers",
+      "version": "5.8.0",
+      "output": "dist/libs/helpers",
+      "typings": "index.d.ts",
+      "exportsCount": 2,
+      "exportPaths": ["./package.json", "."],
+      "declarationFiles": 111,
+      "declarationsSha256": "82365ba09193ee0de99ac1e5994394e926d5214d5c040863411464f37621e150",
+      "mjsFiles": 113,
+      "mjsBytes": 406497,
+      "fesm2022Bytes": 85102
+    },
+    {
+      "name": "@prizm-ui/nx-plugin",
+      "version": "5.8.0",
+      "output": "dist/libs/plugin",
+      "typings": "./src/index.d.ts",
+      "declarationFiles": 10,
+      "declarationsSha256": "8540c69d1619f483544036660cee750f060b4ccbd2c03a45a952369bf6c2f4dd",
+      "jsFiles": 6,
+      "jsBytes": 9834
+    },
+    {
+      "name": "@prizm-ui/nx-mv",
+      "version": "5.8.0",
+      "output": "dist/libs/nxmv",
+      "typings": "./src/index.d.ts",
+      "declarationFiles": 6,
+      "declarationsSha256": "4fea4b1763fc444014565a1e64db09b5ccb1aa007beec61eef24f61a7faf65f6",
+      "jsFiles": 4,
+      "jsBytes": 10943
+    }
+  ],
+  "declarationHashMethod": "SHA256 of concatenated sorted relativePath + NUL + SHA256(fileBytes) + LF. Compiler metadata affects these hashes; changes do not by themselves prove public API breaks.",
+  "checks": [
+    {
+      "label": "angular-templates",
+      "command": [
+        "node",
+        "node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js",
+        "-p",
+        "apps/doc/tsconfig.app.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 10.95,
+      "log": "angular-templates.log"
+    },
+    {
+      "label": "browser-runner",
+      "command": ["node", "node_modules/nx/bin/nx.js", "e2e", "doc-pw-e2e", "--skip-nx-cache"],
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 0.23,
+      "log": "browser-runner.log"
+    },
+    {
+      "label": "builds",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 136.29,
+      "log": "builds.log"
+    },
+    {
+      "label": "clean-install",
+      "command": ["npm", "ci", "--no-audit", "--no-fund"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 109.47,
+      "log": "clean-install.log"
+    },
+    {
+      "label": "lint",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 9.78,
+      "log": "lint.log"
+    },
+    {
+      "label": "nx-projects",
+      "command": ["node", "node_modules/nx/bin/nx.js", "show", "projects", "--json"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.68,
+      "log": "nx-projects.log"
+    },
+    {
+      "label": "unit-tests",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=test",
+        "--all",
+        "--parallel=1",
+        "--runInBand",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 1,
+      "timeout": false,
+      "seconds": 102.17,
+      "log": "unit-tests.log"
+    }
+  ],
+  "versionCandidates": {
+    "@angular/core@18": "18.2.14",
+    "@angular/core@19": "19.2.25",
+    "@angular/core@20": "20.3.36",
+    "@angular/core@21": "21.2.27",
+    "@angular/core@22": "22.3.2",
+    "nx@20": "20.8.4",
+    "nx@21": "21.6.11",
+    "nx@22": "22.7.12",
+    "nx@24": "24.1.1",
+    "typescript@5.8": "5.8.3",
+    "typescript@5.9": "5.9.3",
+    "typescript@6.0": "6.0.3"
+  },
+  "manualBrowserChecks": [
+    {
+      "route": "/components/input",
+      "result": "Typed Prizm baseline; value shown in Basic example"
+    },
+    {
+      "route": "/components/table",
+      "result": "Table examples rendered; sorting/filtering not exercised"
+    },
+    {
+      "route": "/components/input-layout-date",
+      "result": "Opened calendar; changed 15.01.2017 to 16.01.2017"
+    },
+    {
+      "route": "/components/dialogs/dialog",
+      "result": "Opened Base dialog; Escape closed dialog and focus returned to Show Dialog"
+    },
+    {
+      "route": "/components/navigation",
+      "result": "Basic example rendered; full navigation behavior not exercised"
+    }
+  ],
+  "browserConsoleError": {
+    "message": "SyntaxError: Cannot use import statement outside a module",
+    "source": "scripts.a2f6f86b5dd73cd7.js",
+    "sourceConfiguration": "apps/doc/project.json scripts includes node_modules/marked/bin/marked.js (Node CLI with import and process)"
+  },
+  "environment": {
+    "platform": "macOS arm64",
+    "node": "22.22.3",
+    "npm": "11.19.0",
+    "HUSKY": "0",
+    "NX_DAEMON": "false",
+    "NX_NO_CLOUD": "true",
+    "NX_ISOLATE_PLUGINS": "false",
+    "CI": "true",
+    "cache": "Nx results cache disabled; npm download cache reused"
+  },
+  "unitSummary": [
+    {
+      "project": "core",
+      "suites": ["Test Suites: 2 passed, 2 total"],
+      "tests": ["Tests:       14 passed, 14 total"],
+      "noTests": false,
+      "documentError": false
+    },
+    {
+      "project": "helpers",
+      "suites": ["Test Suites: 16 passed, 16 total"],
+      "tests": ["Tests:       105 passed, 105 total"],
+      "noTests": false,
+      "documentError": false
+    },
+    {
+      "project": "icons",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "theme",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "i18n",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "components",
+      "suites": ["Test Suites: 31 failed, 6 passed, 37 total"],
+      "tests": ["Tests:       30 failed, 20 passed, 50 total"],
+      "noTests": false,
+      "documentError": true
+    },
+    {
+      "project": "ast",
+      "suites": ["Test Suites: 25 passed, 25 total"],
+      "tests": ["Tests:       1 skipped, 80 passed, 81 total"],
+      "noTests": false,
+      "documentError": false
+    },
+    {
+      "project": "query-builder",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "icons-loader",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "charts-base",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "flag-icons",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "doc-base",
+      "suites": ["Test Suites: 2 passed, 2 total"],
+      "tests": ["Tests:       7 passed, 7 total"],
+      "noTests": false,
+      "documentError": false
+    },
+    {
+      "project": "doc",
+      "suites": ["Test Suites: 17 failed, 1 passed, 18 total"],
+      "tests": ["Tests:       14 failed, 6 passed, 20 total"],
+      "noTests": false,
+      "documentError": true
+    },
+    {
+      "project": "plugin",
+      "suites": ["Test Suites: 1 passed, 1 total"],
+      "tests": ["Tests:       1 passed, 1 total"],
+      "noTests": false,
+      "documentError": false
+    },
+    {
+      "project": "schematics",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "nxmv",
+      "suites": ["Test Suites: 1 passed, 1 total"],
+      "tests": ["Tests:       1 passed, 1 total"],
+      "noTests": false,
+      "documentError": false
+    },
+    {
+      "project": "test",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    },
+    {
+      "project": "local",
+      "suites": [],
+      "tests": [],
+      "noTests": true,
+      "documentError": false
+    }
+  ]
+}
