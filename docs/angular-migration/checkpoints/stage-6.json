@@ -139,7 +139,6 @@
     ".github/workflows/main-publish-ng18.yml",
     ".github/workflows/main-publish-ng18.yml.ng18",
     ".github/workflows/mirror.yml",
-    ".github/workflows/notify-on-pr-updated.yml",
     ".github/workflows/pr-ng14.yml",
     ".github/workflows/pr-ng15.yml",
     ".github/workflows/pr-ng16.yml",

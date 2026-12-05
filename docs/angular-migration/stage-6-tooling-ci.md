@@ -38,7 +38,7 @@ VM modules не включены глобально для Angular/Jest.
 ## Nx, AST и политика версий
 
 - Root-конфигурация новой линии — Angular 22. Из неё удалены старые `.ng14`–`.ng18` overlays
-  и workflow старой матрицы. Всего удалены 75 legacy-файлов; полный перечень сохранён в checkpoint.
+  и workflow старой матрицы. Всего удалены 74 legacy-файла; полный перечень сохранён в checkpoint.
   Они доступны в неизменённой ветке `codex/legacy-angular14-18` на
   `46ea28acebd3a3cd3850a7cc7042107683930210`.
 - В nxmv.json остаётся v22. Для этой линии overlay не нужен: build использует root manifests.
@@ -84,7 +84,8 @@ push в main/ветку этапа 6 и вручную. Он используе�
 Workflow имеет contents:read; credentials checkout не сохраняются. Он не использует
 pull_request_target для выполнения кода PR, secrets, Firebase, npm publish или внешние
 reusable workflow из zyfra/Prizm. Старые build/publish/deploy workflow сохранены в legacy-ветке.
-Служебное уведомление о слиянии issue оставлено без изменения.
+Служебные уведомления issues оставлены без изменения. Автоматический mirror в GitLab
+архивирован со старой автоматизацией: проверочный pipeline новой линии не отправляет код во внешний репозиторий.
 
 Checkout и setup-node закреплены SHA проверенных официальных v7:
 [checkout](https://github.com/actions/checkout), [setup-node](https://github.com/actions/setup-node).
