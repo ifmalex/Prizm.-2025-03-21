@@ -1,0 +1,30 @@
+import { Component } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { PrizmChartsBarComponent } from '@prizm-ui/charts';
+import { ExpressionModel, PrizmQueryBuilder } from '@prizm-ui/addon-query-builder';
+import { PrizmInputTextModule } from '@prizm-ui/components';
+@Component({
+  imports: [PrizmChartsBarComponent, PrizmQueryBuilder, PrizmInputTextModule, ReactiveFormsModule],
+  template: `
+    <h2>Packaged chart and query-builder</h2>
+    <prizm-charts-bar [data]="chart" xField="value" yField="name" style="display:block;height:260px" />
+    <prizm-query-builder [expression]="expression">
+      <ng-container *prizmQueryBuilderCondition="let form"
+        ><input aria-label="Field" prizmInput [formControl]="form.field" /><input
+          aria-label="Operator"
+          prizmInput
+          [formControl]="form.operator" /><input aria-label="Value" prizmInput [formControl]="form.value"
+      /></ng-container>
+    </prizm-query-builder>
+  `,
+})
+export class Extras {
+  readonly chart = [
+    { name: 'One', value: 10 },
+    { name: 'Two', value: 20 },
+  ];
+  readonly expression = {
+    operator: 'AND',
+    conditions: [{ field: 'name', operator: 'contains', value: 'Prizm' }],
+  } as const satisfies ExpressionModel;
+}

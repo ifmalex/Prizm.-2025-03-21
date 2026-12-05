@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+import { Routes } from '@angular/router';
+@Component({ template: '<p>Independent application; packages installed from tarballs.</p>' })
+class Home {}
+export const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'components', loadComponent: () => import('./showcase').then(m => m.Showcase) },
+  { path: 'extras', loadComponent: () => import('./extras').then(m => m.Extras) },
+];

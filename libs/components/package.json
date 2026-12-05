@@ -29,5 +29,8 @@
     "@ng-web-apis/resize-observer": "^4.14.0",
     "@ng-web-apis/intersection-observer": "^4.14.0",
     "@ng-web-apis/mutation-observer": "^4.14.0"
+  },
+  "exports": {
+    "./src/styles/*": "./src/styles/*"
   }
 }

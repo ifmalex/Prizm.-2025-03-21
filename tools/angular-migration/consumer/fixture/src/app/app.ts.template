@@ -1,0 +1,16 @@
+import { Component } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterLink, RouterOutlet],
+  template: `
+    <h1>Prizm package consumer</h1>
+    <nav>
+      <a routerLink="/">Home</a> | <a routerLink="/components">Components</a> |
+      <a routerLink="/extras">Extras</a>
+    </nav>
+    <router-outlet />
+  `,
+})
+export class App {}

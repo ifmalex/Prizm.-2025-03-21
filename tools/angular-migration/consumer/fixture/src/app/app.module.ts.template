@@ -1,0 +1,19 @@
+import { Component, NgModule, ChangeDetectionStrategy } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { App } from './app';
+import { routes } from './app.routes';
+@Component({
+  selector: 'legacy-root',
+  standalone: false,
+  template: '<app-root/>',
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class LegacyRoot {}
+@NgModule({
+  imports: [BrowserModule, App],
+  declarations: [LegacyRoot],
+  providers: [provideRouter(routes)],
+  bootstrap: [LegacyRoot],
+})
+export class AppModule {}

@@ -1,0 +1,22 @@
+@import '@prizm-ui/theme/src/styles/styles.less';
+@import '@prizm-ui/components/src/styles/styles.less';
+body {
+  margin: 24px;
+  font-family: Inter, sans-serif;
+  background: var(--prizm-background-fill-primary);
+  color: var(--prizm-text-icon-primary);
+}
+section {
+  margin: 24px 0;
+  max-width: 650px;
+}
+button {
+  margin: 8px;
+}
+table {
+  width: 100%;
+}
+prizm-navigation {
+  display: block;
+  max-width: 320px;
+}

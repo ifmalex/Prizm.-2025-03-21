@@ -42,7 +42,8 @@
     "prepare": "husky install",
     "ci:verify": "node tools/angular-migration/verify-ci.cjs",
     "ci:browser": "playwright test --config apps/doc-pw-e2e/playwright.config.ts",
-    "audit:packages": "node tools/angular-migration/audit-packages.cjs"
+    "audit:packages": "node tools/angular-migration/audit-packages.cjs",
+    "ci:consumer": "node tools/angular-migration/consumer/verify.cjs"
   },
   "private": true,
   "dependencies": {
