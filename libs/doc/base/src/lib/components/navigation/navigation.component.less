@@ -52,7 +52,7 @@
 
   &_bordered {
     margin: 0.5rem 0;
-    border-left: 1px solid var(--tui-base-03);
+    border-left: 1px solid var(--tui-background-neutral-1-hover);
   }
 }
 
@@ -61,7 +61,13 @@
 }
 
 .t-sublink {
-  .clearbtn();
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: none;
   font: var(--tui-font-text-m);
   margin-left: 0.5rem;
   padding-top: 1rem;
@@ -95,8 +101,8 @@
 }
 
 .t-navigation {
-  --tui-text-01: var(--prizm-doc-section-color, white);
-  --tui-text-02: var(--prizm-doc-link-color, var(--prizm-palette-gray-h750-dark));
+  --tui-text-primary: var(--prizm-doc-section-color, white);
+  --tui-text-secondary: var(--prizm-doc-link-color, var(--prizm-palette-gray-h750-dark));
 }
 
 .t-chevron {

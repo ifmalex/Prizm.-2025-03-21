@@ -1,5 +1,5 @@
+import { TUI_FOCUSABLE_ITEM_ACCESSOR, TuiFocusableElementAccessor } from '@taiga-ui/legacy';
 import { Directive, Inject, Input, Renderer2 } from '@angular/core';
-import { TUI_FOCUSABLE_ITEM_ACCESSOR, TuiFocusableElementAccessor } from '@taiga-ui/cdk';
 
 @Directive({
   selector: `[prizmInputOpacity]`,

@@ -1,6 +1,9 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { animate, style, transition, trigger } from '@angular/animations';
 import {
   AfterContentInit,
+  DestroyRef,
+  inject,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
@@ -11,14 +14,7 @@ import {
   QueryList,
   ViewChildren,
 } from '@angular/core';
-import {
-  tuiHexToRgb,
-  tuiIsNumber,
-  tuiIsString,
-  tuiItemsQueryListObservable,
-  tuiRgbToHex,
-  tuiWatch,
-} from '@taiga-ui/cdk';
+import { tuiHexToRgb, tuiIsNumber, tuiIsString, tuiRgbToHex, tuiWatch } from '@taiga-ui/cdk';
 import { BehaviorSubject, combineLatest, concat, defer, merge, Observable, of, timer } from 'rxjs';
 import { debounceTime, filter, map, startWith, switchMap, tap } from 'rxjs/operators';
 
@@ -33,22 +29,23 @@ import { orderBy, prizmEmptyQueryList, PrizmFormControlHelpers } from '@prizm-ui
 // @bad TODO subscribe propertiesConnectors changes
 // @bad TODO refactor to make more flexible
 @Component({
-    selector: `prizm-doc-documentation`,
-    templateUrl: `./documentation.component.html`,
-    styleUrls: [`./documentation.style.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [
-        {
-            provide: PRIZM_HOST_COMPONENT_INFO_TOKEN,
-            useFactory: (): PrizmHostComponentInfo => new BehaviorSubject({
-                key: 'index',
-            }) as PrizmHostComponentInfo,
-        },
-    ],
-    animations: [
-        trigger(`emitEvent`, [transition(`:increment`, [style({ opacity: 1 }), animate(`500ms ease-in`)])]),
-    ],
-    standalone: false
+  selector: `prizm-doc-documentation`,
+  templateUrl: `./documentation.component.html`,
+  styleUrls: [`./documentation.style.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: PRIZM_HOST_COMPONENT_INFO_TOKEN,
+      useFactory: (): PrizmHostComponentInfo =>
+        new BehaviorSubject({
+          key: 'index',
+        }) as PrizmHostComponentInfo,
+    },
+  ],
+  animations: [
+    trigger(`emitEvent`, [transition(`:increment`, [style({ opacity: 1 }), animate(`500ms ease-in`)])]),
+  ],
+  standalone: false,
 })
 export class PrizmDocDocumentationComponent implements AfterContentInit {
   @Input()
@@ -108,11 +105,16 @@ export class PrizmDocDocumentationComponent implements AfterContentInit {
     readonly texts: [string, string, string, string, string]
   ) {}
 
+  private readonly destroyRef = inject(DestroyRef);
+
   ngAfterContentInit(): void {
-    tuiItemsQueryListObservable(this.propertiesConnectors)
+    this.propertiesConnectors.changes
       .pipe(
+        startWith(this.propertiesConnectors),
+        map(() => this.propertiesConnectors.toArray()),
         switchMap(items => merge(...items.map(({ changed$ }) => changed$))),
-        tuiWatch(this.changeDetectorRef)
+        tuiWatch(this.changeDetectorRef),
+        takeUntilDestroyed(this.destroyRef)
       )
       .subscribe();
   }

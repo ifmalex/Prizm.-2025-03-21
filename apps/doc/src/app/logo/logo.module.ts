@@ -1,6 +1,6 @@
+import { TuiLink } from '@taiga-ui/core';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { TuiLinkModule } from '@taiga-ui/core';
 import { LogoComponent } from './logo.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -12,7 +12,7 @@ import { PrizmIconsSvgComponent } from '../icons-svg';
 @NgModule({
   imports: [
     PrizmLetDirective,
-    TuiLinkModule,
+    TuiLink,
     PrizmButtonComponent,
     CommonModule,
     RouterModule,

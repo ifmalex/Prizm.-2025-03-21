@@ -7,49 +7,49 @@ import {
   PrizmToastService,
 } from '@prizm-ui/components';
 
-import { RawLoaderContent, TuiDocExample } from '@taiga-ui/addon-doc';
+import { TuiRawLoaderContent } from '@taiga-ui/addon-doc';
 import { BehaviorSubject } from 'rxjs';
 import { getMultiMockFiles } from './files.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    templateUrl: './file-upload-example.component.html',
-    styleUrls: ['./file-upload-example.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  templateUrl: './file-upload-example.component.html',
+  styleUrls: ['./file-upload-example.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class PrizmFileUploadExampleComponent implements OnDestroy {
-  readonly basic: TuiDocExample = {
+  readonly basic: Record<string, TuiRawLoaderContent> = {
     TypeScript: import('./examples/basic/basic.component?raw'),
     HTML: import('./examples/basic/basic.component.html?raw'),
   };
 
-  readonly autoUpload: TuiDocExample = {
+  readonly autoUpload: Record<string, TuiRawLoaderContent> = {
     TypeScript: import('./examples/auto-upload/auto-upload.component?raw'),
     HTML: import('./examples/auto-upload/auto-upload.component.html?raw'),
   };
 
-  readonly exampleI18n: TuiDocExample = {
+  readonly exampleI18n: Record<string, TuiRawLoaderContent> = {
     TypeScript: import('./examples/i18n/file-upload-i18n-example.component.ts?raw'),
     HTML: import('./examples/i18n/file-upload-i18n-example.component.html?raw'),
   };
 
-  readonly exampleInForm: TuiDocExample = {
+  readonly exampleInForm: Record<string, TuiRawLoaderContent> = {
     TypeScript: import('./examples/file-upload-in-form/file-upload-in-form-example.component.ts?raw'),
     HTML: import('./examples/file-upload-in-form/file-upload-in-form-example.component.html?raw'),
   };
 
-  readonly exampleWithInitFiles: TuiDocExample = {
+  readonly exampleWithInitFiles: Record<string, TuiRawLoaderContent> = {
     TypeScript: import('./examples/file-upload-with-init-files/file-upload-with-init-files.component.ts?raw'),
     HTML: import('./examples/file-upload-with-init-files/file-upload-with-init-files.component.html?raw'),
   };
 
-  readonly exampleCustomActions: TuiDocExample = {
+  readonly exampleCustomActions: Record<string, TuiRawLoaderContent> = {
     TypeScript: import('./examples/file-upload-custom-actions/file-upload-custom-actions.component.ts?raw'),
     HTML: import('./examples/file-upload-custom-actions/file-upload-custom-actions.component.html?raw'),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: TuiRawLoaderContent = import('./examples/setup-module.md?raw');
 
   userContentRu = 'текст пользователя';
   userContentEng = 'user text';

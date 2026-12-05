@@ -5,7 +5,7 @@ import {
   RESIZE_OPTION_BOX,
   ResizeObserverService,
 } from '@ng-web-apis/resize-observer';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import {
   catchError,
   debounceTime,
@@ -32,9 +32,13 @@ export class PrizmResizeService extends ResizeObserverService {
     @Inject(RESIZE_OPTION_BOX) box: ResizeObserverBoxOptions,
     @Inject(ANIMATION_FRAME) animationFrame$: Observable<number>
   ) {
-    super(elementRef, ngZone, support, box);
+    super();
 
-    return this.pipe(
+    const resize$: Observable<readonly ResizeObserverEntry[]> = support
+      ? this
+      : throwError(() => new Error('ResizeObserver is unavailable'));
+
+    return resize$.pipe(
       catchError(() =>
         animationFrame$.pipe(
           throttleTime(PRIZM_POLLING_TIME),

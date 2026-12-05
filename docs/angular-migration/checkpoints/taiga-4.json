@@ -1,0 +1,166 @@
+{
+  "stage": 3,
+  "checkpoint": "taiga-4-on-angular-19",
+  "versions": {
+    "angular": "19.2.25",
+    "taigaUi": "4.111.0",
+    "webApis": "4.14.0",
+    "polymorpheus": "4.10.0",
+    "ngxHighlightjs": "10.0.0"
+  },
+  "checks": [
+    {
+      "label": "ci-taiga4-online",
+      "command": [
+        "npm",
+        "ci",
+        "--strict-peer-deps",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 19.02,
+      "log": "ci-taiga4-online.log"
+    },
+    {
+      "label": "taiga4-doc-base-fixed",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "_migrate",
+        "--run-migrations=../prizm-stage3-evidence-20261204/taiga4-final-migration.json",
+        "--interactive=false"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 24.56,
+      "log": "taiga4-doc-base-fixed.log"
+    },
+    {
+      "label": "taiga4-doc-app",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "_migrate",
+        "--run-migrations=../prizm-stage3-evidence-20261204/taiga4-final-migration.json",
+        "--interactive=false"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 89.64,
+      "log": "taiga4-doc-app.log"
+    },
+    {
+      "label": "ngc-taiga4-verified",
+      "command": [
+        "node",
+        "node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js",
+        "-p",
+        "apps/doc/tsconfig.app.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 9.03,
+      "log": "ngc-taiga4-verified.log"
+    },
+    {
+      "label": "unit-taiga4-final",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 28.59,
+      "log": "unit-taiga4-final.log"
+    },
+    {
+      "label": "builds-taiga4-final",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 123.47,
+      "log": "builds-taiga4-final.log"
+    },
+    {
+      "label": "lint-taiga4-final",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 12.03,
+      "log": "lint-taiga4-final.log"
+    },
+    {
+      "label": "browser-taiga4-final",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 7.49,
+      "log": "browser-taiga4-final.log"
+    },
+    {
+      "label": "e2e-types-taiga4",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run",
+        "doc-pw-e2e:ts-check",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.67,
+      "log": "e2e-types-taiga4.log"
+    }
+  ],
+  "unitTests": {
+    "passed": 343,
+    "skipped": 17,
+    "failed": 0
+  },
+  "buildTargets": 16,
+  "lintTargets": 20,
+  "browserTestsPassed": 9,
+  "lockSha256": "4c86e478fe24150dd898243645c7b9c4bb376efedf39721f18cc20860bdaba5d",
+  "migrationNotes": [
+    "CSS, icon and addon-doc migrations completed in the workspace; a costly final import scan was interrupted.",
+    "updateToV4 completed with ROOT_PATH=/libs/doc/base and /apps/doc; these are all TypeScript directories importing Taiga UI.",
+    "A readonly array type was rewritten as ReadonlyArray before the official type migration."
+  ],
+  "compatibilityFixes": [
+    "Preserved Prizm RawLoaderContent; renamed only Taiga imports.",
+    "Replaced removed theme providers with tuiTheme attributes, retaining public mode properties.",
+    "Preserved demo resizing with managed mouse streams and destruction cleanup.",
+    "Preserved resize polling fallback without native ResizeObserver.",
+    "Replaced removed LESS clearbtn mixins with the same CSS declarations.",
+    "Used the ngx-highlightjs line-numbers loader; old plugin removed.",
+    "Removed obsolete Cypress-only back/trusted-event overrides; animation speed is 1 normally and 0 in Cypress."
+  ],
+  "scope": "No broad Angular template or animation rewrite; stage 4 has not started."
+}

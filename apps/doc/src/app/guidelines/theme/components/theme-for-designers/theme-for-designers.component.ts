@@ -1,20 +1,20 @@
 import { Component, ChangeDetectionStrategy, Inject } from '@angular/core';
 import { PrizmToastService } from '@prizm-ui/components';
-import { RawLoaderContent } from '@taiga-ui/addon-doc';
+import { TuiRawLoaderContent } from '@taiga-ui/addon-doc';
 import { copyToClipboard } from '../../../../../../src/app/util';
 import { Clipboard } from '@angular/cdk/clipboard';
 
 @Component({
-    selector: 'prizm-theme-for-designers',
-    templateUrl: './theme-for-designers.component.html',
-    styleUrls: ['./theme-for-designers.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'prizm-theme-for-designers',
+  templateUrl: './theme-for-designers.component.html',
+  styleUrls: ['./theme-for-designers.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ThemeForDesignersComponent {
-  public readonly hex: RawLoaderContent = import('./../examples/hex.md?raw');
-  public readonly style: RawLoaderContent = import('./../examples/style.md?raw');
-  public readonly token: RawLoaderContent = import('./../examples/token.md?raw');
+  public readonly hex: TuiRawLoaderContent = import('./../examples/hex.md?raw');
+  public readonly style: TuiRawLoaderContent = import('./../examples/style.md?raw');
+  public readonly token: TuiRawLoaderContent = import('./../examples/token.md?raw');
   public readonly libs = [
     {
       name: '🎨 Prizm. Variable Palette',

@@ -1,9 +1,9 @@
+import { TuiLink } from '@taiga-ui/core';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PrizmCalendarMonthComponent } from '@prizm-ui/components';
 import { PrizmAddonDocModule, prizmDocGenerateRoutes } from '@prizm-ui/doc';
-import { TuiLinkModule } from '@taiga-ui/core';
 import { ExampleCalendarMonthComponent } from './calendar-month.component';
 import { PrizmMonthExample1Component } from './examples/base/base.component';
 import { PrizmMonthExample2Component } from './examples/range/range.component';
@@ -12,7 +12,7 @@ import { PrizmMonthExample2Component } from './examples/range/range.component';
   imports: [
     CommonModule,
     RouterModule,
-    TuiLinkModule,
+    TuiLink,
     PrizmCalendarMonthComponent,
     PrizmAddonDocModule,
     RouterModule.forChild(prizmDocGenerateRoutes(ExampleCalendarMonthComponent)),

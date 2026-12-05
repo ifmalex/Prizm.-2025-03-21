@@ -26,8 +26,6 @@ import { FormsModule } from '@angular/forms';
     PrizmButtonComponent,
     PrizmListingItemComponent,
     PrizmCheckboxComponent,
-    PrizmCounterDirective,
-    PrizmCounterComponent,
     PrizmDropdownHostComponent,
     PrizmChipsModule,
     RouterModule.forChild(prizmDocGenerateRoutes(PrizmListingItemExampleComponent)),

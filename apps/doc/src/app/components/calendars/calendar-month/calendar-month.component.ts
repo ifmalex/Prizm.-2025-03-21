@@ -1,3 +1,4 @@
+import { TuiRawLoaderContent } from '@taiga-ui/addon-doc';
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import {
   PRIZM_FIRST_DAY,
@@ -9,23 +10,22 @@ import {
   PrizmMonthRange,
   PrizmYear,
 } from '@prizm-ui/components';
-import { TuiDocExample } from '@taiga-ui/addon-doc';
 import { TuiAlertService } from '@taiga-ui/core';
 
 @Component({
-    selector: `prizm-example-prizm-calendar-month`,
-    templateUrl: `./calendar-month.component.html`,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: `prizm-example-prizm-calendar-month`,
+  templateUrl: `./calendar-month.component.html`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ExampleCalendarMonthComponent {
   readonly exampleModule = import(`./examples/import/import-module.md?raw`);
-  readonly example1: TuiDocExample = {
+  readonly example1: Record<string, TuiRawLoaderContent> = {
     TypeScript: import(`./examples/base/base.component.ts?raw`),
     HTML: import(`./examples/base/base.component.html?raw`),
   };
 
-  readonly example2: TuiDocExample = {
+  readonly example2: Record<string, TuiRawLoaderContent> = {
     TypeScript: import(`./examples/range/range.component.ts?raw`),
     HTML: import(`./examples/range/range.component.html?raw`),
   };

@@ -2,7 +2,6 @@ import { AfterViewInit, Component, HostBinding, Inject, ViewChild } from '@angul
 import { PrizmToastService } from '@prizm-ui/components';
 import { PrizmThemeService } from '@prizm-ui/theme';
 import { debounceTime, delay, distinctUntilChanged, filter, map, takeUntil, tap } from 'rxjs/operators';
-import { TuiBrightness } from '@taiga-ui/core';
 import {
   PRIZM_DOC_TITLE,
   PrizmDocDemoAbstractService,
@@ -22,17 +21,17 @@ prizmAssert.defaultLevel = PRIZM_LOG_LEVEL.warn;
 prizmAssert.enabled = [PRIZM_LOG_LEVEL.error, PRIZM_LOG_LEVEL.log, PRIZM_LOG_LEVEL.warn];
 
 @Component({
-    selector: 'prizm-doc-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.less'],
-    providers: [
-        PrizmDestroyService,
-        {
-            provide: PrizmDocDemoAbstractService,
-            useClass: DocDemoService,
-        },
-    ],
-    standalone: false
+  selector: 'prizm-doc-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.less'],
+  providers: [
+    PrizmDestroyService,
+    {
+      provide: PrizmDocDemoAbstractService,
+      useClass: DocDemoService,
+    },
+  ],
+  standalone: false,
 })
 export class AppComponent implements AfterViewInit {
   public title = 'doc';
@@ -46,7 +45,7 @@ export class AppComponent implements AfterViewInit {
   );
 
   @HostBinding('attr.data-mode')
-  mode: TuiBrightness | null = null;
+  mode: 'onDark' | 'onLight' | null = null;
 
   constructor(
     private readonly themeSwitcher: PrizmThemeService,

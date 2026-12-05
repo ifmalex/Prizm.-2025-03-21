@@ -1,3 +1,4 @@
+import { WA_LOCAL_STORAGE } from '@ng-web-apis/common';
 import { Component, ChangeDetectionStrategy, Input, inject } from '@angular/core';
 import { INavigationTree } from '@prizm-ui/components';
 import { NAVIGATION_EXAMPLE } from '../../navigation-example.const';
@@ -11,14 +12,13 @@ import {
   prizmIconsList,
   prizmIconsMusic,
 } from '@prizm-ui/icons/full/source';
-import { LOCAL_STORAGE } from '@ng-web-apis/common';
 
 @Component({
-    selector: 'prizm-navigation-basic-example',
-    templateUrl: './navigation-basic-example.component.html',
-    styleUrls: ['./navigation-basic-example.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'prizm-navigation-basic-example',
+  templateUrl: './navigation-basic-example.component.html',
+  styleUrls: ['./navigation-basic-example.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class NavigationBasicExampleComponent {
   @Input() public isNavigationAbsolute = false;
@@ -32,7 +32,7 @@ export class NavigationBasicExampleComponent {
   public readonly logo = 'assets/example/logo-dark.png';
 
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);
-  private readonly localStorage = inject(LOCAL_STORAGE) as Storage;
+  private readonly localStorage = inject(WA_LOCAL_STORAGE) as Storage;
 
   constructor(private readonly themeSwitcher: PrizmThemeService) {
     this.iconsFullRegistry.registerIcons(

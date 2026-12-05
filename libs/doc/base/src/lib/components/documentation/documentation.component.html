@@ -35,7 +35,7 @@
     <td class="t-cell">
       <div class="t-property" automation-id="tui-documentation__property-name">
         {{ stripOptional(propertyConnector.attrName) }}
-        <tui-badge *ngIf="isOptional(propertyConnector.attrName)" size="s" value="Optional"></tui-badge>
+        <tui-badge *ngIf="isOptional(propertyConnector.attrName)" size="m">Optional</tui-badge>
       </div>
       <span class="t-deprecated-label" *ngIf="propertyConnector.documentationPropertyDeprecated">
         deprecated
@@ -52,7 +52,7 @@
         >
           <ng-template #content>
             {{ texts[4] }}
-            <a tuiLink tuiMode="onDark" target="_blank" href="/tools/polymorph">
+            <a tuiLink tuiTheme="dark" target="_blank" href="/tools/polymorph">
               <b>PolymorphModule</b>
             </a>
           </ng-template>
@@ -85,14 +85,16 @@
 
         <ng-template #noItems>
           <ng-container [ngSwitch]="propertyConnector.documentationPropertyType">
-            <tui-toggle
+            <input
+              tuiSwitch
+              type="checkbox"
               *ngSwitchCase="'boolean'"
-              [nativeId]="propertyConnector.attrName"
+              [id]="propertyConnector.attrName"
               [showIcons]="true"
               [ngModel]="propertyConnector.documentationPropertyValue"
               (ngModelChange)="propertyConnector.onValueChange($event)"
-              size="l"
-            ></tui-toggle>
+              size="m"
+            />
 
             <tui-primitive-textfield
               *ngSwitchCase="'string'"
@@ -125,26 +127,30 @@
                 (valueChange)="onColorChange(propertyConnector, $event)"
                 tuiTextfieldSize="m"
               >
-                <input tuiTextfield type="text" />
+                <input tuiTextfieldLegacy type="text" />
               </tui-primitive-textfield>
-              <tui-input-count
+              <tui-input-number
+                decimal="never"
+                [step]="1"
                 [max]="100"
                 [ngModel]="getOpacity(propertyConnector.documentationPropertyValue)"
                 (ngModelChange)="onOpacityChange(propertyConnector, $event)"
                 tuiTextfieldSize="m"
               >
                 Opacity
-              </tui-input-count>
+              </tui-input-number>
             </div>
 
-            <tui-input-count
+            <tui-input-number
+              decimal="never"
+              [step]="1"
               *ngSwitchCase="'number'"
               [nativeId]="propertyConnector.attrName"
               [tuiTextfieldLabelOutside]="true"
               [ngModel]="propertyConnector.documentationPropertyValue"
               (ngModelChange)="propertyConnector.onValueChange($event)"
               tuiTextfieldSize="m"
-            ></tui-input-count>
+            ></tui-input-number>
 
             <ng-container *ngSwitchDefault>
               <tui-primitive-textfield
@@ -171,7 +177,7 @@
       </ng-container>
 
       <ng-template #elseEmitter>
-        <tui-notification class="t-output" [@emitEvent]="propertyConnector.emits$ | async">
+        <tui-notification size="m" class="t-output" [@emitEvent]="propertyConnector.emits$ | async">
           Emit!
         </tui-notification>
       </ng-template>

@@ -1,3 +1,5 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TuiInputComponent } from '@taiga-ui/legacy';
 import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -6,14 +8,15 @@ import {
   HostBinding,
   Inject,
   Optional,
+  DestroyRef,
+  inject,
 } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TuiSidebarDirective } from '@taiga-ui/addon-mobile';
-import { tuiControlValue, TuiDestroyService, tuiPure, tuiUniqBy } from '@taiga-ui/cdk';
-import { TuiBrightness, TuiModeDirective } from '@taiga-ui/core';
-import { TuiInputComponent } from '@taiga-ui/kit';
+import { tuiControlValue, tuiPure, tuiUniqBy } from '@taiga-ui/cdk';
+import { PrizmDocMainComponent } from '../main/main.component';
 import { first, Observable, switchMap } from 'rxjs';
 import { filter, map, startWith, take, takeUntil, tap } from 'rxjs/operators';
 import { PrizmDocPage } from '../../interfaces/page';
@@ -30,12 +33,12 @@ import {
 } from './navigation.providers';
 
 @Component({
-    selector: `prizm-doc-navigation`,
-    templateUrl: `navigation.component.html`,
-    styleUrls: [`navigation.component.less`],
-    providers: NAVIGATION_PROVIDERS,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: `prizm-doc-navigation`,
+  templateUrl: `navigation.component.html`,
+  styleUrls: [`navigation.component.less`],
+  providers: NAVIGATION_PROVIDERS,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class TuiDocNavigationComponent {
   @HostBinding(`class._open`)
@@ -54,7 +57,7 @@ export class TuiDocNavigationComponent {
     })
   );
 
-  readonly mode$: Observable<TuiBrightness> = this.mode.change$.pipe(
+  readonly mode$: Observable<'onDark' | 'onLight'> = this.mode.change$.pipe(
     startWith(null),
     map(() => this.mode.mode || `onLight`)
   );
@@ -68,8 +71,8 @@ export class TuiDocNavigationComponent {
     @Inject(Title) titleService: Title,
     @Inject(NAVIGATION_TITLE) title$: Observable<string>,
     @Inject(DOCUMENT) private readonly documentRef: Document,
-    @Inject(TuiModeDirective)
-    private readonly mode: TuiModeDirective,
+    @Inject(PrizmDocMainComponent)
+    private readonly mode: PrizmDocMainComponent,
     @Optional()
     @Inject(TuiSidebarDirective)
     readonly sidebar: unknown,
@@ -79,7 +82,6 @@ export class TuiDocNavigationComponent {
     @Inject(PRIZM_DOC_SEARCH_TEXT) readonly searchText: string,
     @Inject(Router) private readonly router: Router,
     @Inject(ActivatedRoute) private readonly activatedRoute: ActivatedRoute,
-    @Inject(TuiDestroyService) private readonly destroy$: Observable<void>,
     @Inject(PRIZM_DOC_PAGE_LOADED)
     private readonly readyToScroll$: Observable<boolean>,
     @Inject(PRIZM_DOC_SCROLL_BEHAVIOR) private readonly scrollBehavior: ScrollBehavior
@@ -168,7 +170,7 @@ export class TuiDocNavigationComponent {
 
   private handleAnchorLink(hash: string): void {
     this.readyToScroll$
-      .pipe(filter(Boolean), take(1), takeUntil(this.destroy$))
+      .pipe(filter(Boolean), take(1), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.navigateToAnchorLink(hash));
   }
 
@@ -196,7 +198,7 @@ export class TuiDocNavigationComponent {
             });
           });
         }),
-        takeUntil(this.destroy$)
+        takeUntilDestroyed(this.destroyRef)
       )
       .subscribe();
   }
@@ -215,4 +217,6 @@ export class TuiDocNavigationComponent {
       behavior: this.scrollBehavior,
     });
   }
+
+  readonly destroyRef = inject(DestroyRef);
 }

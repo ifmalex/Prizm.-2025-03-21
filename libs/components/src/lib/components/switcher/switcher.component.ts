@@ -36,104 +36,105 @@ import { PrizmSwitcherItemComponent } from './components/switcher-item/switcher-
 import { debounceTime } from 'rxjs/operators';
 
 @Component({
-    selector: 'prizm-switcher',
-    templateUrl: './switcher.component.html',
-    styleUrls: ['./switcher.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, PrizmDisabledDirective],
-    providers: [
-        prizmSetDefaultSize('l'),
-        PrizmDestroyService,
-        PrizmStoreByIndexDirective,
-        {
-            provide: SWITCHER_VIEW_CONTAINER,
-            useFactory() {
-                return new BehaviorSubject(null);
-            },
-        },
-        {
-            provide: SWITCHER_CONTAINER,
-            useFactory() {
-                return new BehaviorSubject(null);
-            },
-        },
-        {
-            provide: PRIZM_ALL_INDEXES_READY,
-            useFactory(switcher: BehaviorSubject<null | HTMLElement>) {
-                return switcher.pipe(filterNotNullish(), 
-                // start time for load all nested items
-                debounceTime(100));
-            },
-            deps: [[SWITCHER_CONTAINER]],
-        },
-        {
-            provide: PRIZM_INDEX_SELECT_FN,
-            useFactory(store: PrizmStoreByIndexDirective<PrizmSwitcherItemComponent>, injector: Injector) {
-                return (idx: number) => {
-                    const selected = store.get(idx)?.select();
-                    if (selected)
-                        return true;
-                    const items = [...store.entries()];
-                    // TODO think about this behaviour
-                    // const notDisabledFirstValue = items.find(([, i]) => !i.isDisabled);
-                    //
-                    // if (notDisabledFirstValue) {
-                    //   console.warn(
-                    //     `Can not select by idx ${idx}, selected first not disabled value ${notDisabledFirstValue[0]}`
-                    //   );
-                    //   return notDisabledFirstValue[1].select();
-                    // }
-                    const firstValue = items.shift();
-                    if (firstValue) {
-                        console.warn(`Can not select by idx ${idx}, selected first value ${firstValue[0]}`);
-                        return firstValue[1].select();
-                    }
-                    console.error(`Can not select by idx ${idx} and can not get default value`, {
-                        items,
-                        defaultValue: firstValue,
-                    });
-                    injector.get(PrizmSelectedIndexDirective)?.setIndex(-1);
-                    return false;
-                };
-            },
-            deps: [
-                [new Self(), PrizmStoreByIndexDirective<PrizmSwitcherItemComponent>],
-                [new Self(), Injector],
-            ],
-        },
-    ],
-    hostDirectives: [
-        // for sync state with all children
-        PrizmSyncParentDirective,
-        // for work with form controls
-        PrizmSwitcherControlDirective,
-        {
-            directive: PrizmSizeDirective,
-            inputs: ['size'],
-        },
-        {
-            directive: PrizmSwitcherTypeDirective,
-            inputs: ['type'],
-        },
-        // for easy add from switchers array to control
-        {
-            directive: PrizmSwitcherItemsDirective,
-            inputs: ['switchers'],
-        },
-        {
-            directive: PrizmSwitcherFullWidthDirective,
-            inputs: ['fullWidth'],
-        },
-        // for control index from children and parent
-        {
-            directive: PrizmSelectedIndexDirective,
-            inputs: ['selectedIndex: selectedSwitcherIdx'],
-            outputs: ['selectedIndexChange: selectedSwitcherIdxChange'],
-        },
-        {
-            directive: PrizmDisabledDirective,
-        },
-    ]
+  selector: 'prizm-switcher',
+  templateUrl: './switcher.component.html',
+  styleUrls: ['./switcher.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule, PrizmDisabledDirective],
+  providers: [
+    prizmSetDefaultSize('l'),
+    PrizmDestroyService,
+    PrizmStoreByIndexDirective,
+    {
+      provide: SWITCHER_VIEW_CONTAINER,
+      useFactory() {
+        return new BehaviorSubject(null);
+      },
+    },
+    {
+      provide: SWITCHER_CONTAINER,
+      useFactory() {
+        return new BehaviorSubject(null);
+      },
+    },
+    {
+      provide: PRIZM_ALL_INDEXES_READY,
+      useFactory(switcher: BehaviorSubject<null | HTMLElement>) {
+        return switcher.pipe(
+          filterNotNullish(),
+          // start time for load all nested items
+          debounceTime(100)
+        );
+      },
+      deps: [[SWITCHER_CONTAINER]],
+    },
+    {
+      provide: PRIZM_INDEX_SELECT_FN,
+      useFactory(store: PrizmStoreByIndexDirective<PrizmSwitcherItemComponent>, injector: Injector) {
+        return (idx: number) => {
+          const selected = store.get(idx)?.select();
+          if (selected) return true;
+          const items = [...store.entries()];
+          // TODO think about this behaviour
+          // const notDisabledFirstValue = items.find(([, i]) => !i.isDisabled);
+          //
+          // if (notDisabledFirstValue) {
+          //   console.warn(
+          //     `Can not select by idx ${idx}, selected first not disabled value ${notDisabledFirstValue[0]}`
+          //   );
+          //   return notDisabledFirstValue[1].select();
+          // }
+          const firstValue = items.shift();
+          if (firstValue) {
+            console.warn(`Can not select by idx ${idx}, selected first value ${firstValue[0]}`);
+            return firstValue[1].select();
+          }
+          console.error(`Can not select by idx ${idx} and can not get default value`, {
+            items,
+            defaultValue: firstValue,
+          });
+          injector.get(PrizmSelectedIndexDirective)?.setIndex(-1);
+          return false;
+        };
+      },
+      deps: [
+        [new Self(), PrizmStoreByIndexDirective<PrizmSwitcherItemComponent>],
+        [new Self(), Injector],
+      ],
+    },
+  ],
+  hostDirectives: [
+    // for sync state with all children
+    PrizmSyncParentDirective,
+    // for work with form controls
+    PrizmSwitcherControlDirective,
+    {
+      directive: PrizmSizeDirective,
+      inputs: ['size'],
+    },
+    {
+      directive: PrizmSwitcherTypeDirective,
+      inputs: ['type'],
+    },
+    // for easy add from switchers array to control
+    {
+      directive: PrizmSwitcherItemsDirective,
+      inputs: ['switchers'],
+    },
+    {
+      directive: PrizmSwitcherFullWidthDirective,
+      inputs: ['fullWidth'],
+    },
+    // for control index from children and parent
+    {
+      directive: PrizmSelectedIndexDirective,
+      inputs: ['selectedIndex: selectedSwitcherIdx'],
+      outputs: ['selectedIndexChange: selectedSwitcherIdxChange'],
+    },
+    {
+      directive: PrizmDisabledDirective,
+    },
+  ],
 })
 export class PrizmSwitcherComponent extends PrizmAbstractTestId implements AfterViewInit, OnChanges {
   @ViewChild('container', { read: ElementRef }) container?: ElementRef<HTMLDivElement>;

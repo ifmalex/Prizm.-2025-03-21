@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core';
-import { PolymorpheusContent } from '@tinkoff/ng-polymorpheus';
+import { PolymorpheusContent } from '@taiga-ui/polymorpheus';
 import { PrizmDocSourceCodePathOptions } from '../interfaces/source-code-path-options';
 
 export const PRIZM_DOC_SOURCE_CODE: InjectionToken<PolymorpheusContent<PrizmDocSourceCodePathOptions>> =

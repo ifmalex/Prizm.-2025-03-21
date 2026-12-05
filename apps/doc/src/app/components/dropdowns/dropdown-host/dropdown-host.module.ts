@@ -44,7 +44,6 @@ import { PrizmDropdownHostExampleNestedComponent } from './examples/nested/templ
     PrizmCallFuncPipe,
     PrizmLetDirective,
     PrizmButtonComponent,
-    FormsModule,
     PrizmIconsFullComponent,
     PrizmChipsModule,
     PrizmDropdownTriggerClickDirective,

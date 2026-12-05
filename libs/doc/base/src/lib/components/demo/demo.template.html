@@ -1,7 +1,7 @@
-<div class="t-bg-toggle" [tuiMode]="null">
+<div class="t-bg-toggle" [attr.tuiTheme]="null">
   <ng-template #tooltip>
     {{ texts[0] }}
-    <a tuiLink tuiMode="onDark" routerLink="/directives/mode">
+    <a tuiLink tuiTheme="dark" routerLink="/directives/mode">
       <code>tuiMode</code>
     </a>
   </ng-template>
@@ -21,41 +21,48 @@
     tuiMode:
     <tui-tooltip describeId="form" [content]="tooltip"></tui-tooltip>
     <div class="t-group" tuiGroup [collapsed]="true">
-      <tui-radio-block
-        class="tui-group__auto-width-item"
-        size="s"
-        nativeId="form"
-        [item]="null"
-        [hideRadio]="true"
-        [formControl]="modeControl"
-      >
+      <label tuiBlock="s" appearance="">
+        <input
+          tuiRadio
+          type="radio"
+          tuiBlock
+          class="tui-group__auto-width-item"
+          nativeId="form"
+          [value]="null"
+          [formControl]="modeControl"
+        />
         null
-      </tui-radio-block>
-      <tui-radio-block
-        class="tui-group__auto-width-item"
-        item="onDark"
-        size="s"
-        nativeId="form"
-        [hideRadio]="true"
-        [formControl]="modeControl"
-      >
+      </label>
+      <label tuiBlock="s" appearance="">
+        <input
+          tuiRadio
+          type="radio"
+          tuiBlock
+          class="tui-group__auto-width-item"
+          value="onDark"
+          nativeId="form"
+          [formControl]="modeControl"
+        />
         onDark
-      </tui-radio-block>
-      <tui-radio-block
-        class="tui-group__auto-width-item"
-        item="onLight"
-        size="s"
-        nativeId="form"
-        [hideRadio]="true"
-        [formControl]="modeControl"
-      >
+      </label>
+      <label tuiBlock="s" appearance="">
+        <input
+          tuiRadio
+          type="radio"
+          tuiBlock
+          class="tui-group__auto-width-item"
+          value="onLight"
+          nativeId="form"
+          [formControl]="modeControl"
+        />
         onLight
-      </tui-radio-block>
+      </label>
     </div>
   </ng-template>
-  <tui-checkbox-labeled class="t-checkbox" size="m" [(ngModel)]="opaque">
+  <label tuiLabel>
+    <input tuiCheckbox type="checkbox" class="t-checkbox" size="s" [(ngModel)]="opaque" />
     {{ texts[1] }}
-  </tui-checkbox-labeled>
+  </label>
 </div>
 <div
   class="t-wrapper"
@@ -69,12 +76,10 @@
       <div class="t-input-wrapper">
         <ng-container [ngTemplateOutlet]="template"></ng-container>
       </div>
-      <button class="t-button" tuiButton type="button" size="s" [iconRight]="icon" (click)="toggleDetails()">
+      <button class="t-button" tuiButton type="button" size="s" (click)="toggleDetails()">
         {{ texts[2] }}
+        <tui-icon class="t-icon" icon="@tui.chevron-down" [class.t-icon_rotated]="expanded"></tui-icon>
       </button>
-      <ng-template #icon>
-        <tui-svg class="t-icon" src="tuiIconChevronDown" [class.t-icon_rotated]="expanded"></tui-svg>
-      </ng-template>
       <tui-expand class="t-expand" [expanded]="expanded">
         <ng-template>
           <pre class="t-value">Form data: {{ testForm.value | json }}</pre>
@@ -97,13 +102,7 @@
     </form>
     <ng-content></ng-content>
   </div>
-  <button
-    class="t-resizer"
-    tabindex="-1"
-    (tuiDragStart)="onDragStart($event)"
-    (tuiDragContinues)="onDragContinues($event)"
-    (tuiDragEnd)="onDragEnd()"
-  >
+  <button class="t-resizer" tabindex="-1" (mousedown)="onDragStart($event)">
     <span class="t-resizer-text" #resizerText></span>
   </button>
 </div>

@@ -1,8 +1,9 @@
+import { TuiTextfieldControllerModule, TuiSelectModule } from '@taiga-ui/legacy';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TuiDataListModule, TuiTextfieldControllerModule } from '@taiga-ui/core';
-import { TuiSelectModule, TuiStringifyContentPipeModule, TuiStringifyPipeModule } from '@taiga-ui/kit';
+import { TuiDataList } from '@taiga-ui/core';
+import { TuiStringifyContentPipe, TuiStringifyPipe } from '@taiga-ui/kit';
 
 import { VersionManagerComponent } from './version-manager.component';
 import { PrizmButtonComponent } from '@prizm-ui/components';
@@ -15,10 +16,10 @@ import { PrizmLetDirective } from '@prizm-ui/helpers';
     PrizmButtonComponent,
     FormsModule,
     TuiSelectModule,
-    TuiDataListModule,
+    ...TuiDataList,
     TuiTextfieldControllerModule,
-    TuiStringifyPipeModule,
-    TuiStringifyContentPipeModule,
+    TuiStringifyPipe,
+    TuiStringifyContentPipe,
   ],
   declarations: [VersionManagerComponent],
   exports: [VersionManagerComponent],

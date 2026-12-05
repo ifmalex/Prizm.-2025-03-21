@@ -1,7 +1,7 @@
+import { TUI_SANITIZER } from '@taiga-ui/legacy';
 import { LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { WINDOW } from '@ng-web-apis/common';
 import {
   PRIZM_DOC_DEFAULT_TABS,
   PRIZM_DOC_LOGO,
@@ -14,15 +14,12 @@ import {
   PrizmDocSourceCodePathOptions,
 } from '@prizm-ui/doc';
 import {
-  TUI_DIALOG_CLOSES_ON_BACK,
   TUI_IS_CYPRESS,
-  TUI_TAKE_ONLY_TRUSTED_EVENTS,
-  tuiIsInsideIframe,
 } from '@taiga-ui/cdk';
-import { TUI_ANIMATIONS_DURATION, TUI_SANITIZER } from '@taiga-ui/core';
+import { TUI_ANIMATIONS_SPEED } from '@taiga-ui/core';
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
 import { Observable, of } from 'rxjs';
-import { NgDompurifySanitizer } from '@tinkoff/ng-dompurify';
+import { NgDompurifySanitizer } from '@taiga-ui/dompurify';
 import { pages, pagesEnglish, PrizmOrderedDocPage } from './pages';
 import { LOGO_CONTENT } from './logo/logo.component';
 import { SectionNameEnglishEnum, SectionNameEnum } from './model';
@@ -34,7 +31,7 @@ const TITLE_PREFIX = 'Prizm UI: ';
 
 export const HIGHLIGHT_OPTIONS_VALUE = {
   coreLibraryLoader: async (): Promise<unknown> => import('highlight.js/lib/core'),
-  lineNumbersLoader: async (): Promise<unknown> => import('highlightjs-line-numbers.js'), // Optional, only if you want the line numbers
+  lineNumbersLoader: async (): Promise<unknown> => import('ngx-highlightjs/line-numbers'), // Optional, only if you want the line numbers
   languages: {
     typescript: async (): Promise<unknown> => import('highlight.js/lib/languages/typescript'),
     less: async (): Promise<unknown> => import('highlight.js/lib/languages/less'),
@@ -111,16 +108,8 @@ export const APP_PROVIDERS = [
     useValue: LOGO_CONTENT,
   },
   {
-    provide: TUI_ANIMATIONS_DURATION,
-    useFactory: (): number => (inject(TUI_IS_CYPRESS) ? 0 : 300),
-  },
-  {
-    provide: TUI_TAKE_ONLY_TRUSTED_EVENTS,
-    useFactory: (): boolean => !inject(TUI_IS_CYPRESS),
-  },
-  {
-    provide: TUI_DIALOG_CLOSES_ON_BACK,
-    useFactory: (): Observable<unknown> => of(!tuiIsInsideIframe(inject(WINDOW))), // for cypress tests
+    provide: TUI_ANIMATIONS_SPEED,
+    useFactory: (): number => (inject(TUI_IS_CYPRESS) ? 0 : 1),
   },
 ];
 

@@ -1,9 +1,10 @@
+import { TuiSwitch } from '@taiga-ui/kit';
+import { provideEventPlugins } from '@taiga-ui/event-plugins';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TuiAlertModule, TuiDialogModule, TuiRootModule, TuiThemeNightModule } from '@taiga-ui/core';
-import { TuiToggleModule } from '@taiga-ui/kit';
+import { TuiRoot, TuiAlert, TuiDialog } from '@taiga-ui/core';
 import { PrizmDocHeaderComponent } from '../../internal/header/header.component';
 import { PrizmDocNavigationModule } from '../navigation/navigation.module';
 import { PrizmDocMainComponent } from './main.component';
@@ -17,15 +18,15 @@ import { PrizmThemeModule } from '@prizm-ui/theme';
     FormsModule,
     PrizmLifecycleDirective,
     PrizmThemeModule,
-    TuiToggleModule,
-    TuiThemeNightModule,
+    TuiSwitch,
     PrizmDocHeaderComponent,
-    TuiRootModule,
-    TuiDialogModule,
-    TuiAlertModule,
+    TuiRoot,
+    TuiDialog,
+    TuiAlert,
     PrizmDocNavigationModule,
   ],
   declarations: [PrizmDocMainComponent],
   exports: [PrizmDocMainComponent],
+  providers: [provideEventPlugins()],
 })
 export class PrizmDocMainModule {}

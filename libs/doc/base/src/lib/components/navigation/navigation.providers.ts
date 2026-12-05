@@ -1,6 +1,7 @@
+import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { InjectionToken, Provider } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
-import { TuiDestroyService, tuiIsPresent } from '@taiga-ui/cdk';
+import { tuiIsPresent } from '@taiga-ui/cdk';
 import { Observable } from 'rxjs';
 import { filter, map, takeUntil } from 'rxjs/operators';
 
@@ -17,10 +18,10 @@ export const NAVIGATION_ITEMS: InjectionToken<Observable<PrizmDocPages[]>> = new
 >(`[NAVIGATION_ITEMS]: Navigation pages`);
 
 export const NAVIGATION_PROVIDERS: Provider[] = [
-  TuiDestroyService,
+  PrizmDestroyService,
   {
     provide: NAVIGATION_TITLE,
-    deps: [Router, ActivatedRoute, PRIZM_DOC_TITLE, TuiDestroyService],
+    deps: [Router, ActivatedRoute, PRIZM_DOC_TITLE, PrizmDestroyService],
     useFactory: (
       router: Router,
       activatedRoute: ActivatedRoute,

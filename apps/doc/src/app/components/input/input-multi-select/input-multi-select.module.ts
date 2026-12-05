@@ -34,7 +34,6 @@ import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
     PrizmIconsFullComponent,
     PrizmLoaderComponent,
     PrizmPaginatorComponent,
-    PrizmInputMultiSelectModule,
     PrizmIfLanguageDirective,
   ],
   declarations: [

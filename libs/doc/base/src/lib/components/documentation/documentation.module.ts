@@ -1,26 +1,16 @@
+import {
+  TuiPrimitiveTextfieldModule,
+  TuiTextfieldControllerModule,
+  TuiTooltipModule,
+  TuiInputNumberModule,
+  TuiSelectModule,
+} from '@taiga-ui/legacy';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import {
-  TuiDataListModule,
-  TuiDropdownModule,
-  TuiGroupModule,
-  TuiLinkModule,
-  TuiModeModule,
-  TuiNotificationModule,
-  TuiPrimitiveTextfieldModule,
-  TuiTextfieldControllerModule,
-  TuiTooltipModule,
-} from '@taiga-ui/core';
-import {
-  TuiBadgeModule,
-  TuiDataListWrapperModule,
-  TuiInputCountModule,
-  TuiInputNumberModule,
-  TuiSelectModule,
-  TuiToggleModule,
-} from '@taiga-ui/kit';
+import { TuiNotification, TuiDataList, TuiGroup, TuiDropdown, TuiLink } from '@taiga-ui/core';
+import { TuiDataListWrapper, TuiBadge, TuiSwitch } from '@taiga-ui/kit';
 
 import { PrizmInputOpacityDirective } from '../../internal/input-opacity/input-opacity.directive';
 import { PrizmDocDocumentationComponent } from './documentation.component';
@@ -33,27 +23,25 @@ import { PrizmCallFuncPipe, PrizmLetDirective } from '@prizm-ui/helpers';
     CommonModule,
     FormsModule,
     RouterModule,
-    TuiBadgeModule,
+    TuiBadge,
     TuiSelectModule,
-    TuiToggleModule,
+    TuiSwitch,
     TuiTooltipModule,
-    TuiLinkModule,
-    TuiInputCountModule,
-    TuiModeModule,
-    TuiGroupModule,
+    TuiLink,
+    TuiInputNumberModule,
+    TuiGroup,
     PrizmInputOpacityDirective,
     TuiPrimitiveTextfieldModule,
     TuiTextfieldControllerModule,
     PrizmIndicatorComponent,
     PrizmHintDirective,
     PrizmMapperPipe,
-    TuiDropdownModule,
-    TuiDataListModule,
+    ...TuiDropdown,
+    ...TuiDataList,
     PrizmLetDirective,
-    TuiDataListWrapperModule,
-    TuiNotificationModule,
+    ...TuiDataListWrapper,
+    TuiNotification,
     PrizmCallFuncPipe,
-    TuiInputNumberModule,
   ],
   declarations: [PrizmDocDocumentationComponent, PrizmDocDocumentationPropertyConnectorDirective],
   exports: [PrizmDocDocumentationComponent, PrizmDocDocumentationPropertyConnectorDirective],

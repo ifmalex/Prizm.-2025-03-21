@@ -80,3 +80,42 @@ test('example source loads and syntax highlighting runs', async ({ page }) => {
   await expect(code).toContainText('InputBasicExampleComponent');
   await expect(code.locator('.hljs-keyword').first()).toBeVisible();
 });
+
+test('saved themes update both the documentation and Taiga styles', async ({ page }) => {
+  await page.goto('/components/input');
+  await page.evaluate(() => localStorage.setItem('night', 'true'));
+  await page.reload();
+  const main = page.locator('prizm-doc-main');
+  await expect(main).toHaveAttribute('tuiTheme', 'dark');
+  const dark = await main.evaluate(element =>
+    getComputedStyle(element).getPropertyValue('--tui-background-base').trim()
+  );
+  expect(dark).not.toBe('');
+  await page.evaluate(() => localStorage.setItem('night', 'false'));
+  await page.reload();
+  await expect(main).toHaveAttribute('tuiTheme', 'light');
+  const light = await main.evaluate(element =>
+    getComputedStyle(element).getPropertyValue('--tui-background-base').trim()
+  );
+  expect(light).not.toBe('');
+  expect(light).not.toBe(dark);
+});
+
+test('chart demo resizes by dragging and stops after mouse release', async ({ page }) => {
+  await page.goto('/charts/bar/Live_demo');
+  const demo = page.locator('prizm-doc-demo').first();
+  const content = demo.locator('.t-content');
+  const handle = demo.locator('.t-resizer');
+  const before = await content.boundingBox();
+  const box = await handle.boundingBox();
+  expect(before).not.toBeNull();
+  expect(box).not.toBeNull();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box!.x - 120, box!.y + box!.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(async () => (await content.boundingBox())!.width).toBeLessThan(before!.width - 100);
+  const width = (await content.boundingBox())!.width;
+  await page.mouse.move(box!.x - 200, box!.y + box!.height / 2);
+  expect((await content.boundingBox())!.width).toBe(width);
+});

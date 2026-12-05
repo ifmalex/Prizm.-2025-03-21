@@ -5,8 +5,8 @@ import {
   Component,
   ContentChild,
   ElementRef,
-  forwardRef,
   HostListener,
+  HostBinding,
   Inject,
   Input,
   OnInit,
@@ -18,9 +18,8 @@ import {
 import { AbstractControl, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { UrlSerializer } from '@angular/router';
 import { TUI_IS_MOBILE, tuiPx } from '@taiga-ui/cdk';
-import { TuiBrightness, TuiModeDirective } from '@taiga-ui/core';
-import { Subject } from 'rxjs';
-import { startWith, takeUntil } from 'rxjs/operators';
+import { fromEvent, merge, Subject } from 'rxjs';
+import { startWith, takeUntil, tap } from 'rxjs/operators';
 
 import { PRIZM_DOC_DEMO_TEXTS } from '../../tokens/i18n';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
@@ -28,18 +27,12 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
 const MIN_COMPONENT_WIDTH = 104;
 
 @Component({
-    selector: `prizm-doc-demo`,
-    templateUrl: `./demo.template.html`,
-    styleUrls: [`./demo.style.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [
-        PrizmDestroyService,
-        {
-            provide: TuiModeDirective,
-            useExisting: forwardRef(() => TuiDocDemoComponent),
-        },
-    ],
-    standalone: false
+  selector: `prizm-doc-demo`,
+  templateUrl: `./demo.template.html`,
+  styleUrls: [`./demo.style.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [PrizmDestroyService],
+  standalone: false,
 })
 export class TuiDocDemoComponent implements OnInit, AfterViewInit {
   @ViewChild(`content`)
@@ -67,9 +60,9 @@ export class TuiDocDemoComponent implements OnInit, AfterViewInit {
   expanded = false;
   opaque = true;
   modeControl = new UntypedFormControl();
-  mode: TuiBrightness | null = null;
+  mode: 'onDark' | 'onLight' | null = null;
   readonly change$ = new Subject<void>();
-  readonly items: readonly TuiBrightness[] = [`onLight`, `onDark`];
+  readonly items: ReadonlyArray<'onDark' | 'onLight'> = [`onLight`, `onDark`];
 
   constructor(
     @Inject(TUI_IS_MOBILE) readonly isMobile: boolean,
@@ -105,6 +98,11 @@ export class TuiDocDemoComponent implements OnInit, AfterViewInit {
       });
   }
 
+  @HostBinding('attr.tuiTheme')
+  get taigaTheme(): 'dark' | 'light' | null {
+    return this.mode === 'onDark' ? 'dark' : this.mode === 'onLight' ? 'light' : null;
+  }
+
   @HostListener(`window:resize`)
   public onResize(): void {
     this.setResizerTextContent();
@@ -133,6 +131,11 @@ export class TuiDocDemoComponent implements OnInit, AfterViewInit {
     event.preventDefault();
     this.initialX = event.clientX;
     this.wrapperWidth = this.wrapper ? this.wrapper.nativeElement.offsetWidth : 0;
+    const document = this.wrapper?.nativeElement.ownerDocument;
+    if (!document || event.button !== 0) return;
+    fromEvent<MouseEvent>(document, 'mousemove')
+      .pipe(takeUntil(merge(fromEvent(document, 'mouseup').pipe(tap(() => this.onDragEnd())), this.destroy$)))
+      .subscribe(move => this.onDragContinues(move));
   }
 
   public onDragContinues(event: MouseEvent): void {

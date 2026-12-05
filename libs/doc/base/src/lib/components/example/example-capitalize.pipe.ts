@@ -1,11 +1,11 @@
+import { tuiCapitalizeFirstLetter } from '@taiga-ui/legacy';
 import { Pipe, PipeTransform } from '@angular/core';
 import { tuiIsString } from '@taiga-ui/cdk';
-import { tuiCapitalizeFirstLetter } from '@taiga-ui/core';
-import { PolymorpheusContent } from '@tinkoff/ng-polymorpheus';
+import { PolymorpheusContent } from '@taiga-ui/polymorpheus';
 
 @Pipe({
-    name: `prizmDocExampleCapitalize`,
-    standalone: false
+  name: `prizmDocExampleCapitalize`,
+  standalone: false,
 })
 export class PrizmDocExampleCapitalizePipe implements PipeTransform {
   public transform(content: PolymorpheusContent): PolymorpheusContent {

@@ -14,7 +14,7 @@
 
 .t-row {
   &:not(:last-child) {
-    border-bottom: 1px solid var(--tui-base-03);
+    border-bottom: 1px solid var(--tui-background-neutral-1-hover);
   }
 
   :host-context(tui-root._mobile) & {
@@ -68,7 +68,7 @@
 
 .t-property {
   font: var(--tui-font-text-m);
-  margin-bottom: @space;
+  margin-bottom: 0.25rem;
   font-family: monospace;
   color: @color-property;
 
@@ -82,15 +82,15 @@
 }
 
 .t-deprecated {
-  background-color: var(--tui-error-bg);
+  background-color: var(--tui-status-negative-pale);
   box-shadow:
-    -1rem 0 var(--tui-error-bg),
-    1rem 0 var(--tui-error-bg);
+    -1rem 0 var(--tui-status-negative-pale),
+    1rem 0 var(--tui-status-negative-pale);
 }
 
 .t-deprecated-label {
   margin-right: 0.125rem;
-  color: var(--tui-error-fill);
+  color: var(--tui-status-negative);
 }
 
 .t-exception {

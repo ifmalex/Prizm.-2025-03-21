@@ -1,7 +1,7 @@
+import { WA_LOCAL_STORAGE } from '@ng-web-apis/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, Inject } from '@angular/core';
 import { debounceTime, filter, map } from 'rxjs/operators';
 import { PrizmThemeService } from '@prizm-ui/theme';
-import { LOCAL_STORAGE } from '@ng-web-apis/common';
 import { PrizmLanguageSwitcher } from '@prizm-ui/i18n';
 import { PolymorphComponent, PrizmDialogService } from '@prizm-ui/components';
 import { ThemeTokenChangerComponent } from '../theme-token-changer/theme-token-changer.component';
@@ -14,11 +14,11 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'prizm-doc-logo',
-    templateUrl: './logo.component.html',
-    styleUrls: ['./logo.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'prizm-doc-logo',
+  templateUrl: './logo.component.html',
+  styleUrls: ['./logo.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class LogoComponent {
   readonly isNight$ = this.themeSwitcher.change$.pipe(
@@ -34,7 +34,7 @@ export class LogoComponent {
     private readonly themeSwitcher: PrizmThemeService,
     public readonly languageSwitcher: PrizmLanguageSwitcher,
     private readonly svgRegistry: PrizmIconsSvgRegistry,
-    @Inject(LOCAL_STORAGE) private readonly storage: Storage
+    @Inject(WA_LOCAL_STORAGE) private readonly storage: Storage
   ) {
     this.svgRegistry.registerIcons([
       prizmIconSvgOtherGitHub,

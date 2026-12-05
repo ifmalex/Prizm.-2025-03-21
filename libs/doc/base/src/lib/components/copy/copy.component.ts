@@ -1,5 +1,6 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
-import { TuiDestroyService, tuiPure } from '@taiga-ui/cdk';
+import { tuiPure } from '@taiga-ui/cdk';
 import { TUI_COPY_TEXTS } from '@taiga-ui/kit';
 import { Observable, Subject, timer } from 'rxjs';
 import { mapTo, startWith, switchMapTo } from 'rxjs/operators';
@@ -7,12 +8,12 @@ import { mapTo, startWith, switchMapTo } from 'rxjs/operators';
 const COPIED_TIMEOUT = 1500;
 
 @Component({
-    selector: `prizm-doc-copy`,
-    templateUrl: `./copy.template.html`,
-    styleUrls: [`./copy.style.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [TuiDestroyService],
-    standalone: false
+  selector: `prizm-doc-copy`,
+  templateUrl: `./copy.template.html`,
+  styleUrls: [`./copy.style.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [],
+  standalone: false,
 })
 export class TuiDocCopyComponent {
   private readonly copy$ = new Subject<void>();

@@ -1,3 +1,4 @@
+import { TuiLink } from '@taiga-ui/core';
 import { ChangeDetectionStrategy, Component, Inject, Input } from '@angular/core';
 
 import { PrizmDocPage, PrizmDocPageGroup } from '../../interfaces/page';
@@ -7,14 +8,13 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TuiLinkModule } from '@taiga-ui/core';
 
 @Component({
-    selector: `prizm-doc-see-also`,
-    templateUrl: `./see-also.template.html`,
-    styleUrls: [`./see-also.style.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, RouterModule, TuiLinkModule]
+  selector: `prizm-doc-see-also`,
+  templateUrl: `./see-also.template.html`,
+  styleUrls: [`./see-also.style.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule, RouterModule, TuiLink],
 })
 export class PrizmDocSeeAlsoComponent {
   @Input()

@@ -26,21 +26,21 @@
 }
 
 .t-wrapper {
-  .shadow(2);
+  box-shadow: var(--tui-shadow-medium);
   display: flex;
-  border: 1px solid var(--tui-base-03);
+  border: 1px solid var(--tui-background-neutral-1-hover);
   border-radius: var(--tui-radius-m);
   max-width: 100%;
   min-height: 6rem;
   width: 100%;
-  background-color: var(--tui-base-01);
+  background-color: var(--tui-background-base);
   overflow: hidden;
 
   &.t-wrapper_transparent {
-    background-image: linear-gradient(45deg, var(--tui-base-02) 25%, transparent 25%),
-      linear-gradient(-45deg, var(--tui-base-02) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--tui-base-02) 75%),
-      linear-gradient(-45deg, transparent 75%, var(--tui-base-02) 75%);
+    background-image: linear-gradient(45deg, var(--tui-background-base-alt) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--tui-background-base-alt) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--tui-background-base-alt) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--tui-background-base-alt) 75%);
     background-size: 1.25rem 1.25rem;
     background-position:
       0 0,
@@ -51,7 +51,7 @@
 
   &.t-wrapper_dark {
     background-color: @color-dark;
-    color: var(--tui-base-01);
+    color: var(--tui-background-base);
   }
 
   &.t-wrapper_gray {
@@ -59,17 +59,17 @@
   }
 
   &.t-wrapper_dark.t-wrapper_transparent {
-    background-image: linear-gradient(45deg, var(--tui-focus) 25%, transparent 25%),
-      linear-gradient(-45deg, var(--tui-focus) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--tui-focus) 75%),
-      linear-gradient(-45deg, transparent 75%, var(--tui-focus) 75%);
+    background-image: linear-gradient(45deg, var(--tui-border-focus) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--tui-border-focus) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--tui-border-focus) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--tui-border-focus) 75%);
   }
 
   &.t-wrapper_gray.t-wrapper_transparent {
-    background-image: linear-gradient(45deg, var(--tui-base-05) 25%, transparent 25%),
-      linear-gradient(-45deg, var(--tui-base-05) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--tui-base-05) 75%),
-      linear-gradient(-45deg, transparent 75%, var(--tui-base-05) 75%);
+    background-image: linear-gradient(45deg, var(--tui-border-hover) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--tui-border-hover) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--tui-border-hover) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--tui-border-hover) 75%);
   }
 
   :host-context(tui-root._mobile) & {
@@ -114,7 +114,7 @@
 
 .t-value {
   flex: 1;
-  background: var(--tui-clear-inverse);
+  background: var(--tui-background-neutral-1);
   padding: 0.75rem;
   border-radius: 0.25rem;
 }
@@ -128,17 +128,23 @@
 }
 
 .t-resizer {
-  .clearbtn();
-  .shadow(2);
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  box-shadow: var(--tui-shadow-medium);
   position: relative;
   width: 3.5rem;
   min-height: inherit;
   flex-shrink: 0;
-  border-left: 1px solid var(--tui-base-03);
+  border-left: 1px solid var(--tui-background-neutral-1-hover);
   cursor: col-resize;
   outline: none;
-  background: var(--tui-base-01);
-  color: var(--tui-text-01);
+  background: var(--tui-background-base);
+  color: var(--tui-text-primary);
 
   &:before,
   &:after {
@@ -148,7 +154,7 @@
     left: 50%;
     bottom: 0.75rem;
     width: 1px;
-    background: var(--tui-base-05);
+    background: var(--tui-border-hover);
   }
 
   &:before {
@@ -169,7 +175,7 @@
   position: relative;
   z-index: 1;
   padding: 0.75rem;
-  background: var(--tui-base-01);
+  background: var(--tui-background-base);
 
   .wrapper_light & {
     background: @color-dark-resizer;

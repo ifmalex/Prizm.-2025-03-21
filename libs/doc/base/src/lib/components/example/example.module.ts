@@ -1,15 +1,15 @@
+import { PolymorpheusTemplate, PolymorpheusOutlet } from '@taiga-ui/polymorpheus';
+import { TuiButton } from '@taiga-ui/core';
+import { TuiTabs } from '@taiga-ui/kit';
+import { TuiMapperPipe } from '@taiga-ui/cdk';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { TuiButtonModule } from '@taiga-ui/core';
-import { TuiTabsModule } from '@taiga-ui/kit';
-import { PolymorpheusModule } from '@tinkoff/ng-polymorpheus';
 import { PrizmDocCodeModule } from '../code/code.module';
 import { TuiDocCopyModule } from '../copy/copy.module';
 import { PrizmDocExampleComponent } from './example.component';
 import { PrizmDocExampleCapitalizePipe } from './example-capitalize.pipe';
 import { PrizmDocExampleGetTabsPipe } from './example-get-tabs.pipe';
-import { TuiMapperPipeModule } from '@taiga-ui/cdk';
 import {
   PrizmButtonComponent,
   PrizmDataListModule,
@@ -23,12 +23,13 @@ import {
     CommonModule,
     ClipboardModule,
     PrizmSwitcherComponent,
-    TuiTabsModule,
-    TuiButtonModule,
-    TuiMapperPipeModule,
+    ...TuiTabs,
+    TuiButton,
+    TuiMapperPipe,
     TuiDocCopyModule,
     PrizmDocCodeModule,
-    PolymorpheusModule,
+    PolymorpheusTemplate,
+    PolymorpheusOutlet,
     PrizmButtonComponent,
     PrizmDropdownHostModule,
     PrizmDataListModule,

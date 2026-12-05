@@ -1,21 +1,12 @@
+import { TuiTextfieldControllerModule, TuiSelectModule } from '@taiga-ui/legacy';
 import { LOCALE_ID, NgModule, SecurityContext } from '@angular/core';
 import { PrizmAddonDocModule, PrizmDocMainModule } from '@prizm-ui/doc';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutes } from './app.routes';
-import {
-  TuiDataListModule,
-  TuiLinkModule,
-  TuiModeModule,
-  TuiTextfieldControllerModule,
-} from '@taiga-ui/core';
-import {
-  TuiSelectModule,
-  TuiStringifyContentPipeModule,
-  TuiStringifyPipeModule,
-  TuiToggleModule,
-} from '@taiga-ui/kit';
+import { TuiDataList, TuiLink } from '@taiga-ui/core';
+import { TuiStringifyContentPipe, TuiSwitch, TuiStringifyPipe } from '@taiga-ui/kit';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MarkdownModule } from 'ngx-markdown';
 import { APP_PROVIDERS } from './app.providers';
@@ -50,16 +41,15 @@ registerLocaleData(localeRu);
     PrizmDocLogoModule,
     PrizmDocMainModule,
     PrizmAddonDocModule,
-    TuiDataListModule,
+    ...TuiDataList,
     FormsModule,
     ReactiveFormsModule,
     TuiSelectModule,
-    TuiStringifyContentPipeModule,
-    TuiStringifyPipeModule,
-    TuiToggleModule,
+    TuiStringifyContentPipe,
+    TuiStringifyPipe,
+    TuiSwitch,
     PrizmToggleComponent,
-    TuiModeModule,
-    TuiLinkModule,
+    TuiLink,
     VersionManagerModule,
     PrizmToastModule,
     HttpClientModule,

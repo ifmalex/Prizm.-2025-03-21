@@ -8,7 +8,7 @@
   [tuiTextfieldCleaner]="true"
   [tuiTextfieldLabelOutside]="true"
   tuiTextfieldSize="m"
-  tuiTextfieldIconLeft="tuiIconSearch"
+  tuiTextfieldIconLeft="@tui.search"
 >
   {{ searchText }}
   <ng-container *ngIf="canOpen">
@@ -27,7 +27,10 @@
 </tui-input>
 
 <nav class="t-navigation" *prizmLet="items$ | async as itemsList">
-  <tui-scrollbar class="t-scrollbar" [tuiMode]="mode$ | async">
+  <tui-scrollbar
+    class="t-scrollbar"
+    [attr.tuiTheme]="(mode$ | async) === 'onDark' ? 'dark' : (mode$ | async) === 'onLight' ? 'light' : null"
+  >
     <tui-accordion [closeOthers]="false" [rounded]="false">
       <tui-accordion-item
         *ngFor="let label of labels$ | async; index as index"
@@ -101,11 +104,11 @@
             tuiLink
             type="button"
           >
-            <tui-svg
+            <tui-icon
               class="t-chevron"
               [class.t-chevron_active]="!!openPagesGroupsArr[index]"
-              src="tuiIconChevronRight"
-            ></tui-svg>
+              icon="@tui.chevron-right"
+            ></tui-icon>
             {{ item.title }}
             <ng-template *ngTemplateOutlet="statusLabel; context: { $implicit: item.status }"></ng-template>
           </button>

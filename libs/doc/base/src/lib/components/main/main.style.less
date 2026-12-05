@@ -36,7 +36,7 @@ tui-root > tui-scroll-controls > .t-bar_vertical {
 @sidebar-width: var(--prizm-doc-sidebar-width, 360px);
 
 body {
-  background: var(--tui-base-01);
+  background: var(--tui-background-base);
   height: auto;
 }
 
@@ -47,10 +47,10 @@ prizm-doc-main {
 /* stylelint-disable-next-line */
 code:not(.hljs):not([class*='language-']):not(.exception) {
   .transition(background);
-  background: var(--tui-base-02);
-  color: var(--tui-text-02);
+  background: var(--tui-background-base-alt);
+  color: var(--tui-text-secondary);
   vertical-align: middle;
-  box-shadow: inset 0 -2px var(--tui-secondary);
+  box-shadow: inset 0 -2px var(--tui-background-neutral-1);
   padding: 0.375rem 0.5rem;
   font-size: 0.875rem;
   border-radius: 0.5rem;
@@ -58,11 +58,11 @@ code:not(.hljs):not([class*='language-']):not(.exception) {
 
 button:focus code,
 a:focus code {
-  background: var(--tui-base-01);
+  background: var(--tui-background-base);
 }
 
 //.prizm-doc-page {
-//    .createStackingContext();
+//    isolation: isolate;
 //    padding-top: 4rem;
 //}
 
@@ -112,8 +112,8 @@ label.night-mode {
   display: block;
   overflow-x: auto;
   padding: 0.5em;
-  color: var(--tui-text-01);
-  background-color: var(--tui-clear-disabled);
+  color: var(--tui-text-primary);
+  background-color: var(--tui-background-neutral-1);
 
   &.hljs-line-numbers {
     background: transparent;
@@ -123,12 +123,12 @@ label.night-mode {
 .hljs-subst,
 .hljs-title {
   font-weight: normal;
-  color: var(--tui-text-01);
+  color: var(--tui-text-primary);
 }
 
 .hljs-comment,
 .hljs-quote {
-  color: var(--tui-text-03);
+  color: var(--tui-text-tertiary);
   font-style: italic;
 }
 
@@ -145,7 +145,7 @@ label.night-mode {
 .hljs-selector-id,
 .hljs-selector-class {
   font-weight: bold;
-  color: var(--tui-link);
+  color: var(--tui-text-action);
 }
 
 .hljs-attribute,
@@ -153,7 +153,7 @@ label.night-mode {
 .hljs-regexp,
 .hljs-link {
   font-weight: bold;
-  color: var(--tui-support-06);
+  color: var(--tui-chart-categorical-06);
 }
 
 .hljs-number,
@@ -163,15 +163,15 @@ label.night-mode {
 }
 
 .hljs-string {
-  color: var(--tui-positive);
+  color: var(--tui-text-positive);
   font-weight: bold;
 }
 
 .hljs-symbol,
 .hljs-bullet,
 .hljs-formula {
-  color: var(--tui-text-01);
-  background: var(--tui-base-02);
+  color: var(--tui-text-primary);
+  background: var(--tui-background-base-alt);
   font-style: italic;
 }
 
@@ -181,22 +181,22 @@ label.night-mode {
 
 .hljs-variable,
 .hljs-template-variable {
-  color: var(--tui-link-hover);
+  color: var(--tui-text-action-hover);
 }
 
 [data-mode='onDark'] {
   .hljs-variable,
   .hljs-template-variable {
-    color: var(--tui-warning-fill);
+    color: var(--tui-status-warning);
   }
 }
 
 .hljs-addition {
-  background: var(--tui-success-bg);
+  background: var(--tui-status-positive-pale);
 }
 
 .hljs-deletion {
-  background: var(--tui-error-bg);
+  background: var(--tui-status-negative-pale);
 }
 
 .hljs-emphasis {

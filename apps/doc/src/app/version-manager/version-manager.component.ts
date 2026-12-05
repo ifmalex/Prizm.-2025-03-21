@@ -1,7 +1,6 @@
+import { WA_LOCATION } from '@ng-web-apis/common';
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { LOCATION } from '@ng-web-apis/common';
-
 import { SELECTED_VERSION_META, VERSION_MANAGER_PROVIDERS } from './version-manager.providers';
 import {
   PRIZM_LANGUAGES_META,
@@ -14,12 +13,12 @@ import { LanguageManagerService } from './language-manager.service';
 import { PrizmLanguageSwitcher } from '@prizm-ui/i18n';
 
 @Component({
-    selector: 'prizm-version-manager',
-    templateUrl: './version-manager.component.html',
-    styleUrls: ['./version-manager.component.less'],
-    providers: VERSION_MANAGER_PROVIDERS,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'prizm-version-manager',
+  templateUrl: './version-manager.component.html',
+  styleUrls: ['./version-manager.component.less'],
+  providers: VERSION_MANAGER_PROVIDERS,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class VersionManagerComponent {
   readonly versions = PRIZM_VERSIONS_META;
@@ -29,7 +28,7 @@ export class VersionManagerComponent {
     public readonly languageSwitcher: PrizmLanguageSwitcher,
     public readonly languageManager: LanguageManagerService,
     @Inject(SELECTED_VERSION_META) public initialVersion: PrizmVersionMeta | null,
-    @Inject(LOCATION) private readonly locationRef: Location,
+    @Inject(WA_LOCATION) private readonly locationRef: Location,
     @Inject(Router) private readonly router: Router
   ) {
     this.initByVersion();

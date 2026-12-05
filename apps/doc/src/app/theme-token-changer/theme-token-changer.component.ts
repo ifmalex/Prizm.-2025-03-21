@@ -1,3 +1,4 @@
+import { WA_LOCAL_STORAGE } from '@ng-web-apis/common';
 import { ChangeDetectionStrategy, Component, ElementRef, Inject, ViewChild } from '@angular/core';
 import {
   PRIZM_DARK_THEME_CSS_VARS,
@@ -9,7 +10,6 @@ import { PrizmAddonDocModule } from '@prizm-ui/doc';
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { of, switchMap } from 'rxjs';
 import { debounceTime, delay, filter, map, startWith } from 'rxjs/operators';
-import { LOCAL_STORAGE } from '@ng-web-apis/common';
 import { PrizmScrollbarComponent, PrizmToggleComponent } from '@prizm-ui/components';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
@@ -25,23 +25,23 @@ import {
 } from '../icons-svg';
 
 @Component({
-    selector: 'prizm-doc-theme-token-changer',
-    templateUrl: './theme-token-changer.component.html',
-    styleUrls: ['./theme-token-changer.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        PrizmAddonDocModule,
-        NgFor,
-        NgIf,
-        AsyncPipe,
-        FormsModule,
-        ReactiveFormsModule,
-        PrizmThemeModule,
-        PrizmScrollbarComponent,
-        PrizmIconsSvgComponent,
-        PrizmToggleComponent,
-    ],
-    providers: [PrizmDestroyService]
+  selector: 'prizm-doc-theme-token-changer',
+  templateUrl: './theme-token-changer.component.html',
+  styleUrls: ['./theme-token-changer.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    PrizmAddonDocModule,
+    NgFor,
+    NgIf,
+    AsyncPipe,
+    FormsModule,
+    ReactiveFormsModule,
+    PrizmThemeModule,
+    PrizmScrollbarComponent,
+    PrizmIconsSvgComponent,
+    PrizmToggleComponent,
+  ],
+  providers: [PrizmDestroyService],
 })
 export class ThemeTokenChangerComponent {
   @ViewChild('prizmTheme') prizmThemeElement!: ElementRef<HTMLElement>;
@@ -70,7 +70,7 @@ export class ThemeTokenChangerComponent {
   constructor(
     public readonly tokenChangerService: ThemeTokenChangerService,
     public readonly themeService: PrizmThemeService,
-    @Inject(LOCAL_STORAGE) private readonly storage: Storage,
+    @Inject(WA_LOCAL_STORAGE) private readonly storage: Storage,
     private readonly svgRegistry: PrizmIconsSvgRegistry
   ) {
     this.svgRegistry.registerIcons([

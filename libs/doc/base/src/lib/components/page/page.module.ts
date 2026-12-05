@@ -1,7 +1,8 @@
+import { TuiTagModule } from '@taiga-ui/legacy';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { TuiTabsModule, TuiTagModule } from '@taiga-ui/kit';
+import { TuiTabs } from '@taiga-ui/kit';
 
 import { PrizmDocSeeAlsoComponent } from '../../internal/see-also/see-also.component';
 import { PrizmDocSourceCodeComponent } from '../../internal/source-code/source-code.component';
@@ -13,7 +14,7 @@ import { PrizmDocPageTabConnectorDirective } from './page-tab.directive';
     CommonModule,
     RouterModule,
     PrizmDocSeeAlsoComponent,
-    TuiTabsModule,
+    ...TuiTabs,
     TuiTagModule,
     PrizmDocSourceCodeComponent,
   ],

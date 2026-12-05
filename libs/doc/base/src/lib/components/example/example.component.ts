@@ -1,3 +1,4 @@
+import { WA_LOCATION } from '@ng-web-apis/common';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Location as NgLocation } from '@angular/common';
 import {
@@ -10,11 +11,10 @@ import {
   Optional,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { LOCATION } from '@ng-web-apis/common';
-import { TUI_IS_CYPRESS, TuiContextWithImplicit, TuiHandler } from '@taiga-ui/cdk';
-import { TuiAlertService, TuiNotification } from '@taiga-ui/core';
+import { TUI_IS_CYPRESS, TuiHandler, TuiContext } from '@taiga-ui/cdk';
+import { TuiAlertService } from '@taiga-ui/core';
 import { TUI_COPY_TEXTS } from '@taiga-ui/kit';
-import { PolymorpheusContent } from '@tinkoff/ng-polymorpheus';
+import { PolymorpheusContent } from '@taiga-ui/polymorpheus';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { PrizmCodeEditor } from '../../interfaces/code-editor';
@@ -29,11 +29,11 @@ import { PrizmDocDemoAbstractService, PrizmDocDemoMainVersion } from '../../serv
 import { PrizmPageService } from '../page/page.service';
 
 @Component({
-    selector: `prizm-doc-example`,
-    templateUrl: `./example.component.html`,
-    styleUrls: [`./example.component.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: `prizm-doc-example`,
+  templateUrl: `./example.component.html`,
+  styleUrls: [`./example.component.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class PrizmDocExampleComponent {
   private readonly rawLoader$$ = new BehaviorSubject<TuiDocExample>({});
@@ -97,7 +97,7 @@ export class PrizmDocExampleComponent {
     @Inject(Clipboard) private readonly clipboard: Clipboard,
     @Inject(TuiAlertService)
     private readonly alertService: TuiAlertService,
-    @Inject(LOCATION) private readonly location: Location,
+    @Inject(WA_LOCATION) private readonly location: Location,
     @Inject(TUI_COPY_TEXTS) private readonly copyTexts$: Observable<[string, string]>,
     @Inject(PRIZM_DOC_EXAMPLE_TEXTS) readonly texts: [string, string, string],
     @Optional()
@@ -107,7 +107,7 @@ export class PrizmDocExampleComponent {
     private readonly processContent: TuiHandler<Record<string, string>, Record<string, string>>,
     @Inject(TUI_IS_CYPRESS) readonly isCypress: boolean,
     @Inject(PRIZM_DOC_CODE_ACTIONS)
-    readonly codeActions: Array<PolymorpheusContent<TuiContextWithImplicit<string>>>,
+    readonly codeActions: Array<PolymorpheusContent<TuiContext<string>>>,
     @Inject(Router) private readonly router: Router,
     @Inject(ActivatedRoute) private readonly route: ActivatedRoute,
     @Inject(NgLocation) private readonly ngLocation: NgLocation,
@@ -126,7 +126,7 @@ export class PrizmDocExampleComponent {
     this.alertService
       .open(this.texts[1], {
         label: this.texts[2],
-        status: TuiNotification.Success,
+        appearance: 'success',
       })
       .subscribe();
   }

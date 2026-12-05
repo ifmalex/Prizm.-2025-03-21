@@ -1,26 +1,19 @@
+import { TuiTextfieldControllerModule, TuiTooltipModule, TuiSelectModule } from '@taiga-ui/legacy';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TuiDragModule } from '@taiga-ui/cdk';
 import {
-  TuiButtonModule,
-  TuiDataListModule,
-  TuiExpandModule,
-  TuiGroupModule,
-  TuiHintModule,
-  TuiLinkModule,
-  TuiModeModule,
-  TuiSvgModule,
-  TuiTextfieldControllerModule,
-  TuiTooltipModule,
+  TuiDataList,
+  TuiExpand,
+  TuiGroup,
+  TuiLabel,
+  TuiIcon,
+  TuiLink,
+  TuiButton,
+  TuiHint,
 } from '@taiga-ui/core';
-import {
-  TuiCheckboxLabeledModule,
-  TuiDataListWrapperModule,
-  TuiRadioBlockModule,
-  TuiSelectModule,
-} from '@taiga-ui/kit';
+import { TuiDataListWrapper, TuiBlock, TuiRadio, TuiCheckbox } from '@taiga-ui/kit';
 import { TuiDocDemoComponent } from './demo.component';
 import { PrizmIndicatorComponent } from '@prizm-ui/components';
 
@@ -30,21 +23,21 @@ import { PrizmIndicatorComponent } from '@prizm-ui/components';
     ReactiveFormsModule,
     FormsModule,
     RouterModule,
-    TuiLinkModule,
-    TuiDragModule,
-    TuiButtonModule,
+    TuiLink,
+    TuiButton,
     TuiSelectModule,
-    TuiExpandModule,
-    TuiGroupModule,
+    ...TuiExpand,
+    TuiGroup,
     TuiTooltipModule,
-    TuiModeModule,
-    TuiRadioBlockModule,
-    TuiCheckboxLabeledModule,
-    TuiSvgModule,
-    TuiDataListWrapperModule,
-    TuiDataListModule,
+    TuiBlock,
+    ...TuiRadio,
+    TuiLabel,
+    TuiIcon,
+    ...TuiDataListWrapper,
+    ...TuiDataList,
     TuiTextfieldControllerModule,
-    TuiHintModule,
+    ...TuiHint,
+    TuiCheckbox,
   ],
   declarations: [TuiDocDemoComponent],
   exports: [TuiDocDemoComponent],

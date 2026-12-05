@@ -1,22 +1,21 @@
+import { PolymorpheusTemplate, PolymorpheusOutlet } from '@taiga-ui/polymorpheus';
+import { TuiTextfieldControllerModule, TuiInputModule } from '@taiga-ui/legacy';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TuiActiveZoneModule, TuiAutoFocusModule, TuiLetModule } from '@taiga-ui/cdk';
+import { TuiActiveZone, TuiAutoFocus, TuiLet } from '@taiga-ui/cdk';
 import {
-  TuiButtonModule,
-  TuiDataListModule,
-  TuiDropdownModule,
-  TuiExpandModule,
-  TuiHostedDropdownModule,
-  TuiLinkModule,
-  TuiModeModule,
-  TuiScrollbarModule,
-  TuiSvgModule,
-  TuiTextfieldControllerModule,
+  TuiDataList,
+  TuiExpand,
+  TuiScrollbar,
+  TuiScrollable,
+  TuiDropdown,
+  TuiIcon,
+  TuiLink,
+  TuiButton,
 } from '@taiga-ui/core';
-import { TuiAccordionModule, TuiInputModule } from '@taiga-ui/kit';
-import { PolymorpheusModule } from '@tinkoff/ng-polymorpheus';
+import { TuiAccordion } from '@taiga-ui/kit';
 import { TuiScrollIntoViewLinkModule } from '../../directives/scroll-into-view/scroll-into-view.module';
 import { TuiDocNavigationComponent } from './navigation.component';
 import { PrizmChipsItemComponent, PrizmToggleComponent } from '@prizm-ui/components';
@@ -28,25 +27,25 @@ import { PrizmCallFuncPipe, PrizmLetDirective } from '@prizm-ui/helpers';
     ReactiveFormsModule,
     RouterModule,
     PrizmToggleComponent,
-    PolymorpheusModule,
+    PolymorpheusTemplate,
+    PolymorpheusOutlet,
     TuiScrollIntoViewLinkModule,
-    TuiButtonModule,
+    TuiButton,
     TuiInputModule,
     TuiTextfieldControllerModule,
-    TuiActiveZoneModule,
-    TuiLetModule,
-    TuiModeModule,
-    TuiLinkModule,
-    TuiExpandModule,
-    TuiHostedDropdownModule,
-    TuiDropdownModule,
-    TuiAccordionModule,
+    TuiActiveZone,
+    TuiLet,
+    TuiLink,
+    ...TuiExpand,
+    ...TuiDropdown,
+    ...TuiAccordion,
     PrizmCallFuncPipe,
-    TuiScrollbarModule,
-    TuiSvgModule,
+    TuiScrollbar,
+    TuiScrollable,
+    TuiIcon,
     PrizmLetDirective,
-    TuiDataListModule,
-    TuiAutoFocusModule,
+    ...TuiDataList,
+    TuiAutoFocus,
     PrizmChipsItemComponent,
   ],
   declarations: [TuiDocNavigationComponent],
