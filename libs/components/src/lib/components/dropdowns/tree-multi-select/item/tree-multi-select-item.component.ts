@@ -38,27 +38,26 @@ import { getPrizmLabelPosition } from '../tree-multi-select-checkbox.directive';
 import { PrizmTreeMultiSelectModeDirective } from '../mode';
 
 @Component({
-  selector: 'prizm-input-tree-multi-select-item',
-  templateUrl: './tree-multi-select-item.component.html',
-  styleUrl: './tree-multi-select-item.component.less',
-  standalone: true,
-  providers: [PrizmDestroyService],
-  hostDirectives: [
-    {
-      directive: PrizmDisabledDirective,
-      inputs: ['disabled'],
-      outputs: ['disabledChange'],
-    },
-  ],
-  imports: [
-    PrizmButtonComponent,
-    NgIf,
-    PrizmIconsFullComponent,
-    PrizmCallFuncPipe,
-    AsyncPipe,
-    PrizmLifecycleDirective,
-    PrizmCheckboxComponent,
-  ],
+    selector: 'prizm-input-tree-multi-select-item',
+    templateUrl: './tree-multi-select-item.component.html',
+    styleUrl: './tree-multi-select-item.component.less',
+    providers: [PrizmDestroyService],
+    hostDirectives: [
+        {
+            directive: PrizmDisabledDirective,
+            inputs: ['disabled'],
+            outputs: ['disabledChange'],
+        },
+    ],
+    imports: [
+        PrizmButtonComponent,
+        NgIf,
+        PrizmIconsFullComponent,
+        PrizmCallFuncPipe,
+        AsyncPipe,
+        PrizmLifecycleDirective,
+        PrizmCheckboxComponent,
+    ]
 })
 export class PrizmTreeMultiSelectItemComponent<K> extends PrizmAbstractTestId {
   get opened() {

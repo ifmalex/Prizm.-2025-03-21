@@ -37,31 +37,30 @@ import { PrizmHoveredDirective } from '../../../directives/hovered';
 import { PrizmPressedDirective, PrizmRepeatTimesDirective } from '../../../directives';
 
 @Component({
-  selector: `prizm-primitive-calendar`,
-  templateUrl: `./primitive-calendar.component.html`,
-  styleUrls: [`./primitive-calendar.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmLetDirective,
-    PrizmMapperPipe,
-    PrizmRepeatTimesDirective,
-    PrizmCallFuncPipe,
-    PrizmHoveredDirective,
-    PrizmPressedDirective,
-    PrizmCalendarSheetPipe,
-  ],
-  providers: [
-    ...prizmI18nInitWithKey(PRIZM_SHORT_WEEK_DAYS, 'shortWeekDays'),
-    {
-      provide: PRIZM_ORDERED_SHORT_WEEK_DAYS,
-      useFactory: (days: Observable<PrizmLanguageCore['shortWeekDays']>) => {
-        return getShortWeekDays(days);
-      },
-      deps: [PRIZM_SHORT_WEEK_DAYS],
-    },
-  ],
+    selector: `prizm-primitive-calendar`,
+    templateUrl: `./primitive-calendar.component.html`,
+    styleUrls: [`./primitive-calendar.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PrizmLetDirective,
+        PrizmMapperPipe,
+        PrizmRepeatTimesDirective,
+        PrizmCallFuncPipe,
+        PrizmHoveredDirective,
+        PrizmPressedDirective,
+        PrizmCalendarSheetPipe,
+    ],
+    providers: [
+        ...prizmI18nInitWithKey(PRIZM_SHORT_WEEK_DAYS, 'shortWeekDays'),
+        {
+            provide: PRIZM_ORDERED_SHORT_WEEK_DAYS,
+            useFactory: (days: Observable<PrizmLanguageCore['shortWeekDays']>) => {
+                return getShortWeekDays(days);
+            },
+            deps: [PRIZM_SHORT_WEEK_DAYS],
+        },
+    ]
 })
 export class PrizmPrimitiveCalendarComponent extends PrizmAbstractTestId {
   pressedItem: PrizmDay | null = null;

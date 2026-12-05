@@ -1,7 +1,8 @@
 import { Directive, OnDestroy, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
-  selector: 'ng-template[prizmInputLayoutRight]',
+    selector: 'ng-template[prizmInputLayoutRight]',
+    standalone: false
 })
 export class PrizmInputLayoutRightDirective implements OnDestroy {
   constructor(

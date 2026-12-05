@@ -3,10 +3,11 @@ import { PrizmInputCarouselArrayContent } from '@prizm-ui/components';
 import { FormControl, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-carousel-basic-example',
-  templateUrl: './carousel-basic-example.component.html',
-  styleUrls: ['./carousel-basic-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-carousel-basic-example',
+    templateUrl: './carousel-basic-example.component.html',
+    styleUrls: ['./carousel-basic-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmInputCarouselBasicExampleComponent {
   control = new FormControl(5, [Validators.required]);

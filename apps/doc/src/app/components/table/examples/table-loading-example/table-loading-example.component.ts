@@ -15,10 +15,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-loading-example',
-  templateUrl: './table-loading-example.component.html',
-  styleUrls: ['./table-loading-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-loading-example',
+    templateUrl: './table-loading-example.component.html',
+    styleUrls: ['./table-loading-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableLoadingExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

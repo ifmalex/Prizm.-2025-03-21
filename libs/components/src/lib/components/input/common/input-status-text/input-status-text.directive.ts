@@ -6,8 +6,9 @@ import { PolymorphContent } from '../../../../directives/polymorph';
 import { PrizmInputStatus } from '../models/prizm-input.models';
 
 @Directive({
-  selector: '[prizmInputStatusText]',
-  providers: [PrizmDestroyService],
+    selector: '[prizmInputStatusText]',
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmInputStatusTextDirective extends DefaultInputInvalidTextClass {
   @Input() enable = true;

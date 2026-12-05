@@ -15,17 +15,18 @@ import { PrizmTdService } from './td.service';
 import { PrizmTestIdDirective } from '@prizm-ui/helpers';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: `th[prizmTd], td[prizmTd]`,
-  template: ` <ng-content></ng-content> `,
-  styleUrls: [`./td.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [
-    {
-      directive: PrizmTestIdDirective,
-      inputs: ['testId'],
-    },
-  ],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: `th[prizmTd], td[prizmTd]`,
+    template: ` <ng-content></ng-content> `,
+    styleUrls: [`./td.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [
+        {
+            directive: PrizmTestIdDirective,
+            inputs: ['testId'],
+        },
+    ],
+    standalone: false
 })
 export class PrizmTdComponent implements OnInit, OnDestroy {
   @Input() @HostBinding('attr.status') public status: PrizmTableCellStatus = 'default';

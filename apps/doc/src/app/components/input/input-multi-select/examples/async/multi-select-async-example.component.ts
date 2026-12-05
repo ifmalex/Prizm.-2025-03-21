@@ -113,17 +113,18 @@ export type City = {
 };
 
 @Component({
-  selector: 'prizm-multi-select-async-example',
-  templateUrl: './multi-select-async-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-multi-select-async-example',
+    templateUrl: './multi-select-async-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
-  providers: [PrizmDestroyService],
+    ],
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmInputMultiSelectAsyncExampleComponent implements OnInit {
   public isLoading = true;

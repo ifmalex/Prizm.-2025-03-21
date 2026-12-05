@@ -5,8 +5,9 @@ import { BehaviorSubject, Subject, timer } from 'rxjs';
 import { debounceTime, tap } from 'rxjs/operators';
 
 @Component({
-  selector: 'prizm-combobox-with-backend-search-example',
-  templateUrl: './combobox-with-backend-search-example.component.html',
+    selector: 'prizm-combobox-with-backend-search-example',
+    templateUrl: './combobox-with-backend-search-example.component.html',
+    standalone: false
 })
 export class PrizmComboboxWithBackendSearchExampleComponent implements OnInit {
   value = true;

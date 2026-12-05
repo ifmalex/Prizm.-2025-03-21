@@ -10,10 +10,11 @@ import {
 import { prizmPure } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-example-example',
-  templateUrl: './toast.component.html',
-  styleUrls: ['./toast.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-example-example',
+    templateUrl: './toast.component.html',
+    styleUrls: ['./toast.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ToastComponent {
   readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');

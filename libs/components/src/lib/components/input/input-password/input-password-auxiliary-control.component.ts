@@ -6,8 +6,8 @@ import { prizmIconsEye, prizmIconsEyeClosed } from '@prizm-ui/icons/full/source'
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 
 @Component({
-  selector: 'prizm-input-password-auxiliary-control',
-  template: ` <button
+    selector: 'prizm-input-password-auxiliary-control',
+    template: ` <button
     class="btn"
     #btn
     [prizmInputIconButton]="icon"
@@ -19,8 +19,8 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
     "
     (click)="toggle()"
   ></button>`,
-  styles: [
-    `
+    styles: [
+        `
       :host {
         display: block;
       }
@@ -37,9 +37,10 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
         display: flex;
       }
     `,
-  ],
-  providers: [PrizmDestroyService],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    ],
+    providers: [PrizmDestroyService],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmInputPasswordDefaultControlComponent {
   @Input() inputPassword!: PrizmInputPasswordDirective;

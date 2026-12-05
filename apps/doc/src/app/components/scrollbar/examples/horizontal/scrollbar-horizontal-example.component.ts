@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-scrollbar-horizontal-example',
-  templateUrl: './scrollbar-horizontal-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-scrollbar-horizontal-example',
+    templateUrl: './scrollbar-horizontal-example.component.html',
+    styles: [
+        `
       .box {
         width: 16rem;
         height: 16rem;
@@ -16,6 +16,7 @@ import { Component } from '@angular/core';
         white-space: nowrap;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmScrollbarHorizontalExampleComponent {}

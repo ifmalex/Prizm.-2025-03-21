@@ -65,41 +65,40 @@ import { PrizmTimeConstraintsPipe } from '../../../pipes/time-constraints/time-c
 import { PrizmLanguageInputLayoutDateTimeRange } from '@prizm-ui/i18n';
 
 @Component({
-  selector: `prizm-input-layout-date-time-range`,
-  templateUrl: `./input-layout-date-time-range.component.html`,
-  styleUrls: [
-    `./input-layout-date-time-range.component.less`,
-    './../input-date/input-layout-date-shared.component.less',
-  ],
-  providers: [
-    ...prizmI18nInitWithKeys({
-      time: PRIZM_TIME_TEXTS,
-      dateTexts: PRIZM_DATE_TEXTS,
-      inputLayoutDateTimeRange: PRIZM_INPUT_LAYOUT_DATE_TIME_RANGE,
-    }),
-    ...PRIZM_INPUT_DATE_TIME_RANGE_PROVIDERS,
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputLayoutDateTimeRangeComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateTimeRangeComponent },
-  ],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmMaskModule,
-    PrizmInputZoneModule,
-    PrizmLifecycleDirective,
-    PrizmInputLayoutTimeModule,
-    PrizmInputTextModule,
-    PrizmDropdownHostComponent,
-    PrizmCalendarRangeComponent,
-    FormsModule,
-    PrizmTimeConstraintsPipe,
-    PrizmPluckPipe,
-  ],
+    selector: `prizm-input-layout-date-time-range`,
+    templateUrl: `./input-layout-date-time-range.component.html`,
+    styleUrls: [
+        `./input-layout-date-time-range.component.less`,
+        './../input-date/input-layout-date-shared.component.less',
+    ],
+    providers: [
+        ...prizmI18nInitWithKeys({
+            time: PRIZM_TIME_TEXTS,
+            dateTexts: PRIZM_DATE_TEXTS,
+            inputLayoutDateTimeRange: PRIZM_INPUT_LAYOUT_DATE_TIME_RANGE,
+        }),
+        ...PRIZM_INPUT_DATE_TIME_RANGE_PROVIDERS,
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputLayoutDateTimeRangeComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateTimeRangeComponent },
+    ],
+    imports: [
+        CommonModule,
+        PrizmMaskModule,
+        PrizmInputZoneModule,
+        PrizmLifecycleDirective,
+        PrizmInputLayoutTimeModule,
+        PrizmInputTextModule,
+        PrizmDropdownHostComponent,
+        PrizmCalendarRangeComponent,
+        FormsModule,
+        PrizmTimeConstraintsPipe,
+        PrizmPluckPipe,
+    ]
 })
 export class PrizmInputLayoutDateTimeRangeComponent
   extends PrizmInputNgControl<PrizmDateTimeRange | null>

@@ -3,16 +3,17 @@ import { PrizmChartsBarOptions } from '@prizm-ui/charts';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-charts-stacked-bar-example',
-  templateUrl: './prizm-charts-stacked-bar-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-charts-stacked-bar-example',
+    templateUrl: './prizm-charts-stacked-bar-example.component.html',
+    styles: [
+        `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmChartsStackedBarExampleComponent {
   public data = [

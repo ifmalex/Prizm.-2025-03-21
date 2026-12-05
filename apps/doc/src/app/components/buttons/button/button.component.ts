@@ -5,10 +5,11 @@ import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 import { prizmIconsFullProvideLazyLoader } from '@prizm-ui/icons-loader/full';
 
 @Component({
-  selector: 'prizm-button-example',
-  templateUrl: './button.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [prizmIconsFullProvideLazyLoader()],
+    selector: 'prizm-button-example',
+    templateUrl: './button.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [prizmIconsFullProvideLazyLoader()],
+    standalone: false
 })
 export class ButtonComponent {
   sizeVariants: ReadonlyArray<PrizmSize> = ['s', 'm', 'xm', 'l', 'xl'];

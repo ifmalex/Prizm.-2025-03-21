@@ -16,12 +16,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-navigation-menu-toolbar',
-  templateUrl: './prizm-navigation-menu-toolbar.component.html',
-  styleUrls: ['./prizm-navigation-menu-toolbar.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, PrizmButtonComponent, PrizmNavigationMenuSearchComponent, PrizmLetDirective],
+    selector: 'prizm-navigation-menu-toolbar',
+    templateUrl: './prizm-navigation-menu-toolbar.component.html',
+    styleUrls: ['./prizm-navigation-menu-toolbar.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, PrizmButtonComponent, PrizmNavigationMenuSearchComponent, PrizmLetDirective]
 })
 export class PrizmNavigationMenuToolbarComponent extends PrizmAbstractTestId {
   @Input() toolbarExtraTemplate!: TemplateRef<unknown>;

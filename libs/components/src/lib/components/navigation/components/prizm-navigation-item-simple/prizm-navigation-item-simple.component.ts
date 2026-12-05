@@ -6,10 +6,11 @@ import { map } from 'rxjs/operators';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-navigation-item-simple',
-  templateUrl: './prizm-navigation-item-simple.component.html',
-  styleUrls: ['./prizm-navigation-item-simple.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-navigation-item-simple',
+    templateUrl: './prizm-navigation-item-simple.component.html',
+    styleUrls: ['./prizm-navigation-item-simple.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmNavigationItemSimpleComponent extends PrizmAbstractTestId {
   @ViewChild('container', { static: true }) container!: ElementRef;

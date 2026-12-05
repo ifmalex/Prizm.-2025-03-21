@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'prizmStickyColumn',
+    name: 'prizmStickyColumn',
+    standalone: false
 })
 export class PrizmStickyColumnPipe implements PipeTransform {
   public transform(id: string, stickyList: string[]): boolean {

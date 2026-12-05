@@ -8,16 +8,17 @@ type TreeSelectItem = {
 };
 
 @Component({
-  selector: 'prizm-tree-select-transform-example',
-  templateUrl: './tree-select-transform-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-tree-select-transform-example',
+    templateUrl: './tree-select-transform-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmTreeSelectTransformExampleComponent {
   protected items: TreeSelectItem[] = [

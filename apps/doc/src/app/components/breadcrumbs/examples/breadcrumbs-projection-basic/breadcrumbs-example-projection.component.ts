@@ -3,10 +3,11 @@ import { IBreadcrumb } from '@prizm-ui/components';
 import { map, timer } from 'rxjs';
 
 @Component({
-  selector: 'prizm-breadcrumbs-example-projection',
-  templateUrl: './breadcrumbs-example-projection.component.html',
-  styleUrls: ['./breadcrumbs-example-projection.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-breadcrumbs-example-projection',
+    templateUrl: './breadcrumbs-example-projection.component.html',
+    styleUrls: ['./breadcrumbs-example-projection.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class BreadcrumbsExampleProjectionComponent {
   public breadcrumbs = [

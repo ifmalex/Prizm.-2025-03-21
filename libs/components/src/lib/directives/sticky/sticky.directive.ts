@@ -16,8 +16,9 @@ import { PrizmStickyRelativeService } from './sticky-relative.service';
 import { animationFrameScheduler, of, Subject } from 'rxjs';
 
 @Directive({
-  selector: '[prizmStickyLeft], [prizmStickyRight], [prizmStickyTop], [prizmStickyBottom]',
-  providers: [PrizmDestroyService],
+    selector: '[prizmStickyLeft], [prizmStickyRight], [prizmStickyTop], [prizmStickyBottom]',
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmStickyDirective implements OnChanges, OnDestroy, OnInit {
   @HostBinding('class.prizm-sticky-left')

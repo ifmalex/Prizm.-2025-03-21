@@ -21,10 +21,11 @@ import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-  selector: 'prizm-tooltip-example',
-  templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tooltip-example',
+    templateUrl: './sidebar.component.html',
+    styleUrls: ['./sidebar.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SidebarComponent {
   public pseudoHovered = false;

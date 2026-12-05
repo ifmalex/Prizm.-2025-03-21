@@ -9,11 +9,12 @@ import { PRIZM_ICONS_SVG_SET, PrizmIconsSvgRegistry, PrizmIconSvgEnum } from '..
 import { prizmIconsProvideOldSvgNameTransformer, prizmIconsSvgGetNameByOld } from '@prizm-ui/icons';
 
 @Component({
-  selector: 'prizm-icon-example',
-  templateUrl: './icon.component.html',
-  styleUrls: ['./icon.component.less'],
-  providers: [prizmIconsProvideOldSvgNameTransformer()],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-icon-example',
+    templateUrl: './icon.component.html',
+    styleUrls: ['./icon.component.less'],
+    providers: [prizmIconsProvideOldSvgNameTransformer()],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class IconComponent implements OnInit {
   readonly nameVariants = Object.values(PrizmIconSvgEnum);

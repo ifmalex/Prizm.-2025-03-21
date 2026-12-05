@@ -18,21 +18,21 @@ import { PolymorphContent } from '../../../../directives';
 import { PrizmAbstractTestId } from '../../../../abstract/interactive';
 
 @Component({
-  selector: 'prizm-tree[value]',
-  templateUrl: './tree.component.html',
-  styleUrls: ['./tree.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: PRIZM_TREE_NODE,
-      useExisting: PrizmTreeComponent,
+    selector: 'prizm-tree[value]',
+    templateUrl: './tree.component.html',
+    styleUrls: ['./tree.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: PRIZM_TREE_NODE,
+            useExisting: PrizmTreeComponent,
+        },
+    ],
+    host: {
+        role: 'tree',
     },
-  ],
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    role: 'tree',
-  },
-  exportAs: 'prizmTree',
+    exportAs: 'prizmTree',
+    standalone: false
 })
 export class PrizmTreeComponent<T> extends PrizmAbstractTestId implements DoCheck {
   private readonly check$ = new Subject<void>();

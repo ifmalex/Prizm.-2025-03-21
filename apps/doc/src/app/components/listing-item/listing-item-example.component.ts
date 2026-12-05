@@ -3,11 +3,11 @@ import { PrizmCounterPosition, PrizmCounterStatus } from '@prizm-ui/components';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-listing-item-example',
-  templateUrl: './listing-item-example.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [
-    `
+    selector: 'prizm-listing-item-example',
+    templateUrl: './listing-item-example.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    styles: [
+        `
       .container {
         display: flex;
         align-items: center;
@@ -20,7 +20,8 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
         min-width: 200px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmListingItemExampleComponent {
   public title = 'My List Item';

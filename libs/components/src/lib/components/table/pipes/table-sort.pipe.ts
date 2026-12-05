@@ -5,8 +5,9 @@ import { PrizmComparator } from '../table.types';
 import { prizmPure } from '@prizm-ui/core';
 
 @Pipe({
-  name: `prizmTableSort`,
-  pure: false,
+    name: `prizmTableSort`,
+    pure: false,
+    standalone: false
 })
 export class PrizmTableSortPipe<T extends Partial<Record<keyof T, any>>> implements PipeTransform {
   constructor(@Inject(PrizmTableDirective) private readonly table: PrizmTableDirective<T>) {}

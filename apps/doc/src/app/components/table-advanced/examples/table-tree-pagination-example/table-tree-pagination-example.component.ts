@@ -14,10 +14,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-tree-pagination-example',
-  templateUrl: './table-tree-pagination-example.component.html',
-  styleUrls: ['./table-tree-pagination-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-tree-pagination-example',
+    templateUrl: './table-tree-pagination-example.component.html',
+    styleUrls: ['./table-tree-pagination-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableTreePaginationExampleComponent {
   public activeFirstPage$ = new BehaviorSubject(true);

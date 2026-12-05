@@ -8,21 +8,22 @@ interface TreeNode {
   readonly children?: readonly TreeNode[];
 }
 @Component({
-  selector: 'prizm-tree-component-example',
-  templateUrl: './tree-component-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-tree-component-example',
+    templateUrl: './tree-component-example.component.html',
+    styles: [
+        `
       prizm-tree {
         overflow: hidden;
       }
     `,
-  ],
-  providers: [
-    {
-      provide: PRIZM_TREE_CONTENT,
-      useValue: new PolymorphComponent(FoldersComponent),
-    },
-  ],
+    ],
+    providers: [
+        {
+            provide: PRIZM_TREE_CONTENT,
+            useValue: new PolymorphComponent(FoldersComponent),
+        },
+    ],
+    standalone: false
 })
 export class TreeComponentExampleComponent {
   readonly data: TreeNode = {

@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmTime } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-time-picker-min-max-example',
-  templateUrl: './time-picker-min-max-example.component.html',
-  styleUrls: ['./time-picker-min-max-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-time-picker-min-max-example',
+    templateUrl: './time-picker-min-max-example.component.html',
+    styleUrls: ['./time-picker-min-max-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmTimePickerMinMaxExampleComponent {
   public time: PrizmTime | null = null;

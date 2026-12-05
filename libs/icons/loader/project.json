@@ -8,9 +8,12 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "outputs": [
+        "{workspaceRoot}/dist/{projectRoot}"
+      ],
       "options": {
-        "project": "libs/icons/loader/ng-package.json"
+        "project": "libs/icons/loader/ng-package.json",
+        "tsConfig": "libs/icons/loader/tsconfig.lib.prod.json"
       },
       "configurations": {
         "production": {
@@ -24,7 +27,9 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
       "options": {
         "jestConfig": "libs/icons/loader/jest.config.ts",
         "passWithNoTests": true

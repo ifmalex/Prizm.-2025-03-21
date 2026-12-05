@@ -3,10 +3,10 @@ import { timer } from 'rxjs';
 import { map, startWith, takeWhile } from 'rxjs/operators';
 
 @Component({
-  selector: 'prizm-progress-circle-example',
-  templateUrl: './progress-circle-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-progress-circle-example',
+    templateUrl: './progress-circle-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
@@ -25,7 +25,8 @@ import { map, startWith, takeWhile } from 'rxjs/operators';
         line-height: 20px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmProgressCircleExampleComponent {
   readonly value$ = timer(300, 500).pipe(

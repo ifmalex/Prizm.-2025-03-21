@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-filled-buttons-example',
-  templateUrl: './filled-buttons-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-filled-buttons-example',
+    templateUrl: './filled-buttons-example.component.html',
+    styles: [
+        `
       .box {
         margin-bottom: 2rem;
 
@@ -20,8 +20,7 @@ import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/component
         }
       }
     `,
-  ],
-  standalone: true,
-  imports: [PrizmButtonComponent, PrizmCounterDirective],
+    ],
+    imports: [PrizmButtonComponent, PrizmCounterDirective]
 })
 export class PrizmFilledButtonsExampleComponent {}

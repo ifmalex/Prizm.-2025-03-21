@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmTabItem } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-tabs-example-counter',
-  templateUrl: './tabs-example-counter.component.html',
-  styleUrls: ['./tabs-example-counter.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tabs-example-counter',
+    templateUrl: './tabs-example-counter.component.html',
+    styleUrls: ['./tabs-example-counter.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TabsExampleCounterComponent {
   public tabs: PrizmTabItem[] = [

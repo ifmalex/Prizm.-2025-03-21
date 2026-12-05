@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { PrizmCronPeriod, prizmGetInputDateTimeNativeTransformer } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-cron-native-date-example',
-  templateUrl: './cron-native-date-example.component.html',
-  providers: [prizmGetInputDateTimeNativeTransformer()],
+    selector: 'prizm-cron-native-date-example',
+    templateUrl: './cron-native-date-example.component.html',
+    providers: [prizmGetInputDateTimeNativeTransformer()],
+    standalone: false
 })
 export class PrizmCronNativeDateExampleComponent {
   public value = true;

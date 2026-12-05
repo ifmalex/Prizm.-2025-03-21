@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-side-menu-example',
-  templateUrl: './side-menu-example.component.html',
-  styleUrls: ['./side-menu-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-side-menu-example',
+    templateUrl: './side-menu-example.component.html',
+    styleUrls: ['./side-menu-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SideMenuExampleComponent {
   public readonly sideMenuBasicExample: TuiDocExample = {

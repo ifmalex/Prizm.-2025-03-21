@@ -10,10 +10,11 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-confirm-popup-example',
-  templateUrl: './confirm-popup-example.component.html',
-  styleUrls: ['./confirm-popup-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-confirm-popup-example',
+    templateUrl: './confirm-popup-example.component.html',
+    styleUrls: ['./confirm-popup-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ConfirmPopupExampleComponent {
   public sizeVariants: PrizmDialogSize[] = ['m', 'l'];

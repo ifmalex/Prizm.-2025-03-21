@@ -33,17 +33,15 @@ import { ResizeObserverModule } from '@ng-web-apis/resize-observer';
 type AreaRealSize = { area: PrizmSplitterAreaComponent; realSize: number; realMinSize: number };
 type GutterData = { areaBefore: number; areaAfter: number; order: number };
 @Component({
-  selector: 'prizm-splitter',
-  templateUrl: './splitter.component.html',
-  styleUrls: ['./splitter.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService, PrizmSplitterService],
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    '[class]': "'prizm-spliiter ' + orientation",
-  },
-  standalone: true,
-  imports: [CommonModule, PrizmSplitterGutterComponent, ResizeObserverModule],
+    selector: 'prizm-splitter',
+    templateUrl: './splitter.component.html',
+    styleUrls: ['./splitter.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService, PrizmSplitterService],
+    host: {
+        '[class]': "'prizm-spliiter ' + orientation",
+    },
+    imports: [CommonModule, PrizmSplitterGutterComponent, ResizeObserverModule]
 })
 export class PrizmSplitterComponent extends PrizmAbstractTestId implements AfterViewInit, AfterContentInit {
   @Input() orientation: PrizmSplitterOrientation = 'horizontal';

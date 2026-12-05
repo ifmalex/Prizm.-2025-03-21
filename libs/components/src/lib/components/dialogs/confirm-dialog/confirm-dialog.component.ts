@@ -16,23 +16,22 @@ import { PrizmScrollbarModule } from '../../scrollbar';
 import { prizmI18nInitWithKey, PrizmLanguageDialogs } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-confirm-dialog',
-  templateUrl: './confirm-dialog.component.html',
-  styleUrls: ['./confirm-dialog.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PRIZM_DIALOG_PROVIDERS, ...prizmI18nInitWithKey(PRIZM_DIALOG_KIT, 'dialog')],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PolymorphModule,
-    PrizmThemeModule,
-    PrizmToObservablePipe,
-    PrizmButtonComponent,
-    PrizmFocusTrapDirective,
-    PrizmScrollbarModule,
-    PrizmHintOnOverflowDirective,
-  ],
-  animations: [prizmSlideInTop, prizmFadeIn],
+    selector: 'prizm-confirm-dialog',
+    templateUrl: './confirm-dialog.component.html',
+    styleUrls: ['./confirm-dialog.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PRIZM_DIALOG_PROVIDERS, ...prizmI18nInitWithKey(PRIZM_DIALOG_KIT, 'dialog')],
+    imports: [
+        CommonModule,
+        PolymorphModule,
+        PrizmThemeModule,
+        PrizmToObservablePipe,
+        PrizmButtonComponent,
+        PrizmFocusTrapDirective,
+        PrizmScrollbarModule,
+        PrizmHintOnOverflowDirective,
+    ],
+    animations: [prizmSlideInTop, prizmFadeIn]
 })
 export class PrizmDialogConfirmComponent<DATA = unknown> extends PrizmAbstractTestId {
   @Input()

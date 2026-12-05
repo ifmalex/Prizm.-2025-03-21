@@ -6,10 +6,10 @@ import { prizmIconsSnakeCup } from '@prizm-ui/icons/base/source/snake-cup';
 import { prizmIconsCalendarPlus } from '@prizm-ui/icons/base/source/calendar-plus';
 
 @Component({
-  selector: 'prizm-widget-with-templates-example',
-  templateUrl: './widget-with-templates-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-widget-with-templates-example',
+    templateUrl: './widget-with-templates-example.component.html',
+    styles: [
+        `
       prizm-widget {
         color: var(--prizm-text-icon-secondary);
         font-style: normal;
@@ -17,7 +17,8 @@ import { prizmIconsCalendarPlus } from '@prizm-ui/icons/base/source/calendar-plu
         font-size: 14px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmWidgetWithTemplatesExampleComponent {
   readonly PrizmIconSvgEnum = PrizmIconsEnum;

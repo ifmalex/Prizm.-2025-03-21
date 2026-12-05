@@ -5,16 +5,17 @@ import { PrizmDocDocumentationComponent } from '@prizm-ui/doc';
 import { tap } from 'rxjs/operators';
 
 @Component({
-  selector: 'prizm-sidebar-service-example',
-  templateUrl: './base.component.html',
-  styles: [
-    `
+    selector: 'prizm-sidebar-service-example',
+    templateUrl: './base.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSidebarServiceExampleComponent {
   @ViewChild('contentExample') contentExample!: TemplateRef<any>;

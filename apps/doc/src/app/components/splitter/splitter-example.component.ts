@@ -4,9 +4,10 @@ import { PrizmSplitterOrientation } from '@prizm-ui/components';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  templateUrl: './splitter-example.component.html',
-  styleUrls: ['./splitter-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './splitter-example.component.html',
+    styleUrls: ['./splitter-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmSplitterExampleComponent {
   public orientationVariants: Array<PrizmSplitterOrientation> = ['horizontal', 'vertical'];

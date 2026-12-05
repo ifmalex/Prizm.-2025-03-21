@@ -9,10 +9,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronDown, prizmIconsChevronRight } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-tree-item-content',
-  templateUrl: './tree-item-content.component.html',
-  styleUrls: ['./tree-item-content.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tree-item-content',
+    templateUrl: './tree-item-content.component.html',
+    styleUrls: ['./tree-item-content.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmTreeItemContentComponent extends PrizmAbstractTestId {
   override readonly testId_ = 'ui_tree_item_content';

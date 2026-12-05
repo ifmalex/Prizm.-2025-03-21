@@ -9,16 +9,17 @@ import {
 import { ZyfraBreadcrumbTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-  selector: 'prizm-ast-breadcrumb-example',
-  templateUrl: './breadcrumb.component.html',
-  styles: [
-    `
+    selector: 'prizm-ast-breadcrumb-example',
+    templateUrl: './breadcrumb.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmAstBreadcrumbExampleComponent implements OnInit {
   readonly tasks: PrizmTemplateTask[] = ZyfraBreadcrumbTemplateTasks;

@@ -7,7 +7,8 @@ import { prizmPreventDefault } from '../../../observables';
 import { PRIZM_ELEMENT_REF } from '../../../tokens/element-ref';
 
 @Directive({
-  selector: `[prizmResized]`,
+    selector: `[prizmResized]`,
+    standalone: false
 })
 export class PrizmResizedDirective {
   @Output()

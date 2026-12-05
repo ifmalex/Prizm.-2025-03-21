@@ -4,18 +4,16 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'button[prizmInputIconButton]',
-  templateUrl: './input-icon-button.component.html',
-  styleUrls: ['./input-icon-button.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    '[class.interactive]': 'interactive',
-    '[attr.tabindex]': 'tabindex',
-  },
-  standalone: true,
-  imports: [PrizmIconsFullComponent],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'button[prizmInputIconButton]',
+    templateUrl: './input-icon-button.component.html',
+    styleUrls: ['./input-icon-button.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    host: {
+        '[class.interactive]': 'interactive',
+        '[attr.tabindex]': 'tabindex',
+    },
+    imports: [PrizmIconsFullComponent]
 })
 export class PrizmInputIconButtonComponent extends PrizmAbstractTestId {
   @Input() size = 16;

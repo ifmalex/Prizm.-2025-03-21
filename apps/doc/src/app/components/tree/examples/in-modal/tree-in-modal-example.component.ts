@@ -13,10 +13,10 @@ export interface TreeNode {
 }
 
 @Component({
-  selector: 'prizm-tree-in-modal-example',
-  templateUrl: './tree-in-modal-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-tree-in-modal-example',
+    templateUrl: './tree-in-modal-example.component.html',
+    styles: [
+        `
       .box {
         height: 100%;
         padding: 1rem;
@@ -31,7 +31,8 @@ export interface TreeNode {
         width: 100%;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class TreeInModalExampleComponent implements OnInit, OnDestroy {
   @ViewChild('someTemplate', { read: TemplateRef, static: true })

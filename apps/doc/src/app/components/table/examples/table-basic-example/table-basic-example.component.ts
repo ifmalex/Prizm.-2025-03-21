@@ -14,10 +14,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-basic-example',
-  templateUrl: './table-basic-example.component.html',
-  styleUrls: ['./table-basic-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-basic-example',
+    templateUrl: './table-basic-example.component.html',
+    styleUrls: ['./table-basic-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableBasicExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

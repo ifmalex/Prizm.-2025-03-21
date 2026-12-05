@@ -5,15 +5,13 @@ import { PrizmSplitterGutterDefaultComponent } from './gutter-default.component'
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-splitter-gutter',
-  templateUrl: `./gutter.component.html`,
-  styleUrls: ['./gutter.component.less'],
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    '[class]': 'orientation',
-  },
-  standalone: true,
-  imports: [CommonModule, PrizmSplitterGutterDefaultComponent],
+    selector: 'prizm-splitter-gutter',
+    templateUrl: `./gutter.component.html`,
+    styleUrls: ['./gutter.component.less'],
+    host: {
+        '[class]': 'orientation',
+    },
+    imports: [CommonModule, PrizmSplitterGutterDefaultComponent]
 })
 export class PrizmSplitterGutterComponent extends PrizmAbstractTestId {
   @Input() areaBefore!: number;

@@ -14,12 +14,11 @@ import { PrizmScrollbarVisibility } from '../scrollbar';
 import { PRIZM_DATALIST_OPTIONS, PrizmDataListOptions } from './data-list-options';
 
 @Component({
-  selector: 'prizm-data-list-wrapper',
-  templateUrl: './data-list-wrapper.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
-  standalone: true,
-  imports: [PrizmDataListComponent],
+    selector: 'prizm-data-list-wrapper',
+    templateUrl: './data-list-wrapper.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    imports: [PrizmDataListComponent]
 })
 export class PrizmDataListWrapperComponent extends PrizmAbstractTestId {
   public readonly options = inject(PRIZM_DATALIST_OPTIONS) as PrizmDataListOptions;

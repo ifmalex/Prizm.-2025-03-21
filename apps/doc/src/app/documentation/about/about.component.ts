@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
-@Component({
+@Component({ standalone: false,
   selector: 'prizm-about',
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.less'],

@@ -10,12 +10,11 @@ import { PrizmRangeState } from '../../../@core';
 import { PrizmPrimitiveTimePickerItem } from './types/types';
 
 @Component({
-  selector: `prizm-primitive-time-picker`,
-  templateUrl: `./primitive-time-picker.component.html`,
-  styleUrls: [`./primitive-time-picker.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, PrizmHoveredDirective, PrizmPressedDirective, PrizmScrollIntoViewDirective],
+    selector: `prizm-primitive-time-picker`,
+    templateUrl: `./primitive-time-picker.component.html`,
+    styleUrls: [`./primitive-time-picker.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, PrizmHoveredDirective, PrizmPressedDirective, PrizmScrollIntoViewDirective]
 })
 export class PrizmPrimitiveTimePickerComponent extends PrizmAbstractTestId {
   @Input()

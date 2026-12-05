@@ -1,4 +1,4 @@
-import { ExecutorContext } from '@nrwl/devkit';
+import { ExecutorContext } from '@nx/devkit';
 import * as path from 'path';
 import * as fs from 'fs';
 import IconFontBuildr from 'icon-font-buildr';

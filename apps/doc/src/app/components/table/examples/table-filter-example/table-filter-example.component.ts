@@ -8,10 +8,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsFilter } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-table-filter-example',
-  templateUrl: './table-filter-example.component.html',
-  styleUrls: ['./table-filter-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-filter-example',
+    templateUrl: './table-filter-example.component.html',
+    styleUrls: ['./table-filter-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableFilterExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

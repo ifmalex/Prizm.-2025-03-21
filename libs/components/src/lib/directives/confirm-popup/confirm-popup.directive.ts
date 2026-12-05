@@ -19,47 +19,48 @@ import { prizmGetConfirmPopupContext } from './util';
 import { PRIZM_HINT_CONTAINER_COMPONENT, PRIZM_HINT_GET_CONTEXT, PRIZM_HINT_ON_HOVER_ACTIVE } from '../hint';
 
 @Directive({
-  selector: '[prizmConfirmPopup]:not(ng-container)',
-  providers: [
-    PrizmDestroyService,
-    {
-      provide: PRIZM_HINT_OPTIONS,
-      useExisting: forwardRef(() => PRIZM_CONFIRM_POPUP_OPTIONS),
-    },
-    {
-      provide: PRIZM_HINT_GET_CONTEXT,
-      useValue: prizmGetConfirmPopupContext,
-    },
-    {
-      provide: PRIZM_HINT_ON_HOVER_ACTIVE,
-      useValue: false,
-    },
-    {
-      provide: PRIZM_HINT_CONTAINER_COMPONENT,
-      useValue: PrizmConfirmPopupContainerComponent,
-    },
-  ],
-  hostDirectives: [
-    {
-      directive: PrizmHintDirective,
-      inputs: [
-        'prizmAutoReposition',
-        'prizmHintTheme',
-        'prizmHint: prizmConfirmPopup',
-        'prizmHintDirection: prizmConfirmPopupDirection',
-        'prizmHintId: prizmConfirmPopupId',
-        'prizmHintId: prizmConfirmPopupId',
-        'prizmHintShowDelay: prizmConfirmPopupShowDelay',
-        'prizmHintShowDelay: prizmConfirmPopupShowDelay',
-        'prizmHintHideDelay: prizmConfirmPopupHideDelay',
-        'prizmHintHost: prizmConfirmPopupHost',
-        'prizmHintCanShow: prizmConfirmPopupCanShow',
-        'prizmHintContext: prizmConfirmPopupContext',
-      ],
-      outputs: ['prizmHintShowed: prizmConfirmPopupShowed'],
-    },
-  ],
-  exportAs: 'prizmConfirmPopup',
+    selector: '[prizmConfirmPopup]:not(ng-container)',
+    providers: [
+        PrizmDestroyService,
+        {
+            provide: PRIZM_HINT_OPTIONS,
+            useExisting: forwardRef(() => PRIZM_CONFIRM_POPUP_OPTIONS),
+        },
+        {
+            provide: PRIZM_HINT_GET_CONTEXT,
+            useValue: prizmGetConfirmPopupContext,
+        },
+        {
+            provide: PRIZM_HINT_ON_HOVER_ACTIVE,
+            useValue: false,
+        },
+        {
+            provide: PRIZM_HINT_CONTAINER_COMPONENT,
+            useValue: PrizmConfirmPopupContainerComponent,
+        },
+    ],
+    hostDirectives: [
+        {
+            directive: PrizmHintDirective,
+            inputs: [
+                'prizmAutoReposition',
+                'prizmHintTheme',
+                'prizmHint: prizmConfirmPopup',
+                'prizmHintDirection: prizmConfirmPopupDirection',
+                'prizmHintId: prizmConfirmPopupId',
+                'prizmHintId: prizmConfirmPopupId',
+                'prizmHintShowDelay: prizmConfirmPopupShowDelay',
+                'prizmHintShowDelay: prizmConfirmPopupShowDelay',
+                'prizmHintHideDelay: prizmConfirmPopupHideDelay',
+                'prizmHintHost: prizmConfirmPopupHost',
+                'prizmHintCanShow: prizmConfirmPopupCanShow',
+                'prizmHintContext: prizmConfirmPopupContext',
+            ],
+            outputs: ['prizmHintShowed: prizmConfirmPopupShowed'],
+        },
+    ],
+    exportAs: 'prizmConfirmPopup',
+    standalone: false
 })
 export class PrizmConfirmPopupDirective<T extends Record<string, unknown>> {
   private readonly options = inject(PRIZM_CONFIRM_POPUP_OPTIONS);

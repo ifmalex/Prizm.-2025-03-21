@@ -7,10 +7,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-input-icon-buttons-example',
-  templateUrl: './input-icon-buttons-example.component.html',
-  styleUrls: ['./input-icon-buttons-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-icon-buttons-example',
+    templateUrl: './input-icon-buttons-example.component.html',
+    styleUrls: ['./input-icon-buttons-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputIconButtonsExampleComponent {
   public disabled = false;

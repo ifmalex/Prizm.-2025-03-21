@@ -3,10 +3,10 @@ import { UntypedFormControl } from '@angular/forms';
 import { PrizmDateItemTemplate, PrizmDay, PrizmTime } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-date-multi-base-example',
-  templateUrl: './input-date-multi-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-input-date-multi-base-example',
+    templateUrl: './input-date-multi-base-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
@@ -15,7 +15,8 @@ import { PrizmDateItemTemplate, PrizmDay, PrizmTime } from '@prizm-ui/components
         width: 20rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputDateMultiBaseExampleComponent implements OnInit {
   @ViewChild('dateTime', { static: true }) dateTime!: TemplateRef<unknown>;

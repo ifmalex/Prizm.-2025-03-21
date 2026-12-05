@@ -25,24 +25,23 @@ import {
 } from '../icons-svg';
 
 @Component({
-  selector: 'prizm-doc-theme-token-changer',
-  templateUrl: './theme-token-changer.component.html',
-  styleUrls: ['./theme-token-changer.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    PrizmAddonDocModule,
-    NgFor,
-    NgIf,
-    AsyncPipe,
-    FormsModule,
-    ReactiveFormsModule,
-    PrizmThemeModule,
-    PrizmScrollbarComponent,
-    PrizmIconsSvgComponent,
-    PrizmToggleComponent,
-  ],
-  providers: [PrizmDestroyService],
+    selector: 'prizm-doc-theme-token-changer',
+    templateUrl: './theme-token-changer.component.html',
+    styleUrls: ['./theme-token-changer.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        PrizmAddonDocModule,
+        NgFor,
+        NgIf,
+        AsyncPipe,
+        FormsModule,
+        ReactiveFormsModule,
+        PrizmThemeModule,
+        PrizmScrollbarComponent,
+        PrizmIconsSvgComponent,
+        PrizmToggleComponent,
+    ],
+    providers: [PrizmDestroyService]
 })
 export class ThemeTokenChangerComponent {
   @ViewChild('prizmTheme') prizmThemeElement!: ElementRef<HTMLElement>;

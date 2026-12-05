@@ -1,7 +1,8 @@
 import { Directive, Inject, OnDestroy, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
-  selector: `ng-template[prizmTableTreeLoading]`,
+    selector: `ng-template[prizmTableTreeLoading]`,
+    standalone: false
 })
 export class PrizmTableTreeLoadingDirective implements OnDestroy {
   constructor(

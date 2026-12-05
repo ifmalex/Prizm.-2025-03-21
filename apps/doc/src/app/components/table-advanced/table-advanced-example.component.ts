@@ -24,10 +24,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-advanced-example',
-  templateUrl: './table-advanced-example.component.html',
-  styleUrls: ['./table-advanced-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-advanced-example',
+    templateUrl: './table-advanced-example.component.html',
+    styleUrls: ['./table-advanced-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableAdvancedExampleComponent {
   public products: ITableProduct[] = TABLE_EXAMPLE_DATA_1;

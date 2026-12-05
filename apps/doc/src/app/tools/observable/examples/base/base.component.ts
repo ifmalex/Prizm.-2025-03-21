@@ -6,16 +6,17 @@ import { tap } from 'rxjs/operators';
 const symbol = Symbol('test symbol');
 
 @Component({
-  selector: 'prizm-observable-base-example',
-  templateUrl: './base.component.html',
-  styles: [
-    `
+    selector: 'prizm-observable-base-example',
+    templateUrl: './base.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmObservableBaseExampleComponent {
   @prizmObservable()

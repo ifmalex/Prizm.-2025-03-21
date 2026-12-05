@@ -3,16 +3,17 @@ import { UntypedFormControl, Validators } from '@angular/forms';
 import { PrizmSelectStringify } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-select-stringify-example',
-  templateUrl: './select-stringify-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-select-stringify-example',
+    templateUrl: './select-stringify-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSelectStringifyExampleComponent {
   readonly items = [

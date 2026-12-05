@@ -12,13 +12,12 @@ import { PrizmTimePickerInternalTime } from '../../time-picker/types/types';
 import { PrizmNumberWithZeroPipe } from '../../../pipes/number-with-zero';
 
 @Component({
-  selector: `prizm-primitive-time-pagination`,
-  templateUrl: `./primitive-time-pagination.component.html`,
-  styleUrls: [`./primitive-time-pagination.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  providers: [...prizmI18nInitWithKey(PRIZM_TIME_PAGINATION, 'timePagination')],
-  imports: [CommonModule, PrizmFocusableDirective, PrizmNumberWithZeroPipe],
+    selector: `prizm-primitive-time-pagination`,
+    templateUrl: `./primitive-time-pagination.component.html`,
+    styleUrls: [`./primitive-time-pagination.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [...prizmI18nInitWithKey(PRIZM_TIME_PAGINATION, 'timePagination')],
+    imports: [CommonModule, PrizmFocusableDirective, PrizmNumberWithZeroPipe]
 })
 export class PrizmPrimitiveTimePaginationComponent extends PrizmAbstractTestId {
   @Input()

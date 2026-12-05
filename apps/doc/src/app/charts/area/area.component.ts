@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmThemeService } from '@prizm-ui/theme';
 @Component({
-  selector: 'prizm-button-example',
-  templateUrl: './area.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-button-example',
+    templateUrl: './area.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class AreaComponent {
   height = 300;

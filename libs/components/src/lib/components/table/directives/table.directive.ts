@@ -25,25 +25,25 @@ import { PrizmTableService } from '../table.service';
 import { PrizmDestroyService, PrizmTestIdDirective } from '@prizm-ui/helpers';
 
 @Directive({
-  selector: `table[prizmTable]`,
-  providers: [
-    ...PRIZM_TABLE_PROVIDERS,
-    PrizmDestroyService,
-    PrizmTableService,
-    PrizmTableTreeService,
-    PrizmTableRowService,
-  ],
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    style: `border-collapse: separate; border-spacing: 0`,
-  },
-  hostDirectives: [
-    {
-      directive: PrizmTestIdDirective,
-      inputs: ['testId'],
+    selector: `table[prizmTable]`,
+    providers: [
+        ...PRIZM_TABLE_PROVIDERS,
+        PrizmDestroyService,
+        PrizmTableService,
+        PrizmTableTreeService,
+        PrizmTableRowService,
+    ],
+    host: {
+        style: `border-collapse: separate; border-spacing: 0`,
     },
-  ],
-  exportAs: 'prizmTable',
+    hostDirectives: [
+        {
+            directive: PrizmTestIdDirective,
+            inputs: ['testId'],
+        },
+    ],
+    exportAs: 'prizmTable',
+    standalone: false
 })
 export class PrizmTableDirective<T extends Partial<Record<keyof T, unknown>>>
   extends AbstractPrizmController

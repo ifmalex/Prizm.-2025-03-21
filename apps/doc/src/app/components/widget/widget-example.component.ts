@@ -6,10 +6,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsUserCircle, prizmIconsUsersKey } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-widget-example',
-  templateUrl: './widget-example.component.html',
-  styleUrls: ['./widget-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-widget-example',
+    templateUrl: './widget-example.component.html',
+    styleUrls: ['./widget-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class WidgetExampleComponent {
   public header = 'Содержимое виджета';

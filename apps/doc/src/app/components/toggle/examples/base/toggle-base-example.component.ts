@@ -9,16 +9,17 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-toggle-base-example',
-  templateUrl: './toggle-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-toggle-base-example',
+    templateUrl: './toggle-base-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmToggleBaseExampleComponent implements OnInit {
   public value = true;

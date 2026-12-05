@@ -13,10 +13,11 @@ import {
 import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 
 @Component({
-  selector: 'prizm-tooltip-example',
-  templateUrl: './tooltip-example.component.html',
-  styleUrls: ['./tooltip-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tooltip-example',
+    templateUrl: './tooltip-example.component.html',
+    styleUrls: ['./tooltip-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TooltipExampleComponent {
   public pseudoHovered = false;

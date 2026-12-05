@@ -3,16 +3,17 @@ import { PrizmChartsRadialBarItem, PrizmChartsRadialBarOptions } from '@prizm-ui
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-charts-radio-bar-example',
-  templateUrl: './prizm-charts-radial-bar-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-charts-radio-bar-example',
+    templateUrl: './prizm-charts-radial-bar-example.component.html',
+    styles: [
+        `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmChartsRadialBarExampleComponent {
   public data: PrizmChartsRadialBarItem[] = [

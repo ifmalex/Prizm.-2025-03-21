@@ -14,16 +14,17 @@ type PrizmItem = {
   name: string;
 };
 @Component({
-  selector: 'prizm-select-async-example',
-  templateUrl: './select-async-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-select-async-example',
+    templateUrl: './select-async-example.component.html',
+    styles: [
+        `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSelectAsyncExampleComponent {
   readonly items: PrizmItem[] = [

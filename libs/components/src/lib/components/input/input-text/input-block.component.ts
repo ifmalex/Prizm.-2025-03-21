@@ -10,7 +10,6 @@ import { PrizmInputTextComponent } from './input-text.component';
     // eslint-disable-next-line @angular-eslint/component-selector
     'div[prizmInput]',
   template: '<ng-content></ng-content>',
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
   host: {
     '[class.ng-filled]': '!empty',
     '[disabled]': 'disabled',

@@ -6,10 +6,11 @@ import { Observable } from 'rxjs';
 import { PrizmLanguageCron } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-cron-minute',
-  styleUrls: ['./minute.component.less', '../../cron-element.component.less'],
-  templateUrl: './minute.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-cron-minute',
+    styleUrls: ['./minute.component.less', '../../cron-element.component.less'],
+    templateUrl: './minute.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmCronMinuteComponent {
   @Input() specifiedList: PrizmCronUiBaseType[] = [];

@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-card-base-example',
-  templateUrl: './card-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-card-base-example',
+    templateUrl: './card-base-example.component.html',
+    styles: [
+        `
       prizm-card {
         padding: 16px;
         color: var(--prizm-text-icon-secondary);
@@ -13,6 +13,7 @@ import { Component } from '@angular/core';
         font-size: 14px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmCardBaseExampleComponent {}

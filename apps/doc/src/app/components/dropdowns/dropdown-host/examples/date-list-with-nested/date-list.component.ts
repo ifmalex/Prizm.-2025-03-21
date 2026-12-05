@@ -9,10 +9,10 @@ type DateItem = {
 };
 
 @Component({
-  selector: 'prizm-dropdown-host-date-list-example',
-  templateUrl: './date-list.component.html',
-  styles: [
-    `
+    selector: 'prizm-dropdown-host-date-list-example',
+    templateUrl: './date-list.component.html',
+    styles: [
+        `
       .box {
         padding: 16px;
       }
@@ -58,7 +58,8 @@ type DateItem = {
         gap: 8px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmDropdownHostDateListExampleComponent implements OnInit {
   open = false;

@@ -6,10 +6,11 @@ import { PrizmLanguageCron } from '@prizm-ui/i18n';
 import { PRIZM_CRON } from '../../../../tokens/i18n';
 
 @Component({
-  selector: 'prizm-cron-hour',
-  styleUrls: ['./hour.component.less', '../../cron-element.component.less'],
-  templateUrl: './hour.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-cron-hour',
+    styleUrls: ['./hour.component.less', '../../cron-element.component.less'],
+    templateUrl: './hour.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmCronHourComponent {
   @Input() specifiedList: PrizmCronUiBaseType[] = [];

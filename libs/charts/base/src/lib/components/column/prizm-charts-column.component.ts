@@ -6,12 +6,11 @@ import { PrizmChartsAreaItem } from '../area';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-charts-column',
-  templateUrl: './prizm-charts-column.component.html',
-  styleUrls: ['./prizm-charts-column.component.less'],
-  exportAs: 'prizmChartsColumn',
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-charts-column',
+    templateUrl: './prizm-charts-column.component.html',
+    styleUrls: ['./prizm-charts-column.component.less'],
+    exportAs: 'prizmChartsColumn',
+    imports: [CommonModule]
 })
 export class PrizmChartsColumnComponent<
   T extends Record<string, unknown>,

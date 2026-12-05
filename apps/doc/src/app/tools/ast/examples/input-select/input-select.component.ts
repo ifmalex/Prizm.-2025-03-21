@@ -9,16 +9,17 @@ import {
 import { PrizmInputSelectTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-  selector: 'prizm-ast-input-select-example',
-  templateUrl: './input-select.component.html',
-  styles: [
-    `
+    selector: 'prizm-ast-input-select-example',
+    templateUrl: './input-select.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmAstnputSelectExampleComponent implements OnInit {
   readonly tasks: PrizmTemplateTask[] = PrizmInputSelectTemplateTasks;

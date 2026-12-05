@@ -3,10 +3,11 @@ import { PrizmSize } from '@prizm-ui/components';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-spinner-example',
-  templateUrl: './spinner.component.html',
-  styleUrls: ['./spinner.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-spinner-example',
+    templateUrl: './spinner.component.html',
+    styleUrls: ['./spinner.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SpinnerComponent {
   public inheritColor = false;

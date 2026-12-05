@@ -4,12 +4,11 @@ import { prizmIsString } from '../../../util/common/is-string';
 import { PrizmRepeatTimesDirective } from '../../../directives';
 
 @Component({
-  selector: `prizm-progress-segmented`,
-  templateUrl: `./progress-segmented.component.html`,
-  styleUrls: [`./progress-segmented.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [PrizmRepeatTimesDirective],
+    selector: `prizm-progress-segmented`,
+    templateUrl: `./progress-segmented.component.html`,
+    styleUrls: [`./progress-segmented.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [PrizmRepeatTimesDirective]
 })
 export class PrizmProgressSegmentedComponent extends PrizmAbstractTestId {
   @Input()

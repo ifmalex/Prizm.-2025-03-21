@@ -5,16 +5,17 @@ import { Subject } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
 @Component({
-  selector: 'prizm-combobox-autocomplete-mode-example',
-  templateUrl: './combobox-autocomplete-mode-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-combobox-autocomplete-mode-example',
+    templateUrl: './combobox-autocomplete-mode-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmComboboxAutocompleteModeExampleComponent {
   protected items = [

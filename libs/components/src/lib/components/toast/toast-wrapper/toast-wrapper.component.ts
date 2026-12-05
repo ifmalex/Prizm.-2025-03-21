@@ -12,11 +12,12 @@ import { PrizmToastRef } from '../toast-ref';
 import { PrizmAbstractTestId } from '../../../abstract/interactive';
 
 @Component({
-  selector: 'prizm-toast-wrapper',
-  templateUrl: './toast-wrapper.component.html',
-  styleUrls: ['./toast-wrapper.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
+    selector: 'prizm-toast-wrapper',
+    templateUrl: './toast-wrapper.component.html',
+    styleUrls: ['./toast-wrapper.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class ToastWrapperComponent extends PrizmAbstractTestId implements OnInit {
   @Input() ref!: PrizmToastRef;

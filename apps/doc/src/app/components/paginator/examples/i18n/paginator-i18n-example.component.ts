@@ -7,26 +7,25 @@ export const LINES_SHOWN = 'Показано:';
 export const FROM_TEXT = 'от';
 
 @Component({
-  selector: 'prizm-paginator-i18n-example',
-  templateUrl: './paginator-i18n-example.component.html',
-  styleUrls: ['./paginator-i18n-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [PrizmPaginatorComponent],
-  providers: [
-    {
-      provide: PRIZM_LANGUAGE,
-      useValue: of({
-        // Save all as it was
-        ...PRIZM_RUSSIAN_LANGUAGE,
-        // Pass updated dictionary
-        paginator: {
-          linesShown: LINES_SHOWN,
-          fromText: FROM_TEXT,
+    selector: 'prizm-paginator-i18n-example',
+    templateUrl: './paginator-i18n-example.component.html',
+    styleUrls: ['./paginator-i18n-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [PrizmPaginatorComponent],
+    providers: [
+        {
+            provide: PRIZM_LANGUAGE,
+            useValue: of({
+                // Save all as it was
+                ...PRIZM_RUSSIAN_LANGUAGE,
+                // Pass updated dictionary
+                paginator: {
+                    linesShown: LINES_SHOWN,
+                    fromText: FROM_TEXT,
+                },
+            }),
         },
-      }),
-    },
-  ],
+    ]
 })
 export class PaginatorI18nExampleComponent {
   public disabled = false;

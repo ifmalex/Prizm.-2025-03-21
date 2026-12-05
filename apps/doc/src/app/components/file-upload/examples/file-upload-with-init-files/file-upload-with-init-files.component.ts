@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { getMultiMockFiles } from '../../files.utils';
 
 @Component({
-  selector: 'prizm-file-upload-with-init-files',
-  templateUrl: './file-upload-with-init-files.component.html',
-  styleUrl: './file-upload-with-init-files.component.less',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-file-upload-with-init-files',
+    templateUrl: './file-upload-with-init-files.component.html',
+    styleUrl: './file-upload-with-init-files.component.less',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmFileUploadWithInitFilesComponent {
   files = signal<File[]>([]);

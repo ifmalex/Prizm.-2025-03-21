@@ -17,13 +17,12 @@ import { PrizmInputCommonModule } from '../../../input/common/input-common.modul
 import { PrizmInputTextComponent } from '../../../input';
 
 @Component({
-  selector: 'prizm-navigation-menu-search',
-  templateUrl: './prizm-navigation-menu-search.component.html',
-  styleUrls: ['./prizm-navigation-menu-search.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
-  standalone: true,
-  imports: [PrizmButtonComponent, ReactiveFormsModule, PrizmInputCommonModule, PrizmInputTextComponent],
+    selector: 'prizm-navigation-menu-search',
+    templateUrl: './prizm-navigation-menu-search.component.html',
+    styleUrls: ['./prizm-navigation-menu-search.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    imports: [PrizmButtonComponent, ReactiveFormsModule, PrizmInputCommonModule, PrizmInputTextComponent]
 })
 export class PrizmNavigationMenuSearchComponent extends PrizmAbstractTestId implements AfterViewInit {
   @ViewChild('searchInput', {

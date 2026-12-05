@@ -28,22 +28,21 @@ import { PrizmPickerDisablePipe } from './pipes/picker-disable.pipe';
 import { Compare } from '@prizm-ui/helpers';
 
 @Component({
-  selector: `prizm-time-picker`,
-  templateUrl: `./time-picker.component.html`,
-  styleUrls: [`./time-picker.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmPrimitiveTimePaginationComponent,
-    PrizmPrimitiveTimePickerComponent,
-    PrizmScrollbarComponent,
-    PrizmTimeSheetPipe,
-    PrizmTimePickerDisabledItemsPipe,
-    PrizmPickerDisablePipe,
-    PrizmButtonComponent,
-  ],
-  providers: [...prizmI18nInitWithKey(PRIZM_TIME_PICKER, 'timePicker')],
+    selector: `prizm-time-picker`,
+    templateUrl: `./time-picker.component.html`,
+    styleUrls: [`./time-picker.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PrizmPrimitiveTimePaginationComponent,
+        PrizmPrimitiveTimePickerComponent,
+        PrizmScrollbarComponent,
+        PrizmTimeSheetPipe,
+        PrizmTimePickerDisabledItemsPipe,
+        PrizmPickerDisablePipe,
+        PrizmButtonComponent,
+    ],
+    providers: [...prizmI18nInitWithKey(PRIZM_TIME_PICKER, 'timePicker')]
 })
 export class PrizmTimePickerComponent extends PrizmAbstractTestId {
   public timeChanged = output<PrizmTime>();

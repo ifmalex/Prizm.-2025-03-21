@@ -3,16 +3,17 @@ import { UntypedFormControl } from '@angular/forms';
 import { PrizmDay, PrizmDayRange, PrizmDayRangePeriod } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-layout-date-range-list-example',
-  templateUrl: './input-layout-date-range-list-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-input-layout-date-range-list-example',
+    templateUrl: './input-layout-date-range-list-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputLayoutDateRangeListExampleComponent {
   readonly value = new UntypedFormControl(

@@ -15,11 +15,12 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { PRIZM_ICONS_FULL_SET } from '@prizm-ui/icons/full/source/icon-set';
 
 @Component({
-  selector: 'prizm-navigation-menu-groups-example',
-  templateUrl: './navigation-menu-groups-example.component.html',
-  styleUrls: ['./navigation-menu-groups-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService, ExpandedItemsService, ItemGroupsService],
+    selector: 'prizm-navigation-menu-groups-example',
+    templateUrl: './navigation-menu-groups-example.component.html',
+    styleUrls: ['./navigation-menu-groups-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService, ExpandedItemsService, ItemGroupsService],
+    standalone: false
 })
 export class NavigationMenuGroupsExampleComponent {
   private activeItemId$$ = new BehaviorSubject<string | null>(null);

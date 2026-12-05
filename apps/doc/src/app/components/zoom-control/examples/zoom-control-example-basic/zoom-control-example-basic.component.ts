@@ -18,10 +18,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-zoom-control-example-basic',
-  templateUrl: './zoom-control-example-basic.component.html',
-  styleUrls: ['./zoom-control-example-basic.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-zoom-control-example-basic',
+    templateUrl: './zoom-control-example-basic.component.html',
+    styleUrls: ['./zoom-control-example-basic.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ZoomControlExampleBasicComponent {
   @ViewChild('content', { static: true }) contentElement!: ElementRef;

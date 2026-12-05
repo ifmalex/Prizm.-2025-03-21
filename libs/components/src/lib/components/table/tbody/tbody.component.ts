@@ -36,18 +36,19 @@ import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsAngleRight } from '@prizm-ui/icons/base/source';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: `[prizmTbody] `,
-  templateUrl: `./tbody.component.html`,
-  styleUrls: [`./tbody.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: PRIZM_TABLE_PROVIDER,
-  hostDirectives: [
-    {
-      directive: PrizmTestIdDirective,
-      inputs: ['testId'],
-    },
-  ],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: `[prizmTbody] `,
+    templateUrl: `./tbody.component.html`,
+    styleUrls: [`./tbody.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: PRIZM_TABLE_PROVIDER,
+    hostDirectives: [
+        {
+            directive: PrizmTestIdDirective,
+            inputs: ['testId'],
+        },
+    ],
+    standalone: false
 })
 export class PrizmTbodyComponent<T extends Partial<Record<keyof T, unknown>>>
   implements CollectionViewer, AfterViewInit, OnDestroy

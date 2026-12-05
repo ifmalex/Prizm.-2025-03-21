@@ -3,10 +3,10 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsLocationDot } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-listing-item-with-instrumnets-example',
-  templateUrl: './listing-item-with-instruments-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-listing-item-with-instrumnets-example',
+    templateUrl: './listing-item-with-instruments-example.component.html',
+    styles: [
+        `
       .container {
         display: flex;
         flex-direction: column;
@@ -19,7 +19,8 @@ import { prizmIconsLocationDot } from '@prizm-ui/icons/full/source';
         max-width: 300px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmListingItemWithInstrumnetsExampleComponent {
   readonly cells = [

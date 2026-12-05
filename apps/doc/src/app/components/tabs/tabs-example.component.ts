@@ -12,10 +12,11 @@ import { of } from 'rxjs';
 import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 
 @Component({
-  selector: 'prizm-tabs-example',
-  templateUrl: './tabs-example.component.html',
-  styleUrls: ['./tabs-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tabs-example',
+    templateUrl: './tabs-example.component.html',
+    styleUrls: ['./tabs-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TabsExampleComponent {
   public type: PrizmTabType = 'line';

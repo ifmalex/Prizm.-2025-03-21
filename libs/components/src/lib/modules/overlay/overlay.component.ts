@@ -23,13 +23,12 @@ import { cssClass, EventBus, objToCss } from './utils';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-overlay',
-  templateUrl: './overlay.component.html',
-  styleUrls: ['./overlay.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
-  standalone: true,
-  imports: [CommonModule, PrizmThemeModule],
+    selector: 'prizm-overlay',
+    templateUrl: './overlay.component.html',
+    styleUrls: ['./overlay.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    imports: [CommonModule, PrizmThemeModule]
 })
 export class PrizmOverlayComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('compOutlet', { read: ViewContainerRef }) compOutlet!: ViewContainerRef;

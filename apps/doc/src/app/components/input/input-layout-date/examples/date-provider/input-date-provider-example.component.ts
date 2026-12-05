@@ -3,10 +3,10 @@ import { UntypedFormControl } from '@angular/forms';
 import { PrizmDateStringType, prizmGetInputDateTransformer } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-date-provider-example',
-  templateUrl: './input-date-provider-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-input-date-provider-example',
+    templateUrl: './input-date-provider-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
@@ -16,8 +16,9 @@ import { PrizmDateStringType, prizmGetInputDateTransformer } from '@prizm-ui/com
         margin-right: 24px;
       }
     `,
-  ],
-  providers: [prizmGetInputDateTransformer()],
+    ],
+    providers: [prizmGetInputDateTransformer()],
+    standalone: false
 })
 export class PrizmInputDateProviderExampleComponent {
   public readonly control = new UntypedFormControl(new Date());

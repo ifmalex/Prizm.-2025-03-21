@@ -13,9 +13,10 @@ import { TuiDocExample } from '@taiga-ui/addon-doc';
 import { TuiAlertService } from '@taiga-ui/core';
 
 @Component({
-  selector: `prizm-example-prizm-calendar-month`,
-  templateUrl: `./calendar-month.component.html`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: `prizm-example-prizm-calendar-month`,
+    templateUrl: `./calendar-month.component.html`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ExampleCalendarMonthComponent {
   readonly exampleModule = import(`./examples/import/import-module.md?raw`);

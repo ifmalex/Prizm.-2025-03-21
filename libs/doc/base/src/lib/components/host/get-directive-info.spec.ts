@@ -5,7 +5,7 @@ import { Component, Directive, EventEmitter, input, Input, output, Output } from
 import { prizmGetListDirectiveInputsOutputs } from './get-directive-info';
 
 // Test components and directives
-@Component({
+@Component({ standalone: false,
   selector: 'app-test-component',
   template: '',
 })
@@ -14,7 +14,7 @@ class TestComponent {
   @Output() outputProp = new EventEmitter<void>();
 }
 
-@Directive({
+@Directive({ standalone: false,
   selector: '[appTestDirective]',
 })
 class TestDirective {
@@ -22,18 +22,18 @@ class TestDirective {
   @Output() directiveOutput = new EventEmitter<void>();
 }
 
-@Component({
+@Component({ standalone: false,
   selector: 'app-no-input-output',
   template: '',
 })
 class NoInputOutputComponent {}
 
-@Directive({
+@Directive({ standalone: false,
   selector: '[appNoInputOutputDirective]',
 })
 class NoInputOutputDirective {}
 
-@Component({ selector: 'app-aliased-component', template: '' })
+@Component({ standalone: false, selector: 'app-aliased-component', template: '' })
 class AliasedComponent {
   @Input('externalInput') internalInput!: string;
   @Output('externalOutput') internalOutput = new EventEmitter<void>();
@@ -41,7 +41,7 @@ class AliasedComponent {
   signalOutput = output<void>({ alias: 'externalSignalOutput' });
 }
 
-@Directive({ selector: '[appAliasedDirective]' })
+@Directive({ standalone: false, selector: '[appAliasedDirective]' })
 class AliasedDirective {
   @Input('externalInput') internalInput!: string;
   @Output('externalOutput') internalOutput = new EventEmitter<void>();

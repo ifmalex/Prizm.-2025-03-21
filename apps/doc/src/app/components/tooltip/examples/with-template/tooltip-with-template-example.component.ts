@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { PrizmOverlayOutsidePlacement } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-tooltip-with-template-example',
-  templateUrl: './tooltip-with-template-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-tooltip-with-template-example',
+    templateUrl: './tooltip-with-template-example.component.html',
+    styles: [
+        `
       .box {
         padding: 8px;
         .title {
@@ -44,7 +44,8 @@ import { PrizmOverlayOutsidePlacement } from '@prizm-ui/components';
         }
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmTooltipWithTemplateExampleComponent {
   direction = PrizmOverlayOutsidePlacement.RIGHT;

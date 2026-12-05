@@ -5,9 +5,10 @@ import { UntypedFormControl } from '@angular/forms';
 type TRadioButtonSize = 'm' | 'l' | 's';
 
 @Component({
-  templateUrl: './radio-button-example.component.html',
-  styleUrls: ['./radio-button-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './radio-button-example.component.html',
+    styleUrls: ['./radio-button-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ExamplesRadioButtonComponent {
   public value = 'property1';

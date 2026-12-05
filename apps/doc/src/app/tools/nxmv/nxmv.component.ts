@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-plugin-example',
-  templateUrl: './nxmv.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-plugin-example',
+    templateUrl: './nxmv.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class NxmvComponent {
   readonly exampleOfJson: TuiDocExample = {

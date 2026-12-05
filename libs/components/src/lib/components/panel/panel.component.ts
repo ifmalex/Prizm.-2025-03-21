@@ -15,12 +15,11 @@ import { CommonModule } from '@angular/common';
 import { PrizmButtonComponent } from '../button';
 
 @Component({
-  selector: 'prizm-panel',
-  templateUrl: './panel.component.html',
-  styleUrls: ['./panel.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, PrizmButtonComponent],
+    selector: 'prizm-panel',
+    templateUrl: './panel.component.html',
+    styleUrls: ['./panel.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, PrizmButtonComponent]
 })
 export class PrizmPanelComponent extends PrizmAbstractTestId {
   @Input() withBackButton = false;

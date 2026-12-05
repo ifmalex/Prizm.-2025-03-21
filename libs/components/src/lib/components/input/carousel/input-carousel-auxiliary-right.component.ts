@@ -4,8 +4,8 @@ import { NgIf } from '@angular/common';
 import { PrizmInputCommonModule } from '../common';
 
 @Component({
-  selector: 'prizm-input-carousel-auxiliary-right',
-  template: `
+    selector: 'prizm-input-carousel-auxiliary-right',
+    template: `
     <button
       *ngIf="!carousel.disabled"
       [interactive]="true"
@@ -21,17 +21,16 @@ import { PrizmInputCommonModule } from '../common';
       prizmInputIconButton="chevrons-double-right"
     ></button>
   `,
-  styles: [
-    `
+    styles: [
+        `
       :host {
         display: flex;
         align-items: center;
         height: 100%;
       }
     `,
-  ],
-  standalone: true,
-  imports: [NgIf, PrizmInputCommonModule],
+    ],
+    imports: [NgIf, PrizmInputCommonModule]
 })
 export class PrizmInputCarouselAuxiliaryRightComponent {
   @Input() carousel!: PrizmInputCarousel;

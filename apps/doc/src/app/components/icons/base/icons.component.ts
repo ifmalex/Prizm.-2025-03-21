@@ -6,10 +6,11 @@ import { copyToClipboard } from '../../../util';
 import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 
 @Component({
-  selector: 'prizm-icon-example',
-  templateUrl: './icons.component.html',
-  styleUrls: ['./icons.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-icon-example',
+    templateUrl: './icons.component.html',
+    styleUrls: ['./icons.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class IconsComponent {
   public color!: string;

@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmCronPeriod, PrizmCronTabItem } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-cron-example',
-  templateUrl: './cron-human-readable.component.html',
-  styleUrls: ['./cron-human-readable.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-cron-example',
+    templateUrl: './cron-human-readable.component.html',
+    styleUrls: ['./cron-human-readable.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class CronHumanReadableComponent {
   public periodVariants: ReadonlyArray<PrizmCronPeriod> = [];

@@ -1,7 +1,8 @@
 import { Directive, Inject, OnDestroy, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
-  selector: `ng-template[prizmTableEmpty]`,
+    selector: `ng-template[prizmTableEmpty]`,
+    standalone: false
 })
 export class PrizmTableEmptyDirective implements OnDestroy {
   constructor(

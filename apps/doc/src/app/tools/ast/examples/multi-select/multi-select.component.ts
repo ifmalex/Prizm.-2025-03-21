@@ -9,16 +9,17 @@ import {
 import { ZyfraMultiSelectTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-  selector: 'prizm-ast-multi-select-example',
-  templateUrl: './multi-select.component.html',
-  styles: [
-    `
+    selector: 'prizm-ast-multi-select-example',
+    templateUrl: './multi-select.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmAstMultiSelectExampleComponent implements OnInit {
   readonly tasks: PrizmTemplateTask[] = ZyfraMultiSelectTemplateTasks;

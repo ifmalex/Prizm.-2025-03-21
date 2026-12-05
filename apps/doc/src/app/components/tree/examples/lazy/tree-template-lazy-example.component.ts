@@ -10,20 +10,21 @@ import { TreeTemplateLazyExampleService } from './tree-template-lazy-example.ser
 import { Item } from './tree-template-lazy.model';
 
 @Component({
-  selector: 'prizm-tree-template-lazy-example',
-  templateUrl: './tree-template-lazy-example.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    PrizmTreeService,
-    {
-      provide: PRIZM_TREE_START,
-      useValue: { text: 'Topmost' },
-    },
-    {
-      provide: PRIZM_TREE_LOADER,
-      useClass: TreeTemplateLazyExampleService,
-    },
-  ],
+    selector: 'prizm-tree-template-lazy-example',
+    templateUrl: './tree-template-lazy-example.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        PrizmTreeService,
+        {
+            provide: PRIZM_TREE_START,
+            useValue: { text: 'Topmost' },
+        },
+        {
+            provide: PRIZM_TREE_LOADER,
+            useClass: TreeTemplateLazyExampleService,
+        },
+    ],
+    standalone: false
 })
 export class TreeTemplateLazyExampleComponent {
   map = new Map<Item, boolean>();

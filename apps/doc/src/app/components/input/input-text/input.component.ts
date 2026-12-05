@@ -12,10 +12,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { default as d } from './examples/input-phone-example/input-phone-example.component.less?raw';
 
 @Component({
-  selector: 'prizm-input',
-  templateUrl: './input.component.html',
-  styleUrls: ['./input.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input',
+    templateUrl: './input.component.html',
+    styleUrls: ['./input.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputComponent {
   public disabled = false;

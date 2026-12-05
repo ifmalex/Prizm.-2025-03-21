@@ -13,10 +13,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-sticky-example',
-  templateUrl: './table-sticky-example.component.html',
-  styleUrls: ['./table-sticky-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-sticky-example',
+    templateUrl: './table-sticky-example.component.html',
+    styleUrls: ['./table-sticky-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableStickyExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

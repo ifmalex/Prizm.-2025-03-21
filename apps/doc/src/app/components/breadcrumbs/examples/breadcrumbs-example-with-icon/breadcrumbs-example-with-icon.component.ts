@@ -9,10 +9,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-breadcrumbs-example-with-icon',
-  templateUrl: './breadcrumbs-example-with-icon.component.html',
-  styleUrls: ['./breadcrumbs-example-with-icon.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-breadcrumbs-example-with-icon',
+    templateUrl: './breadcrumbs-example-with-icon.component.html',
+    styleUrls: ['./breadcrumbs-example-with-icon.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class BreadcrumbsExampleWithIconComponent {
   public breadcrumbs: IBreadcrumb[] = [

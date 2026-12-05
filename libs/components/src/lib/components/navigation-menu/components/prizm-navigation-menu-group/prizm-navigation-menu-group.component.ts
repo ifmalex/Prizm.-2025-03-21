@@ -37,22 +37,21 @@ import {
 import { PrizmNavigationMenuToolbarComponent } from '../prizm-navigation-menu-toolbar/prizm-navigation-menu-toolbar.component';
 
 @Component({
-  selector: 'prizm-navigation-menu-group',
-  templateUrl: './prizm-navigation-menu-group.component.html',
-  styleUrls: ['./prizm-navigation-menu-group.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmNavigationMenuToolbarService, PrizmNavigationMenuGroupService],
-  standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    PrizmAccordionItemComponent,
-    PrizmAccordionComponent,
-    PrizmNavigationMenuToolbarComponent,
-    PrizmNavigationMenuItemsComponent,
-    PrizmAccordionContentDirective,
-    PolymorphOutletDirective,
-  ],
+    selector: 'prizm-navigation-menu-group',
+    templateUrl: './prizm-navigation-menu-group.component.html',
+    styleUrls: ['./prizm-navigation-menu-group.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmNavigationMenuToolbarService, PrizmNavigationMenuGroupService],
+    imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        PrizmAccordionItemComponent,
+        PrizmAccordionComponent,
+        PrizmNavigationMenuToolbarComponent,
+        PrizmNavigationMenuItemsComponent,
+        PrizmAccordionContentDirective,
+        PolymorphOutletDirective,
+    ]
 })
 export class PrizmNavigationMenuGroupComponent<
     UserItem extends Omit<PrizmNavigationMenuItem, 'children'> & { children?: UserItem[] },

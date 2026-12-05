@@ -7,10 +7,10 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-overlay-global-example',
-  templateUrl: './template.html',
-  styles: [
-    `
+    selector: 'prizm-overlay-global-example',
+    templateUrl: './template.html',
+    styles: [
+        `
       .box {
         background: darkseagreen;
         padding: 8px;
@@ -19,7 +19,8 @@ import {
         margin-left: 8px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmOverlayExampleGlobalComponent implements OnInit, OnDestroy {
   @ViewChild('elementRef', { read: ElementRef, static: true }) elementRef!: ElementRef;

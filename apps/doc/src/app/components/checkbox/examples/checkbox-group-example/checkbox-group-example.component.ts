@@ -7,10 +7,11 @@ interface SomeData {
 }
 
 @Component({
-  selector: 'prizm-checkbox-group-example',
-  templateUrl: './checkbox-group-example.component.html',
-  styleUrls: ['./checkbox-group-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-checkbox-group-example',
+    templateUrl: './checkbox-group-example.component.html',
+    styleUrls: ['./checkbox-group-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmCheckboxGroupExampleComponent {
   data: Array<SomeData> = [

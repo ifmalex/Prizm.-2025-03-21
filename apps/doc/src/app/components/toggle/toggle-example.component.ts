@@ -9,10 +9,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-toggle-example',
-  templateUrl: './toggle-example.component.html',
-  styleUrls: ['./toggle-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-toggle-example',
+    templateUrl: './toggle-example.component.html',
+    styleUrls: ['./toggle-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ToggleExampleComponent {
   testIdPostfix!: string;

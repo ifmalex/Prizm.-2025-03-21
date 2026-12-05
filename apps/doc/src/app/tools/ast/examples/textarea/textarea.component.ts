@@ -9,16 +9,17 @@ import {
 import { ZyfraTextareaTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-  selector: 'prizm-ast-textarea-example',
-  templateUrl: './textarea.component.html',
-  styles: [
-    `
+    selector: 'prizm-ast-textarea-example',
+    templateUrl: './textarea.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmAstTextareaExampleComponent implements OnInit {
   readonly tasks: PrizmTemplateTask[] = ZyfraTextareaTemplateTasks;

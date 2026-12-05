@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  templateUrl: './error-page.component.html',
-  styleUrls: ['./error-page.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './error-page.component.html',
+    styleUrls: ['./error-page.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmErrorPageExampleComponent {
   code = 403;

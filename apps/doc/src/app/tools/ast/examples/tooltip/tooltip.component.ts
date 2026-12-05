@@ -9,16 +9,17 @@ import {
 import { ZyfraTooltipTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-  selector: 'prizm-ast-tooltip-example',
-  templateUrl: './tooltip.component.html',
-  styles: [
-    `
+    selector: 'prizm-ast-tooltip-example',
+    templateUrl: './tooltip.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmAstTooltipExampleComponent implements OnInit {
   readonly tasks: PrizmTemplateTask[] = ZyfraTooltipTemplateTasks;

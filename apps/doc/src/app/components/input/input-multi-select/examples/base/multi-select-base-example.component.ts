@@ -2,16 +2,17 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-multi-select-base-example',
-  templateUrl: './multi-select-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-multi-select-base-example',
+    templateUrl: './multi-select-base-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputMultiSelectBaseExampleComponent implements OnInit {
   value = true;

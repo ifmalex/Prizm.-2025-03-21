@@ -3,16 +3,17 @@ import { PrizmOverlayControl } from '@prizm-ui/components';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-theme-base-example',
-  templateUrl: './base.component.html',
-  styles: [
-    `
+    selector: 'prizm-theme-base-example',
+    templateUrl: './base.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmThemeBaseExampleComponent {
   constructor(public readonly theme: PrizmThemeService) {}

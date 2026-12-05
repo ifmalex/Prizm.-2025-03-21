@@ -3,9 +3,9 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsTriangleDown } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-split-with-dropdown-example',
-  styles: [
-    `
+    selector: 'prizm-split-with-dropdown-example',
+    styles: [
+        `
       prizm-split-button {
         height: 32px;
       }
@@ -25,8 +25,9 @@ import { prizmIconsTriangleDown } from '@prizm-ui/icons/full/source';
         }
       }
     `,
-  ],
-  templateUrl: './split-buttons-with-dropdown-example.component.html',
+    ],
+    templateUrl: './split-buttons-with-dropdown-example.component.html',
+    standalone: false
 })
 export class PrizmSplitButtonsWithDropdownExampleComponent {
   public open = false;

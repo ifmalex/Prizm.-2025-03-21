@@ -13,20 +13,19 @@ import { TuiSidebarModule } from '@taiga-ui/addon-mobile';
 import { PrizmDocNavigationModule } from '../../components/navigation/navigation.module';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: `header[prizmDocHeader]`,
-  templateUrl: `./header.template.html`,
-  styleUrls: [`./header.style.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PolymorpheusModule,
-    TuiButtonModule,
-    TuiSidebarModule,
-    TuiActiveZoneModule,
-    PrizmDocNavigationModule,
-  ],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: `header[prizmDocHeader]`,
+    templateUrl: `./header.template.html`,
+    styleUrls: [`./header.style.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PolymorpheusModule,
+        TuiButtonModule,
+        TuiSidebarModule,
+        TuiActiveZoneModule,
+        PrizmDocNavigationModule,
+    ]
 })
 export class PrizmDocHeaderComponent {
   private readonly stream$ = new Subject<boolean>();

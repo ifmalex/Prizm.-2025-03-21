@@ -27,23 +27,24 @@ import {
 import { PrizmTestIdDirective } from '@prizm-ui/helpers';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: `th[prizmTh]`,
-  templateUrl: `./th.component.html`,
-  styleUrls: [`./th.style.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: PRIZM_ELEMENT_REF,
-      useExisting: ElementRef,
-    },
-  ],
-  hostDirectives: [
-    {
-      directive: PrizmTestIdDirective,
-      inputs: ['testId'],
-    },
-  ],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: `th[prizmTh]`,
+    templateUrl: `./th.component.html`,
+    styleUrls: [`./th.style.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: PRIZM_ELEMENT_REF,
+            useExisting: ElementRef,
+        },
+    ],
+    hostDirectives: [
+        {
+            directive: PrizmTestIdDirective,
+            inputs: ['testId'],
+        },
+    ],
+    standalone: false
 })
 export class PrizmThComponent<T extends Partial<Record<keyof T, any>>> {
   @Input()

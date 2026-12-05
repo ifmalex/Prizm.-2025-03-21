@@ -7,9 +7,10 @@ import { PrizmFormControlHelpers } from '@prizm-ui/helpers';
 import { Observable, map, merge, timer } from 'rxjs';
 
 @Component({
-  templateUrl: './slider.component.html',
-  styleUrls: ['./slider.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './slider.component.html',
+    styleUrls: ['./slider.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmSliderExampleComponent {
   _min = 0;

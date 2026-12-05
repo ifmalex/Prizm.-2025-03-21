@@ -15,7 +15,8 @@ import { PrizmTableRowContext } from '../table.types';
 import { Compare } from '@prizm-ui/helpers';
 
 @Directive({
-  selector: `ng-template[prizmTableRowInit]`,
+    selector: `ng-template[prizmTableRowInit]`,
+    standalone: false
 })
 export class PrizmTableRowInitDirective implements OnInit, OnDestroy, OnChanges {
   @Input() context!: PrizmTableRowContext;

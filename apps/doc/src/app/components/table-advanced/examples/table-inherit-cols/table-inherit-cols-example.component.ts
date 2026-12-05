@@ -13,10 +13,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-inherit-cols-basic-example',
-  templateUrl: './table-inherit-cols-example.component.html',
-  styleUrls: ['./table-inherit-cols-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-inherit-cols-basic-example',
+    templateUrl: './table-inherit-cols-example.component.html',
+    styleUrls: ['./table-inherit-cols-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableInheritColsExampleComponent {
   columns = ['c2', 'c1'];

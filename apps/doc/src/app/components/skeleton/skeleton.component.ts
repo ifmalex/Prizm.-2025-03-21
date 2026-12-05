@@ -4,10 +4,11 @@ import { PolymorphContent, PrizmContextWithImplicit, PrizmSizeL, PrizmSizeM } fr
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-skeleton-example',
-  templateUrl: './skeleton.component.html',
-  styleUrls: ['./skeleton.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-skeleton-example',
+    templateUrl: './skeleton.component.html',
+    styleUrls: ['./skeleton.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SkeletonComponent {
   active = true;

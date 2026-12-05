@@ -1,5 +1,5 @@
-/* eslint-disable @nrwl/nx/enforce-module-boundaries */
-import { formatFiles, Tree } from '@nrwl/devkit';
+/* eslint-disable @nx/enforce-module-boundaries */
+import { formatFiles, Tree } from '@nx/devkit';
 import {
   PrizmAstHtmlItem,
   prizmAstHtmlParse,

@@ -15,17 +15,18 @@ export interface TreeNode {
 }
 
 @Component({
-  selector: 'prizm-tree-template-example',
-  templateUrl: './tree-template-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-tree-template-example',
+    templateUrl: './tree-template-example.component.html',
+    styles: [
+        `
       .wrapper {
         display: flex;
         gap: 8px;
         align-items: center;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class TreeTemplateExampleComponent {
   readonly data: TreeNode = {

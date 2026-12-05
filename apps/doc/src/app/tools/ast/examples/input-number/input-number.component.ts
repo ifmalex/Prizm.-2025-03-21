@@ -9,16 +9,17 @@ import {
 import { ZyfraInputNumberTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-  selector: 'prizm-ast-input-number-example',
-  templateUrl: './input-number.component.html',
-  styles: [
-    `
+    selector: 'prizm-ast-input-number-example',
+    templateUrl: './input-number.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmAstInputNumberExampleComponent implements OnInit {
   readonly tasks: PrizmTemplateTask[] = ZyfraInputNumberTemplateTasks;

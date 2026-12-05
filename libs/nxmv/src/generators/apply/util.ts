@@ -1,4 +1,4 @@
-import { getProjects, ProjectConfiguration, Tree } from '@nrwl/devkit';
+import { getProjects, ProjectConfiguration, Tree } from '@nx/devkit';
 
 export function getProjectConfigurations(tree: Tree): ProjectConfiguration[] {
   // Получаем конфигурации всех проектов в рабочем пространстве

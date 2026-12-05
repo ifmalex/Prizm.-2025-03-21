@@ -12,10 +12,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-panel-with-instruments-hard',
-  templateUrl: './panel-example-with-instruments-hard.component.html',
-  styleUrls: ['./panel-example-with-instruments-hard.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-panel-with-instruments-hard',
+    templateUrl: './panel-example-with-instruments-hard.component.html',
+    styleUrls: ['./panel-example-with-instruments-hard.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PanelExampleWithInstrumentsHardComponent {
   public tabs: string[] = ['Первый', 'Второй', 'Третий', 'Четвертый', 'Пятый'];

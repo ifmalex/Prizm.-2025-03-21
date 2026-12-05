@@ -5,12 +5,11 @@ import { PrizmChartsBarItem, PrizmChartsBarOptions, PrizmChartsBarOrigin } from 
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-charts-bar',
-  templateUrl: './prizm-charts-bar.component.html',
-  styleUrls: ['./prizm-charts-bar.component.less'],
-  exportAs: 'prizmChartsBar',
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-charts-bar',
+    templateUrl: './prizm-charts-bar.component.html',
+    styleUrls: ['./prizm-charts-bar.component.less'],
+    exportAs: 'prizmChartsBar',
+    imports: [CommonModule]
 })
 export class PrizmChartsBarComponent<T extends Record<string, unknown>> extends PrizmChartsAbstractComponent<
   PrizmChartsBarOrigin,

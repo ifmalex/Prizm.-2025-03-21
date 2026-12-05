@@ -13,20 +13,19 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIsTextOverflow } from '../../../../util';
 
 @Component({
-  selector: 'prizm-header-dropdown',
-  templateUrl: './prizm-header-dropdown.component.html',
-  styleUrls: ['./prizm-header-dropdown.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmThemeModule,
-    PrizmDropdownHostModule,
-    PrizmDataListComponent,
-    PrizmButtonComponent,
-    PrizmHintDirective,
-    PrizmIconsFullComponent,
-  ],
+    selector: 'prizm-header-dropdown',
+    templateUrl: './prizm-header-dropdown.component.html',
+    styleUrls: ['./prizm-header-dropdown.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PrizmThemeModule,
+        PrizmDropdownHostModule,
+        PrizmDataListComponent,
+        PrizmButtonComponent,
+        PrizmHintDirective,
+        PrizmIconsFullComponent,
+    ]
 })
 export class PrizmHeaderDropdownComponent {
   @Input() public data: IScreen[] = [];

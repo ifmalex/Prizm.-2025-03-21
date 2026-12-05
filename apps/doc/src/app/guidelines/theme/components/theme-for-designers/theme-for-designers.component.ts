@@ -5,10 +5,11 @@ import { copyToClipboard } from '../../../../../../src/app/util';
 import { Clipboard } from '@angular/cdk/clipboard';
 
 @Component({
-  selector: 'prizm-theme-for-designers',
-  templateUrl: './theme-for-designers.component.html',
-  styleUrls: ['./theme-for-designers.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-theme-for-designers',
+    templateUrl: './theme-for-designers.component.html',
+    styleUrls: ['./theme-for-designers.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ThemeForDesignersComponent {
   public readonly hex: RawLoaderContent = import('./../examples/hex.md?raw');

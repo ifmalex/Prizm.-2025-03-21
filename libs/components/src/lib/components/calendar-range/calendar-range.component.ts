@@ -43,22 +43,21 @@ import { prizmIconsCheck } from '@prizm-ui/icons/full/source';
 import { PrizmDateTimeRange } from '../../@core';
 
 @Component({
-  selector: `prizm-calendar-range`,
-  templateUrl: `./calendar-range.component.html`,
-  styleUrls: [`./calendar-range.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmMapperPipe,
-    PrizmButtonComponent,
-    PrizmPreventDefaultDirective,
-    PrizmDataListComponent,
-    PrizmPrimitiveCalendarRangeComponent,
-    PrizmCalendarComponent,
-    PrizmIconsFullComponent,
-  ],
-  providers: [...prizmI18nInitWithKey(PRIZM_OTHER_DATE_TEXT, 'otherDate'), PrizmDestroyService],
+    selector: `prizm-calendar-range`,
+    templateUrl: `./calendar-range.component.html`,
+    styleUrls: [`./calendar-range.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PrizmMapperPipe,
+        PrizmButtonComponent,
+        PrizmPreventDefaultDirective,
+        PrizmDataListComponent,
+        PrizmPrimitiveCalendarRangeComponent,
+        PrizmCalendarComponent,
+        PrizmIconsFullComponent,
+    ],
+    providers: [...prizmI18nInitWithKey(PRIZM_OTHER_DATE_TEXT, 'otherDate'), PrizmDestroyService]
 })
 export class PrizmCalendarRangeComponent
   extends PrizmAbstractTestId

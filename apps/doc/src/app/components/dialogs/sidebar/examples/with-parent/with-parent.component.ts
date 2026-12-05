@@ -4,8 +4,9 @@ import { FormControl, Validators } from '@angular/forms';
 import { PrizmOverlayInsidePlacement, PrizmSidebarService } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-sidebar-with-parent-example',
-  templateUrl: './with-parent.component.html',
+    selector: 'prizm-sidebar-with-parent-example',
+    templateUrl: './with-parent.component.html',
+    standalone: false
 })
 export class PrizmSidebarWithParentExampleComponent {
   @ViewChild('contentExample') contentExample!: TemplateRef<never>;

@@ -8,8 +8,9 @@ import {
 } from '../../../../../icons-svg';
 
 @Component({
-  selector: 'prizm-icon-svg-example',
-  templateUrl: './icon-svg-example.component.html',
+    selector: 'prizm-icon-svg-example',
+    templateUrl: './icon-svg-example.component.html',
+    standalone: false
 })
 export class PrizmIconSvgSvgExampleComponent {
   readonly PrizmIconSvgEnum = PrizmIconSvgEnum;

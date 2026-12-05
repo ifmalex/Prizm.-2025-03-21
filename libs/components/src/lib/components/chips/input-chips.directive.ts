@@ -10,21 +10,21 @@ interface IPrizmChipsComponent {
 }
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'input[prizmInputChips]',
-  template: '',
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    '[class.ng-invalid]': 'ngControl?.invalid',
-    '[class.ng-valid]': 'ngControl?.valid',
-    '[class.ng-dirty]': 'ngControl?.dirty',
-    '[class.ng-touched]': 'ngControl?.touched',
-    '[class.ng-filled]': 'empty',
-    '[disabled]': 'disabled',
-    '[required]': 'required',
-  },
-  styleUrls: ['../input/common/styles/input.component.less'],
-  providers: [{ provide: PrizmInputControl, useExisting: PrizmInputChipsComponent }, PrizmDestroyService],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'input[prizmInputChips]',
+    template: '',
+    host: {
+        '[class.ng-invalid]': 'ngControl?.invalid',
+        '[class.ng-valid]': 'ngControl?.valid',
+        '[class.ng-dirty]': 'ngControl?.dirty',
+        '[class.ng-touched]': 'ngControl?.touched',
+        '[class.ng-filled]': 'empty',
+        '[disabled]': 'disabled',
+        '[required]': 'required',
+    },
+    styleUrls: ['../input/common/styles/input.component.less'],
+    providers: [{ provide: PrizmInputControl, useExisting: PrizmInputChipsComponent }, PrizmDestroyService],
+    standalone: false
 })
 export class PrizmInputChipsComponent extends PrizmInputTextComponent {
   @Input() chipsComponent!: IPrizmChipsComponent;

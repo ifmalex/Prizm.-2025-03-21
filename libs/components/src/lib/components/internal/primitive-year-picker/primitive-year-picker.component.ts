@@ -23,18 +23,17 @@ const MIN_ROW_COUNT = 5;
 const ITEMS_IN_ROW = 3;
 
 @Component({
-  selector: `prizm-primitive-year-picker`,
-  templateUrl: `./primitive-year-picker.component.html`,
-  styleUrls: [`./primitive-year-picker.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    PrizmHoveredDirective,
-    PrizmPressedDirective,
-    PrizmRepeatTimesDirective,
-    PrizmLetDirective,
-    PrizmScrollIntoViewDirective,
-  ],
+    selector: `prizm-primitive-year-picker`,
+    templateUrl: `./primitive-year-picker.component.html`,
+    styleUrls: [`./primitive-year-picker.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        PrizmHoveredDirective,
+        PrizmPressedDirective,
+        PrizmRepeatTimesDirective,
+        PrizmLetDirective,
+        PrizmScrollIntoViewDirective,
+    ]
 })
 export class PrizmPrimitiveYearPickerComponent extends PrizmAbstractTestId {
   private hoveredItem: number | null = null;

@@ -3,16 +3,17 @@ import { prizmAutoEmit, prizmObservable } from '@prizm-ui/core';
 import { BehaviorSubject, ReplaySubject, Subject } from 'rxjs';
 
 @Component({
-  selector: 'prizm-observable-base-example',
-  templateUrl: './base.component.html',
-  styles: [
-    `
+    selector: 'prizm-observable-base-example',
+    templateUrl: './base.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmObservableBaseExampleComponent {
   inputOneChange = new EventEmitter<number>();

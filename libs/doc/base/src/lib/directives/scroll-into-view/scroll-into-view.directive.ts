@@ -6,8 +6,9 @@ import { debounceTime, filter, switchMapTo, takeUntil } from 'rxjs/operators';
 import { PRIZM_DOC_PAGE_LOADED } from '../../tokens/page-loaded';
 
 @Directive({
-  selector: `[prizmScrollIntoViewLink]`,
-  providers: [TuiDestroyService],
+    selector: `[prizmScrollIntoViewLink]`,
+    providers: [TuiDestroyService],
+    standalone: false
 })
 export class TuiScrollIntoViewLinkDirective {
   @Input()

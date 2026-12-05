@@ -34,33 +34,32 @@ import { PrizmChipsItemComponent } from './chips-item';
 import { PrizmInputLayoutComponent } from '../input';
 
 @Component({
-  selector: 'prizm-chips',
-  templateUrl: './chips.component.html',
-  styleUrls: ['./chips.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmChipsComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-  ],
-  hostDirectives: [],
-  standalone: true,
-  imports: [
-    NgIf,
-    NgFor,
-    AsyncPipe,
-    PrizmChipsItemComponent,
-    PrizmCallFuncPipe,
-    PrizmLetDirective,
-    PrizmHintDirective,
-    PrizmOverflowItemDirective,
-    PrizmOverflowHostDirective,
-    PrizmContextDirective,
-    PrizmContextGetByKysPipe,
-  ],
+    selector: 'prizm-chips',
+    templateUrl: './chips.component.html',
+    styleUrls: ['./chips.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmChipsComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+    ],
+    hostDirectives: [],
+    imports: [
+        NgIf,
+        NgFor,
+        AsyncPipe,
+        PrizmChipsItemComponent,
+        PrizmCallFuncPipe,
+        PrizmLetDirective,
+        PrizmHintDirective,
+        PrizmOverflowItemDirective,
+        PrizmOverflowHostDirective,
+        PrizmContextDirective,
+        PrizmContextGetByKysPipe,
+    ]
 })
 export class PrizmChipsComponent<T = any>
   extends PrizmAbstractTestId

@@ -33,22 +33,22 @@ import { orderBy, prizmEmptyQueryList, PrizmFormControlHelpers } from '@prizm-ui
 // @bad TODO subscribe propertiesConnectors changes
 // @bad TODO refactor to make more flexible
 @Component({
-  selector: `prizm-doc-documentation`,
-  templateUrl: `./documentation.component.html`,
-  styleUrls: [`./documentation.style.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: PRIZM_HOST_COMPONENT_INFO_TOKEN,
-      useFactory: (): PrizmHostComponentInfo =>
-        new BehaviorSubject({
-          key: 'index',
-        }) as PrizmHostComponentInfo,
-    },
-  ],
-  animations: [
-    trigger(`emitEvent`, [transition(`:increment`, [style({ opacity: 1 }), animate(`500ms ease-in`)])]),
-  ],
+    selector: `prizm-doc-documentation`,
+    templateUrl: `./documentation.component.html`,
+    styleUrls: [`./documentation.style.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: PRIZM_HOST_COMPONENT_INFO_TOKEN,
+            useFactory: (): PrizmHostComponentInfo => new BehaviorSubject({
+                key: 'index',
+            }) as PrizmHostComponentInfo,
+        },
+    ],
+    animations: [
+        trigger(`emitEvent`, [transition(`:increment`, [style({ opacity: 1 }), animate(`500ms ease-in`)])]),
+    ],
+    standalone: false
 })
 export class PrizmDocDocumentationComponent implements AfterContentInit {
   @Input()

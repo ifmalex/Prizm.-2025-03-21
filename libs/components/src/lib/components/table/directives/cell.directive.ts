@@ -12,8 +12,9 @@ import { prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmCellService } from './cell.service';
 
 @Directive({
-  selector: `[prizmCell]`,
-  exportAs: 'prizmCell',
+    selector: `[prizmCell]`,
+    exportAs: 'prizmCell',
+    standalone: false
 })
 export class PrizmCellDirective implements OnDestroy, OnInit {
   @Input()

@@ -125,7 +125,7 @@
       }
     },
     "lint": {
-      "executor": "@nx/linter:eslint",
+      "executor": "@nx/eslint:lint",
       "options": {
         "lintFilePatterns": ["apps/doc/src/**/*.ts", "apps/doc/src/**/*.html"]
       }

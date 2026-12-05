@@ -4,10 +4,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { PrizmInputPosition, PrizmInputSize, PrizmInputStatus } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-date-example',
-  templateUrl: './input-layout-date-relative.component.html',
-  styleUrls: ['./input-layout-date-relative.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-date-example',
+    templateUrl: './input-layout-date-relative.component.html',
+    styleUrls: ['./input-layout-date-relative.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputLayoutDateRelativeRelativeComponent {
   readonly layoutKey = 'PrizmInputLayoutComponent';

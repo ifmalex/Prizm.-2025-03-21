@@ -1,4 +1,4 @@
-import { formatFiles, Tree } from '@nrwl/devkit';
+import { formatFiles, Tree } from '@nx/devkit';
 import { PrizmNxMvConfig, PrizmNxMvConfigVersion, PrizmNxMvSchema } from './schema';
 import * as fs from 'fs';
 import { copyFolder, difference, getProjectConfigurations, visitAllFiles } from './util';

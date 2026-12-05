@@ -25,19 +25,18 @@ export function scrollRefFactory({ browserScrollRef }: PrizmScrollbarComponent):
 }
 
 @Component({
-  selector: 'prizm-scrollbar',
-  templateUrl: './scrollbar.component.html',
-  styleUrls: ['./scrollbar.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [PrizmScrollControlsComponent, AsyncPipe],
-  providers: [
-    {
-      provide: PRIZM_SCROLL_REF,
-      useFactory: scrollRefFactory,
-      deps: [PrizmScrollbarComponent],
-    },
-  ],
+    selector: 'prizm-scrollbar',
+    templateUrl: './scrollbar.component.html',
+    styleUrls: ['./scrollbar.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [PrizmScrollControlsComponent, AsyncPipe],
+    providers: [
+        {
+            provide: PRIZM_SCROLL_REF,
+            useFactory: scrollRefFactory,
+            deps: [PrizmScrollbarComponent],
+        },
+    ]
 })
 export class PrizmScrollbarComponent extends PrizmAbstractTestId {
   @Input()

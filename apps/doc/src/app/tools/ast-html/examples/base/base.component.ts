@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { prizmAstHtmlParse, prizmAstHtmlPrettify } from '@prizm-ui/ast';
 
 @Component({
-  selector: 'prizm-parse-base-example',
-  templateUrl: './base.component.html',
-  styles: [
-    `
+    selector: 'prizm-parse-base-example',
+    templateUrl: './base.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
@@ -13,7 +13,8 @@ import { prizmAstHtmlParse, prizmAstHtmlPrettify } from '@prizm-ui/ast';
         margin: 16px 0;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmParseBaseExampleComponent {
   result = '';

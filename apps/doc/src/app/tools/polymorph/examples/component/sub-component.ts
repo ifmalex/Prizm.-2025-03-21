@@ -2,8 +2,9 @@ import { Component, Inject } from '@angular/core';
 import { POLYMORPH_CONTEXT } from '@prizm-ui/components';
 
 @Component({
-  template: `FROM COMPONENT {{ context.a }}`,
-  styles: [],
+    template: `FROM COMPONENT {{ context.a }}`,
+    styles: [],
+    standalone: false
 })
 export class PrizmPolymorphSubComponentExampleComponent {
   constructor(

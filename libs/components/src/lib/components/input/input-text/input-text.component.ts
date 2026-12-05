@@ -25,7 +25,6 @@ import { PrizmInputControl } from '../common/base/input-control.class';
     // eslint-disable-next-line @angular-eslint/component-selector
     'input[prizmInput]:not([type=number]), textarea[prizmInput], input[prizmInputPassword]',
   template: '',
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
   host: {
     '[class.ng-filled]': '!empty',
     '[disabled]': 'disabled',
@@ -95,7 +94,8 @@ export class PrizmInputTextComponent<VALUE extends string | number | null = stri
    * Input value input
    */
   get value(): VALUE {
-    return this.ngControl ? this.ngControl.value : this._inputValue.value;
+    // Native inputs expose strings; preserve the existing generic API for controls.
+    return this.ngControl ? this.ngControl.value : (this._inputValue.value as VALUE);
   }
 
   /**

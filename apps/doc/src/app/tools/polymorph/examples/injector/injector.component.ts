@@ -4,9 +4,10 @@ import { PolymorphComponent } from '@prizm-ui/components';
 import { CUSTOM_TOKEN } from './token';
 
 @Component({
-  selector: 'prizm-polymorph-injector-example',
-  templateUrl: './injector.component.html',
-  styles: [],
+    selector: 'prizm-polymorph-injector-example',
+    templateUrl: './injector.component.html',
+    styles: [],
+    standalone: false
 })
 export class PrizmPolymorphInjectorExampleComponent {
   public component = new PolymorphComponent(PrizmPolymorphSubComponentExampleComponent);

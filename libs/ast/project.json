@@ -7,9 +7,12 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
-      "outputs": ["{workspaceRoot}/dist/libs/ast"],
+      "outputs": [
+        "{workspaceRoot}/dist/libs/ast"
+      ],
       "options": {
-        "project": "libs/ast/ng-package.json"
+        "project": "libs/ast/ng-package.json",
+        "tsConfig": "libs/ast/tsconfig.lib.prod.json"
       },
       "configurations": {
         "production": {
@@ -23,13 +26,15 @@
     },
     "test": {
       "executor": "nx:run-commands",
-      "outputs": ["{workspaceRoot}/coverage/libs/ast"],
+      "outputs": [
+        "{workspaceRoot}/coverage/libs/ast"
+      ],
       "options": {
         "command": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./libs/ast/jest.config.ts --runInBand"
       }
     },
     "lint": {
-      "executor": "@nx/linter:eslint",
+      "executor": "@nx/eslint:lint",
       "options": {
         "lintFilePatterns": [
           "libs/ast/src/**/*.ts",

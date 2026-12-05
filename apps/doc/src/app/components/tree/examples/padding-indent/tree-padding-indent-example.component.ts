@@ -9,15 +9,16 @@ interface TreeNode {
 }
 
 @Component({
-  selector: 'prizm-tree-padding-indent-example',
-  templateUrl: './tree-padding-indent-example.component.html',
-  styleUrls: ['./tree-padding-indent-example.component.less'],
-  providers: [
-    {
-      provide: PRIZM_TREE_CONTENT,
-      useValue: new PolymorphComponent(FoldersComponent),
-    },
-  ],
+    selector: 'prizm-tree-padding-indent-example',
+    templateUrl: './tree-padding-indent-example.component.html',
+    styleUrls: ['./tree-padding-indent-example.component.less'],
+    providers: [
+        {
+            provide: PRIZM_TREE_CONTENT,
+            useValue: new PolymorphComponent(FoldersComponent),
+        },
+    ],
+    standalone: false
 })
 export class TreePaddingInputExampleComponent {
   readonly data: TreeNode = {

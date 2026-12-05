@@ -11,10 +11,11 @@ import { PrizmCronUiListItem } from '../../model';
 import { PolymorphContent } from '../../../../directives/polymorph';
 
 @Component({
-  selector: 'prizm-cron-schedule',
-  styleUrls: ['./schedule.component.less'],
-  templateUrl: './schedule.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-cron-schedule',
+    styleUrls: ['./schedule.component.less'],
+    templateUrl: './schedule.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmCronScheduleComponent {
   @Input()

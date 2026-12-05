@@ -5,7 +5,8 @@ import { PrizmTableDirective } from './table.directive';
 import { PrizmComparator } from '../table.types';
 
 @Directive({
-  selector: `th[prizmTh][prizmSortable]`,
+    selector: `th[prizmTh][prizmSortable]`,
+    standalone: false
 })
 export class PrizmSortableDirective<T extends Partial<Record<keyof T, any>>> implements DoCheck, OnInit {
   constructor(

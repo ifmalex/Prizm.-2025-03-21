@@ -1,4 +1,4 @@
-import { formatFiles, ProjectConfiguration, readJson, Tree, updateJson } from '@nrwl/devkit';
+import { formatFiles, ProjectConfiguration, readJson, Tree, updateJson } from '@nx/devkit';
 import { prizmSemVerParse, prizmSemVerStringify, prizmSemVerUpdate } from '@prizm-ui/ast';
 
 /**

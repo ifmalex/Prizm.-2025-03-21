@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { PrizmShadowTypeEnum } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-shadow-base-example',
-  templateUrl: './shadow-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-shadow-base-example',
+    templateUrl: './shadow-base-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 30px;
@@ -34,7 +34,8 @@ import { PrizmShadowTypeEnum } from '@prizm-ui/components';
         }
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmShadowBaseExampleComponent {
   readonly PrizmShadowTypeEnum = PrizmShadowTypeEnum;

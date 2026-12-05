@@ -12,23 +12,22 @@ import { PrizmHintDirective } from '../../../directives';
 import { PrizmSelectInputComponent } from './input-select.component';
 
 @Component({
-  selector: 'prizm-input-select-item',
-  templateUrl: './input-select-item.component.html',
-  styleUrls: ['./input-select-item.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgIf,
-    PrizmInputSelectOptionDirective,
-    PrizmCallFuncPipe,
-    PrizmLetDirective,
-    PrizmHintDirective,
-    PolymorphOutletDirective,
-    PrizmToObservablePipe,
-    AsyncPipe,
-  ],
-  providers: [PrizmDestroyService],
-  exportAs: 'prizmSelectInputItem',
+    selector: 'prizm-input-select-item',
+    templateUrl: './input-select-item.component.html',
+    styleUrls: ['./input-select-item.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgIf,
+        PrizmInputSelectOptionDirective,
+        PrizmCallFuncPipe,
+        PrizmLetDirective,
+        PrizmHintDirective,
+        PolymorphOutletDirective,
+        PrizmToObservablePipe,
+        AsyncPipe,
+    ],
+    providers: [PrizmDestroyService],
+    exportAs: 'prizmSelectInputItem'
 })
 export class PrizmSelectInputItemComponent<T> {
   @Input() item!: T;

@@ -58,35 +58,34 @@ import { distinctUntilChanged } from 'rxjs/operators';
 const MenuItems: RelativeDateMenuItems = getDefaultRelativeDateMenuItems();
 
 @Component({
-  selector: 'prizm-input-layout-date-relative',
-  templateUrl: './input-layout-date-relative.component.html',
-  styleUrls: ['./input-layout-date-relative.component.less'],
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputLayoutDateRelativeComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateRelativeComponent },
-    ...prizmI18nInitWithKey(PRIZM_INPUT_LAYOUT_DATE_RELATIVE, 'inputLayoutDateRelative'),
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PolymorphOutletDirective,
-    PrizmLifecycleDirective,
-    FormsModule,
-    PrizmInputTextModule,
-    PrizmPluckPipe,
-    ReactiveFormsModule,
-    PrizmInputLayoutDateRelativeDirective,
-    PrizmDropdownHostComponent,
-    PrizmDataListComponent,
-    PrizmListingItemComponent,
-    PrizmIconsComponent,
-  ],
+    selector: 'prizm-input-layout-date-relative',
+    templateUrl: './input-layout-date-relative.component.html',
+    styleUrls: ['./input-layout-date-relative.component.less'],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputLayoutDateRelativeComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateRelativeComponent },
+        ...prizmI18nInitWithKey(PRIZM_INPUT_LAYOUT_DATE_RELATIVE, 'inputLayoutDateRelative'),
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PolymorphOutletDirective,
+        PrizmLifecycleDirective,
+        FormsModule,
+        PrizmInputTextModule,
+        PrizmPluckPipe,
+        ReactiveFormsModule,
+        PrizmInputLayoutDateRelativeDirective,
+        PrizmDropdownHostComponent,
+        PrizmDataListComponent,
+        PrizmListingItemComponent,
+        PrizmIconsComponent,
+    ]
 })
 export class PrizmInputLayoutDateRelativeComponent
   extends PrizmInputNgControl<string | null>

@@ -6,10 +6,11 @@ interface ITranslator extends IBreadcrumb {
 }
 
 @Component({
-  selector: 'prizm-panel-with-breadcrumbs',
-  templateUrl: './panel-example-with-breadcrumbs.component.html',
-  styleUrls: ['./panel-example-with-breadcrumbs.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-panel-with-breadcrumbs',
+    templateUrl: './panel-example-with-breadcrumbs.component.html',
+    styleUrls: ['./panel-example-with-breadcrumbs.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PanelExampleWithBreadcrumbsComponent {
   public breadcrumbs: ITranslator[] = [

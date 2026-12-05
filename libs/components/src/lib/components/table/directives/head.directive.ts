@@ -1,7 +1,8 @@
 import { Directive, Inject, Input, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
-  selector: `[prizmHead]`,
+    selector: `[prizmHead]`,
+    standalone: false
 })
 export class PrizmHeadDirective<T extends Partial<Record<keyof T, any>>> {
   @Input()

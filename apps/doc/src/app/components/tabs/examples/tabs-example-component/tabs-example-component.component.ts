@@ -3,10 +3,11 @@ import { PolymorphComponent, PrizmTabItem } from '@prizm-ui/components';
 import { TabsExampleComponentContentComponent } from './tabs-example-content-component.component';
 
 @Component({
-  selector: 'prizm-tabs-example-component',
-  templateUrl: './tabs-example-component.component.html',
-  styleUrls: ['./tabs-example-component.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tabs-example-component',
+    templateUrl: './tabs-example-component.component.html',
+    styleUrls: ['./tabs-example-component.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TabsExampleComponentComponent {
   public activeTabIndex = 0;

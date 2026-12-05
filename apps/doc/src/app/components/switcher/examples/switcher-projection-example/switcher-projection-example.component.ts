@@ -4,10 +4,11 @@ import { FormControl } from '@angular/forms';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
-  selector: 'prizm-switcher-projection-example',
-  templateUrl: './switcher-projection-example.component.html',
-  styleUrls: ['./switcher-projection-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-switcher-projection-example',
+    templateUrl: './switcher-projection-example.component.html',
+    styleUrls: ['./switcher-projection-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SwitcherProjectionExampleComponent {
   public readonly switchers: PrizmSwitcherItem[] = [

@@ -79,43 +79,42 @@ interface ConditionNode {
 type Node = ExpressionNode | ConditionNode;
 
 @Component({
-  selector: 'prizm-query-builder',
-  templateUrl: './query-builder.component.html',
-  styleUrls: ['./query-builder.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: NG_VALIDATORS,
-      useExisting: PrizmQueryBuilderComponent,
-      multi: true,
-    },
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: PrizmQueryBuilderComponent,
-      multi: true,
-    },
-    { provide: DragDrop, useExisting: PrizmQueryBuilderDragDrop },
-  ],
-  standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    DragDropModule,
-    PrizmDropdownHostComponent,
-    PrizmButtonComponent,
-    PrizmToggleComponent,
-    PrizmSwitcherComponent,
-    PrizmSwitcherItemComponent,
-    PrizmDataListComponent,
-    PrizmListingItemComponent,
-    PrizmScrollbarComponent,
-  ],
-  hostDirectives: [
-    {
-      directive: PrizmTestIdDirective,
-      inputs: ['testId'],
-    },
-  ],
+    selector: 'prizm-query-builder',
+    templateUrl: './query-builder.component.html',
+    styleUrls: ['./query-builder.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: NG_VALIDATORS,
+            useExisting: PrizmQueryBuilderComponent,
+            multi: true,
+        },
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: PrizmQueryBuilderComponent,
+            multi: true,
+        },
+        { provide: DragDrop, useExisting: PrizmQueryBuilderDragDrop },
+    ],
+    imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        DragDropModule,
+        PrizmDropdownHostComponent,
+        PrizmButtonComponent,
+        PrizmToggleComponent,
+        PrizmSwitcherComponent,
+        PrizmSwitcherItemComponent,
+        PrizmDataListComponent,
+        PrizmListingItemComponent,
+        PrizmScrollbarComponent,
+    ],
+    hostDirectives: [
+        {
+            directive: PrizmTestIdDirective,
+            inputs: ['testId'],
+        },
+    ]
 })
 export class PrizmQueryBuilderComponent implements OnInit, ControlValueAccessor, Validator {
   @Input() set expression(value: ExpressionModel) {

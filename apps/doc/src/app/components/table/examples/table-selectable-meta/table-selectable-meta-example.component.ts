@@ -3,10 +3,11 @@ import { ITableProduct } from '../table-basic-example/table-basic-example.compon
 import { TABLE_EXAMPLE_DATA_2 } from '../../table-example.const';
 
 @Component({
-  selector: 'prizm-table-selectable-meta-example',
-  templateUrl: './table-selectable-meta-example.component.html',
-  styleUrls: ['./table-selectable-meta-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-selectable-meta-example',
+    templateUrl: './table-selectable-meta-example.component.html',
+    styleUrls: ['./table-selectable-meta-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableSelectableMetaExampleComponent {
   public selected = new Set<ITableProduct>();

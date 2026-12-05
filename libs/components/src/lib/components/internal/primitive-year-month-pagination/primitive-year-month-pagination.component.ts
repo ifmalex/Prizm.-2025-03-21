@@ -16,18 +16,17 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsTriangleDown } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: `prizm-primitive-year-month-pagination`,
-  templateUrl: `./primitive-year-month-pagination.component.html`,
-  styleUrls: [`./primitive-year-month-pagination.component.less`],
-  providers: [...prizmI18nInitWithKey(PRIZM_MONTHS, 'months')],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmFocusableDirective,
-    PrizmPrimitiveSpinButtonComponent,
-    PrizmMonthPipe,
-    PrizmIconsFullComponent,
-  ],
+    selector: `prizm-primitive-year-month-pagination`,
+    templateUrl: `./primitive-year-month-pagination.component.html`,
+    styleUrls: [`./primitive-year-month-pagination.component.less`],
+    providers: [...prizmI18nInitWithKey(PRIZM_MONTHS, 'months')],
+    imports: [
+        CommonModule,
+        PrizmFocusableDirective,
+        PrizmPrimitiveSpinButtonComponent,
+        PrizmMonthPipe,
+        PrizmIconsFullComponent,
+    ]
 })
 export class PrizmPrimitiveYearMonthPaginationComponent
   extends PrizmAbstractTestId

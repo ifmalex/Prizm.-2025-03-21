@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RawLoaderContent } from '@taiga-ui/addon-doc';
 
 @Component({
-  selector: 'prizm-theme-for-developers',
-  templateUrl: './theme-for-developers.component.html',
-  styleUrls: ['./theme-for-developers.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-theme-for-developers',
+    templateUrl: './theme-for-developers.component.html',
+    styleUrls: ['./theme-for-developers.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ThemeForDevelopersComponent {
   public readonly setup: RawLoaderContent = import('./../examples/setup.md?raw');

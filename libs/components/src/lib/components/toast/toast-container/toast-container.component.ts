@@ -14,11 +14,12 @@ import { PrizmToastService } from '../toast.service';
 import { PrizmAbstractTestId } from '../../../abstract/interactive';
 
 @Component({
-  selector: 'prizm-toast-container',
-  templateUrl: './toast-container.component.html',
-  styleUrls: ['./toast-container.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
+    selector: 'prizm-toast-container',
+    templateUrl: './toast-container.component.html',
+    styleUrls: ['./toast-container.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class PrizmToastContainerComponent extends PrizmAbstractTestId implements OnChanges {
   /* get from overlay service after add this component */

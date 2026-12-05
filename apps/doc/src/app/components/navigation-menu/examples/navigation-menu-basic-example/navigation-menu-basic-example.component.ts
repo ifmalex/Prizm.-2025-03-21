@@ -5,10 +5,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { PRIZM_ICONS_FULL_SET } from '@prizm-ui/icons/full/source/icon-set';
 
 @Component({
-  selector: 'prizm-navigation-menu-basic-example',
-  templateUrl: './navigation-menu-basic-example.component.html',
-  styleUrls: ['./navigation-menu-basic-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-navigation-menu-basic-example',
+    templateUrl: './navigation-menu-basic-example.component.html',
+    styleUrls: ['./navigation-menu-basic-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class NavigationMenuBasicExampleComponent {
   toolbarConfig: PrizmNavigationMenuToolbarConfig = {

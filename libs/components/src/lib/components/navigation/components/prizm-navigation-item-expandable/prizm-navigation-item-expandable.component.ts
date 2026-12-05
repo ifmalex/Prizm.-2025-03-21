@@ -11,11 +11,12 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { ExpandedNavigationItemService } from '../../services/expanded-navigation.service';
 
 @Component({
-  selector: 'prizm-navigation-item-expandable',
-  templateUrl: './prizm-navigation-item-expandable.component.html',
-  styleUrls: ['./prizm-navigation-item-expandable.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [expandAnimation],
+    selector: 'prizm-navigation-item-expandable',
+    templateUrl: './prizm-navigation-item-expandable.component.html',
+    styleUrls: ['./prizm-navigation-item-expandable.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [expandAnimation],
+    standalone: false
 })
 export class PrizmNavigationItemExpandableComponent extends PrizmAbstractTestId {
   @ViewChild('container', { static: true }) container!: ElementRef;

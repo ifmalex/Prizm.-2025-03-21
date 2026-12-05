@@ -2,7 +2,8 @@ import { Inject, Pipe, PipeTransform } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 
 @Pipe({
-  name: 'spaceNumber',
+    name: 'spaceNumber',
+    standalone: false
 })
 export class SpaceNumberPipe implements PipeTransform {
   constructor(@Inject(DecimalPipe) private readonly decimal: DecimalPipe) {}

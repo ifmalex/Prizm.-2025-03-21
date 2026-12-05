@@ -1,4 +1,4 @@
-import { Tree, joinPathFragments } from '@nrwl/devkit';
+import { Tree, joinPathFragments } from '@nx/devkit';
 
 /**
  * Recursively updates all files in the given directory tree if they meet the condition

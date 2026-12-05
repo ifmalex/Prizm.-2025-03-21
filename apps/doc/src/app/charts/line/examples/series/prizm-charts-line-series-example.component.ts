@@ -2,16 +2,17 @@ import { Component } from '@angular/core';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-charts-line-series-example',
-  templateUrl: './prizm-charts-line-series-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-charts-line-series-example',
+    templateUrl: './prizm-charts-line-series-example.component.html',
+    styles: [
+        `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmChartsLinesSeriesExampleComponent {
   data = [

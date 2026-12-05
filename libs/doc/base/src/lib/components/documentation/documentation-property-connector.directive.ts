@@ -25,9 +25,10 @@ const SERIALIZED_SUFFIX = `$`;
 
 // @bad TODO: refactor output and value sync
 @Directive({
-  // eslint-disable-next-line @angular-eslint/directive-selector
-  selector: `ng-template[documentationPropertyName], ng-template[documentationPropertyMode]`,
-  exportAs: `documentationProperty`,
+    // eslint-disable-next-line @angular-eslint/directive-selector
+    selector: `ng-template[documentationPropertyName], ng-template[documentationPropertyMode]`,
+    exportAs: `documentationProperty`,
+    standalone: false
 })
 export class PrizmDocDocumentationPropertyConnectorDirective<T> implements OnInit, OnChanges {
   @Input()

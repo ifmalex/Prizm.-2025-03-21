@@ -6,7 +6,6 @@ import { PrizmSplitterOrientation } from '../types';
   selector: 'prizm-splitter-gutter-default',
   template: `<div class="slider" #slider></div>`,
   styleUrls: [`./gutter-default.component.less`],
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
   host: {
     '[class]': 'orientation',
   },

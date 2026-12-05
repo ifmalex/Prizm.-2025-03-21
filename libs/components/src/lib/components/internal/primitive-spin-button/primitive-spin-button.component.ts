@@ -31,21 +31,20 @@ import { PrizmButtonComponent } from '../../button';
 
 // @dynamic
 @Component({
-  selector: `prizm-primitive-spin-button`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: `./primitive-spin-button.template.html`,
-  styleUrls: [`./primitive-spin-button.component.less`],
-  providers: [...prizmI18nInitWithKey(PRIZM_SPIN_TEXTS, 'spinTexts')],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmFocusVisibleDirective,
-    PrizmFocusedDirective,
-    PrizmFocusableDirective,
-    PrizmPreventDefaultDirective,
-    PrizmButtonComponent,
-    PrizmHintDirective,
-  ],
+    selector: `prizm-primitive-spin-button`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: `./primitive-spin-button.template.html`,
+    styleUrls: [`./primitive-spin-button.component.less`],
+    providers: [...prizmI18nInitWithKey(PRIZM_SPIN_TEXTS, 'spinTexts')],
+    imports: [
+        CommonModule,
+        PrizmFocusVisibleDirective,
+        PrizmFocusedDirective,
+        PrizmFocusableDirective,
+        PrizmPreventDefaultDirective,
+        PrizmButtonComponent,
+        PrizmHintDirective,
+    ]
 })
 export class PrizmPrimitiveSpinButtonComponent extends AbstractPrizmInteractive {
   @ViewChild(`wrapper`)

@@ -10,12 +10,11 @@ import { RouterModule } from '@angular/router';
 import { TuiLinkModule } from '@taiga-ui/core';
 
 @Component({
-  selector: `prizm-doc-see-also`,
-  templateUrl: `./see-also.template.html`,
-  styleUrls: [`./see-also.style.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, RouterModule, TuiLinkModule],
+    selector: `prizm-doc-see-also`,
+    templateUrl: `./see-also.template.html`,
+    styleUrls: [`./see-also.style.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, RouterModule, TuiLinkModule]
 })
 export class PrizmDocSeeAlsoComponent {
   @Input()

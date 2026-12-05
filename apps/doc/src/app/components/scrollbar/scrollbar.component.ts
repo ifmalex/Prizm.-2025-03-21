@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmScrollbarVisibility, PrizmSizeL, PrizmSizeM } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-scrollbar-example',
-  templateUrl: './scrollbar.component.html',
-  styleUrls: ['./scrollbar.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-scrollbar-example',
+    templateUrl: './scrollbar.component.html',
+    styleUrls: ['./scrollbar.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ScrollbarComponent {
   public readonly visibilityVariants: ReadonlyArray<PrizmScrollbarVisibility> = ['auto', 'hidden', 'visible'];

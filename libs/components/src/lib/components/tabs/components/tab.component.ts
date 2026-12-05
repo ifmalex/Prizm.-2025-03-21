@@ -26,19 +26,18 @@ import { PrizmCounterComponent } from '../../counter';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 
 @Component({
-  selector: 'prizm-tab',
-  templateUrl: './tab.component.html',
-  styleUrls: ['./tab.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService, PrizmI18nService],
-  imports: [
-    CommonModule,
-    PolymorphOutletDirective,
-    PrizmCounterComponent,
-    PrizmIconsFullComponent,
-    PrizmHintDirective,
-  ],
-  standalone: true,
+    selector: 'prizm-tab',
+    templateUrl: './tab.component.html',
+    styleUrls: ['./tab.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService, PrizmI18nService],
+    imports: [
+        CommonModule,
+        PolymorphOutletDirective,
+        PrizmCounterComponent,
+        PrizmIconsFullComponent,
+        PrizmHintDirective,
+    ]
 })
 export class PrizmTabComponent extends PrizmAbstractTestId implements OnInit, OnDestroy {
   readonly closeText$ = inject(PrizmI18nService).extract('close');

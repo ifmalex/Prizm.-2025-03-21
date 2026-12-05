@@ -5,10 +5,11 @@ import { Component, ChangeDetectionStrategy, Input, HostBinding } from '@angular
  */
 
 @Component({
-  selector: 'prizm-searchable-content',
-  templateUrl: './searchable-content.component.html',
-  styleUrls: ['./searchable-content.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-searchable-content',
+    templateUrl: './searchable-content.component.html',
+    styleUrls: ['./searchable-content.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SearchableContentComponent {
   @Input() public searchString: string | null = null;

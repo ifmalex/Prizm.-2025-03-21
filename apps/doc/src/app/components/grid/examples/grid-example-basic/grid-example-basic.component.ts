@@ -6,10 +6,11 @@ interface IGridItem {
 }
 
 @Component({
-  selector: 'prizm-grid-example-basic',
-  templateUrl: './grid-example-basic.component.html',
-  styleUrls: ['./grid-example-basic.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-grid-example-basic',
+    templateUrl: './grid-example-basic.component.html',
+    styleUrls: ['./grid-example-basic.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridExampleBasicComponent {
   public grids8: IGridItem[] = [

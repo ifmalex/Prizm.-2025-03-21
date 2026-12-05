@@ -43,35 +43,34 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsCalendarBlank } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: `prizm-input-layout-month`,
-  templateUrl: `./input-layout-month.component.html`,
-  styleUrls: [`./input-layout-month.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    ...prizmI18nInitWithKey(PRIZM_MONTHS, 'months'),
-    PRIZM_MONTH_FORMATTER_PROVIDER,
-    PrizmMonthPipe,
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputLayoutMonthComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputLayoutMonthComponent },
-  ],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmCalendarMonthComponent,
-    PrizmDropdownHostComponent,
-    PrizmPreventDefaultDirective,
-    FormsModule,
-    PrizmLifecycleDirective,
-    PolymorphOutletDirective,
-    PrizmMaskModule,
-    PrizmInputTextModule,
-    PrizmMapperPipe,
-  ],
+    selector: `prizm-input-layout-month`,
+    templateUrl: `./input-layout-month.component.html`,
+    styleUrls: [`./input-layout-month.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        ...prizmI18nInitWithKey(PRIZM_MONTHS, 'months'),
+        PRIZM_MONTH_FORMATTER_PROVIDER,
+        PrizmMonthPipe,
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputLayoutMonthComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputLayoutMonthComponent },
+    ],
+    imports: [
+        CommonModule,
+        PrizmCalendarMonthComponent,
+        PrizmDropdownHostComponent,
+        PrizmPreventDefaultDirective,
+        FormsModule,
+        PrizmLifecycleDirective,
+        PolymorphOutletDirective,
+        PrizmMaskModule,
+        PrizmInputTextModule,
+        PrizmMapperPipe,
+    ]
 })
 export class PrizmInputLayoutMonthComponent extends PrizmInputNgControl<PrizmMonth | null> {
   readonly hasClearButton = true;

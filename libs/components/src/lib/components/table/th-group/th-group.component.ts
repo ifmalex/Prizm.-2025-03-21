@@ -25,17 +25,18 @@ import { PrizmTableService } from '../table.service';
 import { PrizmThGroupService } from './th-group.service';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: `tr[prizmThGroup]`,
-  templateUrl: `./th-group.template.html`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PRIZM_TABLE_PROVIDER, PrizmThGroupService],
-  hostDirectives: [
-    {
-      directive: PrizmTestIdDirective,
-      inputs: ['testId'],
-    },
-  ],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: `tr[prizmThGroup]`,
+    templateUrl: `./th-group.template.html`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PRIZM_TABLE_PROVIDER, PrizmThGroupService],
+    hostDirectives: [
+        {
+            directive: PrizmTestIdDirective,
+            inputs: ['testId'],
+        },
+    ],
+    standalone: false
 })
 export class PrizmThGroupComponent<T extends Partial<Record<keyof T, any>>>
   implements OnInit, AfterContentInit, OnDestroy

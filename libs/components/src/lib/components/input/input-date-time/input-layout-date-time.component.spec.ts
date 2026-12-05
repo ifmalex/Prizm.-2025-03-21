@@ -8,11 +8,10 @@ import { PrizmInputCommonModule } from '../common';
 import { PrizmInputLayoutDateTimeComponent } from './input-layout-date-time.component';
 
 @Component({
-  standalone: true,
-  imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputLayoutDateTimeComponent],
-  template: `<prizm-input-layout>
+    imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputLayoutDateTimeComponent],
+    template: `<prizm-input-layout>
     <prizm-input-layout-date-time [formControl]="control" [timeMode]="mode" />
-  </prizm-input-layout>`,
+  </prizm-input-layout>`
 })
 class TestHostComponent {
   mode: 'HH:MM' | 'HH:MM:SS' | 'HH:MM:SS.MSS' = 'HH:MM:SS';

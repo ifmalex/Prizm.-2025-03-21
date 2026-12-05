@@ -29,10 +29,11 @@ import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-  selector: 'prizm-tooltip-example',
-  templateUrl: './confirm.component.html',
-  styleUrls: ['./confirm.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tooltip-example',
+    templateUrl: './confirm.component.html',
+    styleUrls: ['./confirm.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ConfirmComponent implements AfterViewInit {
   @ViewChild('contentTemp') contentTempRef!: TemplateRef<any>;

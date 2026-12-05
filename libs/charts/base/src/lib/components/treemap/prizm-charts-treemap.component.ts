@@ -5,12 +5,11 @@ import { PrizmChartsTreemapData, PrizmChartsTreemapOptions, PrizmChartsTreemapOr
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-charts-treemap',
-  templateUrl: './prizm-charts-treemap.component.html',
-  styleUrls: ['./prizm-charts-treemap.component.less'],
-  exportAs: 'prizmChartsTreemap',
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-charts-treemap',
+    templateUrl: './prizm-charts-treemap.component.html',
+    styleUrls: ['./prizm-charts-treemap.component.less'],
+    exportAs: 'prizmChartsTreemap',
+    imports: [CommonModule]
 })
 export class PrizmChartsTreemapComponent<
   T extends Record<string, unknown>,

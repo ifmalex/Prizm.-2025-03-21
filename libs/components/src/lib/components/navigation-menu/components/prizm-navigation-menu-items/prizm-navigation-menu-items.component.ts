@@ -20,12 +20,11 @@ import { NgFor } from '@angular/common';
 import { prizmEmptyQueryList } from '@prizm-ui/helpers';
 
 @Component({
-  selector: 'prizm-navigation-menu-items',
-  templateUrl: './prizm-navigation-menu-items.component.html',
-  styleUrls: ['./prizm-navigation-menu-items.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [PrizmTreeModule, NgFor, PrizmNavigationMenuItemComponent],
+    selector: 'prizm-navigation-menu-items',
+    templateUrl: './prizm-navigation-menu-items.component.html',
+    styleUrls: ['./prizm-navigation-menu-items.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [PrizmTreeModule, NgFor, PrizmNavigationMenuItemComponent]
 })
 export class PrizmNavigationMenuItemsComponent<
   T extends { children?: unknown[] },

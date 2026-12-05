@@ -29,10 +29,11 @@ import { PrizmDocDemoAbstractService, PrizmDocDemoMainVersion } from '../../serv
 import { PrizmPageService } from '../page/page.service';
 
 @Component({
-  selector: `prizm-doc-example`,
-  templateUrl: `./example.component.html`,
-  styleUrls: [`./example.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: `prizm-doc-example`,
+    templateUrl: `./example.component.html`,
+    styleUrls: [`./example.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmDocExampleComponent {
   private readonly rawLoader$$ = new BehaviorSubject<TuiDocExample>({});

@@ -3,10 +3,11 @@ import { PrizmSize } from '@prizm-ui/components';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-loader-example',
-  templateUrl: './loader.component.html',
-  styleUrls: ['./loader.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-loader-example',
+    templateUrl: './loader.component.html',
+    styleUrls: ['./loader.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class LoaderComponent {
   public showLoader = true;

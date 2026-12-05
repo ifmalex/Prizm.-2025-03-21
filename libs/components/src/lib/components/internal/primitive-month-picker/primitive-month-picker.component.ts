@@ -25,21 +25,20 @@ const ITEMS_IN_ROW = 3;
 const ROWS = 4;
 
 @Component({
-  selector: `prizm-primitive-month-picker`,
-  templateUrl: `./primitive-month-picker.component.html`,
-  styleUrls: [`./primitive-month-picker.component.less`],
-  standalone: true,
-  imports: [
-    PrizmHoveredDirective,
-    PrizmPressedDirective,
-    PrizmRepeatTimesDirective,
-    PrizmLetDirective,
-    CommonModule,
-    PrizmScrollIntoViewDirective,
-    PrizmMonthPipe,
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [prizmI18nInitWithKey(PRIZM_MONTHS, 'months')],
+    selector: `prizm-primitive-month-picker`,
+    templateUrl: `./primitive-month-picker.component.html`,
+    styleUrls: [`./primitive-month-picker.component.less`],
+    imports: [
+        PrizmHoveredDirective,
+        PrizmPressedDirective,
+        PrizmRepeatTimesDirective,
+        PrizmLetDirective,
+        CommonModule,
+        PrizmScrollIntoViewDirective,
+        PrizmMonthPipe,
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [prizmI18nInitWithKey(PRIZM_MONTHS, 'months')]
 })
 export class PrizmPrimitiveMonthPickerComponent extends PrizmAbstractTestId {
   private hoveredItem: number | null = null;

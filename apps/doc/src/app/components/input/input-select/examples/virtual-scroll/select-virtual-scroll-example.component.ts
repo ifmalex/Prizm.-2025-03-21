@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-select-virtual-scroll-example',
-  templateUrl: './select-virtual-scroll-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-select-virtual-scroll-example',
+    templateUrl: './select-virtual-scroll-example.component.html',
+    styles: [
+        `
       prizm-scrollbar {
         height: 200px;
         width: 100%;
@@ -15,7 +15,8 @@ import { UntypedFormControl, Validators } from '@angular/forms';
         height: 200px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSelectVirtualScrollExampleComponent {
   readonly items = new Array(1000).fill('ITEM').map((item, idx) => `${item} #${idx + 1}`);

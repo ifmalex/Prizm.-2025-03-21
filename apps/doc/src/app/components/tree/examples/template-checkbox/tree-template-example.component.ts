@@ -7,8 +7,9 @@ interface TreeNode {
   readonly children?: readonly TreeNode[];
 }
 @Component({
-  selector: 'prizm-tree-template-checkbox-example',
-  templateUrl: './tree-template-example.component.html',
+    selector: 'prizm-tree-template-checkbox-example',
+    templateUrl: './tree-template-example.component.html',
+    standalone: false
 })
 export class TreeTemplateExampleComponent {
   map = new Map<TreeNode, boolean>();

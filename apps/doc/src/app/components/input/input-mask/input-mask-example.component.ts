@@ -10,10 +10,11 @@ import {
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-input-mask-example',
-  templateUrl: './input-mask-example.component.html',
-  styleUrls: ['./input-mask-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-mask-example',
+    templateUrl: './input-mask-example.component.html',
+    styleUrls: ['./input-mask-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputMaskExampleComponent {
   public mask = '00:00';

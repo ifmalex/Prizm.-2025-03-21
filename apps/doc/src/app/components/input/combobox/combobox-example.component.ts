@@ -16,10 +16,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { prizmPure } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-combobox-example',
-  templateUrl: './combobox-example.component.html',
-  styleUrls: ['./combobox-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-combobox-example',
+    templateUrl: './combobox-example.component.html',
+    styleUrls: ['./combobox-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ComboboxExampleComponent {
   public dropdownStylesVariants: ReadonlyArray<PrizmDropdownHostStyles> = [

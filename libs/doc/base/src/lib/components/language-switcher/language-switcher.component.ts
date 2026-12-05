@@ -5,10 +5,11 @@ import { TUI_ICONS_PATH, tuiCapitalizeFirstLetter } from '@taiga-ui/core';
 import { TuiCountryIsoCode, TuiLanguageName, TuiLanguageSwitcher } from '@taiga-ui/i18n';
 
 @Component({
-  selector: `prizm-language-switcher`,
-  templateUrl: `./language-switcher.component.html`,
-  styleUrls: [`./language-switcher.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: `prizm-language-switcher`,
+    templateUrl: `./language-switcher.component.html`,
+    styleUrls: [`./language-switcher.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmDocLanguageSwitcherComponent {
   private readonly path = this.iconsPath(`tuiIcon`).replace(`tuiIcon.svg#tuiIcon`, ``);

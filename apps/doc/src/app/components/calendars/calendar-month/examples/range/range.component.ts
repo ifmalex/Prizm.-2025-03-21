@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { PrizmMonth, PrizmMonthRange } from '@prizm-ui/components';
 
 @Component({
-  selector: `prizm-calendar-month-example-2`,
-  templateUrl: `./range.component.html`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.Emulated,
+    selector: `prizm-calendar-month-example-2`,
+    templateUrl: `./range.component.html`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    encapsulation: ViewEncapsulation.Emulated,
+    standalone: false
 })
 export class PrizmMonthExample2Component {
   value: PrizmMonthRange | null = null;

@@ -10,10 +10,11 @@ import {
 import { prizmGenerateId } from '@prizm-ui/helpers';
 
 @Component({
-  selector: 'prizm-dropdown-host-example',
-  templateUrl: './dropdown-host.component.html',
-  styleUrls: ['./dropdown-host.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-dropdown-host-example',
+    templateUrl: './dropdown-host.component.html',
+    styleUrls: ['./dropdown-host.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class DropdownHostComponent {
   readonly keyForTrigger = 'PrizmDropdownTriggerClickDirective';

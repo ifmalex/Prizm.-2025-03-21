@@ -3,8 +3,9 @@ import { PrizmInputTextComponent } from '../input-text/input-text.component';
 import { PrizmAbstractTestId } from '../../../abstract/interactive';
 
 @Directive({
-  selector: 'input[prizmInputPassword]',
-  exportAs: 'prizmInputPassword',
+    selector: 'input[prizmInputPassword]',
+    exportAs: 'prizmInputPassword',
+    standalone: false
 })
 export class PrizmInputPasswordDirective extends PrizmAbstractTestId {
   override readonly testId_ = 'ui_input_password';

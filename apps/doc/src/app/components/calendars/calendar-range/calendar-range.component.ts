@@ -4,10 +4,11 @@ import { PrizmDay, PrizmDayRange } from '@prizm-ui/components';
 import { FormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-calendar-range-example',
-  templateUrl: './calendar-range.component.html',
-  styleUrls: ['./calendar-range.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-calendar-range-example',
+    templateUrl: './calendar-range.component.html',
+    styleUrls: ['./calendar-range.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class CalendarRangeComponent {
   public value = new PrizmDayRange(new PrizmDay(2022, 1, 7), new PrizmDay(2022, 3, 14));

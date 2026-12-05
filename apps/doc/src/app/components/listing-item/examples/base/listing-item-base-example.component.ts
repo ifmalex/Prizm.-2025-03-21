@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-listing-item-base-example',
-  templateUrl: './listing-item-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-listing-item-base-example',
+    templateUrl: './listing-item-base-example.component.html',
+    styles: [
+        `
       .container {
         display: flex;
         flex-direction: column;
@@ -17,7 +17,8 @@ import { Component } from '@angular/core';
         max-width: 300px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmListingItemBaseExampleComponent {
   public open = false;

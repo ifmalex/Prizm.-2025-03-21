@@ -5,17 +5,18 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { PrizmDocDocumentationComponent } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-dialog-service-example',
-  templateUrl: './base.component.html',
-  styles: [
-    `
+    selector: 'prizm-dialog-service-example',
+    templateUrl: './base.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
-  providers: [PrizmDestroyService],
+    ],
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmDialogServiceExampleComponent {
   @ViewChild('doc') doc!: PrizmDocDocumentationComponent;

@@ -14,16 +14,17 @@ type PrizmItem = {
   name: string;
 };
 @Component({
-  selector: 'prizm-combobox-async-example',
-  templateUrl: './combobox-async-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-combobox-async-example',
+    templateUrl: './combobox-async-example.component.html',
+    styles: [
+        `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmComboboxAsyncExampleComponent {
   readonly items: PrizmItem[] = [

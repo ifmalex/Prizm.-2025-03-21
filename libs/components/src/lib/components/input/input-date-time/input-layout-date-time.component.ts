@@ -66,48 +66,47 @@ import { transformDateIfNeeded } from '../../../@core/date-time/date-transform-u
 import { PrizmTimeConstraintsPipe } from '../../../pipes/time-constraints/time-constraints.pipe';
 
 @Component({
-  selector: `prizm-input-layout-date-time`,
-  templateUrl: `./input-layout-date-time.component.html`,
-  styleUrls: [
-    `./input-layout-date-time.component.less`,
-    `./../input-date/input-layout-date-shared.component.less`,
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    ...prizmI18nInitWithKeys({
-      time: PRIZM_TIME_TEXTS,
-      dateTexts: PRIZM_DATE_TEXTS,
-      inputLayoutDateTime: PRIZM_INPUT_LAYOUT_DATE_TIME,
-    }),
-    ...PRIZM_INPUT_DATE_TIME_PROVIDERS,
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputLayoutDateTimeComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateTimeComponent },
-  ],
-  standalone: true,
-  imports: [
-    PrizmDropdownHostComponent,
-    PrizmInputTextModule,
-    NgIf,
-    NgFor,
-    ReactiveFormsModule,
-    PrizmMaskModule,
-    PrizmDataListComponent,
-    PrizmInputZoneModule,
-    FormsModule,
-    PrizmLifecycleDirective,
-    PrizmPreventDefaultDirective,
-    PrizmCalendarComponent,
-    PrizmDropdownHostComponent,
-    PrizmListingItemComponent,
-    PrizmPluckPipe,
-    PrizmTimeConstraintsPipe,
-    PolymorphOutletDirective,
-  ],
+    selector: `prizm-input-layout-date-time`,
+    templateUrl: `./input-layout-date-time.component.html`,
+    styleUrls: [
+        `./input-layout-date-time.component.less`,
+        `./../input-date/input-layout-date-shared.component.less`,
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        ...prizmI18nInitWithKeys({
+            time: PRIZM_TIME_TEXTS,
+            dateTexts: PRIZM_DATE_TEXTS,
+            inputLayoutDateTime: PRIZM_INPUT_LAYOUT_DATE_TIME,
+        }),
+        ...PRIZM_INPUT_DATE_TIME_PROVIDERS,
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputLayoutDateTimeComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateTimeComponent },
+    ],
+    imports: [
+        PrizmDropdownHostComponent,
+        PrizmInputTextModule,
+        NgIf,
+        NgFor,
+        ReactiveFormsModule,
+        PrizmMaskModule,
+        PrizmDataListComponent,
+        PrizmInputZoneModule,
+        FormsModule,
+        PrizmLifecycleDirective,
+        PrizmPreventDefaultDirective,
+        PrizmCalendarComponent,
+        PrizmDropdownHostComponent,
+        PrizmListingItemComponent,
+        PrizmPluckPipe,
+        PrizmTimeConstraintsPipe,
+        PolymorphOutletDirective,
+    ]
 })
 export class PrizmInputLayoutDateTimeComponent
   extends PrizmInputNgControl<[PrizmDay | null, PrizmTime | null] | null>

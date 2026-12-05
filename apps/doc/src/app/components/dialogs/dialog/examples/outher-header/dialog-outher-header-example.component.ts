@@ -3,10 +3,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-dialog-outer-header-example',
-  templateUrl: './dialog-outher-header-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-dialog-outer-header-example',
+    templateUrl: './dialog-outher-header-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
@@ -23,7 +23,8 @@ import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/compo
         color: var(--prizm-dialog-header-text, var(--prizm-text-icon-primary));
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmDialogOuterHeaderExampleComponent {
   @ViewChild('outerHeaderTemp', { read: TemplateRef }) outerHeaderTemp!: TemplateRef<any>;

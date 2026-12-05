@@ -4,16 +4,17 @@ import { FormControl, Validators } from '@angular/forms';
 import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-dialog-service-with-parent-example',
-  templateUrl: './dialog-with-parent-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-dialog-service-with-parent-example',
+    templateUrl: './dialog-with-parent-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmDialogServiceWithParentExampleComponent {
   @ViewChild('contentExample') contentExample!: TemplateRef<never>;

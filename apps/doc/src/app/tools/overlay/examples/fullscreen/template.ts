@@ -6,10 +6,10 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-overlay-fullscreen-example',
-  templateUrl: './template.html',
-  styles: [
-    `
+    selector: 'prizm-overlay-fullscreen-example',
+    templateUrl: './template.html',
+    styles: [
+        `
       .box {
         width: 100%;
         height: 100%;
@@ -19,7 +19,8 @@ import {
         color: white;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmOverlayExampleFullscreenComponent implements OnInit, OnDestroy {
   @ViewChild('elementRef', { read: ElementRef, static: true }) elementRef!: ElementRef;

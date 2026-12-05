@@ -10,10 +10,11 @@ import {
 import { ITableProduct } from '../../table-advanced-example.component';
 
 @Component({
-  selector: 'prizm-table-editable-layouts-example',
-  templateUrl: './table-editable-layouts-example.component.html',
-  styleUrls: ['./table-editable-layouts-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-editable-layouts-example',
+    templateUrl: './table-editable-layouts-example.component.html',
+    styleUrls: ['./table-editable-layouts-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableEditableLayoutsExampleComponent {
   public selectedItemsCodes: string[] = [];

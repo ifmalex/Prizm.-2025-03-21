@@ -62,36 +62,35 @@ import { prizmIconsCalendarBlank } from '@prizm-ui/icons/full/source';
 import { transformDateIfNeeded } from '../../../@core/date-time/date-transform-util';
 
 @Component({
-  selector: `prizm-input-layout-date`,
-  templateUrl: `./input-layout-date.component.html`,
-  styleUrls: [`./input-layout-date.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    ...prizmI18nInitWithKey(PRIZM_DATE_TEXTS, 'dateTexts'),
-    ...PRIZM_INPUT_DATE_PROVIDERS,
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputLayoutDateComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateComponent },
-  ],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmLifecycleDirective,
-    PrizmMaskModule,
-    PolymorphOutletDirective,
-    PrizmPreventDefaultDirective,
-    PrizmCalendarModule,
-    PrizmInputTextModule,
-    PrizmLinkComponent,
-    FormsModule,
-    PrizmDropdownHostComponent,
-    PrizmValueAccessorDirective,
-    PrizmLetDirective,
-  ],
+    selector: `prizm-input-layout-date`,
+    templateUrl: `./input-layout-date.component.html`,
+    styleUrls: [`./input-layout-date.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        ...prizmI18nInitWithKey(PRIZM_DATE_TEXTS, 'dateTexts'),
+        ...PRIZM_INPUT_DATE_PROVIDERS,
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputLayoutDateComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateComponent },
+    ],
+    imports: [
+        CommonModule,
+        PrizmLifecycleDirective,
+        PrizmMaskModule,
+        PolymorphOutletDirective,
+        PrizmPreventDefaultDirective,
+        PrizmCalendarModule,
+        PrizmInputTextModule,
+        PrizmLinkComponent,
+        FormsModule,
+        PrizmDropdownHostComponent,
+        PrizmValueAccessorDirective,
+        PrizmLetDirective,
+    ]
 })
 export class PrizmInputLayoutDateComponent extends PrizmInputNgControl<PrizmDay | null> {
   readonly nativeElementType = 'input-date';

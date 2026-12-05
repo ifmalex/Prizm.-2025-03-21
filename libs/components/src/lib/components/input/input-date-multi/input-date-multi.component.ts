@@ -33,22 +33,21 @@ export type PrizmDateItemTemplate = {
 } & PrizmDateButton;
 
 @Component({
-  selector: `prizm-input-date-multi`,
-  templateUrl: `./input-date-multi.component.html`,
-  styleUrls: [`./input-date-multi.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [getProviderPrizmDateLeftButtons()],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmInputTextModule,
-    PrizmLifecycleDirective,
-    ReactiveFormsModule,
-    PrizmDataListComponent,
-    PolymorphOutletDirective,
-    PrizmDropdownHostComponent,
-    PrizmListingItemComponent,
-  ],
+    selector: `prizm-input-date-multi`,
+    templateUrl: `./input-date-multi.component.html`,
+    styleUrls: [`./input-date-multi.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [getProviderPrizmDateLeftButtons()],
+    imports: [
+        CommonModule,
+        PrizmInputTextModule,
+        PrizmLifecycleDirective,
+        ReactiveFormsModule,
+        PrizmDataListComponent,
+        PolymorphOutletDirective,
+        PrizmDropdownHostComponent,
+        PrizmListingItemComponent,
+    ]
 })
 export class PrizmInputDateMultiComponent extends PrizmAbstractTestId implements OnInit {
   @ViewChild('buttonLeft', { static: true }) buttonLeftTemplate!: TemplateRef<unknown>;

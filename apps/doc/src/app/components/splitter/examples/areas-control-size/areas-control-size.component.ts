@@ -1,10 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'prizm-splitter-areas-control-size-example',
-  templateUrl: './areas-control-size.component.html',
-  styleUrls: ['./areas-control-size.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-splitter-areas-control-size-example',
+    templateUrl: './areas-control-size.component.html',
+    styleUrls: ['./areas-control-size.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmSplitterAreasControlSizeExampleComponent {
   area1Size = 25;

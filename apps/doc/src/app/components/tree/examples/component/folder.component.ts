@@ -5,14 +5,13 @@ import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { prizmIconsFileExclamation, prizmIconsFolder } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-folders',
-  template: `
+    selector: 'prizm-folders',
+    template: `
     <prizm-icons-full class="prizm-space_right-2" [name]="icon" size="16"></prizm-icons-full>
     <ng-container [ngTemplateOutlet]="context.template"></ng-container>
   `,
-  styleUrls: ['folder.component.less'],
-  standalone: true,
-  imports: [CommonModule, PrizmIconsFullComponent],
+    styleUrls: ['folder.component.less'],
+    imports: [CommonModule, PrizmIconsFullComponent]
 })
 export class FoldersComponent extends PrizmTreeItemContentComponent implements OnInit {
   public get icon(): string {

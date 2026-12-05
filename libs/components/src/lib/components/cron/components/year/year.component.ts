@@ -8,10 +8,11 @@ import { Observable } from 'rxjs';
 import { PrizmLanguageCron } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-cron-year',
-  styleUrls: ['./year.component.less', '../../cron-element.component.less'],
-  templateUrl: './year.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-cron-year',
+    styleUrls: ['./year.component.less', '../../cron-element.component.less'],
+    templateUrl: './year.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmCronYearComponent {
   @Input() specifiedList: PrizmCronUiBaseType[] = [];

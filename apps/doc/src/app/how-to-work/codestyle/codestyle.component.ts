@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { RawLoaderContent } from '@prizm-ui/doc';
 
 @Component({
-  selector: `prizm-codestyle`,
-  templateUrl: `codestyle.component.html`,
-  styleUrls: [`./codestyle.component.less`],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: `prizm-codestyle`,
+    templateUrl: `codestyle.component.html`,
+    styleUrls: [`./codestyle.component.less`],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class CodestyleComponent {
   public readonly linters: RawLoaderContent = import('./examples/linters.md?raw');

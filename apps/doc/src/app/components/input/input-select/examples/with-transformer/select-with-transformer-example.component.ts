@@ -14,16 +14,17 @@ type PrizmItem = {
   name: string;
 };
 @Component({
-  selector: 'prizm-select-with-transformer-example',
-  templateUrl: './select-with-transformer-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-select-with-transformer-example',
+    templateUrl: './select-with-transformer-example.component.html',
+    styles: [
+        `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSelectWithTransformerExampleComponent {
   readonly items: PrizmItem[] = [

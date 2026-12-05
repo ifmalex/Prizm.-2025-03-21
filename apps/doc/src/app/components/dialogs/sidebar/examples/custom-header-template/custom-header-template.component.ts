@@ -6,16 +6,17 @@ import { prizmIconsCircleXmarkFill } from '@prizm-ui/icons/full/source';
 import { of } from 'rxjs';
 
 @Component({
-  selector: 'prizm-sidebar-custom-header-template-example',
-  templateUrl: './custom-header-template.component.html',
-  styles: [
-    `
+    selector: 'prizm-sidebar-custom-header-template-example',
+    templateUrl: './custom-header-template.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSidebarCustomHeaderTemplateExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = [

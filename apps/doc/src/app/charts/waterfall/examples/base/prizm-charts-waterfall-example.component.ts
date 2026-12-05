@@ -3,16 +3,17 @@ import { PrizmChartsWaterfallItem } from '@prizm-ui/charts';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-charts-waterfall-example',
-  templateUrl: './prizm-charts-waterfall-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-charts-waterfall-example',
+    templateUrl: './prizm-charts-waterfall-example.component.html',
+    styles: [
+        `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmChartsWaterfallExampleComponent {
   public data: PrizmChartsWaterfallItem[] = [

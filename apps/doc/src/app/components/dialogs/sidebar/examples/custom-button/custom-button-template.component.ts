@@ -7,16 +7,17 @@ import { of } from 'rxjs';
 import { delay, startWith } from 'rxjs/operators';
 
 @Component({
-  selector: 'prizm-sidebar-custom-button-template-example',
-  templateUrl: './custom-button-template.component.html',
-  styles: [
-    `
+    selector: 'prizm-sidebar-custom-button-template-example',
+    templateUrl: './custom-button-template.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSidebarCustomButtonTemplateExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = [

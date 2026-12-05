@@ -3,20 +3,21 @@ import { INTERSECTION_ROOT_MARGIN, IntersectionObserverService } from '@ng-web-a
 import { PrizmTestIdDirective } from '@prizm-ui/helpers';
 
 @Directive({
-  selector: `thead[prizmThead]`,
-  providers: [
-    IntersectionObserverService,
-    {
-      provide: INTERSECTION_ROOT_MARGIN,
-      useValue: `0px 10000px 10000px 10000px`,
-    },
-  ],
-  hostDirectives: [
-    {
-      directive: PrizmTestIdDirective,
-      inputs: ['testId'],
-    },
-  ],
+    selector: `thead[prizmThead]`,
+    providers: [
+        IntersectionObserverService,
+        {
+            provide: INTERSECTION_ROOT_MARGIN,
+            useValue: `0px 10000px 10000px 10000px`,
+        },
+    ],
+    hostDirectives: [
+        {
+            directive: PrizmTestIdDirective,
+            inputs: ['testId'],
+        },
+    ],
+    standalone: false
 })
 export class PrizmTheadDirective {
   private readonly testIdDirective = inject(PrizmTestIdDirective, { host: true });

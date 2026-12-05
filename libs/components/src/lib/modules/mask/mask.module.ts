@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 
-import { IConfig, NgxMaskDirective, NgxMaskPipe, provideEnvironmentNgxMask } from 'ngx-mask';
+import { NgxMaskConfig, NgxMaskDirective, NgxMaskPipe, provideEnvironmentNgxMask } from 'ngx-mask';
 
-const maskConfig: Partial<IConfig> = {
+const maskConfig: Partial<NgxMaskConfig> = {
   validation: false,
   clearIfNotMatch: true,
 };

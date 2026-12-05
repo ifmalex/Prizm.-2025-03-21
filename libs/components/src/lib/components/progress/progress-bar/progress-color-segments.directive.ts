@@ -20,7 +20,6 @@ function calculateColorSegments(colors: string[], progressWidth: number): string
 
 @Directive({
   selector: `progress[prizmProgressBar][prizmProgressColorSegments]`,
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
   host: {
     '[$.style.--prizm-progress-color]': `calcSegments$`,
     '($.style.--prizm-progress-color)': `0`,

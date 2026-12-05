@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-select-with-list-item-template-example',
-  templateUrl: './select-with-list-item-template-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-select-with-list-item-template-example',
+    templateUrl: './select-with-list-item-template-example.component.html',
+    styles: [
+        `
       .item {
         display: flex;
         gap: 0.5rem;
@@ -18,7 +18,8 @@ import { UntypedFormControl } from '@angular/forms';
         border-radius: 2px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSelectWithListItemTemplateExampleComponent {
   readonly items = ['Красный', 'Зеленый', 'Синий'];

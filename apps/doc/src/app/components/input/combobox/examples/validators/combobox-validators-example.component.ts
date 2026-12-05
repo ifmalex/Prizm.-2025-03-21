@@ -2,16 +2,17 @@ import { Component } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-combobox-validators-example',
-  templateUrl: './combobox-validators-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-combobox-validators-example',
+    templateUrl: './combobox-validators-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmComboboxValidatorsExampleComponent {
   value: string | null = null;

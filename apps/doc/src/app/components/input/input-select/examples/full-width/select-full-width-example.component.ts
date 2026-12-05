@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-select-full-width-example',
-  templateUrl: './select-full-width-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-select-full-width-example',
+    templateUrl: './select-full-width-example.component.html',
+    styles: [
+        `
       :host {
         --prizm-input-layout-width: 100%;
       }
@@ -15,7 +15,8 @@ import { UntypedFormControl } from '@angular/forms';
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSelectFullWidthExampleComponent {
   readonly items = [

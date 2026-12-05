@@ -39,33 +39,32 @@ import { prizmIconsCalendarRange } from '@prizm-ui/icons/full/source';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 
 @Component({
-  selector: `prizm-input-layout-month-range`,
-  templateUrl: `./input-layout-month-range.component.html`,
-  styleUrls: [`./input-layout-month-range.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    ...prizmI18nInitWithKey(PRIZM_MONTHS, 'months'),
-    PRIZM_MONTH_FORMATTER_PROVIDER,
-    PrizmMonthPipe,
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputLayoutMonthRangeComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputLayoutMonthRangeComponent },
-  ],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmLifecycleDirective,
-    PrizmCalendarMonthComponent,
-    PrizmDropdownHostModule,
-    PrizmPreventDefaultDirective,
-    PrizmMapperPipe,
-    PrizmInputTextModule,
-    FormsModule,
-  ],
+    selector: `prizm-input-layout-month-range`,
+    templateUrl: `./input-layout-month-range.component.html`,
+    styleUrls: [`./input-layout-month-range.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        ...prizmI18nInitWithKey(PRIZM_MONTHS, 'months'),
+        PRIZM_MONTH_FORMATTER_PROVIDER,
+        PrizmMonthPipe,
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputLayoutMonthRangeComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputLayoutMonthRangeComponent },
+    ],
+    imports: [
+        CommonModule,
+        PrizmLifecycleDirective,
+        PrizmCalendarMonthComponent,
+        PrizmDropdownHostModule,
+        PrizmPreventDefaultDirective,
+        PrizmMapperPipe,
+        PrizmInputTextModule,
+        FormsModule,
+    ]
 })
 export class PrizmInputLayoutMonthRangeComponent extends PrizmInputNgControl<PrizmMonthRange | null> {
   readonly nativeElementType = 'input-month-range';

@@ -6,10 +6,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsPlay, prizmIconsReplay, prizmIconsPause } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-file-upload-custom-actions',
-  templateUrl: './file-upload-custom-actions.component.html',
-  styleUrl: './file-upload-custom-actions.component.less',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-file-upload-custom-actions',
+    templateUrl: './file-upload-custom-actions.component.html',
+    styleUrl: './file-upload-custom-actions.component.less',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmFileUploadCustomActionsComponent {
   actions = signal<PrizmFilesProgress>({});

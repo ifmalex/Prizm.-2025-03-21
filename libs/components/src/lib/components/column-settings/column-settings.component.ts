@@ -35,27 +35,26 @@ import { PrizmColumnIconPipe } from './pipes/column-icon.pipe';
 import { PrizmColumnDropListComponent } from './components/column-drop-list/column-drop-list.component';
 
 @Component({
-  selector: 'prizm-column-settings',
-  templateUrl: './column-settings.component.html',
-  styleUrls: ['./column-settings.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmCardComponent,
-    PrizmButtonComponent,
-    PrizmToggleComponent,
-    DragDropModule,
-    PrizmScrollbarComponent,
-    PrizmColumnDropListComponent,
-    PrizmLetDirective,
-    PrizmPluckPipe,
-    PrizmHintDirective,
-    FormsModule,
-    PrizmThemeModule,
-    PrizmColumnIconPipe,
-  ],
-  providers: [...prizmI18nInitWithKey(PRIZM_COLUMN_SETTINGS, 'columnSettings')],
+    selector: 'prizm-column-settings',
+    templateUrl: './column-settings.component.html',
+    styleUrls: ['./column-settings.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PrizmCardComponent,
+        PrizmButtonComponent,
+        PrizmToggleComponent,
+        DragDropModule,
+        PrizmScrollbarComponent,
+        PrizmColumnDropListComponent,
+        PrizmLetDirective,
+        PrizmPluckPipe,
+        PrizmHintDirective,
+        FormsModule,
+        PrizmThemeModule,
+        PrizmColumnIconPipe,
+    ],
+    providers: [...prizmI18nInitWithKey(PRIZM_COLUMN_SETTINGS, 'columnSettings')]
 })
 export class PrizmColumnSettingsComponent extends PrizmAbstractTestId implements AfterViewInit, OnChanges {
   @ViewChild('stickyLeftList', { read: CdkDropList }) stickyLeftList: CdkDropList | undefined;

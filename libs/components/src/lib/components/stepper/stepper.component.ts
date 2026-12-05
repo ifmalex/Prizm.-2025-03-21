@@ -18,16 +18,14 @@ import { PrizmStepperSelectorComponent } from './stepper-selector.component';
 import { prizmEmptyQueryList } from '@prizm-ui/helpers';
 
 @Component({
-  selector: 'prizm-stepper',
-  templateUrl: './stepper.component.html',
-  styleUrls: ['./stepper.component.less'],
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    class: 'prizm-stepper',
-    '[class.vertical]': 'vertical',
-  },
-  standalone: true,
-  imports: [CommonModule, PrizmStepperSelectorComponent],
+    selector: 'prizm-stepper',
+    templateUrl: './stepper.component.html',
+    styleUrls: ['./stepper.component.less'],
+    host: {
+        class: 'prizm-stepper',
+        '[class.vertical]': 'vertical',
+    },
+    imports: [CommonModule, PrizmStepperSelectorComponent]
 })
 export class PrizmStepperComponent extends PrizmAbstractTestId implements AfterContentInit {
   @Input() title = '';

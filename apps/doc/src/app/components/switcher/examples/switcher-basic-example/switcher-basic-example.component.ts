@@ -3,10 +3,11 @@ import { PrizmSwitcherItem } from '@prizm-ui/components';
 import { FormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-switcher-basic-example',
-  templateUrl: './switcher-basic-example.component.html',
-  styleUrls: ['./switcher-basic-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-switcher-basic-example',
+    templateUrl: './switcher-basic-example.component.html',
+    styleUrls: ['./switcher-basic-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SwitcherBasicExampleComponent {
   public readonly switchers: PrizmSwitcherItem[] = [

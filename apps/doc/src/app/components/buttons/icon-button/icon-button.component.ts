@@ -5,11 +5,11 @@ import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 import { prizmIconsFullProvideLazyLoader } from '@prizm-ui/icons-loader/full';
 
 @Component({
-  selector: 'prizm-icon-button-example',
-  templateUrl: './icon-button.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [
-    `
+    selector: 'prizm-icon-button-example',
+    templateUrl: './icon-button.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    styles: [
+        `
       .box {
         margin-bottom: 2rem;
 
@@ -23,8 +23,9 @@ import { prizmIconsFullProvideLazyLoader } from '@prizm-ui/icons-loader/full';
         }
       }
     `,
-  ],
-  providers: [prizmIconsFullProvideLazyLoader()],
+    ],
+    providers: [prizmIconsFullProvideLazyLoader()],
+    standalone: false
 })
 export class IconButtonComponent {
   sizeVariants: ReadonlyArray<PrizmSize> = ['s', 'm', 'xm', 'l', 'xl'];

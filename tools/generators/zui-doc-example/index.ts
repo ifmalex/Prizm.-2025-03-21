@@ -1,4 +1,4 @@
-import { formatFiles, generateFiles, joinPathFragments, names, Tree } from '@nrwl/devkit';
+import { formatFiles, generateFiles, joinPathFragments, names, Tree } from '@nx/devkit';
 import { PrizmDocExampleGeneratorSchema } from './models';
 import { capitalizeFirstLetter, updatePages, updateRoutes } from './util';
 import { chain } from '@angular-devkit/schematics';

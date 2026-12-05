@@ -7,10 +7,11 @@ import {
 } from '@prizm-ui/flag-icons';
 
 @Component({
-  selector: 'prizm-icon-example',
-  templateUrl: './flags.component.html',
-  styleUrls: ['./flags.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-icon-example',
+    templateUrl: './flags.component.html',
+    styleUrls: ['./flags.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class FlagsComponent {
   readonly nameVariants = Object.values(PrizmIconSvgFlagSvgEnum);

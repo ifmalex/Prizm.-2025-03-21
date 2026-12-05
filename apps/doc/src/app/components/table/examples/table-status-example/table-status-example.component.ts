@@ -3,10 +3,11 @@ import { ITableProduct } from '../table-basic-example/table-basic-example.compon
 import { TABLE_EXAMPLE_DATA_1 } from '../../table-example.const';
 
 @Component({
-  selector: 'prizm-table-status-example',
-  templateUrl: './table-status-example.component.html',
-  styleUrls: ['./table-status-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-status-example',
+    templateUrl: './table-status-example.component.html',
+    styleUrls: ['./table-status-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableStatusExampleComponent {
   public selectedItemsCodes: string[] = [];

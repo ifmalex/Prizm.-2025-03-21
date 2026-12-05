@@ -14,12 +14,11 @@ import { PrizmAbstractTestId } from '../../abstract/interactive';
 import { PolymorphOutletDirective } from '../../directives/polymorph';
 
 @Component({
-  selector: 'prizm-spinner',
-  templateUrl: './spinner.component.html',
-  styleUrls: ['./spinner.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, PolymorphOutletDirective],
+    selector: 'prizm-spinner',
+    templateUrl: './spinner.component.html',
+    styleUrls: ['./spinner.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, PolymorphOutletDirective]
 })
 export class PrizmSpinnerComponent extends PrizmAbstractTestId {
   @Input()

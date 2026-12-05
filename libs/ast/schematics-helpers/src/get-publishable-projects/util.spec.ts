@@ -1,8 +1,8 @@
 import * as mockFs from 'mock-fs';
-import { Tree, readProjectConfiguration, getProjects } from '@nrwl/devkit';
+import { Tree, readProjectConfiguration, getProjects } from '@nx/devkit';
 import { prizmAstGetPublishableProjects } from './util';
 
-jest.mock('@nrwl/devkit');
+jest.mock('@nx/devkit');
 
 describe('prizmFindVersionsOfPublishableProjects', () => {
   beforeEach(() => {

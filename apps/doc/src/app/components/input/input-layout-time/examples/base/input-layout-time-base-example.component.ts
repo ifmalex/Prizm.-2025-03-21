@@ -3,16 +3,17 @@ import { UntypedFormControl } from '@angular/forms';
 import { PrizmTime } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-layout-time-base-example',
-  templateUrl: './input-layout-time-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-input-layout-time-base-example',
+    templateUrl: './input-layout-time-base-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputLayoutTimeBaseExampleComponent {
   public readonly time = new PrizmTime(12, 30);

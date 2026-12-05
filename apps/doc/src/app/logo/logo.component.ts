@@ -14,10 +14,11 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-  selector: 'prizm-doc-logo',
-  templateUrl: './logo.component.html',
-  styleUrls: ['./logo.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-doc-logo',
+    templateUrl: './logo.component.html',
+    styleUrls: ['./logo.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class LogoComponent {
   readonly isNight$ = this.themeSwitcher.change$.pipe(

@@ -3,8 +3,9 @@ import { delay } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
-  selector: 'prizm-to-observable-base-example',
-  templateUrl: './to-obsrvable-base-example.component.html',
+    selector: 'prizm-to-observable-base-example',
+    templateUrl: './to-obsrvable-base-example.component.html',
+    standalone: false
 })
 export class PrizmToObservableBaseExampleComponent {
   delay = delay(3000);

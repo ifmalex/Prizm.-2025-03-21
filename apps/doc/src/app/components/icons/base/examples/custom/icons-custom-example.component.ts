@@ -7,11 +7,10 @@ import { PrizmIcon, PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-icons-custom-example',
-  templateUrl: './icons-custom-example.component.html',
-  styleUrls: ['./icons-custom-example.component.less'],
-  standalone: true,
-  imports: [PrizmIconsComponent, PrizmIfLanguageDirective],
+    selector: 'prizm-icons-custom-example',
+    templateUrl: './icons-custom-example.component.html',
+    styleUrls: ['./icons-custom-example.component.less'],
+    imports: [PrizmIconsComponent, PrizmIfLanguageDirective]
 })
 export class PrizmIconsCustomExampleComponent implements OnInit {
   readonly iconsBaseRegistry = inject(PrizmIconsRegistry);

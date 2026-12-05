@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-frame9',
-  templateUrl: 'frame9.component.html',
-  styleUrls: ['frame9.component.css'],
+    selector: 'prizm-frame9',
+    templateUrl: 'frame9.component.html',
+    styleUrls: ['frame9.component.css'],
+    standalone: false
 })
 export class Frame9Component {
   raw1s6o = ' ';

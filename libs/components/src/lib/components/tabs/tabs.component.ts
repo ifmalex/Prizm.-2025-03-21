@@ -54,28 +54,27 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-tabs',
-  templateUrl: './tabs.component.html',
-  styleUrls: ['./tabs.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmTabsService, PrizmDestroyService, PrizmI18nService],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PolymorphOutletDirective,
-    PrizmLifecycleDirective,
-    PrizmDropdownHostComponent,
-    PrizmCallFuncPipe,
-    PrizmLetDirective,
-    PrizmButtonComponent,
-    PrizmDataListComponent,
-    PrizmListingItemComponent,
-    PrizmCounterComponent,
-    PrizmIconTabsPipe,
-    PrizmHintDirective,
-    PrizmIconsFullComponent,
-    PrizmScrollIntoViewDirective,
-  ],
+    selector: 'prizm-tabs',
+    templateUrl: './tabs.component.html',
+    styleUrls: ['./tabs.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmTabsService, PrizmDestroyService, PrizmI18nService],
+    imports: [
+        CommonModule,
+        PolymorphOutletDirective,
+        PrizmLifecycleDirective,
+        PrizmDropdownHostComponent,
+        PrizmCallFuncPipe,
+        PrizmLetDirective,
+        PrizmButtonComponent,
+        PrizmDataListComponent,
+        PrizmListingItemComponent,
+        PrizmCounterComponent,
+        PrizmIconTabsPipe,
+        PrizmHintDirective,
+        PrizmIconsFullComponent,
+        PrizmScrollIntoViewDirective,
+    ]
 })
 export class PrizmTabsComponent extends PrizmAbstractTestId implements OnInit, OnDestroy {
   readonly closeText$ = inject(PrizmI18nService).extract('close');

@@ -7,11 +7,12 @@ import { Observable } from 'rxjs';
 import { PrizmLanguageCron } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-cron-second',
-  styleUrls: ['./second.component.less', '../../cron-element.component.less'],
-  templateUrl: './second.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
+    selector: 'prizm-cron-second',
+    styleUrls: ['./second.component.less', '../../cron-element.component.less'],
+    templateUrl: './second.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmCronSecondComponent {
   @Input() specifiedList: PrizmCronUiBaseType[] = [];

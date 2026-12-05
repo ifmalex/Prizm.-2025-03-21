@@ -4,9 +4,10 @@ import { PrizmSize } from '@prizm-ui/components';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-button-example',
-  templateUrl: './treemap.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-button-example',
+    templateUrl: './treemap.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TreemapComponent {
   public data = {

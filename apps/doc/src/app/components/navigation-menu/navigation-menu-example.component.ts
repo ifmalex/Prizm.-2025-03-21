@@ -11,10 +11,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { MOKED_ITEMS } from './examples/navigation-menu-basic-example/navigation-menu.constants';
 
 @Component({
-  selector: 'prizm-navigation-menu-example',
-  templateUrl: './navigation-menu-example.component.html',
-  styleUrls: ['./navigation-menu-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-navigation-menu-example',
+    templateUrl: './navigation-menu-example.component.html',
+    styleUrls: ['./navigation-menu-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class NavigationMenuExampleComponent {
   public readonly exampleBasicNavigationMenu: TuiDocExample = {

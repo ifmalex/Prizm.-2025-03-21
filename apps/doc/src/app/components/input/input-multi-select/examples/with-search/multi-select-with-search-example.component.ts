@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-multi-select-with-search-example',
-  templateUrl: './multi-select-with-search-example.component.html',
+    selector: 'prizm-multi-select-with-search-example',
+    templateUrl: './multi-select-with-search-example.component.html',
+    standalone: false
 })
 export class PrizmInputMultiSelectWithSearchExampleComponent {
   value = true;

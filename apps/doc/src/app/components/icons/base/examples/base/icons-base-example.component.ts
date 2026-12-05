@@ -18,11 +18,10 @@ import {
 import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-icons-base-example',
-  templateUrl: './icons-base-example.component.html',
-  styleUrls: ['./icons-base-example.component.less'],
-  standalone: true,
-  imports: [PrizmIconsComponent, PrizmIconsFullComponent, PrizmIfLanguageDirective],
+    selector: 'prizm-icons-base-example',
+    templateUrl: './icons-base-example.component.html',
+    styleUrls: ['./icons-base-example.component.less'],
+    imports: [PrizmIconsComponent, PrizmIconsFullComponent, PrizmIfLanguageDirective]
 })
 export class PrizmIconsBaseExampleComponent implements OnInit {
   readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);

@@ -9,16 +9,17 @@ import {
 import { ZyfraToggleButtonTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-  selector: 'prizm-ast-toggle-button-example',
-  templateUrl: './toggle-button.component.html',
-  styles: [
-    `
+    selector: 'prizm-ast-toggle-button-example',
+    templateUrl: './toggle-button.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmAstToggleButtonExampleComponent implements OnInit {
   readonly tasks: PrizmTemplateTask[] = ZyfraToggleButtonTemplateTasks;

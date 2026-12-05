@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { RawLoaderContent } from '@prizm-ui/doc';
 
 @Component({
-  selector: `prizm-codestyle`,
-  templateUrl: `contributing.component.html`,
-  styleUrls: [`./contributing.component.less`],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: `prizm-codestyle`,
+    templateUrl: `contributing.component.html`,
+    styleUrls: [`./contributing.component.less`],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ContributingComponent {
   public readonly structure: RawLoaderContent = import('./examples/structure.md?raw');

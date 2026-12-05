@@ -14,10 +14,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { prizmPure } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-multi-select-example',
-  templateUrl: './input-multi-select.component.html',
-  styleUrls: ['./input-multi-select.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-multi-select-example',
+    templateUrl: './input-multi-select.component.html',
+    styleUrls: ['./input-multi-select.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputInputMultiSelectComponent {
   dropdownStylesVariants: ReadonlyArray<PrizmDropdownHostStyles> = [

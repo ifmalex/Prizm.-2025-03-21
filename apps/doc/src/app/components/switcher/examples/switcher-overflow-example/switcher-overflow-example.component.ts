@@ -5,10 +5,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsEllipsisV } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-switcher-overflow-example',
-  templateUrl: './switcher-overflow-example.component.html',
-  styleUrls: ['./switcher-overflow-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-switcher-overflow-example',
+    templateUrl: './switcher-overflow-example.component.html',
+    styleUrls: ['./switcher-overflow-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SwitcherOverflowExampleComponent {
   public openList = false;

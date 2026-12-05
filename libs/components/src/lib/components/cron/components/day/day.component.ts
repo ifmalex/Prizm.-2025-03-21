@@ -7,11 +7,12 @@ import { PrizmLanguageCron } from '@prizm-ui/i18n';
 import { PRIZM_CRON } from '../../../../tokens/i18n';
 
 @Component({
-  selector: 'prizm-cron-day',
-  styleUrls: ['./day.component.less', '../../cron-element.component.less'],
-  templateUrl: './day.component.html',
-  providers: [PrizmDestroyService],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-cron-day',
+    styleUrls: ['./day.component.less', '../../cron-element.component.less'],
+    templateUrl: './day.component.html',
+    providers: [PrizmDestroyService],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmCronDayComponent {
   @Input() specifiedList: PrizmCronUiDayType[] = [];

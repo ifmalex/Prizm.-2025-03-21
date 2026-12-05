@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-overlay-example',
-  templateUrl: './inverted-theme.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-overlay-example',
+    templateUrl: './inverted-theme.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InvertedThemeComponent {
   readonly exampleModule: RawLoaderContent = import('./examples/import-module.md?raw');

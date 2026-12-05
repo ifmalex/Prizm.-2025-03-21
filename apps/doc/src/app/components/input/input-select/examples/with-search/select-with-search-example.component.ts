@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-select-with-search-example',
-  templateUrl: './select-with-search-example.component.html',
+    selector: 'prizm-select-with-search-example',
+    templateUrl: './select-with-search-example.component.html',
+    standalone: false
 })
 export class PrizmSelectWithSearchExampleComponent {
   value = true;

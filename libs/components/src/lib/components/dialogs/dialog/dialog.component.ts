@@ -27,23 +27,22 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsXmark } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-dialog',
-  templateUrl: './dialog.component.html',
-  styleUrls: ['./dialog.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: PRIZM_DIALOG_PROVIDERS,
-  animations: [prizmSlideInTop, prizmFadeIn],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PolymorphModule,
-    PrizmThemeModule,
-    PrizmButtonComponent,
-    PrizmFocusTrapDirective,
-    PrizmToTypePipe,
-    PrizmScrollbarModule,
-    PrizmHintOnOverflowDirective,
-  ],
+    selector: 'prizm-dialog',
+    templateUrl: './dialog.component.html',
+    styleUrls: ['./dialog.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: PRIZM_DIALOG_PROVIDERS,
+    animations: [prizmSlideInTop, prizmFadeIn],
+    imports: [
+        CommonModule,
+        PolymorphModule,
+        PrizmThemeModule,
+        PrizmButtonComponent,
+        PrizmFocusTrapDirective,
+        PrizmToTypePipe,
+        PrizmScrollbarModule,
+        PrizmHintOnOverflowDirective,
+    ]
 })
 export class PrizmDialogComponent<O = unknown, DATA = unknown> extends PrizmAbstractTestId {
   @Input()

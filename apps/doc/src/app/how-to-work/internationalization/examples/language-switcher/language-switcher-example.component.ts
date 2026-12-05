@@ -12,24 +12,26 @@ import { PrizmFilesProgress, PrizmFileValidationErrors } from '@prizm-ui/compone
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-  selector: 'prizm-language-switcher-example',
-  templateUrl: './language-switcher-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-language-switcher-example',
+    templateUrl: './language-switcher-example.component.html',
+    styles: [
+        `
       button:first-child {
         margin-right: 16px;
       }
     `,
-  ],
-  providers: [
-    ...prizmLanguageSwitcher(async lang => {
-      if (lang === 'russian') return PRIZM_RUSSIAN_LANGUAGE;
-      if (lang === 'english') return { ...PRIZM_ENGLISH_LANGUAGE };
-
-      return PRIZM_RUSSIAN_LANGUAGE;
-    }),
-    PrizmLanguageSwitcher,
-  ],
+    ],
+    providers: [
+        ...prizmLanguageSwitcher(async (lang) => {
+            if (lang === 'russian')
+                return PRIZM_RUSSIAN_LANGUAGE;
+            if (lang === 'english')
+                return { ...PRIZM_ENGLISH_LANGUAGE };
+            return PRIZM_RUSSIAN_LANGUAGE;
+        }),
+        PrizmLanguageSwitcher,
+    ],
+    standalone: false
 })
 export class PrizmLanguageSwitcherExampleComponent {
   toastService: any;

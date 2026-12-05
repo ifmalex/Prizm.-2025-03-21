@@ -9,10 +9,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-panel-with-tabs',
-  templateUrl: './panel-example-with-tabs.component.html',
-  styleUrls: ['./panel-example-with-tabs.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-panel-with-tabs',
+    templateUrl: './panel-example-with-tabs.component.html',
+    styleUrls: ['./panel-example-with-tabs.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PanelExampleWithTabsComponent {
   public tabs: PrizmTabItem[] = [

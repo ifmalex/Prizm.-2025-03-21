@@ -3,16 +3,17 @@ import { PolymorphComponent, PrizmOverlayOutsidePlacement } from '@prizm-ui/comp
 import { PrizmConfirmPopupSomeComponent } from './some.component';
 
 @Component({
-  selector: 'prizm-confirm-popup-with-component-example',
-  templateUrl: './confirm-popup-with-component-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-confirm-popup-with-component-example',
+    templateUrl: './confirm-popup-with-component-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmConfirmPopupWithComponentExampleComponent {
   readonly component = new PolymorphComponent(PrizmConfirmPopupSomeComponent);

@@ -1,6 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'prizmMonthExample' })
+@Pipe({
+    name: 'prizmMonthExample',
+    standalone: false
+})
 export class PrizmMonthExamplePipe implements PipeTransform {
   private defaultMonthNames = [
     'январь',

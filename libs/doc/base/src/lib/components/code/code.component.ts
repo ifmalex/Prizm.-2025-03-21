@@ -7,9 +7,10 @@ import { prizmRawLoad } from '../../utils/raw-load';
 import { tuiTryParseMarkdownCodeBlock } from './parse-code-block';
 
 @Component({
-  selector: `prizm-doc-code`,
-  templateUrl: `./code.template.html`,
-  styleUrls: [`./code.style.less`],
+    selector: `prizm-doc-code`,
+    templateUrl: `./code.template.html`,
+    styleUrls: [`./code.style.less`],
+    standalone: false
 })
 export class PrizmDocCodeComponent {
   private readonly rawLoader$$ = new BehaviorSubject<RawLoaderContent>(``);

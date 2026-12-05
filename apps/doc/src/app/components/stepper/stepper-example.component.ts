@@ -2,9 +2,10 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  templateUrl: './stepper-example.component.html',
-  styleUrls: ['./stepper-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './stepper-example.component.html',
+    styleUrls: ['./stepper-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmStepperExampleComponent {
   currentStep = 1;

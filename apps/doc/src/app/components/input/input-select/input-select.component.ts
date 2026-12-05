@@ -16,10 +16,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { prizmPure } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-select-example',
-  templateUrl: './input-select.component.html',
-  styleUrls: ['./input-select.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-select-example',
+    templateUrl: './input-select.component.html',
+    styleUrls: ['./input-select.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputSelectComponent {
   public dropdownStylesVariants: ReadonlyArray<PrizmDropdownHostStyles> = [

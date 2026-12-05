@@ -4,10 +4,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsTable, prizmIconsNetworkV2, prizmIconsDashboardFill } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-switcher-only-icon-example',
-  templateUrl: './switcher-only-icon-example.component.html',
-  styleUrls: ['./switcher-only-icon-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-switcher-only-icon-example',
+    templateUrl: './switcher-only-icon-example.component.html',
+    styleUrls: ['./switcher-only-icon-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SwitcherOnlyIconExampleComponent {
   public readonly switchers: PrizmSwitcherItem[] = [

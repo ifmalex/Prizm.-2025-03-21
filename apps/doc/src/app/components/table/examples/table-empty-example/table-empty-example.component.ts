@@ -12,10 +12,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-empty-example',
-  templateUrl: './table-empty-example.component.html',
-  styleUrls: ['./table-empty-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-empty-example',
+    templateUrl: './table-empty-example.component.html',
+    styleUrls: ['./table-empty-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableEmptyExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

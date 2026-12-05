@@ -8,7 +8,8 @@ import { prizmDefaultProp } from '@prizm-ui/core';
 import { prizmEmptyQueryList } from '@prizm-ui/helpers';
 
 @Directive({
-  selector: `table[prizmTable][prizmSortBy]`,
+    selector: `table[prizmTable][prizmSortBy]`,
+    standalone: false
 })
 export class PrizmSortByDirective<T extends Partial<Record<keyof T, any>>> {
   @ContentChildren(PrizmSortableDirective, { descendants: true })

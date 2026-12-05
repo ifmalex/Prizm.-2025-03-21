@@ -4,16 +4,17 @@ import { PrizmSidebarService, PrizmOverlayInsidePlacement } from '@prizm-ui/comp
 import { of } from 'rxjs';
 
 @Component({
-  selector: 'prizm-sidebar-custom-close-guard-example',
-  templateUrl: './custom-close-guard.component.html',
-  styles: [
-    `
+    selector: 'prizm-sidebar-custom-close-guard-example',
+    templateUrl: './custom-close-guard.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSidebarCustomCloseGuardExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = [

@@ -25,20 +25,21 @@ import { PrizmCellService } from '../directives/cell.service';
 import { PrizmTdService } from '../td/td.service';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: `tr[prizmTr]`,
-  templateUrl: `./tr.component.html`,
-  styleUrls: [`./tr.component.less`],
-  exportAs: 'prizmTr',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
-  providers: [PRIZM_TABLE_PROVIDER, PrizmCellService, PrizmTdService],
-  hostDirectives: [
-    {
-      directive: PrizmTestIdDirective,
-      inputs: ['testId'],
-    },
-  ],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: `tr[prizmTr]`,
+    templateUrl: `./tr.component.html`,
+    styleUrls: [`./tr.component.less`],
+    exportAs: 'prizmTr',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    encapsulation: ViewEncapsulation.None,
+    providers: [PRIZM_TABLE_PROVIDER, PrizmCellService, PrizmTdService],
+    hostDirectives: [
+        {
+            directive: PrizmTestIdDirective,
+            inputs: ['testId'],
+        },
+    ],
+    standalone: false
 })
 export class PrizmTrComponent<T extends Partial<Record<keyof T, unknown>>> {
   @Input() @HostBinding('attr.status') public status: PrizmTableCellStatus = 'default';

@@ -10,11 +10,12 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-tabs-in-panel',
-  templateUrl: './tabs-example-in-panel.component.html',
-  styleUrls: ['./tabs-example-in-panel.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [prizmIconsFullProvideLazyLoader()],
+    selector: 'prizm-tabs-in-panel',
+    templateUrl: './tabs-example-in-panel.component.html',
+    styleUrls: ['./tabs-example-in-panel.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [prizmIconsFullProvideLazyLoader()],
+    standalone: false
 })
 export class TabsExampleInPanelComponent {
   public tabs: PrizmTabItem[] = [

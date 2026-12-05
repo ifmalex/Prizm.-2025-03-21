@@ -3,16 +3,17 @@ import { PrizmThemeService } from '@prizm-ui/theme';
 import { PrizmChartsColumnItem } from '@prizm-ui/charts';
 
 @Component({
-  selector: 'prizm-charts-column-group-example',
-  templateUrl: './prizm-charts-column-group-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-charts-column-group-example',
+    templateUrl: './prizm-charts-column-group-example.component.html',
+    styles: [
+        `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmChartsColumnGroupExampleComponent {
   public data: PrizmChartsColumnItem[] = [

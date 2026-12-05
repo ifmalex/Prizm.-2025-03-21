@@ -5,12 +5,11 @@ import { PrizmChartsRadialBarItem, PrizmChartsRadialBarOptions, PrizmChartsRadia
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-charts-radial-bar',
-  templateUrl: './prizm-charts-radial-bar.component.html',
-  styleUrls: ['./prizm-charts-radial-bar.component.less'],
-  exportAs: 'prizmChartsRadialBar',
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-charts-radial-bar',
+    templateUrl: './prizm-charts-radial-bar.component.html',
+    styleUrls: ['./prizm-charts-radial-bar.component.less'],
+    exportAs: 'prizmChartsRadialBar',
+    imports: [CommonModule]
 })
 export class PrizmChartsRadialBarComponent<
   T extends Record<string, unknown>,

@@ -46,36 +46,35 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsClock } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: `prizm-input-layout-time`,
-  templateUrl: `./input-layout-time.component.html`,
-  styleUrls: [`./input-layout-time.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    ...prizmI18nInitWithKey(PRIZM_TIME_TEXTS, 'time'),
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputLayoutTimeComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputLayoutTimeComponent },
-    PRIZM_FIXED_DROPDOWN_CONTROLLER_PROVIDER,
-  ],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmLifecycleDirective,
-    PrizmMaskModule,
-    PrizmDataListComponent,
-    PrizmDropdownControllerDirective,
-    PrizmDropdownHostComponent,
-    PrizmInputTextModule,
-    PrizmButtonComponent,
-    FormsModule,
-    PrizmValueAccessorDirective,
-    PrizmListingItemComponent,
-    PolymorphOutletDirective,
-  ],
+    selector: `prizm-input-layout-time`,
+    templateUrl: `./input-layout-time.component.html`,
+    styleUrls: [`./input-layout-time.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        ...prizmI18nInitWithKey(PRIZM_TIME_TEXTS, 'time'),
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputLayoutTimeComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputLayoutTimeComponent },
+        PRIZM_FIXED_DROPDOWN_CONTROLLER_PROVIDER,
+    ],
+    imports: [
+        CommonModule,
+        PrizmLifecycleDirective,
+        PrizmMaskModule,
+        PrizmDataListComponent,
+        PrizmDropdownControllerDirective,
+        PrizmDropdownHostComponent,
+        PrizmInputTextModule,
+        PrizmButtonComponent,
+        FormsModule,
+        PrizmValueAccessorDirective,
+        PrizmListingItemComponent,
+        PolymorphOutletDirective,
+    ]
 })
 export class PrizmInputLayoutTimeComponent extends PrizmInputNgControl<PrizmTime | null> {
   readonly hasClearButton = true;

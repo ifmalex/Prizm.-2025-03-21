@@ -6,8 +6,8 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronDown, prizmIconsChevronUp } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-input-number-auxiliary-controls',
-  template: `<div class="container">
+    selector: 'prizm-input-number-auxiliary-controls',
+    template: `<div class="container">
     <button
       [size]="size"
       [interactive]="!inputNumber.disabled"
@@ -23,9 +23,8 @@ import { prizmIconsChevronDown, prizmIconsChevronUp } from '@prizm-ui/icons/full
       prizmInputIconButton="chevron-down"
     ></button>
   </div> `,
-  styleUrls: ['./input-number-auxiliary-controls.component.less'],
-  standalone: true,
-  imports: [PrizmInputCommonModule],
+    styleUrls: ['./input-number-auxiliary-controls.component.less'],
+    imports: [PrizmInputCommonModule]
 })
 export class PrizmInputNumberDefaultControlsComponent {
   @Input() inputNumber!: PrizmInputNumberComponent;

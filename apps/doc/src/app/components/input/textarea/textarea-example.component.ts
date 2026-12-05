@@ -8,10 +8,11 @@ import {
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-textarea-example',
-  templateUrl: './textarea-example.component.html',
-  styleUrls: ['./textarea-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-textarea-example',
+    templateUrl: './textarea-example.component.html',
+    styleUrls: ['./textarea-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TextareaExampleComponent {
   public label = 'Заголовок';

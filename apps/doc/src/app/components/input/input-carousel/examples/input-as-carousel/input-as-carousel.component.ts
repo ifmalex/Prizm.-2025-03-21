@@ -1,10 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'prizm-input-as-carousel-example',
-  templateUrl: './input-as-carousel.component.html',
-  styleUrls: ['./input-as-carousel.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-as-carousel-example',
+    templateUrl: './input-as-carousel.component.html',
+    styleUrls: ['./input-as-carousel.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmInputCarouselInputAsCarouselExampleComponent {
   currentIndex = 2;

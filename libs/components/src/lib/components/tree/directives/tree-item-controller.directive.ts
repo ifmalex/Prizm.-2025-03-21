@@ -6,14 +6,15 @@ import { PrizmTreeController } from '../misc/tree.interfaces';
 import { PRIZM_TREE_CONTROLLER } from '../misc/tree.tokens';
 
 @Directive({
-  selector: '[prizmTreeController]:not([map])',
-  exportAs: 'prizmTreeController',
-  providers: [
-    {
-      provide: PRIZM_TREE_CONTROLLER,
-      useExisting: PrizmTreeItemControllerDirective,
-    },
-  ],
+    selector: '[prizmTreeController]:not([map])',
+    exportAs: 'prizmTreeController',
+    providers: [
+        {
+            provide: PRIZM_TREE_CONTROLLER,
+            useExisting: PrizmTreeItemControllerDirective,
+        },
+    ],
+    standalone: false
 })
 export class PrizmTreeItemControllerDirective implements PrizmTreeController {
   private map = new WeakMap<PrizmTreeItemComponent, boolean>();

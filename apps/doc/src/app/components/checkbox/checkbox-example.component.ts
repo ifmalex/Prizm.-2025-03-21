@@ -4,9 +4,10 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 type TCheckboxSize = 'l' | 's';
 
 @Component({
-  templateUrl: './checkbox-example.component.html',
-  styleUrls: ['./checkbox-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './checkbox-example.component.html',
+    styleUrls: ['./checkbox-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class CheckboxExampleComponent {
   public checked = false;

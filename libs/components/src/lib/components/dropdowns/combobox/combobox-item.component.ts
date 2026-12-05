@@ -7,22 +7,21 @@ import { PrizmHintOnOverflowDirective } from '../../../directives';
 import { PrizmComboboxComponent } from './combobox.component';
 
 @Component({
-  selector: 'prizm-combobox-item',
-  templateUrl: './combobox-item.component.html',
-  styleUrls: ['./combobox-item.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgIf,
-    PrizmComboboxOptionDirective,
-    PrizmCallFuncPipe,
-    PolymorphOutletDirective,
-    PrizmToObservablePipe,
-    AsyncPipe,
-    PrizmHintOnOverflowDirective,
-  ],
-  providers: [PrizmDestroyService],
-  exportAs: 'prizmComboboxItem',
+    selector: 'prizm-combobox-item',
+    templateUrl: './combobox-item.component.html',
+    styleUrls: ['./combobox-item.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgIf,
+        PrizmComboboxOptionDirective,
+        PrizmCallFuncPipe,
+        PolymorphOutletDirective,
+        PrizmToObservablePipe,
+        AsyncPipe,
+        PrizmHintOnOverflowDirective,
+    ],
+    providers: [PrizmDestroyService],
+    exportAs: 'prizmComboboxItem'
 })
 export class PrizmComboboxItemComponent<T> {
   @Input() item!: T;

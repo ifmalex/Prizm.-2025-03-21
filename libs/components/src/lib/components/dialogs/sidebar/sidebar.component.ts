@@ -25,25 +25,24 @@ import { prizmIconsXmark } from '@prizm-ui/icons/full/source';
 import { prizmI18nInitWithKey, PrizmLanguageDialogs } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-sidebar',
-  templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PRIZM_DIALOG_PROVIDERS, ...prizmI18nInitWithKey(PRIZM_DIALOG_KIT, 'dialog')],
-  animations: [prizmSlideInTop, prizmFadeIn],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PolymorphOutletDirective,
-    PrizmThemeModule,
-    PrizmToObservablePipe,
-    PrizmOverlayComponent,
-    PrizmInputIconButtonComponent,
-    PrizmButtonComponent,
-    PrizmFocusTrapDirective,
-    PrizmScrollbarComponent,
-    PrizmHintOnOverflowDirective,
-  ],
+    selector: 'prizm-sidebar',
+    templateUrl: './sidebar.component.html',
+    styleUrls: ['./sidebar.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PRIZM_DIALOG_PROVIDERS, ...prizmI18nInitWithKey(PRIZM_DIALOG_KIT, 'dialog')],
+    animations: [prizmSlideInTop, prizmFadeIn],
+    imports: [
+        CommonModule,
+        PolymorphOutletDirective,
+        PrizmThemeModule,
+        PrizmToObservablePipe,
+        PrizmOverlayComponent,
+        PrizmInputIconButtonComponent,
+        PrizmButtonComponent,
+        PrizmFocusTrapDirective,
+        PrizmScrollbarComponent,
+        PrizmHintOnOverflowDirective,
+    ]
 })
 export class PrizmSidebarComponent<DATA = unknown> extends PrizmAbstractTestId {
   @Input()

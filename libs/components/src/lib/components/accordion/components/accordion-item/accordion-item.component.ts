@@ -26,19 +26,18 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronsDoubleDown } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-accordion-item',
-  templateUrl: './accordion-item.component.html',
-  styleUrls: ['./accordion-item.component.less'],
-  animations: [expandAnimation],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PolymorphOutletDirective,
-    PrizmButtonComponent,
-    PrizmIconsComponent,
-    PrizmHintOnOverflowDirective,
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-accordion-item',
+    templateUrl: './accordion-item.component.html',
+    styleUrls: ['./accordion-item.component.less'],
+    animations: [expandAnimation],
+    imports: [
+        CommonModule,
+        PolymorphOutletDirective,
+        PrizmButtonComponent,
+        PrizmIconsComponent,
+        PrizmHintOnOverflowDirective,
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PrizmAccordionItemComponent extends PrizmAbstractTestId implements OnDestroy {
   @Input() icon!: PolymorphContent<PrizmAccordionItemData>;

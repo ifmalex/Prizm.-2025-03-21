@@ -3,9 +3,10 @@ import { PrizmCounterPosition, PrizmCounterStatus } from '@prizm-ui/components';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-counter-example',
-  templateUrl: './counter-example.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-counter-example',
+    templateUrl: './counter-example.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class CounterExampleComponent {
   public status: PrizmCounterStatus = 'info';

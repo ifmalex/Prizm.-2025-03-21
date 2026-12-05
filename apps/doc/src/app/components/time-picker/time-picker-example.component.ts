@@ -3,10 +3,11 @@ import { PrizmTime } from '@prizm-ui/components';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-time-picker-example',
-  templateUrl: './time-picker-example.component.html',
-  styleUrls: ['./time-picker-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-time-picker-example',
+    templateUrl: './time-picker-example.component.html',
+    styleUrls: ['./time-picker-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmTimePickerExampleComponent {
   public timeModeVariants: ReadonlyArray<'HH' | 'HH:MM' | 'HH:MM:SS'> = ['HH:MM', 'HH:MM:SS', 'HH'];

@@ -13,9 +13,10 @@ import { getMultiMockFiles } from './files.utils';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-  templateUrl: './file-upload-example.component.html',
-  styleUrls: ['./file-upload-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './file-upload-example.component.html',
+    styleUrls: ['./file-upload-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmFileUploadExampleComponent implements OnDestroy {
   readonly basic: TuiDocExample = {

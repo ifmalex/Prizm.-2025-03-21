@@ -12,10 +12,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-panel-with-instruments-simple',
-  templateUrl: './panel-example-with-instruments-simple.component.html',
-  styleUrls: ['./panel-example-with-instruments-simple.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-panel-with-instruments-simple',
+    templateUrl: './panel-example-with-instruments-simple.component.html',
+    styleUrls: ['./panel-example-with-instruments-simple.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PanelExampleWithInstrumentsSimpleComponent {
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);

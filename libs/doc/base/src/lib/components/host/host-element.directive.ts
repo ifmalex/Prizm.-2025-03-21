@@ -2,7 +2,8 @@ import { Directive, Input, OnInit } from '@angular/core';
 import { PrizmDocHostElementService } from './host-element.service';
 
 @Directive({
-  selector: '[prizmDocHostElement]',
+    selector: '[prizmDocHostElement]',
+    standalone: false
 })
 export class PrizmDocHostElementDirective implements OnInit {
   @Input() prizmDocHostElement: any | any[];

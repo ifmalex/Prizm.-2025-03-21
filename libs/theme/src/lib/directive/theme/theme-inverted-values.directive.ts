@@ -3,8 +3,9 @@ import { PrizmThemeInvertedValues } from './model';
 import { PrizmThemeInvertedValuesService } from './theme-inverted-values.service';
 
 @Directive({
-  selector: '[prizmThemeInvertedValues]',
-  providers: [PrizmThemeInvertedValuesService],
+    selector: '[prizmThemeInvertedValues]',
+    providers: [PrizmThemeInvertedValuesService],
+    standalone: false
 })
 export class PrizmThemeInvertedValuesDirective implements OnChanges {
   @Input()

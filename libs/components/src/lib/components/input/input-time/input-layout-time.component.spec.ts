@@ -7,11 +7,10 @@ import { PrizmInputCommonModule } from '../common';
 import { PrizmInputLayoutTimeComponent } from './input-layout-time.component';
 
 @Component({
-  standalone: true,
-  imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputLayoutTimeComponent],
-  template: `<prizm-input-layout>
+    imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputLayoutTimeComponent],
+    template: `<prizm-input-layout>
     <prizm-input-layout-time [formControl]="control" [strict]="true" [items]="items" />
-  </prizm-input-layout>`,
+  </prizm-input-layout>`
 })
 class TestHostComponent {
   control = new FormControl(new PrizmTime(12, 0));

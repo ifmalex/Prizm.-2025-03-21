@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-license',
-  templateUrl: './license.component.html',
-  styleUrls: ['./license.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-license',
+    templateUrl: './license.component.html',
+    styleUrls: ['./license.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class LicenseComponent {}

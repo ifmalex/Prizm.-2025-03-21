@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-slider-range-example',
-  templateUrl: './slider-range-example.component.html',
-  styleUrls: ['./slider-range-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-slider-range-example',
+    templateUrl: './slider-range-example.component.html',
+    styleUrls: ['./slider-range-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmSliderRangeExampleComponent {
   small = new UntypedFormControl([20, 40]);

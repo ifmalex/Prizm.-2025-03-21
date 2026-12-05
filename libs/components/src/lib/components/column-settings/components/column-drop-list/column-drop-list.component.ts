@@ -23,27 +23,26 @@ const DragConfig: DragDropConfig = {
 };
 
 @Component({
-  selector: 'prizm-column-drop-list',
-  templateUrl: './column-drop-list.component.html',
-  styleUrls: ['./column-drop-list.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: CDK_DRAG_CONFIG, useValue: DragConfig }],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmButtonComponent,
-    PrizmToggleComponent,
-    DragDropModule,
-    PrizmScrollbarComponent,
-    PrizmLetDirective,
-    PrizmPluckPipe,
-    PrizmHintDirective,
-    FormsModule,
-    PrizmThemeModule,
-    PrizmColumnIconPipe,
-    PrizmListingItemComponent,
-    PrizmIconsComponent,
-  ],
+    selector: 'prizm-column-drop-list',
+    templateUrl: './column-drop-list.component.html',
+    styleUrls: ['./column-drop-list.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [{ provide: CDK_DRAG_CONFIG, useValue: DragConfig }],
+    imports: [
+        CommonModule,
+        PrizmButtonComponent,
+        PrizmToggleComponent,
+        DragDropModule,
+        PrizmScrollbarComponent,
+        PrizmLetDirective,
+        PrizmPluckPipe,
+        PrizmHintDirective,
+        FormsModule,
+        PrizmThemeModule,
+        PrizmColumnIconPipe,
+        PrizmListingItemComponent,
+        PrizmIconsComponent,
+    ]
 })
 export class PrizmColumnDropListComponent extends PrizmAbstractTestId {
   @Input() columns!: PrizmColumnSettings[];

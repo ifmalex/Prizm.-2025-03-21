@@ -7,12 +7,11 @@ import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsCheck, prizmIconsExclamation, prizmIconsInfo } from '@prizm-ui/icons/base/source';
 
 @Component({
-  selector: 'prizm-indicator',
-  templateUrl: './indicator.component.html',
-  styleUrls: ['./indicator.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [NgIf, PrizmIconsComponent],
+    selector: 'prizm-indicator',
+    templateUrl: './indicator.component.html',
+    styleUrls: ['./indicator.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [NgIf, PrizmIconsComponent]
 })
 export class PrizmIndicatorComponent extends PrizmAbstractTestId {
   @Input() public type: IndicatorType = 'simple';

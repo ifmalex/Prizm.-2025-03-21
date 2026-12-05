@@ -144,7 +144,7 @@
         class="control control_right"
         *ngIf="!rightButtonLabel; else rightLabelBtn"
         [icon]="'angle-right'"
-        [disabled]="disabled || (currentPage === pagesCount ?? currentPage === 0)"
+        [disabled]="disabled || currentPage === pagesCount"
         (click)="increase()"
         prizmIconButton
         appearanceType="ghost"
@@ -155,7 +155,7 @@
         <button
           class="control_right"
           [iconRight]="'angle-right'"
-          [disabled]="disabled || (currentPage === pagesCount ?? currentPage === 0)"
+          [disabled]="disabled || currentPage === pagesCount"
           (click)="increase()"
           prizmButton
           appearanceType="ghost"
@@ -170,7 +170,7 @@
         class="control control_right"
         *ngIf="!paginatorOptions.noToLastPageBtn"
         [icon]="'chevrons-double-right'"
-        [disabled]="disabled || (currentPage === pagesCount ?? currentPage === 0)"
+        [disabled]="disabled || currentPage === pagesCount"
         (click)="toLastPage()"
         prizmIconButton
         appearanceType="ghost"

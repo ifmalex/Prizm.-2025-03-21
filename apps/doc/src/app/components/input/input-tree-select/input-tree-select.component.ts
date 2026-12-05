@@ -15,10 +15,11 @@ import { UntypedFormControl, Validators } from '@angular/forms';
 type TreeSelectItem = string;
 
 @Component({
-  selector: 'prizm-select-example',
-  templateUrl: './input-tree-select.component.html',
-  styleUrls: ['./input-tree-select.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-select-example',
+    templateUrl: './input-tree-select.component.html',
+    styleUrls: ['./input-tree-select.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputTreeSelectComponent {
   public dropdownStylesVariants: ReadonlyArray<PrizmDropdownHostStyles> = [

@@ -3,16 +3,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmOverlayInsidePlacement, PrizmSidebarService } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-sidebar-top-bottom-example',
-  templateUrl: './top-bottom.component.html',
-  styles: [
-    `
+    selector: 'prizm-sidebar-top-bottom-example',
+    templateUrl: './top-bottom.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSidebarTopBottomExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = [

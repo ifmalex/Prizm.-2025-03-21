@@ -1,4 +1,4 @@
-import { readProjectConfiguration, Tree } from '@nrwl/devkit';
+import { readProjectConfiguration, Tree } from '@nx/devkit';
 
 import { prizmAstRunSchematicsByTasks } from '@prizm-ui/ast/schematics-helpers';
 

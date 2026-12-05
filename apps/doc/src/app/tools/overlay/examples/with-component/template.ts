@@ -8,10 +8,10 @@ import {
 import { PrizmOverlaySomeComponent } from './some-component';
 
 @Component({
-  selector: 'prizm-overlay-component-example',
-  templateUrl: './template.html',
-  styles: [
-    `
+    selector: 'prizm-overlay-component-example',
+    templateUrl: './template.html',
+    styles: [
+        `
       .box {
         width: 100%;
         height: 100%;
@@ -21,7 +21,8 @@ import { PrizmOverlaySomeComponent } from './some-component';
         color: white;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmOverlayExampleWithViewComponent implements OnInit, OnDestroy {
   @ViewChild('elementRef', { read: ElementRef, static: true }) elementRef!: ElementRef;

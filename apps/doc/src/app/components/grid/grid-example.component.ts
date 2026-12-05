@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-grid-example',
-  templateUrl: './grid-example.component.html',
-  styleUrls: ['./grid-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-grid-example',
+    templateUrl: './grid-example.component.html',
+    styleUrls: ['./grid-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GridExampleComponent {
   public readonly gridBasicExample: TuiDocExample = {

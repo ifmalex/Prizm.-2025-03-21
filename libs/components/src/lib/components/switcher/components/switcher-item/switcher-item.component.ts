@@ -35,59 +35,58 @@ import { ObserversModule } from '@angular/cdk/observers';
 import { PrizmSwitcherControlDirective } from '../../directives';
 
 @Component({
-  selector: 'prizm-switcher-item',
-  templateUrl: './switcher-item.component.html',
-  styleUrls: ['./switcher-item.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  providers: [
-    PrizmDestroyService,
-    // for store PrizmSwitcherItemComponent by index to control from parent switcher component
-    {
-      provide: PRIZM_STORE_ITEM,
-      useExisting: forwardRef(() => PrizmSwitcherItemComponent),
-    },
-    PrizmMutationObserverService,
-    {
-      provide: PRIZM_APPEARANCE_TYPE_DEFAULT_VALUE,
-      useValue: 'ghost',
-    },
-    {
-      provide: PRIZM_APPEARANCE_DEFAULT_VALUE,
-      useValue: 'secondary',
-    },
-  ],
-  hostDirectives: [
-    PrizmSwitcherControlDirective,
-    PrizmSyncChildDirective,
-    PrizmCurrentIndexDirective,
-    PrizmAddToStoreDirective,
-    {
-      directive: PrizmAppearanceDirective,
-      inputs: ['appearance'],
-    },
-    {
-      directive: PrizmDisabledDirective,
-      inputs: ['disabled'],
-    },
-    {
-      directive: PrizmAppearanceTypeDirective,
-      inputs: ['appearanceType'],
-    },
-    {
-      directive: PrizmHintDirective,
-      inputs: [
-        'prizmHint: hint',
-        'prizmHintCanShow: hintCanShow',
-        'prizmHintDirection: hintDirection',
-        'prizmAutoReposition: hintAutoReposition',
-        'prizmHintHideDelay: hintHideDelay',
-        'prizmHintShowDelay: hintShowDelay',
-        'prizmHintTheme: hintTheme',
-      ],
-    },
-  ],
-  imports: [CommonModule, PrizmButtonComponent, ObserversModule, PrizmHasValueDirective],
+    selector: 'prizm-switcher-item',
+    templateUrl: './switcher-item.component.html',
+    styleUrls: ['./switcher-item.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        PrizmDestroyService,
+        // for store PrizmSwitcherItemComponent by index to control from parent switcher component
+        {
+            provide: PRIZM_STORE_ITEM,
+            useExisting: forwardRef(() => PrizmSwitcherItemComponent),
+        },
+        PrizmMutationObserverService,
+        {
+            provide: PRIZM_APPEARANCE_TYPE_DEFAULT_VALUE,
+            useValue: 'ghost',
+        },
+        {
+            provide: PRIZM_APPEARANCE_DEFAULT_VALUE,
+            useValue: 'secondary',
+        },
+    ],
+    hostDirectives: [
+        PrizmSwitcherControlDirective,
+        PrizmSyncChildDirective,
+        PrizmCurrentIndexDirective,
+        PrizmAddToStoreDirective,
+        {
+            directive: PrizmAppearanceDirective,
+            inputs: ['appearance'],
+        },
+        {
+            directive: PrizmDisabledDirective,
+            inputs: ['disabled'],
+        },
+        {
+            directive: PrizmAppearanceTypeDirective,
+            inputs: ['appearanceType'],
+        },
+        {
+            directive: PrizmHintDirective,
+            inputs: [
+                'prizmHint: hint',
+                'prizmHintCanShow: hintCanShow',
+                'prizmHintDirection: hintDirection',
+                'prizmAutoReposition: hintAutoReposition',
+                'prizmHintHideDelay: hintHideDelay',
+                'prizmHintShowDelay: hintShowDelay',
+                'prizmHintTheme: hintTheme',
+            ],
+        },
+    ],
+    imports: [CommonModule, PrizmButtonComponent, ObserversModule, PrizmHasValueDirective]
 })
 export class PrizmSwitcherItemComponent<T = unknown> extends PrizmAbstractTestId {
   @HostBinding('attr.switcher-type')

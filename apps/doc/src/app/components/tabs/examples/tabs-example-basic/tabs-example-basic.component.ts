@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmTabItem } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-tabs-example-basic',
-  templateUrl: './tabs-example-basic.component.html',
-  styleUrls: ['./tabs-example-basic.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tabs-example-basic',
+    templateUrl: './tabs-example-basic.component.html',
+    styleUrls: ['./tabs-example-basic.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TabsExampleBasicComponent {
   public activeTabIndex = 0;

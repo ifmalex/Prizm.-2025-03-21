@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmSizeS, PrizmSizesXl } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-progress-example',
-  templateUrl: './progress-circle-bar.component.html',
-  styleUrls: ['./progress-circle-bar.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-progress-example',
+    templateUrl: './progress-circle-bar.component.html',
+    styleUrls: ['./progress-circle-bar.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ProgressCircleBarComponent {
   public max = 100;

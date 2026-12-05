@@ -10,10 +10,11 @@ import {
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-input-date-example',
-  templateUrl: './input-layout-time.component.html',
-  styleUrls: ['./input-layout-time.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-date-example',
+    templateUrl: './input-layout-time.component.html',
+    styleUrls: ['./input-layout-time.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputLayoutTimeTimeComponent {
   readonly layoutKey = 'PrizmInputLayoutComponent';

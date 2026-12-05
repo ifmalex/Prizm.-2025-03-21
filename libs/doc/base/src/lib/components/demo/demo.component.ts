@@ -28,17 +28,18 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
 const MIN_COMPONENT_WIDTH = 104;
 
 @Component({
-  selector: `prizm-doc-demo`,
-  templateUrl: `./demo.template.html`,
-  styleUrls: [`./demo.style.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    PrizmDestroyService,
-    {
-      provide: TuiModeDirective,
-      useExisting: forwardRef(() => TuiDocDemoComponent),
-    },
-  ],
+    selector: `prizm-doc-demo`,
+    templateUrl: `./demo.template.html`,
+    styleUrls: [`./demo.style.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        PrizmDestroyService,
+        {
+            provide: TuiModeDirective,
+            useExisting: forwardRef(() => TuiDocDemoComponent),
+        },
+    ],
+    standalone: false
 })
 export class TuiDocDemoComponent implements OnInit, AfterViewInit {
   @ViewChild(`content`)

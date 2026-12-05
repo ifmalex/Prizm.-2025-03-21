@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmTabItem } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-tabs-example-lined',
-  templateUrl: './tabs-example-lined.component.html',
-  styleUrls: ['./tabs-example-lined.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tabs-example-lined',
+    templateUrl: './tabs-example-lined.component.html',
+    styleUrls: ['./tabs-example-lined.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TabsExampleLinedComponent {
   public tabs: PrizmTabItem[] = [

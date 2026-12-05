@@ -3,9 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PrizmButtonComponent } from './button.component';
 
 @Component({
-  standalone: true,
-  imports: [PrizmButtonComponent],
-  template: `<button prizmButton [tabindex]="tabIndex" [disabled]="disabled">Action</button>`,
+    imports: [PrizmButtonComponent],
+    template: `<button prizmButton [tabindex]="tabIndex" [disabled]="disabled">Action</button>`
 })
 class TestHostComponent {
   tabIndex: number | null = -1;

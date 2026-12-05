@@ -17,9 +17,10 @@ type DateItem = {
 };
 
 @Component({
-  selector: 'prizm-dropdown-host-date-list-edit-example',
-  templateUrl: './date-list-edit.component.html',
-  styleUrls: ['./date-list-edit.component.less'],
+    selector: 'prizm-dropdown-host-date-list-edit-example',
+    templateUrl: './date-list-edit.component.html',
+    styleUrls: ['./date-list-edit.component.less'],
+    standalone: false
 })
 export class PrizmDropdownHostDateListEditExampleComponent {
   open = false;

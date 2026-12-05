@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-tree-array-example',
-  templateUrl: './tree-array-example.component.html',
+    selector: 'prizm-tree-array-example',
+    templateUrl: './tree-array-example.component.html',
+    standalone: false
 })
 export class TreeArrayExampleComponent {
   readonly data = [

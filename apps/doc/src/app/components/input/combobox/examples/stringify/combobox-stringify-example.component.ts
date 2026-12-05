@@ -3,16 +3,17 @@ import { UntypedFormControl, Validators } from '@angular/forms';
 import { PrizmComboboxStringify } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-combobox-stringify-example',
-  templateUrl: './combobox-stringify-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-combobox-stringify-example',
+    templateUrl: './combobox-stringify-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmComboboxStringifyExampleComponent {
   readonly items = [

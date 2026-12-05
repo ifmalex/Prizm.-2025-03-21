@@ -5,7 +5,8 @@ import { PrizmTreeAccessor } from '../misc/tree.interfaces';
 import { PRIZM_TREE_ACCESSOR } from '../misc/tree.tokens';
 
 @Directive({
-  selector: 'prizm-tree-item[prizmTreeNode]',
+    selector: 'prizm-tree-item[prizmTreeNode]',
+    standalone: false
 })
 export class PrizmTreeNodeDirective<T> implements OnDestroy {
   @Input()

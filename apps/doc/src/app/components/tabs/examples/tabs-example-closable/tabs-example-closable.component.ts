@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmTabItem } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-tabs-example-closable',
-  templateUrl: './tabs-example-closable.component.html',
-  styleUrls: ['./tabs-example-closable.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tabs-example-closable',
+    templateUrl: './tabs-example-closable.component.html',
+    styleUrls: ['./tabs-example-closable.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TabsExampleClosableComponent {
   activeTabIndex = 0;

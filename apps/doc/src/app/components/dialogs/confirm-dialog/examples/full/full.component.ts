@@ -4,17 +4,18 @@ import { takeUntil } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 
 @Component({
-  selector: 'prizm-dialog-full-example',
-  templateUrl: './full.component.html',
-  styles: [
-    `
+    selector: 'prizm-dialog-full-example',
+    templateUrl: './full.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
-  providers: [PrizmDestroyService],
+    ],
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmDialogFullExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = Object.values(PrizmOverlayInsidePlacement);

@@ -9,10 +9,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-tabs-example-icon',
-  templateUrl: './tabs-example-icon.component.html',
-  styleUrls: ['./tabs-example-icon.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tabs-example-icon',
+    templateUrl: './tabs-example-icon.component.html',
+    styleUrls: ['./tabs-example-icon.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TabsExampleIconComponent {
   public tabs: PrizmTabItem[] = [

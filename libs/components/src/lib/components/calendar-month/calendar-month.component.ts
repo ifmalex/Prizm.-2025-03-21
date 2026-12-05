@@ -38,23 +38,22 @@ import { PrizmLetDirective } from '@prizm-ui/helpers';
 const TODAY = PrizmDay.currentLocal();
 
 @Component({
-  selector: `prizm-calendar-month`,
-  templateUrl: `./calendar-month.component.html`,
-  styleUrls: [`./calendar-month.component.less`],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmStopPropagationDirective,
-    PrizmPrimitiveYearPickerComponent,
-    PrizmPrimitiveSpinButtonComponent,
-    PrizmScrollbarComponent,
-    PrizmLetDirective,
-    PrizmHoveredDirective,
-    PrizmPressedDirective,
-    PrizmFocusableDirective,
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [...prizmI18nInitWithKey(PRIZM_CALENDAR_MONTHS, 'shortCalendarMonths')],
+    selector: `prizm-calendar-month`,
+    templateUrl: `./calendar-month.component.html`,
+    styleUrls: [`./calendar-month.component.less`],
+    imports: [
+        CommonModule,
+        PrizmStopPropagationDirective,
+        PrizmPrimitiveYearPickerComponent,
+        PrizmPrimitiveSpinButtonComponent,
+        PrizmScrollbarComponent,
+        PrizmLetDirective,
+        PrizmHoveredDirective,
+        PrizmPressedDirective,
+        PrizmFocusableDirective,
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [...prizmI18nInitWithKey(PRIZM_CALENDAR_MONTHS, 'shortCalendarMonths')]
 })
 export class PrizmCalendarMonthComponent
   extends PrizmAbstractTestId

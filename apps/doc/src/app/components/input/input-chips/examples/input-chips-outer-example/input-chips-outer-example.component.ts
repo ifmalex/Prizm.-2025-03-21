@@ -3,10 +3,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { PrizmChipsComponent } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-chips-outer-example',
-  templateUrl: './input-chips-outer-example.component.html',
-  styleUrls: ['./input-chips-outer-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-chips-outer-example',
+    templateUrl: './input-chips-outer-example.component.html',
+    styleUrls: ['./input-chips-outer-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputChipsOuterExampleComponent {
   public deletable = true;

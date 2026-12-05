@@ -8,10 +8,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-service-level-agreement',
-  templateUrl: './service-level-agreement.component.html',
-  styleUrls: ['./service-level-agreement.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-service-level-agreement',
+    templateUrl: './service-level-agreement.component.html',
+    styleUrls: ['./service-level-agreement.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ServiceLevelAgreementComponent {
   public columns: string[] = ['code', 'name', 'description'];

@@ -30,11 +30,12 @@ import {
 } from './navigation.providers';
 
 @Component({
-  selector: `prizm-doc-navigation`,
-  templateUrl: `navigation.component.html`,
-  styleUrls: [`navigation.component.less`],
-  providers: NAVIGATION_PROVIDERS,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: `prizm-doc-navigation`,
+    templateUrl: `navigation.component.html`,
+    styleUrls: [`navigation.component.less`],
+    providers: NAVIGATION_PROVIDERS,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TuiDocNavigationComponent {
   @HostBinding(`class._open`)

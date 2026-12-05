@@ -56,37 +56,36 @@ import { prizmIconsCalendarRange } from '@prizm-ui/icons/full/source';
 import { transformDateIfNeeded } from '../../../@core/date-time/date-transform-util';
 
 @Component({
-  selector: `prizm-input-layout-date-range`,
-  templateUrl: `./input-layout-date-range.component.html`,
-  styleUrls: [
-    `./input-layout-date-range.component.less`,
-    './../input-date/input-layout-date-shared.component.less',
-  ],
-  providers: [
-    ...prizmI18nInitWithKey(PRIZM_DATE_TEXTS, 'dateTexts'),
-    ...PRIZM_INPUT_DATE_RANGE_PROVIDERS,
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputLayoutDateRangeComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateRangeComponent },
-  ],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmMaskModule,
-    PrizmInputZoneModule,
-    PrizmLifecycleDirective,
-    PrizmLetDirective,
-    PolymorphOutletDirective,
-    PrizmInputTextModule,
-    PrizmDropdownHostComponent,
-    PrizmCalendarRangeComponent,
-    PrizmValueAccessorDirective,
-    FormsModule,
-  ],
+    selector: `prizm-input-layout-date-range`,
+    templateUrl: `./input-layout-date-range.component.html`,
+    styleUrls: [
+        `./input-layout-date-range.component.less`,
+        './../input-date/input-layout-date-shared.component.less',
+    ],
+    providers: [
+        ...prizmI18nInitWithKey(PRIZM_DATE_TEXTS, 'dateTexts'),
+        ...PRIZM_INPUT_DATE_RANGE_PROVIDERS,
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputLayoutDateRangeComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputLayoutDateRangeComponent },
+    ],
+    imports: [
+        CommonModule,
+        PrizmMaskModule,
+        PrizmInputZoneModule,
+        PrizmLifecycleDirective,
+        PrizmLetDirective,
+        PolymorphOutletDirective,
+        PrizmInputTextModule,
+        PrizmDropdownHostComponent,
+        PrizmCalendarRangeComponent,
+        PrizmValueAccessorDirective,
+        FormsModule,
+    ]
 })
 export class PrizmInputLayoutDateRangeComponent extends PrizmInputNgControl<PrizmDayRange | null> {
   hasClearButton = true;

@@ -13,10 +13,11 @@ import {
 import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 
 @Component({
-  selector: 'prizm-hint-example',
-  templateUrl: './hint-example.component.html',
-  styleUrls: ['./hint-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-hint-example',
+    templateUrl: './hint-example.component.html',
+    styleUrls: ['./hint-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class HintExampleComponent {
   public pseudoHovered = false;

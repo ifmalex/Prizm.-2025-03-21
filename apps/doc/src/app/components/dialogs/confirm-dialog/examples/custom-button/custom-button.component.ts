@@ -5,17 +5,18 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { of } from 'rxjs';
 
 @Component({
-  selector: 'prizm-dialog-custom-button-example',
-  templateUrl: './custom-button.component.html',
-  styles: [
-    `
+    selector: 'prizm-dialog-custom-button-example',
+    templateUrl: './custom-button.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
-  providers: [PrizmDestroyService],
+    ],
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmDialogCustomButtonExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = Object.values(PrizmOverlayInsidePlacement);

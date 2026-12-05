@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { PrizmButtonComponent, PrizmHintOnOverflowDirective } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-button-text-overflow-example',
-  templateUrl: './button-text-overflow-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-button-text-overflow-example',
+    templateUrl: './button-text-overflow-example.component.html',
+    styles: [
+        `
       .container {
         display: flex;
         align-items: center;
@@ -21,8 +21,7 @@ import { PrizmButtonComponent, PrizmHintOnOverflowDirective } from '@prizm-ui/co
         }
       }
     `,
-  ],
-  standalone: true,
-  imports: [PrizmButtonComponent, PrizmHintOnOverflowDirective],
+    ],
+    imports: [PrizmButtonComponent, PrizmHintOnOverflowDirective]
 })
 export class PrizmButtonTextOverflowExampleComponent {}

@@ -5,12 +5,11 @@ import { PrizmChartsPieItem, PrizmChartsPieOptions, PrizmChartsPieOrigin } from 
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-charts-pie',
-  templateUrl: './prizm-charts-pie.component.html',
-  styleUrls: ['./prizm-charts-pie.component.less'],
-  exportAs: 'prizmChartsPie',
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-charts-pie',
+    templateUrl: './prizm-charts-pie.component.html',
+    styleUrls: ['./prizm-charts-pie.component.less'],
+    exportAs: 'prizmChartsPie',
+    imports: [CommonModule]
 })
 export class PrizmChartsPieComponent<T extends Record<string, unknown>> extends PrizmChartsAbstractComponent<
   PrizmChartsPieOrigin,

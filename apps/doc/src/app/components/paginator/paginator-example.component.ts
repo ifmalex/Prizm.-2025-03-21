@@ -9,10 +9,11 @@ import {
 import { PAGINATOR_OPTIONS_VARIANTS } from './paginator-example.constants';
 
 @Component({
-  selector: 'prizm-paginator-example',
-  templateUrl: './paginator-example.component.html',
-  styleUrls: ['./paginator-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-paginator-example',
+    templateUrl: './paginator-example.component.html',
+    styleUrls: ['./paginator-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PaginatorExampleComponent {
   public disabled = false;

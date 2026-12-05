@@ -5,10 +5,11 @@ import { PrizmHandler } from '@prizm-ui/components';
 import { PRIZM_EMPTY_ARRAY } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-tree-example',
-  templateUrl: './tree.component.html',
-  styleUrls: ['./tree.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-tree-example',
+    templateUrl: './tree.component.html',
+    styleUrls: ['./tree.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TreeComponent {
   public prizmTreeController = true;

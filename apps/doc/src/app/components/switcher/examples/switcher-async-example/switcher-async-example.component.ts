@@ -4,11 +4,12 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { BehaviorSubject, switchMap, takeUntil, tap, timer } from 'rxjs';
 
 @Component({
-  selector: 'prizm-switcher-async-example',
-  templateUrl: './switcher-async-example.component.html',
-  styleUrls: ['./switcher-async-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
+    selector: 'prizm-switcher-async-example',
+    templateUrl: './switcher-async-example.component.html',
+    styleUrls: ['./switcher-async-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class SwitcherAsyncExampleComponent {
   public selectedIndex = 1;

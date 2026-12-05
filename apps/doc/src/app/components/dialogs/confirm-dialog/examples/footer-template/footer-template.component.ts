@@ -4,10 +4,10 @@ import { takeUntil } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 
 @Component({
-  selector: 'prizm-dialog-footer-template-example',
-  templateUrl: './footer-template.component.html',
-  styles: [
-    `
+    selector: 'prizm-dialog-footer-template-example',
+    templateUrl: './footer-template.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
@@ -25,8 +25,9 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
         }
       }
     `,
-  ],
-  providers: [PrizmDestroyService],
+    ],
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmDialogFooterTemplateExampleComponent {
   @ViewChild('footerTemp', { read: TemplateRef }) footerTemp!: TemplateRef<any>;

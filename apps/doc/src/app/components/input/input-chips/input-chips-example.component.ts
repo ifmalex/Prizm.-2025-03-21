@@ -11,10 +11,11 @@ import {
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-input-chips-example',
-  templateUrl: './input-chips-example.component.html',
-  styleUrls: ['./input-chips-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-chips-example',
+    templateUrl: './input-chips-example.component.html',
+    styleUrls: ['./input-chips-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputChipsExampleComponent {
   public hintCanShow = true;

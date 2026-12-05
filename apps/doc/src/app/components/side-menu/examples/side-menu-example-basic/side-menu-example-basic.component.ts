@@ -8,10 +8,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-side-menu-example-basic',
-  templateUrl: './side-menu-example-basic.component.html',
-  styleUrls: ['./side-menu-example-basic.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-side-menu-example-basic',
+    templateUrl: './side-menu-example-basic.component.html',
+    styleUrls: ['./side-menu-example-basic.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SideMenuExampleBasicComponent {
   public elementList: string[] = [

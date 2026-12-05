@@ -6,10 +6,11 @@ import { tap } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-  selector: 'prizm-table-search-example',
-  templateUrl: './table-search-example.component.html',
-  styleUrls: ['./table-search-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-search-example',
+    templateUrl: './table-search-example.component.html',
+    styleUrls: ['./table-search-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableSearchExampleComponent implements OnInit {
   public columns: string[] = ['code', 'name', 'category', 'count'];

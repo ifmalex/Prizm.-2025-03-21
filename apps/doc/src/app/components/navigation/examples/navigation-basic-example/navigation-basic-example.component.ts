@@ -14,10 +14,11 @@ import {
 import { LOCAL_STORAGE } from '@ng-web-apis/common';
 
 @Component({
-  selector: 'prizm-navigation-basic-example',
-  templateUrl: './navigation-basic-example.component.html',
-  styleUrls: ['./navigation-basic-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-navigation-basic-example',
+    templateUrl: './navigation-basic-example.component.html',
+    styleUrls: ['./navigation-basic-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class NavigationBasicExampleComponent {
   @Input() public isNavigationAbsolute = false;

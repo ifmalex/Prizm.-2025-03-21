@@ -1,6 +1,8 @@
 import { Directive, HostBinding, Input } from '@angular/core';
 
-@Directive({})
+@Directive({
+    standalone: false
+})
 export abstract class PrizmAbstractTestId {
   protected testIdPostfix?: string;
 

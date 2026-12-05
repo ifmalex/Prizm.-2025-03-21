@@ -5,10 +5,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs/operators';
 
 @Component({
-  selector: 'prizm-input-layout-date-time-range-base-example',
-  templateUrl: './input-layout-date-time-range-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-input-layout-date-time-range-base-example',
+    templateUrl: './input-layout-date-time-range-base-example.component.html',
+    styles: [
+        `
       :host {
         --prizm-input-layout-width: 23rem;
       }
@@ -22,7 +22,8 @@ import { tap } from 'rxjs/operators';
         margin-right: 24px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputLayoutDateTimeRangeBaseExampleComponent implements OnInit {
   readonly value = new FormControl(

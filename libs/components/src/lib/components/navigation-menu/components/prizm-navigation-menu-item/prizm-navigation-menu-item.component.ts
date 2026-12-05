@@ -26,20 +26,19 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-navigation-menu-item',
-  templateUrl: './prizm-navigation-menu-item.component.html',
-  styleUrls: ['./prizm-navigation-menu-item.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    PrizmHoveredDirective,
-    NgIf,
-    NgTemplateOutlet,
-    PrizmInputCommonModule,
-    PrizmButtonComponent,
-    PrizmHintDirective,
-    PrizmIconsFullComponent,
-  ],
+    selector: 'prizm-navigation-menu-item',
+    templateUrl: './prizm-navigation-menu-item.component.html',
+    styleUrls: ['./prizm-navigation-menu-item.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        PrizmHoveredDirective,
+        NgIf,
+        NgTemplateOutlet,
+        PrizmInputCommonModule,
+        PrizmButtonComponent,
+        PrizmHintDirective,
+        PrizmIconsFullComponent,
+    ]
 })
 export class PrizmNavigationMenuItemComponent<T> extends PrizmAbstractTestId {
   @Output() interaction = new EventEmitter<InternalPrizmNavigationMenuItem<T>>();

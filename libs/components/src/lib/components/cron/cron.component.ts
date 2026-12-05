@@ -50,33 +50,32 @@ import { prizmIconsCopy } from '@prizm-ui/icons/full/source';
 import { AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'prizm-cron',
-  styleUrls: ['./cron.component.less'],
-  templateUrl: './cron.component.html',
-  exportAs: 'prizmCron',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    PrizmDestroyService,
-    PrizmCronService,
-    PrizmLetDirective,
-    PrizmCronUiSecondState,
-    PrizmCronUiMonthState,
-    PrizmCronUiHourState,
-    PrizmCronUiDayState,
-    PrizmCronUiYearState,
-    PrizmCronUiMinuteState,
-    ...prizmI18nInitWithKey(PRIZM_CRON, 'cron'),
-    ...prizmI18nInitWithKey(PRIZM_MONTHS, 'months'),
-    ...prizmI18nInitWithKey(PRIZM_CALENDAR_MONTHS, 'shortCalendarMonths'),
-  ],
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    PrizmCronHumanReadablePipe,
-    PrizmCronInnerModule,
-    PrizmCronMonthPipe,
-    PrizmCronWeekPipe,
-  ],
+    selector: 'prizm-cron',
+    styleUrls: ['./cron.component.less'],
+    templateUrl: './cron.component.html',
+    exportAs: 'prizmCron',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        PrizmDestroyService,
+        PrizmCronService,
+        PrizmLetDirective,
+        PrizmCronUiSecondState,
+        PrizmCronUiMonthState,
+        PrizmCronUiHourState,
+        PrizmCronUiDayState,
+        PrizmCronUiYearState,
+        PrizmCronUiMinuteState,
+        ...prizmI18nInitWithKey(PRIZM_CRON, 'cron'),
+        ...prizmI18nInitWithKey(PRIZM_MONTHS, 'months'),
+        ...prizmI18nInitWithKey(PRIZM_CALENDAR_MONTHS, 'shortCalendarMonths'),
+    ],
+    imports: [
+        AsyncPipe,
+        PrizmCronHumanReadablePipe,
+        PrizmCronInnerModule,
+        PrizmCronMonthPipe,
+        PrizmCronWeekPipe,
+    ]
 })
 export class PrizmCronComponent extends PrizmAbstractTestId implements OnInit, AfterViewInit {
   @Input() public cronTitle: string | null = null;

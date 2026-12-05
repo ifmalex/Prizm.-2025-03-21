@@ -5,8 +5,9 @@ import { PrizmFilesProgress, PrizmFileValidationErrors, PrizmToastService } from
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-  selector: 'prizm-file-upload-i18n-example',
-  templateUrl: './file-upload-i18n-example.component.html',
+    selector: 'prizm-file-upload-i18n-example',
+    templateUrl: './file-upload-i18n-example.component.html',
+    standalone: false
 })
 export class PrizmFileUploadI18nExampleComponent {
   progress$$ = new BehaviorSubject<PrizmFilesProgress>({});

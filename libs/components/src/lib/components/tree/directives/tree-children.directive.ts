@@ -3,7 +3,8 @@ import { PrizmAbstractTestId, prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmHandler } from '../../../types';
 
 @Directive({
-  selector: 'prizm-tree[childrenHandler]',
+    selector: 'prizm-tree[childrenHandler]',
+    standalone: false
 })
 export class PrizmTreeChildrenDirective<T> {
   @Input()

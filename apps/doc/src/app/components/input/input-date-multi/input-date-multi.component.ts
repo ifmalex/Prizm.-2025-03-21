@@ -4,10 +4,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { PrizmDateItemTemplate, PrizmDay, PrizmTime } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-date-multi-example',
-  templateUrl: './input-date-multi.component.html',
-  styleUrls: ['./input-date-multi.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-date-multi-example',
+    templateUrl: './input-date-multi.component.html',
+    styleUrls: ['./input-date-multi.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputDateMultiRelativeComponent implements OnInit {
   public readonly valueControl = new UntypedFormControl();

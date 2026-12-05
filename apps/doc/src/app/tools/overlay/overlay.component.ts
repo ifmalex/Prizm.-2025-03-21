@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-overlay-example',
-  templateUrl: './overlay.component.html',
-  styleUrls: ['./overlay.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-overlay-example',
+    templateUrl: './overlay.component.html',
+    styleUrls: ['./overlay.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class OverlayComponent {
   // List inputs

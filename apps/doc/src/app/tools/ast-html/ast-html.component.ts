@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-ast-html-doc',
-  templateUrl: './ast-html.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-ast-html-doc',
+    templateUrl: './ast-html.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class AstHtmlComponent {
   readonly exampleModule: RawLoaderContent = import('./examples/import-component.md?raw');

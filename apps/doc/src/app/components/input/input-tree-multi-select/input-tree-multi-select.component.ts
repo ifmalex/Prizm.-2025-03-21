@@ -20,10 +20,11 @@ type TreeSelectItem = {
   children?: TreeSelectItem[];
 };
 @Component({
-  selector: 'prizm-multi-select-example',
-  templateUrl: './input-tree-multi-select.component.html',
-  styleUrls: ['./input-multi-tree-select.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-multi-select-example',
+    templateUrl: './input-tree-multi-select.component.html',
+    styleUrls: ['./input-multi-tree-select.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputTreeMultiSelectComponent {
   public dropdownStylesVariants: ReadonlyArray<PrizmDropdownHostStyles> = [

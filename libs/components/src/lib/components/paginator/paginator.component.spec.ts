@@ -51,4 +51,16 @@ describe('PrizmPaginatorComponent page-size changes', () => {
     expect(icons).toContain('angle-left');
     expect(icons).toContain('angle-right');
   });
+
+  it.each([1, 2])('disables forward controls only on the last page (page %s)', page => {
+    const fixture = TestBed.createComponent(PrizmPaginatorComponent);
+    fixture.componentInstance.totalRecords = 20;
+    fixture.componentInstance.rows = 10;
+    fixture.componentInstance.page = page;
+    fixture.componentInstance.paginatorOptions = { noRowsSelector: true };
+    fixture.detectChanges(false);
+    const controls = fixture.debugElement.queryAll(By.css('button.control_right'));
+    expect(controls.length).toBe(2);
+    expect(controls.every(control => control.nativeElement.disabled)).toBe(page === 2);
+  });
 });

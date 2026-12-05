@@ -3,16 +3,17 @@ import { UntypedFormControl } from '@angular/forms';
 import { prizmGetInputDateTimeNativeTransformer } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-layout-date-time-native-example',
-  templateUrl: './input-layout-native-date-time-base-example.component.html',
-  providers: [prizmGetInputDateTimeNativeTransformer()],
-  styles: [
-    `
+    selector: 'prizm-input-layout-date-time-native-example',
+    templateUrl: './input-layout-native-date-time-base-example.component.html',
+    providers: [prizmGetInputDateTimeNativeTransformer()],
+    styles: [
+        `
       [prizmButton] {
         margin-right: 24px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputLayoutDateTimeNativeExampleComponent {
   public readonly value = new UntypedFormControl(new Date(2024, 0, 1, 13, 30, 0, 0));

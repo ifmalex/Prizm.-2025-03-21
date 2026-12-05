@@ -4,9 +4,10 @@ import { merge, Observable, switchMap } from 'rxjs';
 import { distinctUntilChanged, map, share } from 'rxjs/operators';
 
 @Directive({
-  selector: `[prizmInputZone]`,
-  providers: [PrizmInputZoneService],
-  exportAs: 'prizmInputZone',
+    selector: `[prizmInputZone]`,
+    providers: [PrizmInputZoneService],
+    exportAs: 'prizmInputZone',
+    standalone: false
 })
 export class PrizmInputZoneDirective {
   @Output() readonly focused$: Observable<boolean> = this.inputZoneService.elements$.pipe(

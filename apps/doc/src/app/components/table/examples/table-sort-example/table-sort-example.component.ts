@@ -84,10 +84,11 @@ export const TABLE_EXAMPLE_SORT: ITableProduct[] = [
 ];
 
 @Component({
-  selector: 'prizm-table-sort-example',
-  templateUrl: './table-sort-example.component.html',
-  styleUrls: ['./table-sort-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-sort-example',
+    templateUrl: './table-sort-example.component.html',
+    styleUrls: ['./table-sort-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableSortExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

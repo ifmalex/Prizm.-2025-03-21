@@ -7,8 +7,9 @@ import {
 } from '@prizm-ui/flag-icons';
 
 @Component({
-  selector: 'prizm-icon-base-example',
-  templateUrl: './icon-base-example.component.html',
+    selector: 'prizm-icon-base-example',
+    templateUrl: './icon-base-example.component.html',
+    standalone: false
 })
 export class PrizmIconSvgBaseExampleComponent {
   readonly PrizmIconSvgFlagSvgEnum = PrizmIconSvgFlagSvgEnum;

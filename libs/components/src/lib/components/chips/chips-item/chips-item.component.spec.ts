@@ -3,11 +3,10 @@ import { TestBed } from '@angular/core/testing';
 import { PrizmChipsItemComponent } from './chips-item.component';
 
 @Component({
-  standalone: true,
-  imports: [PrizmChipsItemComponent],
-  template: `<form (submit)="submitted = true; $event.preventDefault()">
+    imports: [PrizmChipsItemComponent],
+    template: `<form (submit)="submitted = true; $event.preventDefault()">
     <prizm-chips-item>Selected item</prizm-chips-item>
-  </form>`,
+  </form>`
 })
 class TestHostComponent {
   submitted = false;

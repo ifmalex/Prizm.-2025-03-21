@@ -53,24 +53,23 @@ import { PrizmDropdownHostDirective } from './dropdown-host.directive';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 
 @Component({
-  selector: 'prizm-dropdown-host',
-  templateUrl: './dropdown-host.component.html',
-  styleUrls: ['./dropdown-host.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService, PrizmZoneEventService],
-  exportAs: 'prizm-dropdown-host',
-  standalone: true,
-  imports: [
-    PrizmDropdownHostControlDirective,
-    CommonModule,
-    PrizmOverlayComponent,
-    PrizmThemeModule,
-    PrizmLifecycleDirective,
-    PrizmZoneEventDirective,
-    PolymorphModule,
-    PrizmDropdownZoneDirective,
-    PrizmMutationObserveDirective,
-  ],
+    selector: 'prizm-dropdown-host',
+    templateUrl: './dropdown-host.component.html',
+    styleUrls: ['./dropdown-host.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService, PrizmZoneEventService],
+    exportAs: 'prizm-dropdown-host',
+    imports: [
+        PrizmDropdownHostControlDirective,
+        CommonModule,
+        PrizmOverlayComponent,
+        PrizmThemeModule,
+        PrizmLifecycleDirective,
+        PrizmZoneEventDirective,
+        PolymorphModule,
+        PrizmDropdownZoneDirective,
+        PrizmMutationObserveDirective,
+    ]
 })
 export class PrizmDropdownHostComponent extends PrizmAbstractTestId implements AfterViewInit, OnDestroy {
   @Input() content!: PolymorphContent<PrizmDropdownHostContext>;

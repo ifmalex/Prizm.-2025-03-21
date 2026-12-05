@@ -1,10 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'prizm-for-developers',
-  templateUrl: './for-developers.component.html',
-  styleUrls: ['./for-developers.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-for-developers',
+    templateUrl: './for-developers.component.html',
+    styleUrls: ['./for-developers.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ForDevelopersComponent {
   public readonly joinSvgFonts = `"assets": [

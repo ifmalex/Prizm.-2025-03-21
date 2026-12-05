@@ -13,13 +13,12 @@ import { PrizmScrollbarWrapperDirective } from './scrollbar-wrapper.directive';
 import { PrizmScrollbarDirective } from './scrollbar.directive';
 
 @Component({
-  selector: 'prizm-scroll-controls',
-  templateUrl: './scroll-controls.component.html',
-  styleUrls: ['./scroll-controls.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [prizmFadeIn],
-  standalone: true,
-  imports: [NgIf, AsyncPipe, PrizmLetDirective, PrizmScrollbarWrapperDirective, PrizmScrollbarDirective],
+    selector: 'prizm-scroll-controls',
+    templateUrl: './scroll-controls.component.html',
+    styleUrls: ['./scroll-controls.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [prizmFadeIn],
+    imports: [NgIf, AsyncPipe, PrizmLetDirective, PrizmScrollbarWrapperDirective, PrizmScrollbarDirective]
 })
 export class PrizmScrollControlsComponent extends PrizmAbstractTestId {
   override readonly testId_ = 'ui_scroll_controls';

@@ -17,13 +17,12 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { PrizmButtonComponent } from '../button.component';
 
 @Component({
-  selector: 'prizm-split-button',
-  styleUrls: ['./split-button.component.less'],
-  templateUrl: './split-button.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
-  standalone: true,
-  imports: [PrizmButtonComponent],
+    selector: 'prizm-split-button',
+    styleUrls: ['./split-button.component.less'],
+    templateUrl: './split-button.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    imports: [PrizmButtonComponent]
 })
 export class PrizmSplitButtonComponent extends PrizmAbstractTestId {
   @Input()

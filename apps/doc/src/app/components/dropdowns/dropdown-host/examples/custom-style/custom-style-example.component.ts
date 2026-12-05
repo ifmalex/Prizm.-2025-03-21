@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-dropdown-host-custom-style-example',
-  templateUrl: './custom-style-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-dropdown-host-custom-style-example',
+    templateUrl: './custom-style-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         flex-flow: column;
@@ -16,7 +16,8 @@ import { ChangeDetectorRef, Component } from '@angular/core';
         width: 100%;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmDropdownHostCustomStyleComponent {
   open = false;

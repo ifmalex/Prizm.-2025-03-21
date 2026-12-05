@@ -59,108 +59,107 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { PrizmTreeSelectStringifyDirective } from '../tree-select';
 
 @Component({
-  selector: 'prizm-input-tree-multi-select',
-  exportAs: 'prizmInputTreeMultiSelect',
-  templateUrl: './tree-multi-select.component.html',
-  styleUrl: './tree-multi-select.component.less',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    PrizmCallFuncPipe,
-    PrizmChipsStringifyDirective,
-    PrizmChipsIdentityMatcherDirective,
-    PrizmDropdownHostComponent,
-    PrizmLetDirective,
-    PrizmInputTextComponent,
-    ReactiveFormsModule,
-    PrizmDataListComponent,
-    PrizmLifecycleDirective,
-    NgTemplateOutlet,
-    FormsModule,
-    NgIf,
-    PrizmTreeSelectDataListWrapperComponent,
-    PrizmDropdownControllerDirective,
-    PrizmChipsComponent,
-    PrizmInputCommonModule,
-    PolymorphOutletDirective,
-    PrizmIconsFullComponent,
-    PrizmFocusableDirective,
-  ],
-  providers: [
-    {
-      provide: PrizmTreeSelectSelectedDirective,
-      useExisting: forwardRef(() => PrizmTreeMultiSelectSelectedDirective),
-    },
-    {
-      provide: PrizmTreeSelectSearchDirective,
-      useExisting: forwardRef(() => PrizmTreeMultiSelectSearchDirective),
-    },
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputTreeMultiSelectComponent),
-      multi: true,
-    },
-    {
-      provide: PRIZM_TREE_SELECT_DROPDOWN_CONTROLLER,
-      useFactory: () => new BehaviorSubject(false),
-    },
-    PrizmDestroyService,
-    { provide: PrizmInputControl, useExisting: PrizmInputTreeMultiSelectComponent },
-  ],
-  hostDirectives: [
-    {
-      directive: PrizmTreeMultiSelectSelectedDirective,
-      // TODO Check In Demo and uncomment
-      // inputs: ['value'],
-      // outputs: ['valueChange'],
-    },
-    {
-      directive: PrizmDropdownControllerDirective,
-      inputs: [
-        'prizmDropdownAlign',
-        'prizmDropdownLimitWidth',
-        'prizmDropdownMinHeight',
-        'prizmDropdownMaxHeight',
-      ],
-    },
-    {
-      directive: PrizmTreeSelectEmptyTextDirective,
-      inputs: ['emptyListTemplate'],
-    },
-    {
-      directive: PrizmTreeSelectSearchLabelDirective,
-      inputs: ['searchLabel'],
-    },
-    {
-      directive: PrizmTreeSelectIdentityMatcherDirective,
-      inputs: ['identityMatcher'],
-    },
-    {
-      directive: PrizmTreeSelectStringifyDirective,
-      inputs: ['stringify'],
-    },
-    {
-      directive: PrizmTreeMultiSelectSearchDirective,
-      inputs: [
-        'searchable',
-        'searchFilter',
-        'searchMapper',
-        'searchMatcher',
-        'searchDebounce',
-        'searchPlaceholder',
-      ],
-      outputs: ['searched'],
-    },
-    {
-      directive: PrizmTreeSelectGetChildrenDirective,
-      inputs: ['getChildren'],
-    },
-    {
-      directive: PrizmTreeSelectIsOpenedDirective,
-      inputs: ['isOpened'],
-    },
-  ],
+    selector: 'prizm-input-tree-multi-select',
+    exportAs: 'prizmInputTreeMultiSelect',
+    templateUrl: './tree-multi-select.component.html',
+    styleUrl: './tree-multi-select.component.less',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        PrizmCallFuncPipe,
+        PrizmChipsStringifyDirective,
+        PrizmChipsIdentityMatcherDirective,
+        PrizmDropdownHostComponent,
+        PrizmLetDirective,
+        PrizmInputTextComponent,
+        ReactiveFormsModule,
+        PrizmDataListComponent,
+        PrizmLifecycleDirective,
+        NgTemplateOutlet,
+        FormsModule,
+        NgIf,
+        PrizmTreeSelectDataListWrapperComponent,
+        PrizmDropdownControllerDirective,
+        PrizmChipsComponent,
+        PrizmInputCommonModule,
+        PolymorphOutletDirective,
+        PrizmIconsFullComponent,
+        PrizmFocusableDirective,
+    ],
+    providers: [
+        {
+            provide: PrizmTreeSelectSelectedDirective,
+            useExisting: forwardRef(() => PrizmTreeMultiSelectSelectedDirective),
+        },
+        {
+            provide: PrizmTreeSelectSearchDirective,
+            useExisting: forwardRef(() => PrizmTreeMultiSelectSearchDirective),
+        },
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputTreeMultiSelectComponent),
+            multi: true,
+        },
+        {
+            provide: PRIZM_TREE_SELECT_DROPDOWN_CONTROLLER,
+            useFactory: () => new BehaviorSubject(false),
+        },
+        PrizmDestroyService,
+        { provide: PrizmInputControl, useExisting: PrizmInputTreeMultiSelectComponent },
+    ],
+    hostDirectives: [
+        {
+            directive: PrizmTreeMultiSelectSelectedDirective,
+            // TODO Check In Demo and uncomment
+            // inputs: ['value'],
+            // outputs: ['valueChange'],
+        },
+        {
+            directive: PrizmDropdownControllerDirective,
+            inputs: [
+                'prizmDropdownAlign',
+                'prizmDropdownLimitWidth',
+                'prizmDropdownMinHeight',
+                'prizmDropdownMaxHeight',
+            ],
+        },
+        {
+            directive: PrizmTreeSelectEmptyTextDirective,
+            inputs: ['emptyListTemplate'],
+        },
+        {
+            directive: PrizmTreeSelectSearchLabelDirective,
+            inputs: ['searchLabel'],
+        },
+        {
+            directive: PrizmTreeSelectIdentityMatcherDirective,
+            inputs: ['identityMatcher'],
+        },
+        {
+            directive: PrizmTreeSelectStringifyDirective,
+            inputs: ['stringify'],
+        },
+        {
+            directive: PrizmTreeMultiSelectSearchDirective,
+            inputs: [
+                'searchable',
+                'searchFilter',
+                'searchMapper',
+                'searchMatcher',
+                'searchDebounce',
+                'searchPlaceholder',
+            ],
+            outputs: ['searched'],
+        },
+        {
+            directive: PrizmTreeSelectGetChildrenDirective,
+            inputs: ['getChildren'],
+        },
+        {
+            directive: PrizmTreeSelectIsOpenedDirective,
+            inputs: ['isOpened'],
+        },
+    ]
 })
 export class PrizmInputTreeMultiSelectComponent<T = any>
   extends PrizmInputNgControl<T[] | null>

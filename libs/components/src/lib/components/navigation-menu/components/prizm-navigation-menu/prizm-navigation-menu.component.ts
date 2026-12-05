@@ -41,25 +41,24 @@ import { prizmIconsGear8Edge, prizmIconsHouse } from '@prizm-ui/icons/full/sourc
 import { PrizmScrollbarComponent } from '../../../scrollbar';
 
 @Component({
-  selector: 'prizm-navigation-menu',
-  templateUrl: './prizm-navigation-menu.component.html',
-  styleUrls: ['./prizm-navigation-menu.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    PrizmTreeModule,
-    PrizmButtonComponent,
-    PrizmHoveredDirective,
-    PrizmAccordionComponent,
-    PolymorphOutletDirective,
-    PrizmNavigationMenuGroupComponent,
-    PrizmNavigationMenuToolbarComponent,
-    PrizmHintDirective,
-    PrizmScrollbarComponent,
-  ],
-  providers: [PrizmNavigationMenuService, PrizmNavigationMenuToolbarService, PrizmDestroyService],
+    selector: 'prizm-navigation-menu',
+    templateUrl: './prizm-navigation-menu.component.html',
+    styleUrls: ['./prizm-navigation-menu.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        PrizmTreeModule,
+        PrizmButtonComponent,
+        PrizmHoveredDirective,
+        PrizmAccordionComponent,
+        PolymorphOutletDirective,
+        PrizmNavigationMenuGroupComponent,
+        PrizmNavigationMenuToolbarComponent,
+        PrizmHintDirective,
+        PrizmScrollbarComponent,
+    ],
+    providers: [PrizmNavigationMenuService, PrizmNavigationMenuToolbarService, PrizmDestroyService]
 })
 export class PrizmNavigationMenuComponent<
   UserItem extends Omit<PrizmNavigationMenuItem, 'children'> & { children?: UserItem[] },

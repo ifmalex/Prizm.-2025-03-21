@@ -3,9 +3,10 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-button-example',
-  templateUrl: './bar.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-button-example',
+    templateUrl: './bar.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class BarComponent {
   public data = [

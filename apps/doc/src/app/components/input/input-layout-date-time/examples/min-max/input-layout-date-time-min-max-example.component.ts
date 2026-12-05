@@ -3,16 +3,17 @@ import { UntypedFormControl } from '@angular/forms';
 import { PrizmDay, PrizmTime } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-layout-date-time-min-max-example',
-  templateUrl: './input-layout-date-time-min-max-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-input-layout-date-time-min-max-example',
+    templateUrl: './input-layout-date-time-min-max-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputLayoutDateTimeMinMaxExampleComponent {
   public readonly value = new UntypedFormControl([new PrizmDay(2022, 2, 15), new PrizmTime(12, 30)]);

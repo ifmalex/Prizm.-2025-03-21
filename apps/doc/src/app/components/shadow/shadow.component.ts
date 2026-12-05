@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmShadowType, PrizmShadowTypeEnum } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-toggle-example',
-  templateUrl: './shadow.component.html',
-  styleUrls: ['./shadow.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-toggle-example',
+    templateUrl: './shadow.component.html',
+    styleUrls: ['./shadow.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ShadowComponent {
   readonly valueVariants: ReadonlyArray<PrizmShadowType> = [

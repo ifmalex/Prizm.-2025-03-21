@@ -35,26 +35,25 @@ import { PrizmTreeSelectSearchDirective } from '../search';
 import { PrizmLifecycleDirective } from '../../../../directives';
 
 @Component({
-  selector: 'prizm-input-tree-select-item',
-  templateUrl: './tree-select-item.component.html',
-  styleUrl: './tree-select-item.component.less',
-  standalone: true,
-  providers: [PrizmDestroyService],
-  hostDirectives: [
-    {
-      directive: PrizmDisabledDirective,
-      inputs: ['disabled'],
-      outputs: ['disabledChange'],
-    },
-  ],
-  imports: [
-    PrizmButtonComponent,
-    NgIf,
-    PrizmIconsFullComponent,
-    PrizmCallFuncPipe,
-    AsyncPipe,
-    PrizmLifecycleDirective,
-  ],
+    selector: 'prizm-input-tree-select-item',
+    templateUrl: './tree-select-item.component.html',
+    styleUrl: './tree-select-item.component.less',
+    providers: [PrizmDestroyService],
+    hostDirectives: [
+        {
+            directive: PrizmDisabledDirective,
+            inputs: ['disabled'],
+            outputs: ['disabledChange'],
+        },
+    ],
+    imports: [
+        PrizmButtonComponent,
+        NgIf,
+        PrizmIconsFullComponent,
+        PrizmCallFuncPipe,
+        AsyncPipe,
+        PrizmLifecycleDirective,
+    ]
 })
 export class PrizmTreeSelectItemComponent<T> extends PrizmAbstractTestId implements OnInit {
   get opened() {

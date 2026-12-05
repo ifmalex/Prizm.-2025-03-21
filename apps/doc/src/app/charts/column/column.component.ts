@@ -5,9 +5,10 @@ import { PrizmThemeService } from '@prizm-ui/theme';
 import { PrizmChartsColumnItem } from '@prizm-ui/charts';
 
 @Component({
-  selector: 'prizm-button-example',
-  templateUrl: './column.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-button-example',
+    templateUrl: './column.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ColumnComponent {
   public sizeVariants: ReadonlyArray<PrizmSize> = ['s', 'm', 'xm', 'l', 'xl'];

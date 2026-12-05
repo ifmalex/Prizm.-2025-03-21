@@ -24,23 +24,21 @@ import { PrizmSliderCnobValuePosition, PrizmSliderOrientation, PrizmSliderValue 
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-slider',
-  templateUrl: './slider.component.html',
-  styleUrls: ['./slider.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    class: `prizm-slider`,
-    '[class.horizontal]': 'isHorizontal',
-    '[class.vertical]': '!isHorizontal',
-    '[attr.disabled]': "isDisabled ? '' : null",
-  },
-  providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: PrizmSliderComponent, multi: true },
-    PrizmDestroyService,
-  ],
-  standalone: true,
-  imports: [NgIf, NgClass, NgStyle, PrizmSliderCnobComponent],
+    selector: 'prizm-slider',
+    templateUrl: './slider.component.html',
+    styleUrls: ['./slider.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    host: {
+        class: `prizm-slider`,
+        '[class.horizontal]': 'isHorizontal',
+        '[class.vertical]': '!isHorizontal',
+        '[attr.disabled]': "isDisabled ? '' : null",
+    },
+    providers: [
+        { provide: NG_VALUE_ACCESSOR, useExisting: PrizmSliderComponent, multi: true },
+        PrizmDestroyService,
+    ],
+    imports: [NgIf, NgClass, NgStyle, PrizmSliderCnobComponent]
 })
 export class PrizmSliderComponent
   extends PrizmAbstractTestId

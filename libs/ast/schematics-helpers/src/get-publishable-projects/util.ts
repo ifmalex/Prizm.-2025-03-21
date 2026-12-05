@@ -1,4 +1,4 @@
-import { getProjects, ProjectConfiguration, readProjectConfiguration, Tree } from '@nrwl/devkit';
+import { getProjects, ProjectConfiguration, readProjectConfiguration, Tree } from '@nx/devkit';
 
 /**
  * Ищет все публикуемые проекты (те, что имеют package.json) в workspace.

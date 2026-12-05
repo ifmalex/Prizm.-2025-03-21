@@ -4,12 +4,11 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-counter',
-  templateUrl: './counter.component.html',
-  styleUrls: ['./counter.component.less'],
-  standalone: true,
-  imports: [CommonModule],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-counter',
+    templateUrl: './counter.component.html',
+    styleUrls: ['./counter.component.less'],
+    imports: [CommonModule],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PrizmCounterComponent extends PrizmAbstractTestId {
   @Input()

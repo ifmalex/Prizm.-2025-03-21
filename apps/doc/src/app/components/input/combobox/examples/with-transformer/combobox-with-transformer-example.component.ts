@@ -14,16 +14,17 @@ type PrizmItem = {
   name: string;
 };
 @Component({
-  selector: 'prizm-combobox-with-transformer-example',
-  templateUrl: './combobox-with-transformer-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-combobox-with-transformer-example',
+    templateUrl: './combobox-with-transformer-example.component.html',
+    styles: [
+        `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmComboboxWithTransformerExampleComponent {
   readonly items: PrizmItem[] = [

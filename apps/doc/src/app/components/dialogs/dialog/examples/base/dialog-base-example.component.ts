@@ -4,16 +4,17 @@ import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/compo
 import { PrizmDocDocumentationComponent } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-dialog-service-example',
-  templateUrl: './dialog-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-dialog-service-example',
+    templateUrl: './dialog-base-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmDialogServiceExampleComponent {
   @ViewChild('doc') doc!: PrizmDocDocumentationComponent;

@@ -5,12 +5,11 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-listing-item',
-  templateUrl: './listing-item.component.html',
-  styleUrls: ['./listing-item.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, PolymorphOutletDirective],
+    selector: 'prizm-listing-item',
+    templateUrl: './listing-item.component.html',
+    styleUrls: ['./listing-item.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, PolymorphOutletDirective]
 })
 export class PrizmListingItemComponent extends PrizmAbstractTestId {
   @HostBinding('class.disabled')

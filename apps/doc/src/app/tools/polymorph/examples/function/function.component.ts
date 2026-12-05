@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-polymorph-function-example',
-  templateUrl: './function.component.html',
-  styles: [],
+    selector: 'prizm-polymorph-function-example',
+    templateUrl: './function.component.html',
+    styles: [],
+    standalone: false
 })
 export class PrizmPolymorphFunctionExampleComponent {
   public context = { a: 1 };

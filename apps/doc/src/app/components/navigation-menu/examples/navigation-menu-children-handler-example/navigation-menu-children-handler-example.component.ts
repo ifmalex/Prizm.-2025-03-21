@@ -9,10 +9,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { PRIZM_ICONS_SET } from '@prizm-ui/icons/base/source/icon-set';
 
 @Component({
-  selector: 'prizm-navigation-menu-children-handler-example',
-  templateUrl: './navigation-menu-children-handler-example.component.html',
-  styleUrls: ['./navigation-menu-children-handler-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-navigation-menu-children-handler-example',
+    templateUrl: './navigation-menu-children-handler-example.component.html',
+    styleUrls: ['./navigation-menu-children-handler-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class NavigationMenuChildrenHandlerExampleComponent {
   toolbarConfig: PrizmNavigationMenuToolbarConfig = {

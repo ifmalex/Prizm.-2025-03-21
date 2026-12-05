@@ -1,0 +1,145 @@
+{
+  "stage": 3,
+  "checkpoint": "angular-19",
+  "versions": {
+    "angular": "19.2.25",
+    "cdk": "19.2.19",
+    "nx": "20.8.4",
+    "typescript": "5.8.3",
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  },
+  "checks": [
+    {
+      "label": "ci19-offline",
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--strict-peer-deps",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 19.63,
+      "log": "ci19-offline.log"
+    },
+    {
+      "label": "migrate19-confirmed",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "_migrate",
+        "--run-migrations=migrations.json",
+        "--interactive=false"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 34.35,
+      "log": "migrate19-confirmed.log"
+    },
+    {
+      "label": "ngc19-verified",
+      "command": [
+        "node",
+        "node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js",
+        "-p",
+        "apps/doc/tsconfig.app.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 8.59,
+      "log": "ngc19-verified.log"
+    },
+    {
+      "label": "unit19-fixed",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 42.52,
+      "log": "unit19-fixed.log"
+    },
+    {
+      "label": "builds19",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 121.49,
+      "log": "builds19.log"
+    },
+    {
+      "label": "lint19-fixed",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 10.81,
+      "log": "lint19-fixed.log"
+    },
+    {
+      "label": "browser19",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 5.55,
+      "log": "browser19.log"
+    },
+    {
+      "label": "e2e-types19",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run",
+        "doc-pw-e2e:ts-check",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.62,
+      "log": "e2e-types19.log"
+    }
+  ],
+  "unitTests": {
+    "passed": 342,
+    "skipped": 17,
+    "failed": 0
+  },
+  "buildTargets": 16,
+  "lintTargets": 20,
+  "browserTestsPassed": 7,
+  "standaloneSemanticChanges": 0,
+  "lockSha256": "c4ed445435447ca1f499b5f87886f446234c939135219fcecd1c8ac17abbcd59",
+  "notes": [
+    "Deprecated and budget warnings remain; no new tests skipped.",
+    "Network npm ci was interrupted after downloads stalled; offline clean ci passed.",
+    "Taiga UI 3 remains at this checkpoint and must be replaced before Angular 20."
+  ]
+}

@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { prizmAstHtmlStringify } from '@prizm-ui/ast';
 
 @Component({
-  selector: 'prizm-stringify-base-example',
-  templateUrl: './stringify.component.html',
-  styles: [
-    `
+    selector: 'prizm-stringify-base-example',
+    templateUrl: './stringify.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
@@ -13,7 +13,8 @@ import { prizmAstHtmlStringify } from '@prizm-ui/ast';
         margin: 16px 0;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmStringifyBaseExampleComponent {
   result = '';

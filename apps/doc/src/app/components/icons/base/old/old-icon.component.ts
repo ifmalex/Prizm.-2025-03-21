@@ -16,11 +16,12 @@ type IconObj = {
 };
 
 @Component({
-  selector: 'prizm-old-icon-example',
-  templateUrl: './old-icon.component.html',
-  styleUrls: ['./old-icon.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [prizmIconsProvideOldNameTransformer()],
+    selector: 'prizm-old-icon-example',
+    templateUrl: './old-icon.component.html',
+    styleUrls: ['./old-icon.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [prizmIconsProvideOldNameTransformer()],
+    standalone: false
 })
 export class OldIconComponent {
   showOnlyHide = false;

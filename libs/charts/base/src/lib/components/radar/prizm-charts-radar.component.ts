@@ -5,12 +5,11 @@ import { PrizmChartsRadarItem, PrizmChartsRadarOptions, PrizmChartsRadarOrigin }
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-charts-radar',
-  templateUrl: './prizm-charts-radar.component.html',
-  styleUrls: ['./prizm-charts-radar.component.less'],
-  exportAs: 'prizmChartsRadar',
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-charts-radar',
+    templateUrl: './prizm-charts-radar.component.html',
+    styleUrls: ['./prizm-charts-radar.component.less'],
+    exportAs: 'prizmChartsRadar',
+    imports: [CommonModule]
 })
 export class PrizmChartsRadarComponent<
   T extends Record<string, unknown>,

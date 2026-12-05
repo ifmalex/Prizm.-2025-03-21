@@ -35,13 +35,12 @@ import { PrizmDateTimeRange } from '../../../@core';
  * @internal
  */
 @Component({
-  selector: `prizm-primitive-calendar-range`,
-  templateUrl: `./primitive-calendar-range.component.html`,
-  styleUrls: [`./primitive-calendar-range.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
-  standalone: true,
-  imports: [PrizmMapperPipe, CommonModule, PrizmScrollbarModule, PrizmCalendarComponent],
+    selector: `prizm-primitive-calendar-range`,
+    templateUrl: `./primitive-calendar-range.component.html`,
+    styleUrls: [`./primitive-calendar-range.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    imports: [PrizmMapperPipe, CommonModule, PrizmScrollbarModule, PrizmCalendarComponent]
 })
 export class PrizmPrimitiveCalendarRangeComponent extends PrizmAbstractTestId implements OnInit {
   @Input()

@@ -1,10 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'prizm-splitter-areas-control-dispaly-none-example',
-  templateUrl: './areas-control-display-none.component.html',
-  styleUrls: ['./areas-control-display-none.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-splitter-areas-control-dispaly-none-example',
+    templateUrl: './areas-control-display-none.component.html',
+    styleUrls: ['./areas-control-display-none.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmSplitterAreasControlDisplayNoneExampleComponent {
   area1Size: number | null = 25;

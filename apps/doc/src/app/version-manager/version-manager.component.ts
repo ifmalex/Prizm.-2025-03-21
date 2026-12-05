@@ -14,11 +14,12 @@ import { LanguageManagerService } from './language-manager.service';
 import { PrizmLanguageSwitcher } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-version-manager',
-  templateUrl: './version-manager.component.html',
-  styleUrls: ['./version-manager.component.less'],
-  providers: VERSION_MANAGER_PROVIDERS,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-version-manager',
+    templateUrl: './version-manager.component.html',
+    styleUrls: ['./version-manager.component.less'],
+    providers: VERSION_MANAGER_PROVIDERS,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class VersionManagerComponent {
   readonly versions = PRIZM_VERSIONS_META;

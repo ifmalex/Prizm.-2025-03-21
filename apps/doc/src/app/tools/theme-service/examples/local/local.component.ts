@@ -2,10 +2,10 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-theme-local-example',
-  templateUrl: './local.component.html',
-  styles: [
-    `
+    selector: 'prizm-theme-local-example',
+    templateUrl: './local.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
@@ -16,7 +16,8 @@ import { PrizmThemeService } from '@prizm-ui/theme';
         border: 1px solid #ccc;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmThemeLocalExampleComponent {
   @ViewChild('zone', { static: true, read: ElementRef }) el!: ElementRef;

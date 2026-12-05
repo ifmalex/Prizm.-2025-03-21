@@ -12,10 +12,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmDecimal } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-input-number-example',
-  templateUrl: './input-number-example.component.html',
-  styleUrls: ['./input-number-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-number-example',
+    templateUrl: './input-number-example.component.html',
+    styleUrls: ['./input-number-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputNumberExampleComponent {
   readonly layoutKey = 'PrizmInputLayoutComponent';

@@ -5,10 +5,11 @@ import { PrizmFilesProgress, PrizmFileValidationErrors, PrizmToastService } from
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
-  selector: 'prizm-file-auto-upload-example',
-  templateUrl: './auto-upload.component.html',
-  styleUrls: ['./auto-upload.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-file-auto-upload-example',
+    templateUrl: './auto-upload.component.html',
+    styleUrls: ['./auto-upload.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmFileAutoUploadExampleComponent implements OnDestroy {
   progress$$ = new BehaviorSubject<PrizmFilesProgress>({});

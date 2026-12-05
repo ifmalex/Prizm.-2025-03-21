@@ -16,7 +16,7 @@ type IconObj = {
   new: string | null;
 };
 
-@Component({
+@Component({ standalone: false,
   selector: 'prizm-old-svg-icon-example',
   templateUrl: './old-svg-icon.component.html',
   styleUrls: ['./old-svg-icon.component.less'],

@@ -12,10 +12,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-row-group-example',
-  templateUrl: './table-row-group-example.component.html',
-  styleUrls: ['./table-row-group-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-row-group-example',
+    templateUrl: './table-row-group-example.component.html',
+    styleUrls: ['./table-row-group-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableRowGroupExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

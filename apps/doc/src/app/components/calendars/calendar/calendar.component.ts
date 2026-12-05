@@ -4,10 +4,11 @@ import { PrizmDay, PrizmRangeState } from '@prizm-ui/components';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-calendar-example',
-  templateUrl: './calendar.component.html',
-  styleUrls: ['./calendar.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-calendar-example',
+    templateUrl: './calendar.component.html',
+    styleUrls: ['./calendar.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class CalendarComponent {
   public day = new PrizmDay(2017, 0, 15);

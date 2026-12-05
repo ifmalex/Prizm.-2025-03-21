@@ -3,11 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmAppearance, PrizmAppearanceType, PrizmContent, PrizmSize } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-tree-button-example',
-  templateUrl: './tree-button.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [
-    `
+    selector: 'prizm-tree-button-example',
+    templateUrl: './tree-button.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    styles: [
+        `
       .box {
         margin-bottom: 2rem;
 
@@ -21,7 +21,8 @@ import { PrizmAppearance, PrizmAppearanceType, PrizmContent, PrizmSize } from '@
         }
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class TreeButtonComponent {
   sizeVariants: ReadonlyArray<PrizmSize> = ['s', 'm', 'xm', 'l', 'xl'];

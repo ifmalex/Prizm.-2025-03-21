@@ -12,8 +12,9 @@ import { Observable } from 'rxjs';
 import { PrizmTableRowContext } from '../table.types';
 
 @Directive({
-  selector: `ng-template[prizmRow]`,
-  exportAs: 'prizmRow',
+    selector: `ng-template[prizmRow]`,
+    exportAs: 'prizmRow',
+    standalone: false
 })
 export class PrizmRowDirective<T extends Partial<Record<keyof T, any>>> implements OnDestroy {
   @Input()

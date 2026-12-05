@@ -3,9 +3,9 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsUserCard } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-icons-buttons-example',
-  styles: [
-    `
+    selector: 'prizm-icons-buttons-example',
+    styles: [
+        `
       .box {
         margin-bottom: 2rem;
 
@@ -19,8 +19,9 @@ import { prizmIconsUserCard } from '@prizm-ui/icons/full/source';
         }
       }
     `,
-  ],
-  templateUrl: './icons-buttons-example.component.html',
+    ],
+    templateUrl: './icons-buttons-example.component.html',
+    standalone: false
 })
 export class PrizmIconsButtonsExampleComponent {
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);

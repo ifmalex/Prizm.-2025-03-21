@@ -21,8 +21,8 @@ import { PolymorphModule } from '../polymorph';
 import { PrizmScrollbarModule } from '../../components/scrollbar';
 
 @Component({
-  selector: 'prizm-hint-container',
-  template: `
+    selector: 'prizm-hint-container',
+    template: `
     <div class="prizm-font-main-body-12">
       <prizm-scrollbar visibility="hidden">
         <ng-container *polymorphOutlet="content() as data; context: context">
@@ -31,10 +31,9 @@ import { PrizmScrollbarModule } from '../../components/scrollbar';
       </prizm-scrollbar>
     </div>
   `,
-  styleUrls: ['./hint-container.component.less'],
-  providers: [PrizmDestroyService],
-  standalone: true,
-  imports: [PolymorphModule, PrizmScrollbarModule],
+    styleUrls: ['./hint-container.component.less'],
+    providers: [PrizmDestroyService],
+    imports: [PolymorphModule, PrizmScrollbarModule]
 })
 export class PrizmHintContainerComponent<CONTEXT extends Record<string, unknown> = Record<string, unknown>>
   implements OnInit, AfterViewInit

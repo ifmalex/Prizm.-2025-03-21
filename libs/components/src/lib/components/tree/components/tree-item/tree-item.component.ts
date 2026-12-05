@@ -25,16 +25,16 @@ import { PRIZM_EMPTY_QUERY } from '@prizm-ui/core';
 import { PrizmAbstractTestId } from '../../../../abstract/interactive';
 
 @Component({
-  selector: 'prizm-tree-item',
-  templateUrl: './tree-item.component.html',
-  styleUrls: ['./tree-item.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: PRIZM_TREE_ITEM_PROVIDERS,
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    role: 'treeitem',
-  },
-  exportAs: 'prizmTreeItem',
+    selector: 'prizm-tree-item',
+    templateUrl: './tree-item.component.html',
+    styleUrls: ['./tree-item.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: PRIZM_TREE_ITEM_PROVIDERS,
+    host: {
+        role: 'treeitem',
+    },
+    exportAs: 'prizmTreeItem',
+    standalone: false
 })
 export class PrizmTreeItemComponent extends PrizmAbstractTestId implements DoCheck {
   @ContentChildren(PRIZM_TREE_NODE as any)

@@ -8,8 +8,9 @@ import { combineLatest, Observable, of, ReplaySubject } from 'rxjs';
 import { PrizmThemeInvertedValuesService } from './theme-inverted-values.service';
 
 @Directive({
-  selector: '[prizmThemeInverted]',
-  providers: [PrizmDestroyService],
+    selector: '[prizmThemeInverted]',
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmThemeInvertedDirective implements OnInit {
   readonly themeService: PrizmThemeService = inject(PrizmThemeService);

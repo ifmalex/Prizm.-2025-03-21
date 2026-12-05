@@ -3,10 +3,10 @@ import { PrizmToastAppearance, PrizmToastPosition, PrizmToastService } from '@pr
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-message-info-example',
-  templateUrl: './message-info-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-message-info-example',
+    templateUrl: './message-info-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 10px;
@@ -51,7 +51,8 @@ import { UntypedFormControl } from '@angular/forms';
         }
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmToastInfoExampleComponent {
   readonly containerId = 'inline-container-info';

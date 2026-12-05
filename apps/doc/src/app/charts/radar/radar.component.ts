@@ -5,9 +5,10 @@ import { PrizmChartsRadarItem, PrizmChartsRadarOptions } from '@prizm-ui/charts'
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-button-example',
-  templateUrl: './radar.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-button-example',
+    templateUrl: './radar.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class RadarComponent {
   public data: PrizmChartsRadarItem[] = [

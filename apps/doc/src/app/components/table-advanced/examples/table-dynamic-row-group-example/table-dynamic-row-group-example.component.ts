@@ -13,10 +13,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-dynamic-row-group-example',
-  templateUrl: './table-dynamic-row-group-example.component.html',
-  styleUrls: ['./table-dynamic-row-group-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-dynamic-row-group-example',
+    templateUrl: './table-dynamic-row-group-example.component.html',
+    styleUrls: ['./table-dynamic-row-group-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableDynamicDynamicRowGroupExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

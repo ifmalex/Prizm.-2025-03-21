@@ -11,10 +11,11 @@ import { PolymorphContent } from '../../../../directives/polymorph';
 import { PrizmCarouselContent } from '../../../input/carousel';
 
 @Component({
-  selector: 'prizm-cron-carousel',
-  styleUrls: ['./carousel.component.less'],
-  templateUrl: './carousel.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-cron-carousel',
+    styleUrls: ['./carousel.component.less'],
+    templateUrl: './carousel.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmCronCarouselComponent {
   @Input()

@@ -4,9 +4,10 @@ import { PrizmChartsRadialBarItem, PrizmChartsRadialBarOptions } from '@prizm-ui
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-ridal-bar-example',
-  templateUrl: './radial-bar.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-ridal-bar-example',
+    templateUrl: './radial-bar.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class RadialBarComponent {
   public width = 400;

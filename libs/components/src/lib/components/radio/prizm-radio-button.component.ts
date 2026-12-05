@@ -12,19 +12,18 @@ import { PrizmWrappedFormComponent } from '../../@core/value-accessor/prizm-wrap
 import { NgIf } from '@angular/common';
 
 @Component({
-  selector: 'prizm-radio-button',
-  templateUrl: './prizm-radio-button.component.html',
-  styleUrls: ['./prizm-radio-button.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
-  standalone: true,
-  imports: [NgIf, ReactiveFormsModule],
-  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: [
-    {
-      name: 'testId',
-    },
-  ],
+    selector: 'prizm-radio-button',
+    templateUrl: './prizm-radio-button.component.html',
+    styleUrls: ['./prizm-radio-button.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    encapsulation: ViewEncapsulation.None,
+    imports: [NgIf, ReactiveFormsModule],
+    // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+    inputs: [
+        {
+            name: 'testId',
+        },
+    ]
 })
 export class PrizmRadioButtonComponent extends PrizmWrappedFormComponent {
   @Input()

@@ -19,18 +19,19 @@ import { distinctUntilChanged, filter, takeUntil, tap } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 
 @Component({
-  selector: `prizm-doc-main`,
-  templateUrl: `./main.template.html`,
-  styleUrls: [`./main.style.less`],
-  encapsulation: ViewEncapsulation.None,
-  providers: [
-    {
-      provide: TuiModeDirective,
-      useExisting: forwardRef(() => PrizmDocMainComponent),
-    },
-    TuiSwipeService,
-    PrizmDestroyService,
-  ],
+    selector: `prizm-doc-main`,
+    templateUrl: `./main.template.html`,
+    styleUrls: [`./main.style.less`],
+    encapsulation: ViewEncapsulation.None,
+    providers: [
+        {
+            provide: TuiModeDirective,
+            useExisting: forwardRef(() => PrizmDocMainComponent),
+        },
+        TuiSwipeService,
+        PrizmDestroyService,
+    ],
+    standalone: false
 })
 export class PrizmDocMainComponent implements OnInit {
   night =

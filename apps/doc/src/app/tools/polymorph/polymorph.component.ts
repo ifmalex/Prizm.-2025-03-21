@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-overlay-example',
-  templateUrl: './polymorph.component.html',
-  styleUrls: ['./polymorph.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-overlay-example',
+    templateUrl: './polymorph.component.html',
+    styleUrls: ['./polymorph.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PolymorphComponent {
   readonly exampleModule: RawLoaderContent = import('./examples/import-module.md?raw');

@@ -4,10 +4,11 @@ import { PrizmInputPosition, PrizmInputSize, PrizmInputStatus } from '@prizm-ui/
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-input-password-example',
-  templateUrl: './input-password-example.component.html',
-  styleUrls: ['./input-password-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-password-example',
+    templateUrl: './input-password-example.component.html',
+    styleUrls: ['./input-password-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputPasswordExampleComponent {
   public label = 'Заголовок';

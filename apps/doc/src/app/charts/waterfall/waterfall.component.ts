@@ -4,9 +4,10 @@ import { PrizmChartsWaterfallItem } from '@prizm-ui/charts';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-button-example',
-  templateUrl: './waterfall.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-button-example',
+    templateUrl: './waterfall.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class WaterfallComponent {
   public data: PrizmChartsWaterfallItem[] = [

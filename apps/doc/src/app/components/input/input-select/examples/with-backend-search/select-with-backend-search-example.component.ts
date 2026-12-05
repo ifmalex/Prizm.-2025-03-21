@@ -5,8 +5,9 @@ import { BehaviorSubject, timer } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
 @Component({
-  selector: 'prizm-select-with-backend-search-example',
-  templateUrl: './select-with-backend-search-example.component.html',
+    selector: 'prizm-select-with-backend-search-example',
+    templateUrl: './select-with-backend-search-example.component.html',
+    standalone: false
 })
 export class PrizmSelectWithBackendSearchExampleComponent {
   value = true;

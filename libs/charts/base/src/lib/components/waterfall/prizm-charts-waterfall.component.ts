@@ -5,12 +5,11 @@ import { Waterfall } from '@antv/g2plot';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-charts-waterfall',
-  templateUrl: './prizm-charts-waterfall.component.html',
-  styleUrls: ['./prizm-charts-waterfall.component.less'],
-  exportAs: 'prizmChartsWaterfall',
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-charts-waterfall',
+    templateUrl: './prizm-charts-waterfall.component.html',
+    styleUrls: ['./prizm-charts-waterfall.component.less'],
+    exportAs: 'prizmChartsWaterfall',
+    imports: [CommonModule]
 })
 export class PrizmChartsWaterfallComponent<
   T extends Record<string, unknown>,

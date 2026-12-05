@@ -86,10 +86,11 @@ export const TABLE_EXAMPLE_SORT: ITableProduct[] = [
 ];
 
 @Component({
-  selector: 'prizm-table-data-source-example',
-  templateUrl: './table-data-source-example.component.html',
-  styleUrls: ['./table-data-source-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-data-source-example',
+    templateUrl: './table-data-source-example.component.html',
+    styleUrls: ['./table-data-source-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableDataSourceExampleComponent implements OnInit {
   @ViewChild(PrizmTableDirective, { static: true }) table!: PrizmTableDirective<ITableProduct>;

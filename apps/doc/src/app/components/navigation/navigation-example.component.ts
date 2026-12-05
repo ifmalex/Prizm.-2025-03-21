@@ -7,11 +7,12 @@ import { prizmIconsBatteryThreeQuarters, prizmIconsList } from '@prizm-ui/icons/
 import { prizmIconsMusic } from '@prizm-ui/icons/base/source';
 
 @Component({
-  selector: 'prizm-navigation-example',
-  templateUrl: './navigation-example.component.html',
-  styleUrls: ['./navigation-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [],
+    selector: 'prizm-navigation-example',
+    templateUrl: './navigation-example.component.html',
+    styleUrls: ['./navigation-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [],
+    standalone: false
 })
 export class NavigationExampleComponent {
   public readonly exampleNavigationBasic: TuiDocExample = {

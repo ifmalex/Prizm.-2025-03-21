@@ -10,16 +10,17 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-layout-date-time-range-disabled-example',
-  templateUrl: './input-layout-date-time-range-disabled-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-input-layout-date-time-range-disabled-example',
+    templateUrl: './input-layout-date-time-range-disabled-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputLayoutDateTimeRangeDisabledExampleComponent implements OnInit {
   readonly value = new UntypedFormControl(

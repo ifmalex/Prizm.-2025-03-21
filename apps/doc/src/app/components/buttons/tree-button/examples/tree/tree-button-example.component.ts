@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-tree-buttons-example',
-  styles: [
-    `
+    selector: 'prizm-tree-buttons-example',
+    styles: [
+        `
       .box {
         margin-bottom: 2rem;
 
@@ -17,7 +17,8 @@ import { Component } from '@angular/core';
         }
       }
     `,
-  ],
-  templateUrl: './tree-button-example.component.html',
+    ],
+    templateUrl: './tree-button-example.component.html',
+    standalone: false
 })
 export class PrizmTreeButtonsExampleComponent {}

@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmShadowType, PrizmShadowTypeEnum } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-sticky-example',
-  templateUrl: './sticky.component.html',
-  styleUrls: ['./sticky.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-sticky-example',
+    templateUrl: './sticky.component.html',
+    styleUrls: ['./sticky.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class StickyComponent {
   content =

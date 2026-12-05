@@ -2,8 +2,9 @@ import { Directive, ElementRef, OnInit } from '@angular/core';
 import { PrizmStickyRelativeService } from './sticky-relative.service';
 
 @Directive({
-  selector: '[prizmStickyRelative]',
-  providers: [PrizmStickyRelativeService],
+    selector: '[prizmStickyRelative]',
+    providers: [PrizmStickyRelativeService],
+    standalone: false
 })
 export class PrizmStickyRelativeDirective implements OnInit {
   constructor(

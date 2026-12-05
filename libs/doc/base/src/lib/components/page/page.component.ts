@@ -17,11 +17,12 @@ import { PrizmPageService } from './page.service';
 import { prizmEmptyQueryList } from '@prizm-ui/helpers';
 
 @Component({
-  selector: `prizm-doc-page`,
-  templateUrl: `./page.template.html`,
-  styleUrls: [`./page.style.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: PAGE_PROVIDERS,
+    selector: `prizm-doc-page`,
+    templateUrl: `./page.template.html`,
+    styleUrls: [`./page.style.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: PAGE_PROVIDERS,
+    standalone: false
 })
 export class PrizmDocPageComponent implements OnChanges {
   @Input()

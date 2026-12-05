@@ -24,18 +24,16 @@ import { PrizmDataListDirective } from './data-list.directive';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-data-list',
-  templateUrl: './data-list.component.html',
-  styleUrls: ['./data-list.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
-  standalone: true,
-  imports: [PrizmDataListDirective, CommonModule, PolymorphModule, PrizmScrollbarModule],
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    class: 'prizm-data-list',
-    '[class.default]': 'defaultStyle',
-  },
+    selector: 'prizm-data-list',
+    templateUrl: './data-list.component.html',
+    styleUrls: ['./data-list.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    imports: [PrizmDataListDirective, CommonModule, PolymorphModule, PrizmScrollbarModule],
+    host: {
+        class: 'prizm-data-list',
+        '[class.default]': 'defaultStyle',
+    }
 })
 export class PrizmDataListComponent extends PrizmAbstractTestId implements OnInit {
   @Input() defaultStyle = true;

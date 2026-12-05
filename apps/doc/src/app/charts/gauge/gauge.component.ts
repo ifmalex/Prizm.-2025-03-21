@@ -5,9 +5,10 @@ import { PrizmChartsGaugeOptions } from '@prizm-ui/charts';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-button-example',
-  templateUrl: './gauge.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-button-example',
+    templateUrl: './gauge.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class GaugeComponent {
   public options: PrizmChartsGaugeOptions = {

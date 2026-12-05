@@ -45,24 +45,24 @@ export type PrizmInputLayoutClearButtonContext = {
 };
 
 @Component({
-  selector: 'prizm-input-layout',
-  templateUrl: './input-layout.component.html',
-  styleUrls: [
-    './input-layout.component.less',
-    './input-layout-hidden-control.component.less',
-    './input-layout-textarea.component.less',
-    './input-layout-inserted.component.less',
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    class: 'prizm-input-layout',
-  },
-  providers: [
-    PrizmDestroyService,
-    PrizmI18nService,
-    ...prizmI18nInitWithKey(PRIZM_INPUT_LAYOUT, 'inputLayout'),
-  ],
+    selector: 'prizm-input-layout',
+    templateUrl: './input-layout.component.html',
+    styleUrls: [
+        './input-layout.component.less',
+        './input-layout-hidden-control.component.less',
+        './input-layout-textarea.component.less',
+        './input-layout-inserted.component.less',
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    host: {
+        class: 'prizm-input-layout',
+    },
+    providers: [
+        PrizmDestroyService,
+        PrizmI18nService,
+        ...prizmI18nInitWithKey(PRIZM_INPUT_LAYOUT, 'inputLayout'),
+    ],
+    standalone: false
 })
 export class PrizmInputLayoutComponent
   extends PrizmAbstractTestId

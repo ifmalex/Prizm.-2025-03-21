@@ -13,10 +13,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-index-example',
-  templateUrl: './table-index-example.component.html',
-  styleUrls: ['./table-index-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-index-example',
+    templateUrl: './table-index-example.component.html',
+    styleUrls: ['./table-index-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableIndexExampleComponent {
   public columns: string[] = ['code', 'name', 'category', 'count'];

@@ -9,33 +9,34 @@ import { PrizmHintDirective } from '../hint/hint.directive';
 import { PrizmTheme } from '@prizm-ui/theme';
 
 @Directive({
-  selector: '[prizmTooltip]:not(ng-container)',
-  providers: [
-    PrizmDestroyService,
-    {
-      provide: PRIZM_HINT_OPTIONS,
-      useExisting: forwardRef(() => PRIZM_TOOLTIP_OPTIONS),
-    },
-  ],
-  hostDirectives: [
-    {
-      directive: PrizmHintDirective,
-      inputs: [
-        'prizmAutoReposition: prizmAutoReposition',
-        'prizmHintHideDelay: prizmTooltipHideDelay',
-        'prizmHintDirection: prizmTooltipDirection',
-        'prizmHintId: prizmTooltipId',
-        'prizmHint: prizmTooltip',
-        'prizmHintShowDelay: prizmTooltipShowDelay',
-        'prizmHintTheme: prizmTooltipTheme',
-        'prizmHintHost: prizmTooltipHost',
-        'prizmHintContext: prizmTooltipContext',
-        'prizmHintCanShow: prizmTooltipCanShow',
-      ],
-      outputs: ['prizmHintShowed: prizmTooltipShowed'],
-    },
-  ],
-  exportAs: 'prizmTooltip',
+    selector: '[prizmTooltip]:not(ng-container)',
+    providers: [
+        PrizmDestroyService,
+        {
+            provide: PRIZM_HINT_OPTIONS,
+            useExisting: forwardRef(() => PRIZM_TOOLTIP_OPTIONS),
+        },
+    ],
+    hostDirectives: [
+        {
+            directive: PrizmHintDirective,
+            inputs: [
+                'prizmAutoReposition: prizmAutoReposition',
+                'prizmHintHideDelay: prizmTooltipHideDelay',
+                'prizmHintDirection: prizmTooltipDirection',
+                'prizmHintId: prizmTooltipId',
+                'prizmHint: prizmTooltip',
+                'prizmHintShowDelay: prizmTooltipShowDelay',
+                'prizmHintTheme: prizmTooltipTheme',
+                'prizmHintHost: prizmTooltipHost',
+                'prizmHintContext: prizmTooltipContext',
+                'prizmHintCanShow: prizmTooltipCanShow',
+            ],
+            outputs: ['prizmHintShowed: prizmTooltipShowed'],
+        },
+    ],
+    exportAs: 'prizmTooltip',
+    standalone: false
 })
 export class PrizmTooltipDirective {
   @Input()

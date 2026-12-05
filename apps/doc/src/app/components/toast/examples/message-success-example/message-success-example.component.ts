@@ -3,10 +3,10 @@ import { PrizmToastService, PrizmToastAppearance, PrizmToastPosition } from '@pr
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-message-success-example',
-  templateUrl: './message-success-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-message-success-example',
+    templateUrl: './message-success-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 10px;
@@ -46,7 +46,8 @@ import { UntypedFormControl } from '@angular/forms';
         }
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmToastSuccessExampleComponent {
   readonly data = [

@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-example-panel',
-  templateUrl: './panel-example.component.html',
-  styleUrls: ['./panel-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-example-panel',
+    templateUrl: './panel-example.component.html',
+    styleUrls: ['./panel-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PanelExampleComponent {
   public withBackButton = true;

@@ -36,6 +36,16 @@ test('calendar selection updates the form value', async ({ page }) => {
   await expect(calendar).not.toBeVisible();
 });
 
+test('input mask formats complete values and clears incomplete ones', async ({ page }) => {
+  await page.goto('/components/input-mask');
+  const input = page.locator('prizm-input-mask-basic-example').getByRole('textbox');
+  await input.fill('12345');
+  await expect(input).toHaveValue('123:45');
+  await input.fill('12');
+  await input.press('Tab');
+  await expect(input).toHaveValue('');
+});
+
 test('dialog closes with Escape and restores focus', async ({ page }) => {
   await page.goto('/components/dialogs/dialog');
   const trigger = page.locator('prizm-dialog-service-example').getByRole('button', { name: 'Show Dialog' });

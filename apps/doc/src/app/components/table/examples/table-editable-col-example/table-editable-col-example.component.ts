@@ -3,10 +3,11 @@ import { ITableProduct } from '../table-basic-example/table-basic-example.compon
 import { TABLE_EXAMPLE_DATA_1 } from '../../table-example.const';
 
 @Component({
-  selector: 'prizm-table-editable-col-example',
-  templateUrl: './table-editable-col-example.component.html',
-  styleUrls: ['./table-editable-col-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-editable-col-example',
+    templateUrl: './table-editable-col-example.component.html',
+    styleUrls: ['./table-editable-col-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableEditableColExampleComponent {
   public selectedItemsCodes: string[] = [];

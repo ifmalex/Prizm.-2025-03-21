@@ -27,13 +27,12 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronRight } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-breadcrumbs',
-  templateUrl: './breadcrumbs.component.html',
-  styleUrls: ['./breadcrumbs.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [PrizmDestroyService],
-  standalone: true,
-  imports: [CommonModule, PrizmDropdownHostModule, PrizmIconsFullComponent],
+    selector: 'prizm-breadcrumbs',
+    templateUrl: './breadcrumbs.component.html',
+    styleUrls: ['./breadcrumbs.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [PrizmDestroyService],
+    imports: [CommonModule, PrizmDropdownHostModule, PrizmIconsFullComponent]
 })
 export class PrizmBreadcrumbsComponent<Breadcrumb extends IBreadcrumb>
   extends PrizmAbstractTestId

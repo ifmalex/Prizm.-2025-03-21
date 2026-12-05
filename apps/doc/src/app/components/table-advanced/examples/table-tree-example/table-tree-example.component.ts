@@ -15,10 +15,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-tree-example',
-  templateUrl: './table-tree-example.component.html',
-  styleUrls: ['./table-tree-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-tree-example',
+    templateUrl: './table-tree-example.component.html',
+    styleUrls: ['./table-tree-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableTreeExampleComponent {
   sorter = prizmTableDefaultColumnSort;

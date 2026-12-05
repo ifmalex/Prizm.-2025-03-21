@@ -9,19 +9,18 @@ import {
 import { ExpressionModel, PrizmQueryBuilder } from '@prizm-ui/addon-query-builder';
 
 @Component({
-  selector: 'prizm-query-builder-scrollable-example',
-  templateUrl: './query-builder-scrollable-example.component.html',
-  styleUrls: ['./query-builder-scrollable-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    PrizmQueryBuilder,
-    PrizmInputTextModule,
-    PrizmInputSelectModule,
-    ReactiveFormsModule,
-    PrizmScrollbarComponent,
-    PrizmSplitterModule,
-  ],
+    selector: 'prizm-query-builder-scrollable-example',
+    templateUrl: './query-builder-scrollable-example.component.html',
+    styleUrls: ['./query-builder-scrollable-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        PrizmQueryBuilder,
+        PrizmInputTextModule,
+        PrizmInputSelectModule,
+        ReactiveFormsModule,
+        PrizmScrollbarComponent,
+        PrizmSplitterModule,
+    ]
 })
 // eslint-disable-next-line @angular-eslint/component-class-suffix
 export class QueryBuilderScrollableExample {

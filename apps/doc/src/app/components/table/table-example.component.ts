@@ -12,10 +12,11 @@ import {
 import { TABLE_EXAMPLE_DATA_1 } from './table-example.const';
 
 @Component({
-  selector: 'prizm-table-example',
-  templateUrl: './table-example.component.html',
-  styleUrls: ['./table-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-example',
+    templateUrl: './table-example.component.html',
+    styleUrls: ['./table-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableExampleComponent {
   public products: ITableProduct[] = TABLE_EXAMPLE_DATA_1;

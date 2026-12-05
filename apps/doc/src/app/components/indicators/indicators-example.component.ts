@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { IndicatorStatus, IndicatorType } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-example-indicators',
-  templateUrl: './indicators-example.component.html',
-  styleUrls: ['./indicators-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-example-indicators',
+    templateUrl: './indicators-example.component.html',
+    styleUrls: ['./indicators-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class IndicatorsExampleComponent {
   public type: IndicatorType = 'simple';

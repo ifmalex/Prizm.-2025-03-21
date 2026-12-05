@@ -55,26 +55,25 @@ import { prizmIsTextOverflow } from '../../util';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 
 @Component({
-  selector: 'prizm-file-upload',
-  templateUrl: './file-upload.component.html',
-  styleUrls: ['./file-upload.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CommonModule,
-    PrizmUploadStatusPipe,
-    PrizmFileNamePipe,
-    PrizmFileExtensionPipe,
-    PrizmFileSizePipe,
-    PrizmSanitizerPipe,
-    PrizmPluckPipe,
-    PrizmLetDirective,
-    PrizmProgressBarComponent,
-    PrizmButtonComponent,
-    PrizmIconsFullComponent,
-    PrizmHintDirective,
-  ],
-  standalone: true,
-  providers: [PrizmDestroyService, ...prizmI18nInitWithKey(PRIZM_FILE_UPLOAD, 'fileUpload')],
+    selector: 'prizm-file-upload',
+    templateUrl: './file-upload.component.html',
+    styleUrls: ['./file-upload.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PrizmUploadStatusPipe,
+        PrizmFileNamePipe,
+        PrizmFileExtensionPipe,
+        PrizmFileSizePipe,
+        PrizmSanitizerPipe,
+        PrizmPluckPipe,
+        PrizmLetDirective,
+        PrizmProgressBarComponent,
+        PrizmButtonComponent,
+        PrizmIconsFullComponent,
+        PrizmHintDirective,
+    ],
+    providers: [PrizmDestroyService, ...prizmI18nInitWithKey(PRIZM_FILE_UPLOAD, 'fileUpload')]
 })
 export class PrizmFileUploadComponent
   extends PrizmAbstractTestId

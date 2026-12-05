@@ -1,7 +1,8 @@
 import { Directive, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
-  selector: 'ng-template[prizmInputLayoutBottom]',
+    selector: 'ng-template[prizmInputLayoutBottom]',
+    standalone: false
 })
 export class PrizmInputLayoutBottomDirective {
   constructor(

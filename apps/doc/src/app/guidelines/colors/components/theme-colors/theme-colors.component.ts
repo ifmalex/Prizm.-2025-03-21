@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-theme-colors',
-  templateUrl: 'theme-colors.component.html',
-  styleUrls: ['theme-colors.component.css'],
+    selector: 'prizm-theme-colors',
+    templateUrl: 'theme-colors.component.html',
+    styleUrls: ['theme-colors.component.css'],
+    standalone: false
 })
 export class ThemeColorsComponent {}

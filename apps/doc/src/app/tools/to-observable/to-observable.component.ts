@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmShadowType, PrizmShadowTypeEnum } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-card-example',
-  templateUrl: './to-observable.component.html',
-  styleUrls: ['./to-observable.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-card-example',
+    templateUrl: './to-observable.component.html',
+    styleUrls: ['./to-observable.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ToObservableComponent {
   content =

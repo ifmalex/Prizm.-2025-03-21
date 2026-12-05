@@ -132,9 +132,9 @@ const originTree: TreeNode = {
 };
 
 @Component({
-  selector: 'prizm-tree-function-access-example',
-  templateUrl: './function-access-example.component.html',
-  styles: `
+    selector: 'prizm-tree-function-access-example',
+    templateUrl: './function-access-example.component.html',
+    styles: `
     .node {
       display: flex;
       align-items: center;
@@ -148,6 +148,7 @@ const originTree: TreeNode = {
       align-items: center;
     }
   `,
+    standalone: false
 })
 export class TreeFunctionAccessExampleComponent {
   /** MAP, the contents of which will control Prizm-Tree */

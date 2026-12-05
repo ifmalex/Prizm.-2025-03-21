@@ -7,11 +7,12 @@ import { PrizmAbstractTestId } from '@prizm-ui/core';
 import { ExpandedNavigationItemService } from './services/expanded-navigation.service';
 
 @Component({
-  selector: 'prizm-navigation',
-  templateUrl: './prizm-navigation.component.html',
-  styleUrls: ['./prizm-navigation.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ActiveNavigationItemService, ExpandedNavigationItemService],
+    selector: 'prizm-navigation',
+    templateUrl: './prizm-navigation.component.html',
+    styleUrls: ['./prizm-navigation.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [ActiveNavigationItemService, ExpandedNavigationItemService],
+    standalone: false
 })
 export class PrizmNavigationComponent extends PrizmAbstractTestId {
   @Input() public set data(tree: INavigationTree[]) {

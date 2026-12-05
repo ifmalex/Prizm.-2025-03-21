@@ -7,10 +7,10 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-overlay-relative',
-  templateUrl: './template.html',
-  styles: [
-    `
+    selector: 'prizm-overlay-relative',
+    templateUrl: './template.html',
+    styles: [
+        `
       .box {
         background: darkseagreen;
         padding: 8px;
@@ -19,7 +19,8 @@ import {
         margin-top: 3px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmOverlayExampleRelativeComponent implements OnInit, OnDestroy {
   @ViewChild('elementRef', { read: ElementRef, static: true }) elementRef!: ElementRef;

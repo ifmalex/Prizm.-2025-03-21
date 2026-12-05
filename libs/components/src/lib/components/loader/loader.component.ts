@@ -15,12 +15,11 @@ import { PrizmAbstractTestId } from '../../abstract/interactive';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 
 @Component({
-  selector: 'prizm-loader',
-  templateUrl: './loader.component.html',
-  styleUrls: ['./loader.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-loader',
+    templateUrl: './loader.component.html',
+    styleUrls: ['./loader.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule]
 })
 export class PrizmLoaderComponent extends PrizmAbstractTestId {
   @Input()

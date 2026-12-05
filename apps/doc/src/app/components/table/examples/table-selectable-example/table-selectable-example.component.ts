@@ -3,10 +3,11 @@ import { ITableProduct } from '../table-basic-example/table-basic-example.compon
 import { TABLE_EXAMPLE_DATA_1, TABLE_EXAMPLE_DATA_2 } from '../../table-example.const';
 
 @Component({
-  selector: 'prizm-table-selectable-example',
-  templateUrl: './table-selectable-example.component.html',
-  styleUrls: ['./table-selectable-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-selectable-example',
+    templateUrl: './table-selectable-example.component.html',
+    styleUrls: ['./table-selectable-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableSelectableExampleComponent {
   public singleSelectedItemCode: string | null = null;

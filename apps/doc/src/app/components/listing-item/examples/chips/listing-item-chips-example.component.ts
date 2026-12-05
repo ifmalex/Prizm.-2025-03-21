@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'prizm-listing-item-chips-example',
-  templateUrl: './listing-item-chips-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-listing-item-chips-example',
+    templateUrl: './listing-item-chips-example.component.html',
+    styles: [
+        `
       .container {
         display: flex;
         flex-direction: column;
@@ -17,6 +17,7 @@ import { Component } from '@angular/core';
         max-width: 300px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmListingItemChipsExampleComponent {}

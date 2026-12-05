@@ -10,10 +10,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-table-editable-row-example',
-  templateUrl: './table-editable-row-example.component.html',
-  styleUrls: ['./table-editable-row-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-editable-row-example',
+    templateUrl: './table-editable-row-example.component.html',
+    styleUrls: ['./table-editable-row-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableEditableRowExampleComponent {
   public selectedItemsCodes: string[] = [];

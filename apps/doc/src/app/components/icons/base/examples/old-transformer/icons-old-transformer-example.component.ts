@@ -11,15 +11,14 @@ import { prizmIconsBookClosed as prizmIconsBookClosedFull } from '@prizm-ui/icon
 import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
 
 @Component({
-  selector: 'prizm-icons-old-transformer-example',
-  templateUrl: './icons-old-transformer-example.component.html',
-  styleUrls: ['./icons-old-transformer-example.component.less'],
-  standalone: true,
-  imports: [PrizmIconsComponent, PrizmIconsFullComponent, PrizmIfLanguageDirective],
-  providers: [
-    // INJECT OUR TRANSFORMER
-    prizmIconsProvideOldNameTransformer(),
-  ],
+    selector: 'prizm-icons-old-transformer-example',
+    templateUrl: './icons-old-transformer-example.component.html',
+    styleUrls: ['./icons-old-transformer-example.component.less'],
+    imports: [PrizmIconsComponent, PrizmIconsFullComponent, PrizmIfLanguageDirective],
+    providers: [
+        // INJECT OUR TRANSFORMER
+        prizmIconsProvideOldNameTransformer(),
+    ]
 })
 export class PrizmIconsOldTransformerExampleComponent {
   // Old name for the icons from prizm-icon component.

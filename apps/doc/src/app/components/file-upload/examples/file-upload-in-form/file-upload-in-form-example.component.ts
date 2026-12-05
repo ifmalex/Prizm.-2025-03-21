@@ -3,10 +3,11 @@ import { UntypedFormGroup } from '@angular/forms';
 import { PrizmToastService } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-file-upload-in-form-example',
-  templateUrl: './file-upload-in-form-example.component.html',
-  styleUrls: ['./file-upload-in-form-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-file-upload-in-form-example',
+    templateUrl: './file-upload-in-form-example.component.html',
+    styleUrls: ['./file-upload-in-form-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmFileUploadInFormExampleComponent {
   form = new UntypedFormGroup({});

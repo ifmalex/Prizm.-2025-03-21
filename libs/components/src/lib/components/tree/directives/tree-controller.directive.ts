@@ -6,18 +6,19 @@ import { prizmDefaultProp } from '@prizm-ui/core';
 import { prizmIsPresent } from '../../../util';
 
 @Directive({
-  selector: '[prizmTreeController][map]',
-  exportAs: 'prizmTreeController',
-  providers: [
-    {
-      provide: PRIZM_TREE_ACCESSOR,
-      useExisting: PrizmTreeControllerDirective,
-    },
-    {
-      provide: PRIZM_TREE_CONTROLLER,
-      useExisting: PrizmTreeControllerDirective,
-    },
-  ],
+    selector: '[prizmTreeController][map]',
+    exportAs: 'prizmTreeController',
+    providers: [
+        {
+            provide: PRIZM_TREE_ACCESSOR,
+            useExisting: PrizmTreeControllerDirective,
+        },
+        {
+            provide: PRIZM_TREE_CONTROLLER,
+            useExisting: PrizmTreeControllerDirective,
+        },
+    ],
+    standalone: false
 })
 export class PrizmTreeControllerDirective<T> implements PrizmTreeController, PrizmTreeAccessor<T> {
   @Input()

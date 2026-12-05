@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { environment } from './../../../environments/environment';
 
 @Component({
-  selector: 'prizm-introduction',
-  templateUrl: './introduction.component.html',
-  styleUrls: ['./introduction.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-introduction',
+    templateUrl: './introduction.component.html',
+    styleUrls: ['./introduction.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class IntroductionComponent {
   public storybookBaseUrl = environment.storybookBaseUrl;

@@ -9,10 +9,11 @@ export interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-contacts',
-  templateUrl: './contacts.component.html',
-  styleUrls: ['./contacts.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-contacts',
+    templateUrl: './contacts.component.html',
+    styleUrls: ['./contacts.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ContactsComponent {
   public storybookBaseUrl = environment.storybookBaseUrl;

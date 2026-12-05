@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { PRIZM_CARD_OPTIONS } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-card-shadow-provider-example',
-  templateUrl: './card-shadow-provider-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-card-shadow-provider-example',
+    templateUrl: './card-shadow-provider-example.component.html',
+    styles: [
+        `
       prizm-card {
         padding: 16px;
         color: var(--prizm-text-icon-secondary);
@@ -14,14 +14,15 @@ import { PRIZM_CARD_OPTIONS } from '@prizm-ui/components';
         font-size: 14px;
       }
     `,
-  ],
-  providers: [
-    {
-      provide: PRIZM_CARD_OPTIONS,
-      useValue: {
-        shadow: 'none',
-      },
-    },
-  ],
+    ],
+    providers: [
+        {
+            provide: PRIZM_CARD_OPTIONS,
+            useValue: {
+                shadow: 'none',
+            },
+        },
+    ],
+    standalone: false
 })
 export class PrizmCardShadowProviderExampleComponent {}

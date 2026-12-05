@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-radio-button-big-example',
-  templateUrl: './radio-button-big-example.component.html',
-  styleUrls: ['./radio-button-big-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-radio-button-big-example',
+    templateUrl: './radio-button-big-example.component.html',
+    styleUrls: ['./radio-button-big-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class RadioButtonBigExampleComponent {
   @Input() public size: 'm' | 'l' | 's' = 'l';

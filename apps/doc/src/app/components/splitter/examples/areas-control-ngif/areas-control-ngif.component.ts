@@ -1,10 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'prizm-splitter-areas-control-ngif-example',
-  templateUrl: './areas-control-ngif.component.html',
-  styleUrls: ['./areas-control-ngif.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-splitter-areas-control-ngif-example',
+    templateUrl: './areas-control-ngif.component.html',
+    styleUrls: ['./areas-control-ngif.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmSplitterAreasControlNgIfExampleComponent {
   area1Size = 25;

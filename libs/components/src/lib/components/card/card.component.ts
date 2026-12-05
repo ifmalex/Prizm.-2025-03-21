@@ -6,12 +6,11 @@ import { CommonModule } from '@angular/common';
 import { PRIZM_CARD_OPTIONS, prizmCardDefaultOptions, PrizmCardOptions } from './card-options';
 
 @Component({
-  selector: 'prizm-card',
-  templateUrl: './card.component.html',
-  styleUrls: ['./card.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-card',
+    templateUrl: './card.component.html',
+    styleUrls: ['./card.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule]
 })
 export class PrizmCardComponent extends PrizmAbstractTestId {
   private options: PrizmCardOptions = {

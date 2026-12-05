@@ -2,10 +2,11 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-checkbox-form-example',
-  templateUrl: './checkbox-form-example.component.html',
-  styleUrls: ['./checkbox-form-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-checkbox-form-example',
+    templateUrl: './checkbox-form-example.component.html',
+    styleUrls: ['./checkbox-form-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class CheckboxFormExampleComponent {
   formGroup = new UntypedFormGroup({

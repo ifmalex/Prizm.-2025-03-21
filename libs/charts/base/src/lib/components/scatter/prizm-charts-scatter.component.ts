@@ -6,12 +6,11 @@ import { PrizmChartsScatterItem, PrizmChartsScatterOptions, PrizmChartsScatterOr
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'prizm-charts-scatter',
-  templateUrl: './prizm-charts-scatter.component.html',
-  styleUrls: ['./prizm-charts-scatter.component.less'],
-  exportAs: 'prizmChartsScatter',
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-charts-scatter',
+    templateUrl: './prizm-charts-scatter.component.html',
+    styleUrls: ['./prizm-charts-scatter.component.less'],
+    exportAs: 'prizmChartsScatter',
+    imports: [CommonModule]
 })
 export class PrizmChartsScatterComponent<
   T extends Record<string, unknown>,

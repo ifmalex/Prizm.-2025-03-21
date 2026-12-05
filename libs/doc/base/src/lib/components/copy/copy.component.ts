@@ -7,11 +7,12 @@ import { mapTo, startWith, switchMapTo } from 'rxjs/operators';
 const COPIED_TIMEOUT = 1500;
 
 @Component({
-  selector: `prizm-doc-copy`,
-  templateUrl: `./copy.template.html`,
-  styleUrls: [`./copy.style.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [TuiDestroyService],
+    selector: `prizm-doc-copy`,
+    templateUrl: `./copy.template.html`,
+    styleUrls: [`./copy.style.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [TuiDestroyService],
+    standalone: false
 })
 export class TuiDocCopyComponent {
   private readonly copy$ = new Subject<void>();

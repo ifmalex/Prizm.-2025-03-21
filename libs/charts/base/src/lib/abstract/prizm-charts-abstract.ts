@@ -2,7 +2,10 @@ import { Component, HostBinding, Injector, Input, OnDestroy } from '@angular/cor
 import { PrizmAbstractTestId, prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmChartsThemeService } from '../service/charts-theme.service';
 import { PrizmChartTheme } from '../theme/types';
-@Component({ template: '' })
+@Component({
+    template: '',
+    standalone: false
+})
 export abstract class PrizmChartsAbstractComponent<
     ORIGIN extends Record<string, any>,
     OPTIONS extends Record<string, any>,

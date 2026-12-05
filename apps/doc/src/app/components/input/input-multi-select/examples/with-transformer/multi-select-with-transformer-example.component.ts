@@ -15,16 +15,17 @@ type PrizmItem = {
   name: string;
 };
 @Component({
-  selector: 'prizm-input-multi-select-with-transformer-example',
-  templateUrl: './multi-select-with-transformer-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-input-multi-select-with-transformer-example',
+    templateUrl: './multi-select-with-transformer-example.component.html',
+    styles: [
+        `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputMultiSelectWithTransformerExampleComponent {
   readonly items: PrizmItem[] = [

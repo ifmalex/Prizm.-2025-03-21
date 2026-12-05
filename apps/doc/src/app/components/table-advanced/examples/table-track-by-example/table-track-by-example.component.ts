@@ -12,10 +12,11 @@ interface ITableProduct {
 }
 
 @Component({
-  selector: 'prizm-table-track-by-example',
-  templateUrl: './table-track-by-example.component.html',
-  styleUrls: ['./table-track-by-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-table-track-by-example',
+    templateUrl: './table-track-by-example.component.html',
+    styleUrls: ['./table-track-by-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class TableTrackByExampleComponent {
   constructor() {}

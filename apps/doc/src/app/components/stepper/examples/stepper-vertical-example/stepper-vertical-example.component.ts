@@ -4,10 +4,11 @@ import { PrizmStepperStatus } from '@prizm-ui/components';
 type StepsMap = { [key: number]: { title: string; status: PrizmStepperStatus; disabled: boolean } };
 
 @Component({
-  selector: 'prizm-stepper-vertical-example',
-  templateUrl: './stepper-vertical-example.component.html',
-  styleUrls: ['./stepper-vertical-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-stepper-vertical-example',
+    templateUrl: './stepper-vertical-example.component.html',
+    styleUrls: ['./stepper-vertical-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmStepperVerticalExampleComponent {
   currentStep: keyof StepsMap = 1;

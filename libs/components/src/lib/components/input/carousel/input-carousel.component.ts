@@ -30,35 +30,33 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-input-carousel',
-  templateUrl: './input-carousel.component.html',
-  styleUrls: ['./input-carousel.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: PrizmInputControl,
-      useExisting: PrizmInputCarouselComponent,
+    selector: 'prizm-input-carousel',
+    templateUrl: './input-carousel.component.html',
+    styleUrls: ['./input-carousel.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: PrizmInputControl,
+            useExisting: PrizmInputCarouselComponent,
+        },
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PrizmInputCarouselComponent),
+            multi: true,
+        },
+        PrizmDestroyService,
+    ],
+    host: {
+        '[class.ng-filled]': '!empty',
+        class: 'prizm-carousel',
+        '[attr.tabindex]': "disabled ? null : '0'",
     },
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => PrizmInputCarouselComponent),
-      multi: true,
-    },
-    PrizmDestroyService,
-  ],
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    '[class.ng-filled]': '!empty',
-    class: 'prizm-carousel',
-    '[attr.tabindex]': "disabled ? null : '0'",
-  },
-  standalone: true,
-  imports: [
-    NgIf,
-    PrizmInputCommonModule,
-    PrizmInputCarouselAuxiliaryLeftComponent,
-    PrizmInputCarouselAuxiliaryRightComponent,
-  ],
+    imports: [
+        NgIf,
+        PrizmInputCommonModule,
+        PrizmInputCarouselAuxiliaryLeftComponent,
+        PrizmInputCarouselAuxiliaryRightComponent,
+    ]
 })
 export class PrizmInputCarouselComponent
   extends PrizmInputNgControl<any>

@@ -22,8 +22,9 @@ import { combineLatest, of, ReplaySubject } from 'rxjs';
 import { PrizmLocalThemeService } from './local-theme.service';
 
 @Directive({
-  selector: '[prizmTheme]',
-  providers: [PrizmDestroyService, PrizmLocalThemeService],
+    selector: '[prizmTheme]',
+    providers: [PrizmDestroyService, PrizmLocalThemeService],
+    standalone: false
 })
 export class PrizmThemeDirective implements OnInit {
   @Output()

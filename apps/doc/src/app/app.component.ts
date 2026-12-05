@@ -22,16 +22,17 @@ prizmAssert.defaultLevel = PRIZM_LOG_LEVEL.warn;
 prizmAssert.enabled = [PRIZM_LOG_LEVEL.error, PRIZM_LOG_LEVEL.log, PRIZM_LOG_LEVEL.warn];
 
 @Component({
-  selector: 'prizm-doc-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.less'],
-  providers: [
-    PrizmDestroyService,
-    {
-      provide: PrizmDocDemoAbstractService,
-      useClass: DocDemoService,
-    },
-  ],
+    selector: 'prizm-doc-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.less'],
+    providers: [
+        PrizmDestroyService,
+        {
+            provide: PrizmDocDemoAbstractService,
+            useClass: DocDemoService,
+        },
+    ],
+    standalone: false
 })
 export class AppComponent implements AfterViewInit {
   public title = 'doc';

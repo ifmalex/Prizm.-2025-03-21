@@ -30,12 +30,11 @@ enum State {
 const LOADER_HEIGHT = 48;
 
 @Component({
-  selector: 'prizm-expand',
-  templateUrl: './expand.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./expand.component.less'],
-  standalone: true,
-  imports: [CommonModule, PrizmLoaderComponent],
+    selector: 'prizm-expand',
+    templateUrl: './expand.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    styleUrls: ['./expand.component.less'],
+    imports: [CommonModule, PrizmLoaderComponent]
 })
 export class PrizmExpandComponent extends PrizmAbstractTestId {
   @ViewChild('wrapper')

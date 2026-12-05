@@ -19,9 +19,10 @@ import { NgControl } from '@angular/forms';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 
 @Directive({
-  selector: `input[prizmInputInZone]`,
-  exportAs: 'prizmInputInZone',
-  providers: [PrizmDestroyService],
+    selector: `input[prizmInputInZone]`,
+    exportAs: 'prizmInputInZone',
+    providers: [PrizmDestroyService],
+    standalone: false
 })
 export class PrizmInputInZoneDirective implements OnInit, OnDestroy {
   previousSelectionStart!: number;

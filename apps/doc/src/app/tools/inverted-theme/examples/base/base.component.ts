@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { PrizmTheme } from '@prizm-ui/theme';
 
 @Component({
-  selector: 'prizm-theme-base-example',
-  templateUrl: './base.component.html',
-  styles: [
-    `
+    selector: 'prizm-theme-base-example',
+    templateUrl: './base.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
@@ -16,7 +16,8 @@ import { PrizmTheme } from '@prizm-ui/theme';
         border: 1px solid #ccc;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmThemeBaseExampleComponent {
   themeValue: PrizmTheme = 'light';

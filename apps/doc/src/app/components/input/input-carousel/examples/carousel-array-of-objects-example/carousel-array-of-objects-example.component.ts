@@ -8,10 +8,11 @@ interface SomeEntity {
 }
 
 @Component({
-  selector: 'prizm-carousel-array-of-objects-example',
-  templateUrl: './carousel-array-of-objects-example.component.html',
-  styleUrls: ['./carousel-array-of-objects-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-carousel-array-of-objects-example',
+    templateUrl: './carousel-array-of-objects-example.component.html',
+    styleUrls: ['./carousel-array-of-objects-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmInputCarouselArrayOfObjectsExampleComponent {
   arrayWithObjects = new PrizmInputCarouselArrayContent<SomeEntity>(

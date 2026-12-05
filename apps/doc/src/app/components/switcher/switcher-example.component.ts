@@ -6,10 +6,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsTable, prizmIconsNetworkV2, prizmIconsDashboardFill } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-switcher-example',
-  templateUrl: './switcher-example.component.html',
-  styleUrls: ['./switcher-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-switcher-example',
+    templateUrl: './switcher-example.component.html',
+    styleUrls: ['./switcher-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SwitcherExampleComponent {
   public readonly switchers: PrizmSwitcherItem[] = [

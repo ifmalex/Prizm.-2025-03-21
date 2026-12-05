@@ -9,16 +9,17 @@ import {
 import { ZyfraButtonTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-  selector: 'prizm-ast-button-example',
-  templateUrl: './button.component.html',
-  styles: [
-    `
+    selector: 'prizm-ast-button-example',
+    templateUrl: './button.component.html',
+    styles: [
+        `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmAstBaseExampleComponent implements OnInit {
   readonly zyfraButtonTasks: PrizmTemplateTask[] = ZyfraButtonTemplateTasks;

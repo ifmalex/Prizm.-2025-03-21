@@ -9,10 +9,11 @@ import {
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-  selector: 'prizm-carousel-example',
-  templateUrl: './input-carousel-example.component.html',
-  styleUrls: ['./input-carousel-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-carousel-example',
+    templateUrl: './input-carousel-example.component.html',
+    styleUrls: ['./input-carousel-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PrizmInputCarouselExampleComponent {
   public border = false;

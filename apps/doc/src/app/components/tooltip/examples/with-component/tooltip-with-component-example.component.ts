@@ -3,16 +3,17 @@ import { PolymorphComponent, PrizmOverlayOutsidePlacement } from '@prizm-ui/comp
 import { PrizmTooltipSomeComponent } from './some.component';
 
 @Component({
-  selector: 'prizm-tooltip-with-component-example',
-  templateUrl: './tooltip-with-component-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-tooltip-with-component-example',
+    templateUrl: './tooltip-with-component-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmTooltipWithComponentExampleComponent {
   readonly component = new PolymorphComponent(PrizmTooltipSomeComponent);

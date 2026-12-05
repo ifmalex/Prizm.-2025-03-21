@@ -4,12 +4,11 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-error-page',
-  templateUrl: 'error-page.component.html',
-  styleUrls: ['error-page.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+    selector: 'prizm-error-page',
+    templateUrl: 'error-page.component.html',
+    styleUrls: ['error-page.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, ReactiveFormsModule]
 })
 export class PrizmErrorPageComponent extends PrizmAbstractTestId {
   @Input() code!: number;

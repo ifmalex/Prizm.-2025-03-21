@@ -15,7 +15,8 @@ describe('expand', () => {
         </ng-template>
       </prizm-expand>
     `,
-  })
+    standalone: false
+})
   class TestComponent {
     @ViewChild('content')
     content!: ElementRef<HTMLDivElement>;

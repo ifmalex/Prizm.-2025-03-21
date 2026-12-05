@@ -8,16 +8,17 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-input-layout-date-time-base-transformer-example',
-  templateUrl: './input-layout-date-time-base-transformer-example.component.html',
-  providers: [prizmGetInputDateTimeBaseTransformer()],
-  styles: [
-    `
+    selector: 'prizm-input-layout-date-time-base-transformer-example',
+    templateUrl: './input-layout-date-time-base-transformer-example.component.html',
+    providers: [prizmGetInputDateTimeBaseTransformer()],
+    styles: [
+        `
       [prizmButton] {
         margin-right: 24px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputLayoutDateTimeBaseTransformerExampleComponent {
   readonly defaultDate = new Date(2024, 2, 16);

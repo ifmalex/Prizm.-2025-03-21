@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { IBreadcrumb } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-example-breadcrumbs',
-  templateUrl: './breadcrumbs-example.component.html',
-  styleUrls: ['./breadcrumbs-example.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-example-breadcrumbs',
+    templateUrl: './breadcrumbs-example.component.html',
+    styleUrls: ['./breadcrumbs-example.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class BreadcrumbsExampleComponent {
   public isFirstHome = false;

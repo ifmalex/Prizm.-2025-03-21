@@ -7,10 +7,10 @@ type TreeSelectItem = {
 };
 
 @Component({
-  selector: 'prizm-tree-select-only-current-example',
-  templateUrl: './tree-select-only-current-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-tree-select-only-current-example',
+    templateUrl: './tree-select-only-current-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
@@ -23,7 +23,8 @@ type TreeSelectItem = {
         white-space: nowrap;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmTreeSelectOnlyCurrentExampleComponent {
   readonly items: TreeSelectItem[] = [

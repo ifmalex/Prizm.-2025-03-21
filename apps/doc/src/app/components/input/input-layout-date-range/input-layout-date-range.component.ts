@@ -10,10 +10,11 @@ import {
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-input-layout-date-range-example',
-  templateUrl: './input-layout-date-range.component.html',
-  styleUrls: ['./input-layout-date-range.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-input-layout-date-range-example',
+    templateUrl: './input-layout-date-range.component.html',
+    styleUrls: ['./input-layout-date-range.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class InputLayoutDateRangeComponent {
   public border = false;

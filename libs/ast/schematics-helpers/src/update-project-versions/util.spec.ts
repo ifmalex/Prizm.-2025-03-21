@@ -1,9 +1,9 @@
-import { ProjectConfiguration, Tree } from '@nrwl/devkit';
-import { createTreeWithEmptyWorkspace } from '@nrwl/devkit/testing';
+import { ProjectConfiguration, Tree } from '@nx/devkit';
+import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 import { prizmAstUpdateProjectVersions } from './util';
 
-jest.mock('@nrwl/devkit', () => ({
-  ...jest.requireActual('@nrwl/devkit'),
+jest.mock('@nx/devkit', () => ({
+  ...jest.requireActual('@nx/devkit'),
   updateJson: jest.fn((tree, path, callback) => {
     const data = JSON.parse(tree.read(path).toString());
     const updatedData = callback(data);

@@ -8,13 +8,12 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronDown, prizmIconsChevronRight } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: `prizm-tree-button`,
-  templateUrl: `./tree-button.component.html`,
-  styleUrls: [`./tree-button.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [PolymorphModule, CommonModule, PrizmIconsFullComponent],
-  exportAs: 'prizmTreeButton',
+    selector: `prizm-tree-button`,
+    templateUrl: `./tree-button.component.html`,
+    styleUrls: [`./tree-button.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [PolymorphModule, CommonModule, PrizmIconsFullComponent],
+    exportAs: 'prizmTreeButton'
 })
 export class PrizmTreeButtonComponent<T extends Partial<Record<keyof T, any>>> {
   @Input()

@@ -3,10 +3,11 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { PrizmSizeM, PrizmSizeS } from '@prizm-ui/components';
 
 @Component({
-  selector: 'prizm-progress-example',
-  templateUrl: './progress-line-segmented.component.html',
-  styleUrls: ['./progress-line-segmented.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-progress-example',
+    templateUrl: './progress-line-segmented.component.html',
+    styleUrls: ['./progress-line-segmented.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class ProgressLineSegmentedComponent {
   public max = 10;

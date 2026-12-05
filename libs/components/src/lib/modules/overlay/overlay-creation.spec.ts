@@ -37,7 +37,10 @@ class OverlayTemplateComponent {
   @ViewChild('content', { static: true }) content!: TemplateRef<unknown>;
 }
 
-@Component({ selector: 'test-module-overlay-content', template: '{{ label }}' })
+@Component({
+    selector: 'test-module-overlay-content', template: '{{ label }}',
+    standalone: false
+})
 class ModuleOverlayContentComponent {
   @Input() label = '';
 }

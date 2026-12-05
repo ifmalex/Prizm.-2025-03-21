@@ -6,9 +6,10 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import { DEEP_EXPRESSION, SIMPLE_EXPRESSION } from './query-builder-example.constants';
 
 @Component({
-  selector: 'prizm-query-builder-example',
-  templateUrl: './query-builder-example.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-query-builder-example',
+    templateUrl: './query-builder-example.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class QueryBuilderExampleComponent {
   public readonly basicExample: TuiDocExample = {

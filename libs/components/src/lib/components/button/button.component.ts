@@ -33,30 +33,29 @@ import { PolymorphOutletDirective } from '../../directives/polymorph/directives/
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'button[prizmButton], button[prizmIconButton], a[prizmButton], a[prizmIconButton]',
-  styleUrls: ['./button.component.less'],
-  templateUrl: './button.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgIf,
-    NgTemplateOutlet,
-    PrizmWrapperComponent,
-    PolymorphOutletDirective,
-    PrizmLoaderComponent,
-    PrizmCallFuncPipe,
-    PrizmToTypePipe,
-    PrizmIconsFullComponent,
-  ],
-  providers: [
-    PrizmDestroyService,
-    {
-      provide: PRIZM_FOCUSABLE_ITEM_ACCESSOR,
-      useExisting: forwardRef(() => PrizmButtonComponent),
-    },
-    PrizmFocusVisibleService,
-  ],
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'button[prizmButton], button[prizmIconButton], a[prizmButton], a[prizmIconButton]',
+    styleUrls: ['./button.component.less'],
+    templateUrl: './button.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgIf,
+        NgTemplateOutlet,
+        PrizmWrapperComponent,
+        PolymorphOutletDirective,
+        PrizmLoaderComponent,
+        PrizmCallFuncPipe,
+        PrizmToTypePipe,
+        PrizmIconsFullComponent,
+    ],
+    providers: [
+        PrizmDestroyService,
+        {
+            provide: PRIZM_FOCUSABLE_ITEM_ACCESSOR,
+            useExisting: forwardRef(() => PrizmButtonComponent),
+        },
+        PrizmFocusVisibleService,
+    ]
 })
 export class PrizmButtonComponent extends AbstractPrizmInteractive implements PrizmFocusableElementAccessor {
   @Input()

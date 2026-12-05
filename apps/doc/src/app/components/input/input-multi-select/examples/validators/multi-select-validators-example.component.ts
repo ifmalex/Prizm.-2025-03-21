@@ -2,16 +2,17 @@ import { Component } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-multi-select-validators-example',
-  templateUrl: './multi-select-validators-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-multi-select-validators-example',
+    templateUrl: './multi-select-validators-example.component.html',
+    styles: [
+        `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmInputMultiSelectValidatorsExampleComponent {
   readonly valueControl = new UntypedFormControl([], [Validators.required]);

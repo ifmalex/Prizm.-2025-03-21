@@ -33,24 +33,23 @@ import { PrizmLoaderComponent } from '../loader';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 
 @Component({
-  selector: 'prizm-toggle',
-  templateUrl: './toggle.component.html',
-  styleUrls: ['./toggle.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmFocusedDirective,
-    PrizmFocusableDirective,
-    PrizmFocusVisibleDirective,
-    PrizmHoveredDirective,
-    PrizmPressedDirective,
-    PrizmCheckedDirective,
-    PrizmWrapperComponent,
-    PrizmLoaderComponent,
-    PolymorphModule,
-    PrizmIconsFullComponent,
-  ],
+    selector: 'prizm-toggle',
+    templateUrl: './toggle.component.html',
+    styleUrls: ['./toggle.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PrizmFocusedDirective,
+        PrizmFocusableDirective,
+        PrizmFocusVisibleDirective,
+        PrizmHoveredDirective,
+        PrizmPressedDirective,
+        PrizmCheckedDirective,
+        PrizmWrapperComponent,
+        PrizmLoaderComponent,
+        PolymorphModule,
+        PrizmIconsFullComponent,
+    ]
 })
 export class PrizmToggleComponent extends AbstractPrizmControl<boolean> {
   @ViewChild('focusableElement')

@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'prizm-skeleton-base-example',
-  templateUrl: './skeleton-base-example.component.html',
-  styles: [
-    `
+    selector: 'prizm-skeleton-base-example',
+    templateUrl: './skeleton-base-example.component.html',
+    styles: [
+        `
       .header {
         margin: 8px 0;
         padding: 8px 0;
@@ -19,7 +19,8 @@ import { UntypedFormControl } from '@angular/forms';
         flex-direction: column;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class PrizmSkeletonBaseExampleComponent implements OnInit {
   public items = [];

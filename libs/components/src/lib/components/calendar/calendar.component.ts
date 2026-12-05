@@ -24,20 +24,19 @@ import { PrizmPrimitiveYearPickerComponent } from '../internal/primitive-year-pi
 import { prizmInRange } from '../../util/math/in-range';
 
 @Component({
-  selector: `prizm-calendar`,
-  templateUrl: `./calendar.component.html`,
-  styleUrls: [`./calendar.component.less`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmPrimitiveYearMonthPaginationComponent,
-    PrizmPrimitiveCalendarComponent,
-    PrizmPrimitiveYearPickerComponent,
-    PrizmPrimitiveMonthPickerComponent,
-    PrizmScrollbarModule,
-    PrizmMapperPipe,
-  ],
+    selector: `prizm-calendar`,
+    templateUrl: `./calendar.component.html`,
+    styleUrls: [`./calendar.component.less`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        PrizmPrimitiveYearMonthPaginationComponent,
+        PrizmPrimitiveCalendarComponent,
+        PrizmPrimitiveYearPickerComponent,
+        PrizmPrimitiveMonthPickerComponent,
+        PrizmScrollbarModule,
+        PrizmMapperPipe,
+    ]
 })
 export class PrizmCalendarComponent
   extends PrizmAbstractTestId

@@ -39,23 +39,22 @@ import {
 import { prizmDefaultProp } from '@prizm-ui/core';
 
 @Component({
-  selector: 'prizm-paginator',
-  templateUrl: './paginator.component.html',
-  styleUrls: ['./paginator.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [...prizmI18nInitWithKey(PRIZM_PAGINATOR, 'paginator')],
-  standalone: true,
-  imports: [
-    CommonModule,
-    PrizmCallFuncPipe,
-    PolymorphOutletDirective,
-    PrizmLetDirective,
-    PrizmInputSelectModule,
-    ReactiveFormsModule,
-    FormsModule,
-    PrizmButtonComponent,
-    PrizmPluckPipe,
-  ],
+    selector: 'prizm-paginator',
+    templateUrl: './paginator.component.html',
+    styleUrls: ['./paginator.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [...prizmI18nInitWithKey(PRIZM_PAGINATOR, 'paginator')],
+    imports: [
+        CommonModule,
+        PrizmCallFuncPipe,
+        PolymorphOutletDirective,
+        PrizmLetDirective,
+        PrizmInputSelectModule,
+        ReactiveFormsModule,
+        FormsModule,
+        PrizmButtonComponent,
+        PrizmPluckPipe,
+    ]
 })
 export class PrizmPaginatorComponent extends PrizmAbstractTestId implements OnInit {
   @Input() public paginatorType: PrizmPaginatorType = 'finite';

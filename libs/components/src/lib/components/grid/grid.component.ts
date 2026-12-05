@@ -15,12 +15,11 @@ import { CommonModule } from '@angular/common';
 import { prizmEmptyQueryList } from '@prizm-ui/helpers';
 
 @Component({
-  selector: 'prizm-grid',
-  templateUrl: './grid.component.html',
-  styleUrls: ['./grid.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule],
+    selector: 'prizm-grid',
+    templateUrl: './grid.component.html',
+    styleUrls: ['./grid.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule]
 })
 export class PrizmGridComponent extends PrizmAbstractTestId implements AfterContentInit {
   @Input() @HostBinding('attr.columns') public cols: '8' | '12' = '12';

@@ -9,10 +9,11 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-  selector: 'prizm-panel-with-pages',
-  templateUrl: './panel-example-with-pages.component.html',
-  styleUrls: ['./panel-example-with-pages.component.less'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'prizm-panel-with-pages',
+    templateUrl: './panel-example-with-pages.component.html',
+    styleUrls: ['./panel-example-with-pages.component.less'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class PanelExampleWithPagesComponent {
   public pages: PrizmTabItem[] = [

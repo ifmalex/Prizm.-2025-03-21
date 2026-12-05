@@ -9,11 +9,10 @@ import { CommonModule } from '@angular/common';
 import { TuiButtonModule } from '@taiga-ui/core';
 
 @Component({
-  selector: `prizm-doc-source-code`,
-  templateUrl: `./source-code.template.html`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CommonModule, PolymorpheusModule, TuiButtonModule],
+    selector: `prizm-doc-source-code`,
+    templateUrl: `./source-code.template.html`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule, PolymorpheusModule, TuiButtonModule]
 })
 export class PrizmDocSourceCodeComponent {
   @Input()
