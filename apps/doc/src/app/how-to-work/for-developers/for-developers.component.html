@@ -1,10 +1,25 @@
 <prizm-doc-page class="info-page" header="Быстрый старт">
   <p class="prizm-space_top-0">
-    Ветка Angular 22 — новая линия разработки Prizm. Её пакеты ещё не опубликованы в npm. Команды ниже
-    описывают установку опубликованного релиза; они пока не устанавливают эту ветку. Проверка tarball и ng add
-    для Angular 22 запланирована отдельно. Для разработки этой ветки используйте Node 22.22.3, npm 11.19.0,
-    npm ci --strict-peer-deps и npm start из корня репозитория. Документация сохраняет ZoneJS; совместимость
-    со стандартным zoneless-приложением ещё проверяется.
+    Новая линия Prizm проверена на Angular/CDK 22.3.2, Node 22.22.3 и npm 11.19.0. Проверены локальные
+    tarball, настоящий ng add, standalone/zoneless и NgModule/ZoneJS. Пакеты этой ветки ещё не опубликованы в
+    npm: версия 5.8.0 в исходниках не является новым релизом Angular 22.
+  </p>
+  <h2>Проверить Angular 22 из исходников</h2>
+  <prizm-doc-code [code]="angular22Checks"></prizm-doc-code>
+  <p>
+    Команда ci:consumer создаёт отдельное приложение и устанавливает собранные архивы без aliases на
+    исходники. Пути к приложению, архивам и результаты находятся в dist/consumer-state.json. Документация
+    сохраняет ZoneJS; отдельный потребитель проверен и без ZoneJS. Известный scoped override WASM build
+    dependency сохранён; strict peers и проверки типов включены.
+  </p>
+  <p>
+    <a
+      href="https://github.com/ifmalex/Prizm.-2025-03-21/blob/codex/angular-upgrade-stage8/docs/angular-migration/GUIDE.md"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Руководство по миграции Angular 22</a
+    >
+    содержит локальную установку, bootstrap, стили, deprecated API, ограничения и откат.
   </p>
   <h1 class="prizm-space_top-0">Установка опубликованного релиза:</h1>
 

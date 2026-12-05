@@ -1,7 +1,7 @@
 name: Angular 22 checks
 on:
   push:
-    branches: [main, 'codex/angular-upgrade-stage6']
+    branches: [main, 'codex/angular-upgrade-stage6', 'codex/angular-upgrade-stage7']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -41,3 +41,5 @@ jobs:
         run: npm run ci:verify
       - name: Verify browser interactions
         run: npm run ci:browser
+      - name: Verify installed tarballs in Angular 22 consumers
+        run: npm run ci:consumer

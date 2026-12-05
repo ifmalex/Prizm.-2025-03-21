@@ -1,0 +1,118 @@
+import { Component, DestroyRef, inject } from '@angular/core';
+import { JsonPipe } from '@angular/common';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  PrizmCheckboxComponent,
+  PrizmButtonComponent,
+  PrizmInputTextModule,
+  PrizmInputLayoutDateModule,
+  PrizmDay,
+  PrizmTableModule,
+  PrizmNavigationModule,
+  INavigationTree,
+  PrizmDialogService,
+  PrizmAccordionModule,
+} from '@prizm-ui/components';
+import { PrizmThemeService } from '@prizm-ui/theme';
+import { PrizmIconsComponent } from '@prizm-ui/icons';
+import { prizmIconsProvideLazyLoader } from '@prizm-ui/icons-loader';
+import { PrizmFlagIconsComponent, PrizmFlagIconsRegistry, prizmIconFlagSvgRu } from '@prizm-ui/flag-icons';
+
+@Component({
+  imports: [
+    JsonPipe,
+    ReactiveFormsModule,
+    PrizmCheckboxComponent,
+    PrizmButtonComponent,
+    PrizmInputTextModule,
+    PrizmInputLayoutDateModule,
+    PrizmTableModule,
+    PrizmNavigationModule,
+    PrizmAccordionModule,
+    PrizmIconsComponent,
+    PrizmFlagIconsComponent,
+  ],
+  providers: [prizmIconsProvideLazyLoader()],
+  template: `
+    <h2>Components from installed packages</h2>
+    <section id="forms">
+      <prizm-checkbox [formControl]="checked">Accept terms</prizm-checkbox>
+      <p id="checkbox-value">{{ checked.value }}</p>
+      <button type="button" (click)="toggleDisabled()">Toggle disabled</button>
+      <prizm-input-layout label="Consumer name"
+        ><input prizmInput [formControl]="name" aria-label="Consumer name"
+      /></prizm-input-layout>
+      <p id="text-value">{{ name.value }}</p>
+    </section>
+    <section id="date">
+      <prizm-input-layout label="Date"><prizm-input-layout-date [formControl]="date" /></prizm-input-layout>
+      <p>{{ date.value | json }}</p>
+    </section>
+    <section id="table">
+      <table prizmTable>
+        <thead>
+          <tr prizmThGroup>
+            <th prizmTh>Name</th>
+          </tr>
+        </thead>
+        <tbody prizmTbody [data]="rows">
+          <tr *prizmRow="let row of rows; trackBy: byId" prizmTr>
+            <td prizmTd><input [attr.data-id]="row.id" [value]="row.name" /></td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" (click)="reorder()">Reorder rows</button>
+    </section>
+    <section id="navigation">
+      <prizm-navigation [data]="navigation" (activeItemChange)="active = $event?.title ?? ''" />
+      <p id="active-item">{{ active }}</p>
+    </section>
+    <button id="open-dialog" type="button" prizmButton (click)="openDialog()">Open dialog</button>
+    <button id="theme" type="button" (click)="changeTheme()">Toggle theme</button>
+    <section id="icons"><prizm-icons name="wifi" /><prizm-flag-icons [name]="flagName" /></section>
+    <prizm-accordion
+      ><prizm-accordion-item title="Details"
+        ><ng-template prizmAccordionContent>Projected consumer content</ng-template></prizm-accordion-item
+      ></prizm-accordion
+    >
+  `,
+})
+export class Showcase {
+  readonly checked = new FormControl(false, { nonNullable: true });
+  readonly name = new FormControl('Initial', { nonNullable: true });
+  readonly date = new FormControl<PrizmDay | null>(new PrizmDay(2026, 11, 5));
+  rows = [
+    { id: 1, name: 'Alpha' },
+    { id: 2, name: 'Beta' },
+  ];
+  readonly navigation: INavigationTree[] = [
+    { title: 'Group', isExpanded: false, children: [{ title: 'First' }, { title: 'Second' }] },
+  ];
+  active = '';
+  readonly flagName = prizmIconFlagSvgRu.name;
+  constructor() {
+    inject(PrizmFlagIconsRegistry).registerIcons([prizmIconFlagSvgRu]);
+  }
+  private readonly dialog = inject(PrizmDialogService);
+  private readonly destroy = inject(DestroyRef);
+  private readonly theme = inject(PrizmThemeService);
+  byId(_index: number, row: { id: number }): number {
+    return row.id;
+  }
+  reorder(): void {
+    this.rows = [...this.rows].reverse().map(row => ({ ...row }));
+  }
+  toggleDisabled(): void {
+    this.checked.disabled ? this.checked.enable() : this.checked.disable();
+  }
+  openDialog(): void {
+    this.dialog
+      .open('Consumer dialog content', { header: 'Consumer dialog', closeable: true, dismissible: true })
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe();
+  }
+  changeTheme(): void {
+    this.theme.update(this.theme.value === 'dark' ? 'light' : 'dark');
+  }
+}

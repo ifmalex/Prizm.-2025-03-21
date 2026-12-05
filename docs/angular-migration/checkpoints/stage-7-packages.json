@@ -1,0 +1,114 @@
+[
+  {
+    "name": "@prizm-ui/addon-query-builder",
+    "version": "5.8.0",
+    "filename": "prizm-ui-addon-query-builder-5.8.0.tgz",
+    "integrity": "sha512-hv7dsu5RpnIOn+uuVY3sYL88m53KLW6cqcSvi8CCShst6kQP1iKW3UXKwCwCNatNg71ntEn5mWsAKOlmun+CTA==",
+    "shasum": "24cc85876d0dc1144d860f1e1fbaf6270d66c291",
+    "unpackedSize": 76952
+  },
+  {
+    "name": "@prizm-ui/ast",
+    "version": "5.8.0",
+    "filename": "prizm-ui-ast-5.8.0.tgz",
+    "integrity": "sha512-ck0JkTQVGWmgiqV6KBWCJZ82qshHt64PGTsY80p7gvbubP+ZeYEEU0S4S772P9kTcIzIO1QlLe5+wgqv+/tZ9Q==",
+    "shasum": "33011938ae37f6b8142b9e865fe7839d5dfdf1ad",
+    "unpackedSize": 546436
+  },
+  {
+    "name": "@prizm-ui/charts",
+    "version": "5.8.0",
+    "filename": "prizm-ui-charts-5.8.0.tgz",
+    "integrity": "sha512-77VvfNHBWEJ7hpiRC8T8u24h3eGPsSZMW9BOdfA0/ocLW3jkKcGixbztM9s2Xv0EGcsSq9hdd0JIJ4t8aaj2Bw==",
+    "shasum": "06387be2ee84da77cef10fa9915ba949148023db",
+    "unpackedSize": 181412
+  },
+  {
+    "name": "@prizm-ui/components",
+    "version": "5.8.0",
+    "filename": "prizm-ui-components-5.8.0.tgz",
+    "integrity": "sha512-qlN+d3M8ysTo+DicojF3D5xtN92Nf9ZICfjm9Lg6ojYsXbpUlm8ZoW+hF4jCMjUOH4Z4g6xQ1lhhYRZbMyb3Pw==",
+    "shasum": "bb1db397993bc1e44568463bff47c518232d5d8d",
+    "unpackedSize": 11565996
+  },
+  {
+    "name": "@prizm-ui/core",
+    "version": "5.8.0",
+    "filename": "prizm-ui-core-5.8.0.tgz",
+    "integrity": "sha512-jO32NBF97mk8qD8r0V52WT5h42iqwT3R51Wie/ikkOnrmf9NNLtlEdYZH+enC6dZX+ExQc3oq8GL5pzdEWn66Q==",
+    "shasum": "6461c1da43098b2c20bf41a97ce6de3a82bccbc2",
+    "unpackedSize": 36622
+  },
+  {
+    "name": "@prizm-ui/helpers",
+    "version": "5.8.0",
+    "filename": "prizm-ui-helpers-5.8.0.tgz",
+    "integrity": "sha512-ftmPIg1Lh/TqTWbyP0eap/Y21NKYV5HnZ30laaNuYY4US6NXBJ6XE6FruDCM9gqOxQ/+B7W3Gj6LJeMBwXV3xQ==",
+    "shasum": "7188d434090029cea37aed911a1f926ca9b46c2c",
+    "unpackedSize": 225998
+  },
+  {
+    "name": "@prizm-ui/i18n",
+    "version": "5.8.0",
+    "filename": "prizm-ui-i18n-5.8.0.tgz",
+    "integrity": "sha512-+0Y5Kt9sdm4AD4yIjHOW/AU+daYFk8CVCIr5tBIFHFmpmUNfdH2GKvBR5hAyI7WmgWjNTB3lVcPTuNzyP51chA==",
+    "shasum": "e6ffcfcc5e31923842ae0ee6c794cf5b95d0b677",
+    "unpackedSize": 144983
+  },
+  {
+    "name": "@prizm-ui/icons",
+    "version": "5.8.0",
+    "filename": "prizm-ui-icons-5.8.0.tgz",
+    "integrity": "sha512-wqITAf8RaCy9L3A6LNeiIR9t1kEixHeCpzFCcUKWT7saolS+GbNxgazPIKL5rpw9w6tpbEhAQHQGlFUSdPEoRg==",
+    "shasum": "b5fac320ad8eeff93375b1542eae39899686cbd8",
+    "unpackedSize": 10430706
+  },
+  {
+    "name": "@prizm-ui/flag-icons",
+    "version": "5.8.0",
+    "filename": "prizm-ui-flag-icons-5.8.0.tgz",
+    "integrity": "sha512-PynnyYA1ia7VZzIF/tq0auwNEKN5Q88XrKqlWUL6XdLbA8nsiJl14v7vCEkF7Hz+P63Af3RqFyHMXOXC2SD5Sw==",
+    "shasum": "2cbdcd3b8126bc1f81949b3cb815dc22a752c418",
+    "unpackedSize": 2207901
+  },
+  {
+    "name": "@prizm-ui/icons-loader",
+    "version": "5.8.0",
+    "filename": "prizm-ui-icons-loader-5.8.0.tgz",
+    "integrity": "sha512-ErGuBQRMgImeFFyDv1d/Nee3ByLxbC0m4DBK7uMPCWeyRNtxTYUjo5KOU+CXU5Y98yq1e3oSC4FgTGfckS1HBw==",
+    "shasum": "c26464e04dd6de09fec796f9ee06a0e0e6b24d94",
+    "unpackedSize": 1037407
+  },
+  {
+    "name": "@prizm-ui/nx-mv",
+    "version": "5.8.0",
+    "filename": "prizm-ui-nx-mv-5.8.0.tgz",
+    "integrity": "sha512-R29OA/7K1lRZV5nVZgqvn8fuDdlM+pM2sgjLB5Ab8v4mH5Apz7zpdgJyWakI1ztrr3DX59Ok2sBsCd8sRkxgwQ==",
+    "shasum": "84ea7a5e62cc9198906a33a0b58db9df7cf42d1e",
+    "unpackedSize": 31868
+  },
+  {
+    "name": "@prizm-ui/nx-plugin",
+    "version": "5.8.0",
+    "filename": "prizm-ui-nx-plugin-5.8.0.tgz",
+    "integrity": "sha512-/jxyyYDEPeOKIjXD+hKtoqiPi43leLyZjhiEArgqOMvxqi9+Q1aXMzr8VKl+iNFHpbktNpq6H8z1FpDdt5pnFQ==",
+    "shasum": "b727467dc22f475f4498540d36c9d99ea26de93b",
+    "unpackedSize": 19923
+  },
+  {
+    "name": "@prizm-ui/install",
+    "version": "5.8.0",
+    "filename": "prizm-ui-install-5.8.0.tgz",
+    "integrity": "sha512-Xr6Sf6A8K7vPxrHHziCPtgiGJLBetG25XmUUphv1sQAe/I4zZ4pd76UXVYbVUowj7vLcoufcKXWWAoX/oQCoYA==",
+    "shasum": "413d5658f629c42698959b087daef3d5013a69eb",
+    "unpackedSize": 17633
+  },
+  {
+    "name": "@prizm-ui/theme",
+    "version": "5.8.0",
+    "filename": "prizm-ui-theme-5.8.0.tgz",
+    "integrity": "sha512-xxnePhcDTndvNOArcuiTyr8S8dsmeQn51bVrooqnYLjBk+TiA7Ru0OfhOierR5mu4zl6WwEHPTfxUqKA6G7Uzw==",
+    "shasum": "f1280ea9170810dff24219217c61c09cbc84c7ca",
+    "unpackedSize": 5361288
+  }
+]

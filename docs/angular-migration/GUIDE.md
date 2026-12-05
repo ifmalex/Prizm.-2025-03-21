@@ -1,0 +1,268 @@
+# Переход на Prizm для Angular 22
+
+Руководство для новой линии форка `ifmalex/Prizm.-2025-03-21`, подготовлено 5 декабря 2026 года.
+Angular 22 пакеты этой ветки **ещё не опубликованы в npm**. Значение `5.8.0` в локальных
+package.json не обозначает новый выпущенный релиз. `ng add @prizm-ui/install` без локального
+архива устанавливает опубликованный пакет из registry и не является способом получить эту ветку.
+
+## Поддерживаемая линия и окружение
+
+| Область             | Проверенная версия / режим                            |
+| ------------------- | ----------------------------------------------------- |
+| Angular / CDK       | 22.3.2                                                |
+| CLI / Angular build | 22.3.0                                                |
+| Nx / @nx/devkit     | 24.1.1                                                |
+| TypeScript          | 6.0.3                                                 |
+| Node / npm          | 22.22.3 / 11.19.0                                     |
+| RxJS / ZoneJS       | 7.8.1 / 0.15.1                                        |
+| Потребитель         | standalone/zoneless; NgModule с явным ZoneJS provider |
+| Браузерные проверки | Chromium / Playwright 1.65.2                          |
+
+Peer ranges некоторых пакетов шире проверенной patch-версии; это не подтверждает тестирование
+каждой Angular 22.x. Angular 14–18 сохранён отдельно в `codex/legacy-angular14-18` на
+`46ea28acebd3a3cd3850a7cc7042107683930210`; повторная проверка всей старой матрицы не заявляется.
+Angular 19–21 были промежуточными контрольными точками миграции, а не новой матрицей выпуска.
+
+## Установить и проверить эту ветку
+
+В checkout ветки итогового PR, с указанными Node/npm:
+
+```sh
+npm ci --strict-peer-deps --no-audit --no-fund
+npx playwright install chromium
+npm run ci:verify
+npm run ci:browser
+npm run ci:consumer
+```
+
+`ci:verify` собирает все 14 распространяемых пакетов и production-документацию
+(16 build targets), проверяет exports, unit-тесты, lint и типы браузерных runners.
+`ci:browser` проверяет документацию. `ci:consumer` выполняет полный проверенный сценарий установки:
+
+1. Создаёт 14 локальных tarball через `npm pack --ignore-scripts`.
+2. Создаёт CLI-приложение вне монорепозитория, устанавливает архивы через `file:` dependencies,
+   без aliases и symlink на `libs`. Использует strict TypeScript/templates и skipLibCheck=false.
+3. Проверяет ручное подключение стилей, lazy routes, оба режима bootstrap, production builds,
+   формы и прочие компоненты, Nx CLI и AST helpers из установленного пакета.
+4. Удаляет ручные imports стилей и выполняет настоящий ng add для standalone и NgModule.
+5. Выполняет чистый npm ci, повторные сборки и browser tests. Сверяет integrity установленных
+   пакетов с архивами; после ng add временный installer удалён, остаётся 13 пакетов.
+
+Пути к приложению и архивам, команды и их результаты записываются в
+`dist/consumer-state.json`. Каждый полный запуск создаёт новое приложение. Его можно открыть
+как самостоятельный Angular workspace; каталог не удаляется runner автоматически.
+Для запуска документации форка используйте `npm start` в checkout.
+
+Для сохранения архивов в выбранном каталоге после build:
+
+```sh
+node tools/angular-migration/consumer/pack.cjs /absolute/path/prizm-tarballs
+```
+
+`manifest.json` содержит точные имена, пути, версии и integrity. Для собственного приложения,
+уже обновлённого до указанного Angular 22, используйте эти архивы вместо registry-версии.
+Удобный способ подключить тот же полный набор пакетов без угадывания имён архивов:
+
+```sh
+# Выполняется из корня вашего Angular 22 приложения.
+node - /absolute/path/prizm-tarballs/manifest.json <<'NODE'
+const fs = require('node:fs');
+const manifest = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+pkg.dependencies ||= {};
+for (const item of manifest) pkg.dependencies[item.name] = 'file:' + item.filename;
+Object.assign(pkg.dependencies, {
+  '@angular/cdk': '22.3.2',
+  '@angular/animations': '22.3.2',
+  rxjs: '7.8.1',
+  'zone.js': '0.15.1',
+});
+pkg.devDependencies ||= {};
+Object.assign(pkg.devDependencies, { nx: '24.1.1', '@nx/devkit': '24.1.1', typescript: '6.0.3' });
+pkg.overrides ||= {};
+pkg.overrides['@oxc-parser/binding-wasm32-wasi'] = {
+  '@emnapi/core': '2.0.0-beta.3',
+  '@emnapi/runtime': '2.0.0-beta.3',
+};
+fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+NODE
+npm install --strict-peer-deps --no-audit --no-fund
+npx --no-install ng add @prizm-ui/install --skip-confirmation --project=YOUR_PROJECT --install-icons=true
+```
+
+Замените абсолютный путь и `YOUR_PROJECT` на свои значения. Пример устанавливает все 14 пакетов,
+включая инструменты; минимальному приложению не нужны Nx/AST пакеты, если оно их не использует.
+Остальные Angular packages и CLI/build предварительно должны соответствовать таблице версий.
+Сохраните изменения приложения перед ng add: он добавляет dependencies, global styles и fonts assets,
+удаляет временный `@prizm-ui/install`, но не переписывает вашу бизнес-логику.
+Если у вас уже есть overrides этого пакета, сначала согласуйте их с приведённым исправлением.
+Архивы должны оставаться доступными при последующем npm ci; перенесите их вместе с file: путями,
+если каталог проекта или CI отличается. Это локальная проверка, не схема registry-релиза.
+
+### Известная несовместимость build dependency
+
+Scoped override выше совпадает с проверенным root override. Он исправляет конфликт
+optional WASM peer: `@oxc-parser/binding-wasm32-wasi@0.158.0` запрашивает alpha `@emnapi/core`,
+которую не принимает `@napi-rs/wasm-runtime@1.2.7`. Без него чистая strict-установка
+этого toolchain может завершиться ERESOLVE. Не используйте force/legacy-peer-deps и не правьте
+node_modules. Удалять override следует после отдельной проверки исправленного upstream toolchain.
+
+## Ручное подключение стилей и компонентов
+
+ng add уже добавляет theme/components styles и fonts assets; не дублируйте их вручную.
+Альтернатива ng add — imports в вашем `styles.less`:
+
+```less
+@import '@prizm-ui/theme/src/styles/styles.less';
+@import '@prizm-ui/components/src/styles/styles.less';
+```
+
+До миграции webpack-примеры использовали `~@prizm-ui/...`; для нового application builder
+уберите `~`. Для варианта со списком `angular.json` используйте существующие пути
+`node_modules/@prizm-ui/theme/src/styles/styles.less` и
+`node_modules/@prizm-ui/components/src/styles/styles.less`. Fonts assets копируются из theme:
+
+```json
+{
+  "glob": "**/*",
+  "input": "node_modules/@prizm-ui/theme/src/styles/fonts",
+  "output": "assets/prizm-ui/fonts"
+}
+```
+
+Это элемент массива `build.options.assets`, а не полный angular.json.
+Путь `components/src/styles/fonts` из старых инструкций неверен. Package exports теперь
+разрешают прежние пути `./src/styles/*` у theme, components, icons и flag-icons.
+Для SVG icons используйте `PrizmIconsComponent` из `@prizm-ui/icons` и
+`prizmIconsProvideLazyLoader()` из `@prizm-ui/icons-loader`; пример с flags, регистрацией и lazy loading находится в
+[проверяемом consumer](../../tools/angular-migration/consumer/fixture/src/app/showcase.ts.template).
+Дополнительные icon fonts: CSS находятся в `@prizm-ui/icons/src/styles/icons-base/`
+и `icons-full/`; старого сегмента `@prizm-ui/icons/base/...` в имени пакета нет.
+
+Минимальный standalone-компонент с Reactive Forms:
+
+```ts
+import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { PrizmCheckboxComponent } from '@prizm-ui/components';
+
+@Component({
+  selector: 'app-consumer',
+  imports: [ReactiveFormsModule, PrizmCheckboxComponent],
+  template: '<prizm-checkbox [formControl]="checked">Accept</prizm-checkbox>',
+})
+export class ConsumerComponent {
+  readonly checked = new FormControl(false);
+}
+```
+
+Этот же CVA проверяется программным изменением значения и disabled в consumer unit-тесте,
+а Space/click и состояние формы — браузерным тестом. NgModule consumers могут импортировать
+standalone-компоненты через `imports`, не помещая их в declarations.
+Пустой `PrizmUiRootModule` остаётся доступен, но для установки не требуется: eager import
+мешает разделению общего FESM на lazy chunks и увеличивает initial bundle.
+
+## Обновление существующего приложения
+
+Сначала сохраните исходный commit и lock-файл своего приложения. Обновляйте Angular/CDK и
+связанные build/test dependencies последовательно по major, следуя
+[Angular Update Guide](https://angular.dev/update-guide). Не переносите root manifest SDK целиком
+в приложение. История SDK и точные checkpoint/migration lists доступны в
+[отчёте этапа 3](stage-3-upgrade.md).
+
+### Bootstrap и change detection
+
+Стандартный Angular 22 zoneless bootstrap не требует ZoneJS providers:
+
+```ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { App } from './app/app';
+bootstrapApplication(App).catch(console.error);
+```
+
+Для существующего NgModule-приложения, которое сохраняет ZoneJS, вместо прежнего
+`platformBrowserDynamic().bootstrapModule(AppModule)` используйте:
+
+```ts
+import 'zone.js';
+import { provideZoneChangeDetection } from '@angular/core';
+import { platformBrowser } from '@angular/platform-browser';
+import { AppModule } from './app/app.module';
+
+platformBrowser()
+  .bootstrapModule(AppModule, { applicationProviders: [provideZoneChangeDetection()] })
+  .catch(console.error);
+```
+
+ZoneJS должен загружаться один раз: через этот import либо polyfills. Удаляйте зависимость
+`@angular/platform-browser-dynamic` только после удаления всех её imports в своём приложении.
+Если нужен standalone bootstrap с ZoneJS, передайте `provideZoneChangeDetection()` в providers.
+
+Angular 22 по умолчанию использует OnPush. В существующих компонентах, которым нужно прежнее
+поведение, укажите `changeDetection: ChangeDetectionStrategy.Eager` явно; новая линия Prizm
+сохраняет такое поведение документации. Примеры consumer проверены со стандартным change detection.
+Для асинхронных изменений используйте signals, AsyncPipe или `markForCheck()`; наличие ZoneJS
+не отменяет правила OnPush. Переход всего приложения на signals/standalone не обязателен.
+Официальные рекомендации: [zoneless](https://angular.dev/guide/zoneless).
+
+### Шаблоны и анимации
+
+До: `*ngIf`, `*ngFor="let row of rows; trackBy: byId"`.
+После: `@if (visible) { ... }`, `@for (row of rows; track row.id) { ... }`.
+Официальная [миграция control flow](https://angular.dev/reference/migrations/control-flow)
+доступна через `ng generate @angular/core:control-flow`; проверьте проекцию, refs и track expressions.
+При изменении tracking key на месте @for может сохранить view, где NgFor пересоздавал её.
+Для предсказуемого сброса состояния строки используйте immutable replacement и стабильные ключи.
+
+Собственные активные animations Prizm переведены на CSS/Web Animations. Для новых анимаций
+используйте [нативные CSS/animate.enter/animate.leave](https://angular.dev/guide/animations/migration).
+Не удаляйте `@angular/animations` из приложения только по факту перехода Prizm: пакет пока нужен
+сохранённым compatibility exports и Taiga UI документации. Свои legacy trigger usages и зависимости
+мигрируйте отдельно; сохранение trigger export не означает, что он перестал быть deprecated.
+
+### Инструменты и удалённые API
+
+- `ComponentFactoryResolver`/`ComponentFactory` заменены публичным созданием компонентов;
+  `InjectFlags` — объектом options DI. Прямой `ɵAnimationEngine` удалён.
+- В новой линии нет Angular 14–18 overlays, их CI/publish/deploy и nxmv v18. Не накладывайте
+  их на root Angular 22; прежний код находится в legacy-ветке.
+- Nx 24 использует inferred tasks и flat ESLint; старые @nrwl executors не возвращать.
+  Bootstrap Jest согласован с preset 17; VM modules включены только для AST-тестов.
+- AST распространяется как ESM, installer — как Node/CommonJS. Для Node tools используйте
+  проверенную Node 22.22.3; импорт из старого source alias не заменяет проверки установленного пакета.
+- Селекторы, inputs/outputs, CSS variables и public exports Prizm сохранены целевым контрактом.
+  Изменения поведения native animation cleanup и table colspan описаны в этапах 4–5.
+  Гарантия отсутствия любой возможной разницы поведения не заявляется.
+
+## Остаточные риски и границы проверки
+
+| Остаток                                         | Статус и последствия                                                                                                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 20 публичных legacy animation triggers          | Deprecated, оставлены для совместимости; не использовать в новом коде. Удаление — отдельное несовместимое изменение.                                   |
+| @angular/animations / Taiga UI 4                | Зависимость сохраняется; native animations Prizm не устраняют её полностью.                                                                            |
+| ɵcmp/ɵdir reflection документации               | Изолированный fallback для directive/host-directive metadata; проверяется тестами, чувствителен к будущим Angular.                                     |
+| Private CDK DropListRef internals query-builder | Сохраняются; вложенный реальный DnD проверен на закреплённом CDK, изменения CDK требуют повторной проверки.                                            |
+| Webpack browser builder документации            | Работает, deprecated; потребитель проверен также новым application builder.                                                                            |
+| WASM build peer override                        | Описанный выше внешний конфликт, strict install с точечным override.                                                                                   |
+| Прежние warnings и пробелы тестов               | 17 прежних Jest skips, 8 пустых test targets; CommonJS G2/CSS/bundle warnings остаются видимыми.                                                       |
+| Внешние и дополнительные окружения              | Chromium проверен; Firefox/WebKit, SSR/hydration, все сочетания компонентов, внешний StackBlitz и полный Cypress runtime не подтверждены этим набором. |
+
+Проверки документации перехватывают только внешний скрипт Яндекс.Метрики, чтобы сеть аналитики
+не влияла на UI. Production analytics не изменена и этим набором не проверяется.
+Полные результаты: [этап 5](stage-5-validation.md), [этап 6](stage-6-tooling-ci.md),
+[этап 7](stage-7-consumers.md), [итог этапа 8](stage-8-handoff.md).
+
+## Откат и подготовка выпуска
+
+Для отката собственного приложения восстановите его сохранённый commit и соответствующий
+package-lock.json в отдельной ветке, выполните npm ci и прежние проверки приложения.
+Не оставляйте lock новой Angular-линии с manifest старой версии. Для отката изменений SDK
+используйте revert выбранных commits в отдельном PR; не переписывайте shared main и legacy branch.
+`d1a7320` — контрольная точка перед этапами 7–8, а не возврат на Angular 18.
+Для старой Angular-линии используйте отдельный checkout legacy-ветки.
+
+Перед реальной npm публикацией нужен отдельный release PR: выбрать новую версию Prizm и
+согласовать internal peer ranges всех пакетов, changelog, registry/dist-tag, права и финальные
+release checks. Публикация этого checkout как уже существующего 5.8.0 недопустима.
+Текущий workflow выполняет проверки без npm publish и Deploy. Выпуск, production deploy и
+отправка PR в `zyfra/Prizm` требуют отдельного поручения; текущий итоговый PR предназначен форку.

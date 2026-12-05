@@ -1,0 +1,103 @@
+{
+  "stage": 8,
+  "base": "98dcfcc2b68b83edf57a63dca5a7efe5e15a3600",
+  "branch": "codex/angular-upgrade-stage8",
+  "reviewBase": "d1a7320271af6ad918b33d9e2089a76ff48bbf38",
+  "checks": [
+    {
+      "label": "ci8",
+      "command": ["npm", "ci", "--strict-peer-deps", "--no-audit", "--no-fund", "--offline"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 19.6,
+      "log": "ci8.log",
+      "logSha256": "20a21beeaa3a3105412f8c33c3d20fdb7c06e6d2b1c36563397f8d239eea6f2e"
+    },
+    {
+      "label": "verify8",
+      "command": ["npm", "run", "ci:verify"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 254.27,
+      "log": "verify8.log",
+      "logSha256": "e1b7e8394f2c0471a18e50544764f6f761008d313383ba10cc3d2d5b80b31254"
+    },
+    {
+      "label": "browser8",
+      "command": ["npm", "run", "ci:browser"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 179.28,
+      "log": "browser8.log",
+      "logSha256": "64ea0b176270d9a03feddd0feaff28d5a81b28ce9a732dbe6e1139254e34ddc8"
+    },
+    {
+      "label": "consumer8",
+      "command": ["npm", "run", "ci:consumer"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 79.79,
+      "log": "consumer8.log",
+      "logSha256": "8a68658b085f24ffb6d6bb92becd9099909689e1ac4f159e55c1fed71e4ec0b1"
+    },
+    {
+      "label": "guide8",
+      "command": ["python3", "/private/tmp/prizm-stage8-evidence-20261205/verify-guide.py"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 20.87,
+      "log": "guide8.log",
+      "logSha256": "b10211e95034bc570ebcfc85931c3ef1f2b47dab8103e507eb5a7b21ed6c1453"
+    }
+  ],
+  "guideRecipeValidation": {
+    "result": "success",
+    "recipeSource": "docs/angular-migration/GUIDE.md",
+    "installedTarballs": 14,
+    "retainedAfterNgAdd": 13,
+    "guideTypeScriptExamplesCompiled": 3,
+    "productionBuilds": 2,
+    "cleanNpmCi": true,
+    "validatorSha256": "eea1b8fb94a4d08f6c18b0bce896d8e0a5b763a2ae3e86727d4be82834fde861"
+  },
+  "consumerAudit": {
+    "installedTarballPackages": 13,
+    "temporaryInstallerRemoved": true,
+    "noSourceAliases": true,
+    "noSourceSymlinks": true,
+    "strictTemplates": true,
+    "skipLibCheck": false,
+    "allTarballIntegritiesMatch": true,
+    "builds": [
+      {
+        "mode": "zoneless",
+        "installedPackageInputs": 964,
+        "zoneIncluded": false
+      },
+      {
+        "mode": "zone",
+        "installedPackageInputs": 964,
+        "zoneIncluded": true
+      }
+    ]
+  },
+  "buildTargets": 16,
+  "auditedPackages": 14,
+  "exportEntries": 1839,
+  "jestPassed": 370,
+  "jestPreviouslySkipped": 17,
+  "nativeSchematicTestsPassed": 6,
+  "lintTargets": 20,
+  "docBrowserTestsPassed": 163,
+  "consumerUnitTestsPassed": 2,
+  "consumerBrowserTestsPassed": 38,
+  "newSkippedTests": 0,
+  "guideProductionBuilds": 2,
+  "lockSha256": "45d50b2a1b313e4ae6fd5f174c546ea3a5f069c547cd79671fb54896c13f8b7e",
+  "legacyBranch": "codex/legacy-angular14-18",
+  "legacyCommit": "46ea28acebd3a3cd3850a7cc7042107683930210",
+  "npmPublished": false,
+  "deployRun": false,
+  "merged": false,
+  "hostedCI": "See final head SHA in the final PR Checks; these command results are local."
+}

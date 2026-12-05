@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased — Angular 22 line (fork)
+
+These changes are not a published 5.8.0 release. Angular 14–18 remains in
+`codex/legacy-angular14-18`; the new line targets Angular/CDK 22.3.2, CLI 22.3.0,
+Nx 24.1.1, TypeScript 6.0.3 and Node 22.22.3/npm 11.19.0.
+
+### Migration and compatibility
+
+- Migrated Angular 18 → 19 → 20 → 21 → 22 with recorded checkpoints, restored type-checked
+  Jest and production documentation, and updated Taiga UI/Polymorpheus/Markdown dependencies.
+- Replaced removed dynamic component/DI APIs, active legacy template directives and Prizm
+  animation bindings; fixed projection, table colspan and nested drag/drop regressions.
+- Preserved public Prizm selectors, inputs/outputs and exports. Twenty legacy animation
+  triggers remain deprecated compatibility exports; documentation reflection/CDK internals
+  and the deprecated Webpack documentation builder remain documented risks.
+- Corrected published styles exports, AST ESM output, installer package/dependencies/fonts,
+  setup-before-cleanup order and unnecessary eager root-module injection.
+- Added strict CI, package audits and real installed-tarball consumers for standalone/zoneless
+  and NgModule/ZoneJS, including ng add, generators, lazy loading, forms, overlays, icons and charts.
+- Updated quick start and migration instructions. The scoped Angular build WASM peer override
+  remains necessary for the pinned dependency tree. No npm publish or Deploy is part of CI.
+
+The full guide, validation evidence and rollback instructions are in
+[the Angular 22 migration guide](https://github.com/ifmalex/Prizm.-2025-03-21/blob/codex/angular-upgrade-stage8/docs/angular-migration/GUIDE.md).
+
 ## [5.8.0](https://github.com/zyfra/Prizm)
 
 ### Features

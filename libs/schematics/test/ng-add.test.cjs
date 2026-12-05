@@ -83,8 +83,8 @@ for (const standalone of [true, false])
       workspace(standalone)
     );
     const bootstrap = result.readContent(standalone ? '/src/app/app.config.ts' : '/src/app/app.module.ts');
-    assert.ok(bootstrap.includes('PrizmUiRootModule'));
-    if (standalone) assert.ok(bootstrap.includes('importProvidersFrom(PrizmUiRootModule)'));
+    assert.ok(!bootstrap.includes('PrizmUiRootModule')); // Keep the generated lazy bootstrap.
+    if (standalone) assert.ok(!bootstrap.includes('importProvidersFrom(PrizmUiRootModule)'));
     const build = JSON.parse(result.readContent('/angular.json')).projects.demo.architect.build.options;
     assert.deepEqual(build.styles, [
       'src/styles.less',
@@ -107,11 +107,7 @@ it('keeps existing styles/assets unique on repeated setup and supports the brows
     JSON.parse(second.readContent('/angular.json')),
     JSON.parse(first.readContent('/angular.json'))
   );
-  assert.equal(
-    (second.readContent('/src/app/app.module.ts').match(/imports:\s*\[\s*PrizmUiRootModule\s*\]/g) ?? [])
-      .length,
-    1
-  );
+  assert.equal(second.readContent('/src/app/app.module.ts'), first.readContent('/src/app/app.module.ts'));
 });
 it('uses the single application when no project name/defaultProject is provided', async () => {
   const result = await runner().runSchematic(
@@ -119,7 +115,7 @@ it('uses the single application when no project name/defaultProject is provided'
     { installIcons: false },
     workspace(true)
   );
-  assert.ok(result.readContent('/src/app/app.config.ts').includes('PrizmUiRootModule'));
+  assert.ok(!result.readContent('/src/app/app.config.ts').includes('PrizmUiRootModule'));
 });
 it('rejects an unknown project instead of changing another application', async () => {
   await assert.rejects(

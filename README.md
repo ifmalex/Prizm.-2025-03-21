@@ -1,13 +1,28 @@
 # Prizm UI
 
-This fork's current development line targets Angular 22.3.2 and Nx 24.1.1, with Node 22.22.3
-and npm 11.19.0. Angular 14–18 is preserved in `codex/legacy-angular14-18`.
-The Angular 22 packages have not been released to npm; the published installation examples below
-refer to released packages. Migration progress and review gates are in [ANGULAR_MIGRATION_PLAN.md](ANGULAR_MIGRATION_PLAN.md).
+This fork targets **Angular/CDK 22.3.2**, CLI 22.3.0, Nx 24.1.1 and TypeScript 6.0.3,
+with **Node 22.22.3 / npm 11.19.0**. Angular 14–18 is preserved separately in
+`codex/legacy-angular14-18`.
 
-For this checkout: `npm ci --strict-peer-deps`, `npx playwright install chromium`,
-`npm run ci:verify`, then `npm run ci:browser`. These commands build and verify locally.
+**The Angular 22 packages have not been released to npm.** Source manifests still say 5.8.0;
+installing that version from npm does not install this branch. See the
+[Angular 22 migration guide](docs/angular-migration/GUIDE.md) for local tarball installation,
+standalone/zoneless and NgModule/ZoneJS bootstrap, styles, deprecated API and rollback.
+The [migration plan](ANGULAR_MIGRATION_PLAN.md) and [handoff report](docs/angular-migration/stage-8-handoff.md)
+record the completed work, checks and review gate.
 
+```sh
+npm ci --strict-peer-deps --no-audit --no-fund
+npx playwright install chromium
+npm run ci:verify
+npm run ci:browser
+npm run ci:consumer
+```
+
+These commands build and verify this checkout without npm publishing or Deploy.
+`ci:consumer` installs 14 local archives into a temporary Angular 22 application and tests
+manual setup, ng add, generators and both change-detection modes. It uses the documented
+scoped WASM build dependency override. Run `npm start` for the documentation app.
 
 <div id="header" align="center">
   <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExand3eG8wMmVidjNrZmNoeWpwcDJlcmlkNW5hMTN4YTlpODc0bjc2aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9tUN2jZS0mQkdR0AEl/giphy.gif" width="256"/>
@@ -40,7 +55,7 @@ For this checkout: `npm ci --strict-peer-deps`, `npx playwright install chromium
 @prizm-ui/flag-icons
 ```
 
-### Default install:
+### Published release installation (not this Angular 22 branch):
 
 You can easily install Prizm UI using Angular CLI by running the following command:
 
@@ -73,65 +88,38 @@ npm i @prizm-ui/components
 npm i @prizm-ui/charts
 ```
 
-**How setup global styles from @prizm-ui/styles ?**
+### Styles and fonts
 
-Add our styles to angular config:
+Merge these entries into `build.options` in angular.json, or let ng add configure them:
 
 ```json
-"assets": [
-// ....
 {
-"glob": "**/*",
-"input": "node_modules/@prizm-ui/components/src/styles/fonts",
-"output": "assets/prizm-ui/fonts"
-},
-],
-"styles": [
-// (Required) Add for use our theme
-"node_modules/@prizm-ui/theme/src/styles/styles.less",
-// (Optional) Add for use our components
-"node_modules/@prizm-ui/components/src/styles/styles.less",
-// (Optional) Add only for use our old icon set (deprecated)
-"node_modules/@prizm-ui/components/src/styles/icons/icons.less",
-"node_modules/@prizm-ui/components/src/styles/icons-16/icons-16.less"
-],
+  "assets": [
+    {
+      "glob": "**/*",
+      "input": "node_modules/@prizm-ui/theme/src/styles/fonts",
+      "output": "assets/prizm-ui/fonts"
+    }
+  ],
+  "styles": [
+    "node_modules/@prizm-ui/theme/src/styles/styles.less",
+    "node_modules/@prizm-ui/components/src/styles/styles.less"
+  ]
+}
 ```
 
-Or you can add to your root styles.less
+Alternatively, import the styles in your root styles.less; do not duplicate both methods:
 
-```css
-// (Required) Add for use our theme
-@import '~@prizm-ui/theme/src/styles/styles.less';
-// (Optional) Add only for use our components library
-@import '~@prizm-ui/components/src/styles/styles.less';
-
-// (Optional) Add only for use our old icon set (deprecated)
-@import '~@prizm-ui/components/src/styles/icons/icons.less';
-@import '~@prizm-ui/components/src/styles/icons-16/icons-16.less';
+```less
+@import '@prizm-ui/theme/src/styles/styles.less';
+@import '@prizm-ui/components/src/styles/styles.less';
 ```
 
-How can you use our icons?
-
-To use our icons as svg, please install our library
-
-```
-npm i @prizm-ui/icons
-```
-
-But if you want to use fonts not only as svg, and also as font, please add to your angular config
-
-```json
-"styles": [
-...
-"@prizm-ui/icons/base/src/styles/styles.less"
-],";
-```
-
-or you can only import to your root styles.less
-
-```css
-@import '~@prizm-ui/icons/base/src/styles/styles.less';
-```
+For SVG icons, use `@prizm-ui/icons` and optionally `@prizm-ui/icons-loader` for lazy loading.
+The [guide](docs/angular-migration/GUIDE.md) links to a tested example with SVG icons and flags.
+Optional icon font styles are available at `@prizm-ui/icons/src/styles/styles.less`.
+The old component icon fonts remain deprecated at
+`@prizm-ui/components/src/styles/icons/icons.less` and `icons-16/icons-16.less`.
 
 # Thanks to
 

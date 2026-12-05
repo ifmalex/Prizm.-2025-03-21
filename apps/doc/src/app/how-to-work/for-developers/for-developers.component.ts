@@ -8,6 +8,12 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   standalone: false,
 })
 export class ForDevelopersComponent {
+  public readonly angular22Checks = `npm ci --strict-peer-deps --no-audit --no-fund
+npx playwright install chromium
+npm run ci:verify
+npm run ci:browser
+npm run ci:consumer`;
+
   public readonly joinSvgFonts = `"assets": [
       {
         "glob": "**/*",
@@ -40,7 +46,11 @@ export class ForDevelopersComponent {
  @import "@prizm-ui/components/src/styles/styles.less";
    `;
   public readonly updateAngularStylesCode = `"assets": [
-     // ....
+      {
+        "glob": "**/*",
+        "input": "node_modules/@prizm-ui/theme/src/styles/fonts",
+        "output": "assets/prizm-ui/fonts"
+      }
     ],
    "styles": [
      // (Required) Add for use our theme

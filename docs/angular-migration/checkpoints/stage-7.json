@@ -1,0 +1,316 @@
+{
+  "stage": 7,
+  "base": "d1a7320271af6ad918b33d9e2089a76ff48bbf38",
+  "branch": "codex/angular-upgrade-stage7",
+  "checks": [
+    {
+      "label": "ci7",
+      "command": ["npm", "ci", "--strict-peer-deps", "--no-audit", "--no-fund", "--offline"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 20.15,
+      "log": "ci7.log",
+      "logSha256": "127882ed6bf97d06826c02126504f481d41c7c598333468a00ab0014a522f12b"
+    },
+    {
+      "label": "workflow7",
+      "command": [
+        "/private/tmp/prizm-stage6-evidence-20261205/actionlint/actionlint",
+        ".github/workflows/angular22.yml"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.04,
+      "log": "workflow7.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "verify7",
+      "command": ["npm", "run", "ci:verify"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 250.65,
+      "log": "verify7.log",
+      "logSha256": "2e599082de18bbc01cf21b931ace85b0c800c74a83f83d14b5cb944b2f8b4232"
+    },
+    {
+      "label": "browser7",
+      "command": ["npm", "run", "ci:browser"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 70.36,
+      "log": "browser7.log",
+      "logSha256": "5392ea0ae0a91acf4461d0d78920126901ff674ab7a68adb1acc8150bac736ff"
+    },
+    {
+      "label": "consumer7-final",
+      "command": ["npm", "run", "ci:consumer"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 77.56,
+      "log": "consumer7-final.log",
+      "logSha256": "70dec5d4c6d6f53689bef43982c29ebc41c77148074e749b3fd49a7b8baae51b"
+    },
+    {
+      "label": "consumer-types7",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "tools/angular-migration/consumer/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.51,
+      "log": "consumer-types7.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "consumerChecks": [
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "tools/angular-migration/consumer/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "seconds": 0.38
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "/private/tmp/prizm-angular-stage7-20261205/tools/angular-migration/consumer/pack.cjs",
+        "/var/folders/3l/r68ccn013cd005gh2rjpwjvc0000gn/T/prizm-consumer-o67mw3/packages"
+      ],
+      "exitCode": 0,
+      "seconds": 20.76
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "/private/tmp/prizm-angular-stage7-20261205/node_modules/@angular/cli/bin/ng.js",
+        "new",
+        "prizm-consumer",
+        "--directory=app",
+        "--skip-install",
+        "--skip-git",
+        "--defaults",
+        "--style=less",
+        "--routing",
+        "--package-manager=npm",
+        "--standalone",
+        "--zoneless=true",
+        "--ssr=false"
+      ],
+      "exitCode": 0,
+      "seconds": 0.48
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "/private/tmp/prizm-angular-stage7-20261205/tools/angular-migration/consumer/configure.cjs",
+        "/var/folders/3l/r68ccn013cd005gh2rjpwjvc0000gn/T/prizm-consumer-o67mw3/app",
+        "/var/folders/3l/r68ccn013cd005gh2rjpwjvc0000gn/T/prizm-consumer-o67mw3/packages/manifest.json"
+      ],
+      "exitCode": 0,
+      "seconds": 0.1
+    },
+    {
+      "command": ["npm", "install", "--strict-peer-deps", "--no-audit", "--no-fund"],
+      "exitCode": 0,
+      "seconds": 7.91
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "tooling-smoke.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.97
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@angular/cli/bin/ng.js",
+        "build",
+        "--configuration=zoneless",
+        "--stats-json"
+      ],
+      "exitCode": 0,
+      "seconds": 3.87
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@angular/cli/bin/ng.js",
+        "build",
+        "--configuration=zone",
+        "--stats-json"
+      ],
+      "exitCode": 0,
+      "seconds": 3.48
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@angular/cli/bin/ng.js",
+        "test",
+        "--watch=false"
+      ],
+      "exitCode": 0,
+      "seconds": 3.3
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "tools/angular-migration/consumer/playwright.config.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 9.38
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@angular/cli/bin/ng.js",
+        "add",
+        "@prizm-ui/install",
+        "--skip-confirmation",
+        "--project=prizm-consumer",
+        "--install-icons=true"
+      ],
+      "exitCode": 0,
+      "seconds": 0.87
+    },
+    {
+      "command": [
+        "npm",
+        "install",
+        "/var/folders/3l/r68ccn013cd005gh2rjpwjvc0000gn/T/prizm-consumer-o67mw3/packages/prizm-ui-install-5.8.0.tgz",
+        "--strict-peer-deps",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "seconds": 0.45
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@angular/cli/bin/ng.js",
+        "add",
+        "@prizm-ui/install",
+        "--skip-confirmation",
+        "--project=prizm-consumer",
+        "--install-icons=true"
+      ],
+      "exitCode": 0,
+      "seconds": 0.73
+    },
+    {
+      "command": ["npm", "ci", "--strict-peer-deps", "--no-audit", "--no-fund"],
+      "exitCode": 0,
+      "seconds": 6.92
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "tooling-smoke.cjs",
+        "--after-ng-add"
+      ],
+      "exitCode": 0,
+      "seconds": 0.85
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@angular/cli/bin/ng.js",
+        "build",
+        "--configuration=zoneless",
+        "--stats-json"
+      ],
+      "exitCode": 0,
+      "seconds": 3.85
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@angular/cli/bin/ng.js",
+        "build",
+        "--configuration=zone",
+        "--stats-json"
+      ],
+      "exitCode": 0,
+      "seconds": 3.59
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "/private/tmp/prizm-angular-stage7-20261205/tools/angular-migration/consumer/audit.cjs",
+        "/var/folders/3l/r68ccn013cd005gh2rjpwjvc0000gn/T/prizm-consumer-o67mw3/app",
+        "/var/folders/3l/r68ccn013cd005gh2rjpwjvc0000gn/T/prizm-consumer-o67mw3/packages/manifest.json"
+      ],
+      "exitCode": 0,
+      "seconds": 0.12
+    },
+    {
+      "command": [
+        "/private/tmp/prizm-stage1-runtime-20261204/node_modules/node/bin/node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "tools/angular-migration/consumer/playwright.config.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 9.37
+    }
+  ],
+  "consumerAudit": {
+    "installedTarballPackages": 13,
+    "temporaryInstallerRemoved": true,
+    "noSourceAliases": true,
+    "noSourceSymlinks": true,
+    "strictTemplates": true,
+    "skipLibCheck": false,
+    "allTarballIntegritiesMatch": true,
+    "builds": [
+      {
+        "mode": "zoneless",
+        "installedPackageInputs": 964,
+        "zoneIncluded": false
+      },
+      {
+        "mode": "zone",
+        "installedPackageInputs": 964,
+        "zoneIncluded": true
+      }
+    ]
+  },
+  "jest": {
+    "passed": 370,
+    "skipped": 17,
+    "passedSuites": 119
+  },
+  "nativeSchematicTestsPassed": 6,
+  "buildTargets": 16,
+  "lintTargets": 20,
+  "docBrowserTestsPassed": 163,
+  "consumerUnitTestsPassed": 2,
+  "consumerBrowserTests": {
+    "manual": 18,
+    "ngAdd": 20,
+    "newSkips": 0
+  },
+  "consumerProductionBuilds": 4,
+  "packages": 14,
+  "exportEntries": 1839,
+  "npmPublished": false,
+  "deployRun": false,
+  "stage8Started": false,
+  "hostedCI": "Check GitHub Actions for the published branch SHA; these are local command results."
+}

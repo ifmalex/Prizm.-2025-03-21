@@ -1,0 +1,119 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { createTreeWithEmptyWorkspace } = require('@nx/devkit/testing');
+const { spawnSync } = require('node:child_process');
+const { prizmAstRunSchematicsByTasks } = require('@prizm-ui/ast/schematics-helpers');
+const { PrizmAstCodeTaskProcessor } = require('@prizm-ui/ast/code');
+
+(async () => {
+  const installRoot = fs.realpathSync(path.join(process.cwd(), 'node_modules'));
+  const packages = [];
+  for (const leaf of fs.readdirSync(path.join(installRoot, '@prizm-ui'))) {
+    const name = '@prizm-ui/' + leaf;
+    const file = require.resolve(name + '/package.json');
+    assert(fs.realpathSync(file).startsWith(installRoot + path.sep), `${name} resolves outside consumer`);
+    assert(!fs.lstatSync(path.dirname(file)).isSymbolicLink(), `${name} is linked to source`);
+    packages.push(name);
+  }
+  assert.equal(packages.length, process.argv.includes('--after-ng-add') ? 13 : 14);
+  const source = 'export const value = 1;';
+  assert.match(new PrizmAstCodeTaskProcessor([]).processTasks(source), /value\s*=\s*1/);
+  const workspace = fs.mkdtempSync(path.join(process.cwd(), '.tooling-'));
+  fs.mkdirSync(path.join(workspace, 'libs/selected'), { recursive: true });
+  fs.writeFileSync(
+    path.join(workspace, 'nx.json'),
+    JSON.stringify({ neverConnectToCloud: true, defaultBase: 'main' })
+  );
+  fs.writeFileSync(path.join(workspace, '.prettierrc'), '{}');
+  fs.writeFileSync(
+    path.join(workspace, 'package.json'),
+    JSON.stringify({
+      name: 'tooling-consumer',
+      private: true,
+      devDependencies: {
+        nx: '24.1.1',
+        prettier: '3.8.1',
+        '@prizm-ui/nx-plugin': '5.8.0',
+        '@prizm-ui/nx-mv': '5.8.0',
+      },
+    })
+  );
+  fs.writeFileSync(
+    path.join(workspace, 'libs/selected/project.json'),
+    JSON.stringify({ name: 'selected', root: 'libs/selected', projectType: 'library' })
+  );
+  fs.writeFileSync(
+    path.join(workspace, 'libs/selected/package.json'),
+    JSON.stringify({ name: '@consumer/selected', version: '1.0.0' })
+  );
+  const nxRoot = path.dirname(require.resolve('nx/package.json'));
+  const nx = path.join(nxRoot, JSON.parse(fs.readFileSync(path.join(nxRoot, 'package.json'), 'utf8')).bin.nx);
+  const generate = args => {
+    const result = spawnSync(process.execPath, [nx, 'generate', ...args, '--no-interactive'], {
+      cwd: workspace,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        NX_SKIP_FORMAT: 'false',
+        NX_DAEMON: 'false',
+        NX_NO_CLOUD: 'true',
+        NX_ISOLATE_PLUGINS: 'false',
+      },
+    });
+    console.log(result.stdout);
+    if (result.stderr) console.error(result.stderr);
+    assert.equal(result.status, 0);
+    assert(!/Could not format/.test(result.stdout + result.stderr));
+  };
+  generate(['@prizm-ui/nx-plugin:update-version', '--project=selected', '--newVersion=2.0.0']);
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(workspace, 'libs/selected/package.json'), 'utf8')).version,
+    '2.0.0'
+  );
+  fs.writeFileSync(
+    path.join(workspace, 'nxmv.json'),
+    JSON.stringify({
+      versions: {
+        v22: { all: true, rootChange: true, extFile: '.ng22', extFolder: '.ng22', consts: { version: '22' } },
+      },
+    })
+  );
+  fs.writeFileSync(path.join(workspace, 'marker.txt.ng22'), '<%= version %>');
+  generate(['@prizm-ui/nx-mv:apply', '--name=v22', '--config=nxmv.json']);
+  assert.equal(fs.readFileSync(path.join(workspace, 'marker.txt'), 'utf8'), '22');
+  const tree = createTreeWithEmptyWorkspace({ formatter: 'none' });
+  tree.write('src/old.html', '<old-control>Packaged AST</old-control>');
+  await prizmAstRunSchematicsByTasks(
+    tree,
+    'src',
+    [
+      {
+        selector: 'old-control',
+        inputs: {},
+        outputs: {},
+        tasks: [{ type: 'change-name', payload: { name: 'new-control' } }],
+      },
+    ],
+    [],
+    { runPrettier: false }
+  );
+  assert.equal(tree.read('src/old.html', 'utf8'), '<new-control>Packaged AST</new-control>');
+  console.log(
+    JSON.stringify(
+      {
+        installedTarballPackages: packages.length,
+        typescriptProcessor: true,
+        nxVersionGenerator: true,
+        nxmvGenerator: true,
+        templateMigration: true,
+        noSourceSymlinks: true,
+      },
+      null,
+      2
+    )
+  );
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

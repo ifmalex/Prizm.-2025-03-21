@@ -25,9 +25,6 @@ export const INSTALL_PACKAGE: Readonly<Package> = {
   version,
 };
 
-export const MAIN_MODULES: ReadonlyArray<ImportingModule> = [
-  {
-    name: 'PrizmUiRootModule',
-    packageName: '@prizm-ui/components',
-  },
-];
+// PrizmUiRootModule is an empty compatibility export. Eagerly importing it would
+// pull the components' shared FESM into the initial chunk of a lazy application.
+export const MAIN_MODULES: ReadonlyArray<ImportingModule> = [];

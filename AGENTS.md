@@ -62,6 +62,7 @@ node tools/angular-migration/audit-templates.cjs
 npm run audit:packages
 npm run ci:verify
 npm run ci:browser
+npm run ci:consumer
 ```
 
 - Для других библиотек выбирайте имя и существующую цель из их `project.json`, например `charts-base`,
@@ -100,6 +101,23 @@ npm run ci:browser
 - При изменениях manifest/exports/assets запускайте audit:packages после build.
 - Workflow Angular 22 проверяет проекты без npm publish и deploy. Hosted CI и локальные команды
   имеют отдельные результаты; не объявляйте успешным GitHub Actions только по локальному прогону.
+
+- Этап 7 проверяет собранные tarball в отдельном приложении: `ci:consumer` выполняется после
+  `ci:verify` и не публикует пакеты. Он проверяет standalone/zoneless и NgModule/ZoneJS,
+  настоящий ng add, Nx CLI, AST helpers и браузерные взаимодействия.
+- Не подменяйте установленные пакеты aliases или symlink на libs. Сохраняйте strictTemplates,
+  skipLibCheck=false, проверку integrity архивов и исходные CLI budgets потребителя.
+- Подключаемые LESS/CSS assets должны быть доступны через package exports. AST-пакет собирается
+  как ESM для ng-packagr; установщик остаётся Node/CommonJS.
+- Пустой совместимый PrizmUiRootModule остаётся публичным экспортом, но ng add его не внедряет:
+  ненужный eager import переносит компоненты в initial bundle и ломает lazy loading.
+
+- Руководство новой линии — `docs/angular-migration/GUIDE.md`; итог и границы покрытия —
+  `docs/angular-migration/stage-8-handoff.md`. Синхронизируйте с ними README и quick start.
+- Angular 22 архивы пока локальные. Не описывайте registry 5.8.0 как эту миграцию.
+  Перед выпуском отдельно согласуйте версию, internal peer ranges, registry/dist-tag и проверки.
+- В примерах нового builder не используйте webpack-префикс `~`; fonts assets берутся из theme.
+  Изменяя установку, сверьте пример с настоящим ng add и tarball consumer.
 
 ## Совместимость и код
 
