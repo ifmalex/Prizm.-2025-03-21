@@ -1,0 +1,97 @@
+{
+  "repository": "ifmalex/Prizm.-2025-03-21",
+  "branch": "codex/angular-upgrade-stage7",
+  "runId": 47532883778,
+  "jobId": 145713775712,
+  "runUrl": "https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/47532883778",
+  "workflowSha": "2e597b17046cd5169644f5857185e76eb906b696",
+  "status": "completed",
+  "conclusion": "success",
+  "headSha": "98dcfcc2b68b83edf57a63dca5a7efe5e15a3600",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Pin npm",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Install locked dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Install Chromium and OS dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Verify libraries, tools and production documentation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Verify browser interactions",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Verify installed tarballs in Angular 22 consumers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19
+    }
+  ],
+  "hostedChecks": {
+    "jestPassed": 370,
+    "jestPreviouslySkipped": 17,
+    "nativeSchematicPassed": 6,
+    "consumerVitestPassed": 2,
+    "docBrowserPassed": 163,
+    "consumerBrowserManualPassed": 18,
+    "consumerBrowserNgAddPassed": 20,
+    "packageIntegrityAudit": true
+  },
+  "npmPublished": false,
+  "deployRun": false
+}

@@ -112,6 +112,13 @@ npm run ci:consumer
 - Пустой совместимый PrizmUiRootModule остаётся публичным экспортом, но ng add его не внедряет:
   ненужный eager import переносит компоненты в initial bundle и ломает lazy loading.
 
+- Руководство новой линии — `docs/angular-migration/GUIDE.md`; итог и границы покрытия —
+  `docs/angular-migration/stage-8-handoff.md`. Синхронизируйте с ними README и quick start.
+- Angular 22 архивы пока локальные. Не описывайте registry 5.8.0 как эту миграцию.
+  Перед выпуском отдельно согласуйте версию, internal peer ranges, registry/dist-tag и проверки.
+- В примерах нового builder не используйте webpack-префикс `~`; fonts assets берутся из theme.
+  Изменяя установку, сверьте пример с настоящим ng add и tarball consumer.
+
 ## Совместимость и код
 
 - Сохраняйте публичные экспорты, селекторы, inputs/outputs, поведение форм, CSS-переменные и структуру
