@@ -26,6 +26,7 @@
   >
     @if (level !== 0) {
       <button
+        [attr.aria-label]="i18n?.moveNode || 'Move condition or group'"
         [icon]="'grip-dots-vertical'"
         [size]="'m'"
         [appearanceType]="'ghost'"
@@ -55,6 +56,7 @@
               <button
                 class="query-builder__remove"
                 [size]="'s'"
+                [attr.aria-label]="i18n?.removeNode || 'Remove condition or group'"
                 [icon]="'trash'"
                 [appearanceType]="'ghost'"
                 [appearance]="'secondary'"
@@ -82,6 +84,7 @@
                   style="--prizm-dropdown-host-width: auto"
                 >
                   <button
+                    [attr.aria-label]="i18n?.addNode || 'Add condition or group'"
                     [icon]="'plus-triangle-down'"
                     [size]="'m'"
                     [appearanceType]="'ghost'"
@@ -118,6 +121,7 @@
               <button
                 class="query-builder__remove"
                 [size]="'s'"
+                [attr.aria-label]="i18n?.removeNode || 'Remove condition or group'"
                 [icon]="'trash'"
                 [appearanceType]="'ghost'"
                 [appearance]="'secondary'"

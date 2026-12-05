@@ -1,26 +1,24 @@
 ```ts
-import { PRIZM_LANGUAGE, prizmLanguageSwitcher, PRIZM_RUSSIAN_LANGUAGE } from '@prizm-ui/i18n';
+import { NgModule } from '@angular/core';
+import {
+  prizmLanguageSwitcher,
+  PrizmLanguageSwitcher,
+  PRIZM_RUSSIAN_LANGUAGE,
+  PRIZM_ENGLISH_LANGUAGE,
+} from '@prizm-ui/i18n';
 
 @NgModule({
-  // ...
   providers: [
-    {
-      provide: PRIZM_LANGUAGE,
-      useValue: of(PRIZM_RUSSIAN_LANGUAGE),
-    },
-    //
-    prizmLanguageSwitcher(async lang => {
-      if (lang === 'ru') return PRIZM_RUSSIAN_LANGUAGE;
-      if (lang === 'en') return 'YOU_LANGUAGE';
-
-      return PRIZM_RUSSIAN_LANGUAGE;
-    }),
+    ...prizmLanguageSwitcher(async language =>
+      language === 'english' ? PRIZM_ENGLISH_LANGUAGE : PRIZM_RUSSIAN_LANGUAGE
+    ),
+    PrizmLanguageSwitcher,
   ],
 })
 export class AppModule {
-  constructor(private readonly prizmLanguageSwitcher: PrizmLanguageSwitcher) {
-    // set language
-    this.prizmLanguageSwitcher.setLanguage('ru');
+  constructor(switcher: PrizmLanguageSwitcher) {
+    // Use 'russian' and 'english', rather than ISO country/language codes.
+    switcher.setLanguage('russian');
   }
 }
 ```

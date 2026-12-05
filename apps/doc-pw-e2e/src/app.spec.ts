@@ -1,20 +1,4 @@
-import { expect, test } from '@playwright/test';
-
-let pageErrors: string[];
-
-test.beforeEach(async ({ page }) => {
-  // External analytics is outside the UI contract; local tests must not depend on its TLS/network.
-  await page.route('https://mc.yandex.ru/metrika/tag.js', route =>
-    route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
-  );
-  pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
-  page.on('console', message => {
-    if (message.type() === 'error') pageErrors.push(message.text());
-  });
-});
-
-test.afterEach(() => expect(pageErrors).toEqual([]));
+import { expect, test } from './fixtures';
 
 test('input accepts text and clears it', async ({ page }) => {
   await page.goto('/components/input');

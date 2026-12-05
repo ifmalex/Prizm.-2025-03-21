@@ -15,8 +15,8 @@ interface Row {
     <tbody prizmTbody [data]="source">
       <ng-container *prizmRow="let item of rows; trackBy: byId">
         <tr prizmTr>
-          <td prizmTd [colspan]="1"><input [attr.data-row]="item.id" [value]="item.name" /></td>
-          <td prizmTd [colspan]="1">{{ item.name }}</td>
+          <td prizmTd><input [attr.data-row]="item.id" [value]="item.name" /></td>
+          <td prizmTd>{{ item.name }}</td>
         </tr>
       </ng-container>
     </tbody>

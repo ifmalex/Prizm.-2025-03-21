@@ -1,0 +1,705 @@
+{
+  "method": {
+    "viewport": [1440, 1100],
+    "browser": "Chromium",
+    "reducedMotion": "reduce",
+    "fontReady": true,
+    "pixelmatchThreshold": 0.1,
+    "areas": 5,
+    "themes": ["light", "dark"]
+  },
+  "baselines": {
+    "angular18Tree": "a919bd7170a40ffbc86567e267e2f97f67c5ee92",
+    "stage3Tree": "98ebb58331724b75434807c33fea91536ac35d2d"
+  },
+  "comparisons": [
+    {
+      "name": "input",
+      "theme": "light",
+      "base": "angular18",
+      "baseSize": [734, 44],
+      "currentSize": [734, 44],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "input",
+      "theme": "light",
+      "base": "stage3",
+      "baseSize": [734, 44],
+      "currentSize": [734, 44],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "checkbox",
+      "theme": "light",
+      "base": "angular18",
+      "baseSize": [734, 217],
+      "currentSize": [734, 217],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "checkbox",
+      "theme": "light",
+      "base": "stage3",
+      "baseSize": [734, 217],
+      "currentSize": [734, 217],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "table",
+      "theme": "light",
+      "base": "angular18",
+      "baseSize": [734, 301],
+      "currentSize": [734, 301],
+      "differentPixels": 6117,
+      "differencePercent": 2.7687
+    },
+    {
+      "name": "table",
+      "theme": "light",
+      "base": "stage3",
+      "baseSize": [734, 301],
+      "currentSize": [734, 301],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "time",
+      "theme": "light",
+      "base": "angular18",
+      "baseSize": [734, 366],
+      "currentSize": [734, 366],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "time",
+      "theme": "light",
+      "base": "stage3",
+      "baseSize": [734, 366],
+      "currentSize": [734, 366],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "query",
+      "theme": "light",
+      "base": "angular18",
+      "baseSize": [734, 176],
+      "currentSize": [734, 176],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "query",
+      "theme": "light",
+      "base": "stage3",
+      "baseSize": [734, 176],
+      "currentSize": [734, 176],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "input",
+      "theme": "dark",
+      "base": "angular18",
+      "baseSize": [734, 44],
+      "currentSize": [734, 44],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "input",
+      "theme": "dark",
+      "base": "stage3",
+      "baseSize": [734, 44],
+      "currentSize": [734, 44],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "checkbox",
+      "theme": "dark",
+      "base": "angular18",
+      "baseSize": [734, 217],
+      "currentSize": [734, 217],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "checkbox",
+      "theme": "dark",
+      "base": "stage3",
+      "baseSize": [734, 217],
+      "currentSize": [734, 217],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "table",
+      "theme": "dark",
+      "base": "angular18",
+      "baseSize": [734, 301],
+      "currentSize": [734, 301],
+      "differentPixels": 11022,
+      "differencePercent": 4.9888
+    },
+    {
+      "name": "table",
+      "theme": "dark",
+      "base": "stage3",
+      "baseSize": [734, 301],
+      "currentSize": [734, 301],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "time",
+      "theme": "dark",
+      "base": "angular18",
+      "baseSize": [734, 366],
+      "currentSize": [734, 366],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "time",
+      "theme": "dark",
+      "base": "stage3",
+      "baseSize": [734, 366],
+      "currentSize": [734, 366],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "query",
+      "theme": "dark",
+      "base": "angular18",
+      "baseSize": [734, 176],
+      "currentSize": [734, 176],
+      "differentPixels": 0,
+      "differencePercent": 0
+    },
+    {
+      "name": "query",
+      "theme": "dark",
+      "base": "stage3",
+      "baseSize": [734, 176],
+      "currentSize": [734, 176],
+      "differentPixels": 0,
+      "differencePercent": 0
+    }
+  ],
+  "tableGeometry": [
+    {
+      "port": 4320,
+      "data": [
+        {
+          "tag": "TABLE",
+          "rect": {
+            "x": 533,
+            "y": 557.40625,
+            "width": 734,
+            "height": 515
+          },
+          "font": "13px / 20px Inter, sans-serif",
+          "lineHeight": "20px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TH",
+          "rect": {
+            "x": 533,
+            "y": 557.40625,
+            "width": 41.140625,
+            "height": 34
+          },
+          "font": "600 12px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px 8px",
+          "border": "1px solid rgb(224, 227, 231)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "DIV",
+          "rect": {
+            "x": 542,
+            "y": 558.40625,
+            "width": 23.140625,
+            "height": 32
+          },
+          "font": "600 12px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(110, 119, 140)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 591.40625,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 639.40625,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 687.40625,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        }
+      ]
+    },
+    {
+      "port": 4321,
+      "data": [
+        {
+          "tag": "TABLE",
+          "rect": {
+            "x": 533,
+            "y": 560.78125,
+            "width": 734,
+            "height": 515
+          },
+          "font": "13px / 20px Inter, sans-serif",
+          "lineHeight": "20px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TH",
+          "rect": {
+            "x": 533,
+            "y": 560.78125,
+            "width": 41.140625,
+            "height": 34
+          },
+          "font": "600 12px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px 8px",
+          "border": "1px solid rgb(224, 227, 231)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "DIV",
+          "rect": {
+            "x": 542,
+            "y": 561.78125,
+            "width": 23.140625,
+            "height": 32
+          },
+          "font": "600 12px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(110, 119, 140)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 594.78125,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 642.78125,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 690.78125,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        }
+      ]
+    },
+    {
+      "port": 4319,
+      "data": [
+        {
+          "tag": "TABLE",
+          "rect": {
+            "x": 533,
+            "y": 560.78125,
+            "width": 734,
+            "height": 515
+          },
+          "font": "13px / 20px Inter, sans-serif",
+          "lineHeight": "20px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TH",
+          "rect": {
+            "x": 533,
+            "y": 560.78125,
+            "width": 41.140625,
+            "height": 34
+          },
+          "font": "600 12px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px 8px",
+          "border": "1px solid rgb(224, 227, 231)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "DIV",
+          "rect": {
+            "x": 542,
+            "y": 561.78125,
+            "width": 23.140625,
+            "height": 32
+          },
+          "font": "600 12px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(110, 119, 140)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 594.78125,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 642.78125,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        },
+        {
+          "tag": "TR",
+          "rect": {
+            "x": 533,
+            "y": 690.78125,
+            "width": 734,
+            "height": 48
+          },
+          "font": "14px / 16px Inter, sans-serif",
+          "lineHeight": "16px",
+          "padding": "0px",
+          "border": "0px none rgb(63, 71, 89)",
+          "borderCollapse": "separate",
+          "borderSpacing": "0px",
+          "boxSizing": "border-box"
+        }
+      ]
+    }
+  ],
+  "imageHashes": [
+    {
+      "file": "checkbox-dark-angular18.png",
+      "sha256": "7daa07f13aa292b33ef438651b89105540a4ef79001270344d271239e0cb0218"
+    },
+    {
+      "file": "checkbox-dark-diff-angular18.png",
+      "sha256": "9872c7e492eaee4f714637b9a9a8939523b51de269d4ae74a181d9f2af8cc70b"
+    },
+    {
+      "file": "checkbox-dark-diff-stage3.png",
+      "sha256": "9872c7e492eaee4f714637b9a9a8939523b51de269d4ae74a181d9f2af8cc70b"
+    },
+    {
+      "file": "checkbox-dark-stage3.png",
+      "sha256": "7daa07f13aa292b33ef438651b89105540a4ef79001270344d271239e0cb0218"
+    },
+    {
+      "file": "checkbox-dark-stage5.png",
+      "sha256": "7daa07f13aa292b33ef438651b89105540a4ef79001270344d271239e0cb0218"
+    },
+    {
+      "file": "checkbox-light-angular18.png",
+      "sha256": "50beb5cf8559eb00e35a3087fcd91c21b1f69aeeacc9af1e3388c3696cf263cd"
+    },
+    {
+      "file": "checkbox-light-diff-angular18.png",
+      "sha256": "5a5400671a80d787ae56f9f3ce5f485c897deabe4197020163c09cdb8cb492d5"
+    },
+    {
+      "file": "checkbox-light-diff-stage3.png",
+      "sha256": "5a5400671a80d787ae56f9f3ce5f485c897deabe4197020163c09cdb8cb492d5"
+    },
+    {
+      "file": "checkbox-light-stage3.png",
+      "sha256": "50beb5cf8559eb00e35a3087fcd91c21b1f69aeeacc9af1e3388c3696cf263cd"
+    },
+    {
+      "file": "checkbox-light-stage5.png",
+      "sha256": "50beb5cf8559eb00e35a3087fcd91c21b1f69aeeacc9af1e3388c3696cf263cd"
+    },
+    {
+      "file": "input-dark-angular18.png",
+      "sha256": "6fa9973294a80abb738b8876a2916c0da1d65ec9ffdef6f1172869fd8152bacf"
+    },
+    {
+      "file": "input-dark-diff-angular18.png",
+      "sha256": "a7206cda796dbe1815697062d0a65c5e1f131de0a386c223e14cd8a7978af2c4"
+    },
+    {
+      "file": "input-dark-diff-stage3.png",
+      "sha256": "a7206cda796dbe1815697062d0a65c5e1f131de0a386c223e14cd8a7978af2c4"
+    },
+    {
+      "file": "input-dark-stage3.png",
+      "sha256": "6fa9973294a80abb738b8876a2916c0da1d65ec9ffdef6f1172869fd8152bacf"
+    },
+    {
+      "file": "input-dark-stage5.png",
+      "sha256": "6fa9973294a80abb738b8876a2916c0da1d65ec9ffdef6f1172869fd8152bacf"
+    },
+    {
+      "file": "input-light-angular18.png",
+      "sha256": "ce0a78ef7671d350293697cbf80d5164877355b799fd57e04bf2059d6886b692"
+    },
+    {
+      "file": "input-light-diff-angular18.png",
+      "sha256": "fdb258dadd439663263622f621926b49a41c398bfdd2a1af20f4118aab595c48"
+    },
+    {
+      "file": "input-light-diff-stage3.png",
+      "sha256": "fdb258dadd439663263622f621926b49a41c398bfdd2a1af20f4118aab595c48"
+    },
+    {
+      "file": "input-light-stage3.png",
+      "sha256": "ce0a78ef7671d350293697cbf80d5164877355b799fd57e04bf2059d6886b692"
+    },
+    {
+      "file": "input-light-stage5.png",
+      "sha256": "ce0a78ef7671d350293697cbf80d5164877355b799fd57e04bf2059d6886b692"
+    },
+    {
+      "file": "query-dark-angular18.png",
+      "sha256": "fa606439f420dc47927a11730089be7c51855700caf9f2e8e1f26fa22a3551c9"
+    },
+    {
+      "file": "query-dark-diff-angular18.png",
+      "sha256": "bbc99527017cc46b20b8248f38a079adf8ed41a36fe4cd79047b89e85e9a14ed"
+    },
+    {
+      "file": "query-dark-diff-stage3.png",
+      "sha256": "bbc99527017cc46b20b8248f38a079adf8ed41a36fe4cd79047b89e85e9a14ed"
+    },
+    {
+      "file": "query-dark-stage3.png",
+      "sha256": "fa606439f420dc47927a11730089be7c51855700caf9f2e8e1f26fa22a3551c9"
+    },
+    {
+      "file": "query-dark-stage5.png",
+      "sha256": "fa606439f420dc47927a11730089be7c51855700caf9f2e8e1f26fa22a3551c9"
+    },
+    {
+      "file": "query-light-angular18.png",
+      "sha256": "0135a0153959564ea7a6a1b881cd118c92c3bec6fa82aa09b0110bc5d5589edb"
+    },
+    {
+      "file": "query-light-diff-angular18.png",
+      "sha256": "d82566ffab2dd2399edd37daae0bd1f13abc866b78755122557167416e5b68af"
+    },
+    {
+      "file": "query-light-diff-stage3.png",
+      "sha256": "d82566ffab2dd2399edd37daae0bd1f13abc866b78755122557167416e5b68af"
+    },
+    {
+      "file": "query-light-stage3.png",
+      "sha256": "0135a0153959564ea7a6a1b881cd118c92c3bec6fa82aa09b0110bc5d5589edb"
+    },
+    {
+      "file": "query-light-stage5.png",
+      "sha256": "0135a0153959564ea7a6a1b881cd118c92c3bec6fa82aa09b0110bc5d5589edb"
+    },
+    {
+      "file": "table-dark-angular18.png",
+      "sha256": "02f80c0b8c39cfda937647a35a2c7b1f17a86ccd214b137aed8ff4653a40181b"
+    },
+    {
+      "file": "table-dark-diff-angular18.png",
+      "sha256": "3a7f3eb521bd066fb51b5fbff7e29a1c03fb74e906ee6ce34b963bf5ee818a6b"
+    },
+    {
+      "file": "table-dark-diff-stage3.png",
+      "sha256": "90960d368c3a865687d35a799a406ea6245ce0c1a3050b830f669ef8a803bcff"
+    },
+    {
+      "file": "table-dark-stage3.png",
+      "sha256": "0ff79815badf071f2bad5127f33aef50a4b74408beb5da695033d706e4c8c0e5"
+    },
+    {
+      "file": "table-dark-stage5.png",
+      "sha256": "0ff79815badf071f2bad5127f33aef50a4b74408beb5da695033d706e4c8c0e5"
+    },
+    {
+      "file": "table-light-angular18.png",
+      "sha256": "b76c3d2bb583dc6ff2ef040b96b8f622860bb01ce98894036b2095224de86fbf"
+    },
+    {
+      "file": "table-light-diff-angular18.png",
+      "sha256": "6c59913d693caad08249ba83b9a0a8b89a070c5c443f301fd79b2faf847917d6"
+    },
+    {
+      "file": "table-light-diff-stage3.png",
+      "sha256": "cef2db5eacedf51d5f9cb38f3b55d249cb68fc7783a787afc7290bfbcc17dd90"
+    },
+    {
+      "file": "table-light-stage3.png",
+      "sha256": "21fda0878ab43f47994ddfe88bc4d19debb56f6ae62c0b07ca73a6ce37dd5e39"
+    },
+    {
+      "file": "table-light-stage5.png",
+      "sha256": "21fda0878ab43f47994ddfe88bc4d19debb56f6ae62c0b07ca73a6ce37dd5e39"
+    },
+    {
+      "file": "time-dark-angular18.png",
+      "sha256": "7be2447f7fe384bca03104a0b78d6af83693ce053e846a250f0003599cedca97"
+    },
+    {
+      "file": "time-dark-diff-angular18.png",
+      "sha256": "fdafde7ecbc07a77ee15ec1335ae7386b1d3c6b32dbbfb3a1b899baede16158d"
+    },
+    {
+      "file": "time-dark-diff-stage3.png",
+      "sha256": "fdafde7ecbc07a77ee15ec1335ae7386b1d3c6b32dbbfb3a1b899baede16158d"
+    },
+    {
+      "file": "time-dark-stage3.png",
+      "sha256": "7be2447f7fe384bca03104a0b78d6af83693ce053e846a250f0003599cedca97"
+    },
+    {
+      "file": "time-dark-stage5.png",
+      "sha256": "7be2447f7fe384bca03104a0b78d6af83693ce053e846a250f0003599cedca97"
+    },
+    {
+      "file": "time-light-angular18.png",
+      "sha256": "5d8ab14de101db6bd01d086e9e1eb54abc501b0f4378c5718a829fbf00b2b029"
+    },
+    {
+      "file": "time-light-diff-angular18.png",
+      "sha256": "ec3825b4af927ffd9c9a9a336de0101ee8aa6233802b85d7d23c5b16a489bb58"
+    },
+    {
+      "file": "time-light-diff-stage3.png",
+      "sha256": "ec3825b4af927ffd9c9a9a336de0101ee8aa6233802b85d7d23c5b16a489bb58"
+    },
+    {
+      "file": "time-light-stage3.png",
+      "sha256": "5d8ab14de101db6bd01d086e9e1eb54abc501b0f4378c5718a829fbf00b2b029"
+    },
+    {
+      "file": "time-light-stage5.png",
+      "sha256": "5d8ab14de101db6bd01d086e9e1eb54abc501b0f4378c5718a829fbf00b2b029"
+    }
+  ],
+  "note": "Table geometry and CSS match; documentation block Y differs by 3.375px versus Angular 18, including subpixel origin. All sampled images match stage 3."
+}

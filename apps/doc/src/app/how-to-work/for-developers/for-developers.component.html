@@ -1,11 +1,18 @@
 <prizm-doc-page class="info-page" header="Быстрый старт">
-  <h1 class="prizm-space_top-0">Default install:</h1>
+  <p class="prizm-space_top-0">
+    Ветка Angular 22 — новая линия разработки Prizm. Её пакеты ещё не опубликованы в npm. Команды ниже
+    описывают установку опубликованного релиза; они пока не устанавливают эту ветку. Проверка tarball и ng add
+    для Angular 22 запланирована отдельно. Для разработки этой ветки используйте Node 22.22.3, npm 11.19.0,
+    npm ci --strict-peer-deps и npm start из корня репозитория. Документация сохраняет ZoneJS; совместимость
+    со стандартным zoneless-приложением ещё проверяется.
+  </p>
+  <h1 class="prizm-space_top-0">Установка опубликованного релиза:</h1>
 
   <p class="prizm-space_top-0">
     You can easily install Prizm UI using Angular CLI by running the following command:
   </p>
 
-  <prizm-doc-code code="ng add  @prizm-ui/install"></prizm-doc-code>
+  <prizm-doc-code code="ng add @prizm-ui/install"></prizm-doc-code>
 
   <h1 class="prizm-space_top-0">Manual install:</h1>
   <div>
@@ -46,7 +53,10 @@
   </div>
 
   <prizm-accordion>
-    <prizm-accordion-item [isExpanded]="true" title="How setup global styles from @prizm-ui/styles ?">
+    <prizm-accordion-item
+      [isExpanded]="true"
+      title="How setup global styles from @prizm-ui/theme и @prizm-ui/components?"
+    >
       <ng-template prizmAccordionContent>
         <p class="prizm-space_top-2">Add our styles to angular config:</p>
         <prizm-doc-code [code]="updateAngularStylesCode"></prizm-doc-code>

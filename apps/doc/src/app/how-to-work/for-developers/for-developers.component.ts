@@ -1,11 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-for-developers',
-    templateUrl: './for-developers.component.html',
-    styleUrls: ['./for-developers.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'prizm-for-developers',
+  templateUrl: './for-developers.component.html',
+  styleUrls: ['./for-developers.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ForDevelopersComponent {
   public readonly joinSvgFonts = `"assets": [
@@ -28,20 +28,16 @@ export class ForDevelopersComponent {
     "node_modules/@prizm-ui/icons/src/styles/icons-full/prizm-full-icons-location.css"
    ],
    `;
-  public readonly joinSvgFontsForImport = `@import "~@prizm-ui/icons/src/styles/icons-24/prizm-icons.css;
-
-  @font-face {
-    font-family: 'prizm-icons';
-    src: url('[YOUR PATH TO STYLES]/icons-24/prizm-icons.ttf?1772816e867a80e18921a5b7d83b4205') format('truetype'),
-      url('[YOUR PATH TO STYLES]/icons-24/prizm-icons.woff?1772816e867a80e18921a5b7d83b4205') format('woff'),
-      url('[YOUR PATH TO STYLES]/icons-24/prizm-icons.eot?1772816e867a80e18921a5b7d83b4205#iefix') format('embedded-opentype'),
-      url('[YOUR PATH TO STYLES]/icons-24/prizm-icons.woff2?1772816e867a80e18921a5b7d83b4205') format('woff2');
-    };
-   `;
+  public readonly joinSvgFontsForImport = `// Добавьте в styles.less; CSS и шрифты публикуются вместе.
+@import "@prizm-ui/icons/src/styles/icons-base/prizm-base-icons.css";
+@import "@prizm-ui/icons/src/styles/icons-base/prizm-base-icons-location.css";
+@import "@prizm-ui/icons/src/styles/icons-full/prizm-full-icons.css";
+@import "@prizm-ui/icons/src/styles/icons-full/prizm-full-icons-location.css";
+`;
   public readonly updateAngularStylesFileCode = `// (Required) Add for use our theme
- @import "~@prizm-ui/theme/src/styles/styles.less";
+ @import "@prizm-ui/theme/src/styles/styles.less";
  // (Optional) Add only for use our components library
- @import "~@prizm-ui/components/src/styles/styles.less";
+ @import "@prizm-ui/components/src/styles/styles.less";
    `;
   public readonly updateAngularStylesCode = `"assets": [
      // ....

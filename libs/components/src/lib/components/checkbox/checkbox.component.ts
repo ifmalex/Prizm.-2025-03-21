@@ -27,15 +27,18 @@ import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsMinus, prizmIconsCheck } from '@prizm-ui/icons/base/source';
 
 @Component({
-    selector: 'prizm-checkbox',
-    templateUrl: 'checkbox.component.html',
-    styleUrls: ['checkbox.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    host: {
-        class: 'prizm-checkbox',
-        '[attr.tabindex]': "disabled ? null : '0'",
-    },
-    imports: [CommonModule, ReactiveFormsModule, PrizmIconsComponent]
+  selector: 'prizm-checkbox',
+  templateUrl: 'checkbox.component.html',
+  styleUrls: ['checkbox.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'prizm-checkbox',
+    role: 'checkbox',
+    '[attr.aria-checked]': "indeterminate ? 'mixed' : checked",
+    '[attr.aria-disabled]': 'disabled',
+    '[attr.tabindex]': "disabled ? null : '0'",
+  },
+  imports: [CommonModule, ReactiveFormsModule, PrizmIconsComponent],
 })
 export class PrizmCheckboxComponent
   extends PrizmAbstractTestId
@@ -147,5 +150,6 @@ export class PrizmCheckboxComponent
 
   public setDisabledState?(isDisabled: boolean): void {
     this.disabled = isDisabled;
+    this.cdr.markForCheck();
   }
 }

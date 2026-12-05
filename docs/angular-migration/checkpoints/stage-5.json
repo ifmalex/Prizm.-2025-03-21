@@ -1,0 +1,255 @@
+{
+  "stage": 5,
+  "base": "ebf41b2b8e5e78beb253afd8ed2b3c3c86302e49",
+  "branch": "codex/angular-upgrade-stage5",
+  "versions": {
+    "@angular/core": "22.3.2",
+    "@angular/cdk": "22.3.2",
+    "@angular/cli": "22.3.0",
+    "nx": "24.1.1",
+    "typescript": "6.0.3",
+    "jest": "30.5.2",
+    "jest-preset-angular": "17.0.3"
+  },
+  "environment": {
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  },
+  "checks": [
+    {
+      "label": "ci5",
+      "command": ["npm", "ci", "--strict-peer-deps", "--no-audit", "--no-fund", "--offline"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 20.19,
+      "log": "ci5.log",
+      "logSha256": "de2a4ddefd11a43bf6da0190997c826590d7e1902a7a127725b21dfdd1f7a552"
+    },
+    {
+      "label": "builds5",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 161.4,
+      "log": "builds5.log",
+      "logSha256": "9872cc9a8a25b45dfb8583472f2d9cfc5e794023ac631638e1b65336e15c63d9"
+    },
+    {
+      "label": "unit5",
+      "command": ["npm", "test", "--", "--skip-nx-cache", "--outputStyle=stream-without-prefixes"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 80.01,
+      "log": "unit5.log",
+      "logSha256": "030ce23ca820b60c3be1dd80c514631c0d45f56e429454ab6ef01245a618aede"
+    },
+    {
+      "label": "lint5",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 17.86,
+      "log": "lint5.log",
+      "logSha256": "706eb393a7b3ab7b6984e7e2343b6c6da3ca3ac25a404733d966473f436ece66"
+    },
+    {
+      "label": "browser5-final",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 66.77,
+      "log": "browser5-final.log",
+      "logSha256": "7d5fef0496019afe7425aefca77bc707e7eed3411f3672ce352d0433287745f4"
+    },
+    {
+      "label": "markdown5",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts",
+        "interactions.spec.ts",
+        "--grep",
+        "Setup loads Markdown"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.92,
+      "log": "markdown5.log",
+      "logSha256": "7cefdce7a2dcc8910b75b952f987e8663dea318a626cb29aa30d9f4daf61b366"
+    },
+    {
+      "label": "nested5-stability",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts",
+        "interactions.spec.ts",
+        "--grep",
+        "nested drop target",
+        "--repeat-each=3"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 5.68,
+      "log": "nested5-stability.log",
+      "logSha256": "9e81c465d642c5a6e80bbfc824ee351c59ec734bedf947404e29b1a77ce74e26"
+    },
+    {
+      "label": "e2e-types5-final",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "apps/doc-pw-e2e/tsconfig.e2e.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.46,
+      "log": "e2e-types5-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cypress-types5",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "apps/doc-e2e/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.51,
+      "log": "cypress-types5.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audit5",
+      "command": ["node", "tools/angular-migration/audit-templates.cjs"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.78,
+      "log": "audit5.log",
+      "logSha256": "79adb5a35c7f0a0f85f0f1765ccb1276f10396b71a38db1c1e1e45c357215643"
+    },
+    {
+      "label": "snippets5",
+      "command": ["node", "/private/tmp/prizm-stage5-evidence-20261205/check-snippets.cjs"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 1.08,
+      "log": "snippets5.log",
+      "logSha256": "88204587b6254e4454b211bb4dbef82ba359f5263e23b973ce73c58122e362e0"
+    },
+    {
+      "label": "visual5-viewport",
+      "command": ["node", "/private/tmp/prizm-stage5-evidence-20261205/visual-compare.cjs"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 34.97,
+      "log": "visual5-viewport.log",
+      "logSha256": "955a5d8213284c6ce0a313da4a9c046f47bdb740cea7e7756b162a3a51adf07e"
+    },
+    {
+      "label": "geometry5",
+      "command": ["node", "/private/tmp/prizm-stage5-evidence-20261205/table-geometry.cjs"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 2.0,
+      "log": "geometry5.log",
+      "logSha256": "65ce96f9aef37c63ef3e914b1d8b44880a717cab33054eb3c94b4267df9a4ea4"
+    }
+  ],
+  "unitTests": {
+    "passed": 366,
+    "skipped": 17,
+    "failed": 0,
+    "passedSuites": 116,
+    "skippedSuites": 4
+  },
+  "testTargets": 18,
+  "targetsWithTests": 9,
+  "emptyTestTargets": 9,
+  "buildTargets": 16,
+  "lintTargets": 20,
+  "browserTests": {
+    "uniquePassed": 163,
+    "fullRunPassed": 162,
+    "additionalMarkdownPassed": 1,
+    "lazyRoutes": 125,
+    "existingInteractions": 14,
+    "newInteractions": 24,
+    "nestedDndExtraRepeats": 3,
+    "retries": 0
+  },
+  "initialBundleMB": 5.87,
+  "unchangedInitialBundleErrorBudgetMB": 6,
+  "lockSha256": "f7835cecd1d5fd49fae824331dd1f8588bf281e9f368b12ef0c8453633e085cd",
+  "audit": {
+    "htmlTemplates": 682,
+    "inlineTemplates": 49,
+    "legacyTemplateBindings": [],
+    "legacyCommonImports": [],
+    "legacyComponentAnimations": [],
+    "animationCompatibilityFiles": ["libs/components/src/lib/animations/animations.ts"],
+    "privateAngularApiFiles": [
+      "libs/doc/base/src/lib/components/host/get-directive-info.ts",
+      "libs/doc/base/src/lib/components/host/host-element.service.ts"
+    ]
+  },
+  "projectionBaselineDiagnostic": {
+    "label": "projection5-baseline",
+    "command": [
+      "node",
+      "node_modules/jest/bin/jest.js",
+      "--config",
+      "libs/components/jest.config.ts",
+      "--runInBand",
+      "--no-color",
+      "--runTestsByPath",
+      "libs/components/src/lib/components/table/th/th-projection.spec.ts"
+    ],
+    "exitCode": 1,
+    "timeout": false,
+    "seconds": 11.82,
+    "log": "projection5-baseline.log",
+    "logSha256": "afaff7f257cdea1f6a43da77bc6de20ebe6a86287e9a0de34101fd3fb6a74aba",
+    "expectedExitCode": 1,
+    "reason": "Plain table heading empty on accepted stage 4, sortable heading preserved"
+  },
+  "visualResults": "stage-5-visual.json",
+  "npmPublished": false,
+  "deployRun": false,
+  "ciChanged": false,
+  "stage6Started": false,
+  "externalAnalytics": "Only https://mc.yandex.ru/metrika/tag.js is stubbed. All pageerror and console.error events remain strict."
+}

@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 
 @Component({
-    selector: 'prizm-for-developers',
-    templateUrl: './internationalization.component.html',
-    styleUrls: ['./internationalization.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'prizm-for-developers',
+  templateUrl: './internationalization.component.html',
+  styleUrls: ['./internationalization.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class InternationalizationComponent {
   public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');

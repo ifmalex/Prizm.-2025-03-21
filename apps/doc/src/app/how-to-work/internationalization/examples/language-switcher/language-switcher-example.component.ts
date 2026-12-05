@@ -8,7 +8,7 @@ import {
 } from '@prizm-ui/i18n';
 import { BehaviorSubject } from 'rxjs';
 import { HttpClient, HttpEvent, HttpEventType } from '@angular/common/http';
-import { PrizmFilesProgress, PrizmFileValidationErrors } from '@prizm-ui/components';
+import { PrizmFilesProgress, PrizmFileValidationErrors, PrizmToastService } from '@prizm-ui/components';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -33,7 +33,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   standalone: false,
 })
 export class PrizmLanguageSwitcherExampleComponent {
-  toastService: any;
+  private readonly toastService = inject(PrizmToastService);
 
   progress$$ = new BehaviorSubject<PrizmFilesProgress>({});
   files: Array<File> = [];
@@ -57,7 +57,10 @@ export class PrizmLanguageSwitcherExampleComponent {
     }
   }
 
-  public onfilesValidationErrors(errors: { [key: string]: PrizmFileValidationErrors }): void {
+  public onfilesValidationErrors(errors: {
+    [key: string]: PrizmFileValidationErrors;
+    PrizmToastService;
+  }): void {
     for (const filename of Object.keys(errors)) {
       this.toastService.create(JSON.stringify(errors[filename]), {
         title: `Файл ${filename} не прошел валидацию`,

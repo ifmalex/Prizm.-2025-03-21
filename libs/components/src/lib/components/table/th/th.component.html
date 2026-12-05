@@ -16,7 +16,7 @@
     </span>
   </div>
 } @else {
-  <div class="cell"><ng-content></ng-content></div>
+  <ng-container [ngTemplateOutlet]="content"></ng-container>
 }
 <ng-template #content>
   <div class="cell"><ng-content></ng-content></div>
