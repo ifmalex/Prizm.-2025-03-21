@@ -4,20 +4,20 @@
   "projectType": "library",
   "sourceRoot": "libs/schematics/src",
   "prefix": "prizm",
+  "tags": [],
   "targets": {
     "prebuild": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/libs/schematics"],
       "options": {
-        "project": "libs/schematics/ng-package.json"
+        "project": "libs/schematics/ng-package.json",
+        "tsConfig": "libs/schematics/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
           "tsConfig": "libs/schematics/tsconfig.lib.prod.json"
         },
-        "development": {
-          "tsConfig": "libs/schematics/tsconfig.lib.json"
-        }
+        "development": {}
       },
       "defaultConfiguration": "production"
     },
@@ -50,7 +50,8 @@
       "outputs": ["{workspaceRoot}/coverage/libs/schematics"],
       "options": {
         "jestConfig": "libs/schematics/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "libs/schematics/tsconfig.spec.json"
       }
     },
     "lint": {
@@ -59,6 +60,5 @@
         "lintFilePatterns": ["libs/schematics/src/**/*.ts", "libs/schematics/src/**/*.html"]
       }
     }
-  },
-  "tags": []
+  }
 }

@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Directive, ElementRef, Inject, Input } from '@angular/core';
+
+import { Directive, ElementRef, Inject, Input, DOCUMENT } from '@angular/core';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { Observable, timer } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';

@@ -4,12 +4,11 @@
   "projectType": "library",
   "sourceRoot": "libs/helpers/src",
   "prefix": "zui",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
-      "outputs": [
-        "{workspaceRoot}/dist/libs/helpers"
-      ],
+      "outputs": ["{workspaceRoot}/dist/libs/helpers"],
       "options": {
         "project": "libs/helpers/ng-package.json",
         "tsConfig": "libs/helpers/tsconfig.lib.prod.json"
@@ -26,23 +25,18 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": [
-        "{workspaceRoot}/coverage/libs/helpers"
-      ],
+      "outputs": ["{workspaceRoot}/coverage/libs/helpers"],
       "options": {
         "jestConfig": "libs/helpers/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "libs/helpers/tsconfig.spec.json"
       }
     },
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": [
-          "libs/helpers/src/**/*.ts",
-          "libs/helpers/src/**/*.html"
-        ]
+        "lintFilePatterns": ["libs/helpers/src/**/*.ts", "libs/helpers/src/**/*.html"]
       }
     }
-  },
-  "tags": []
+  }
 }

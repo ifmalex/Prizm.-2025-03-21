@@ -11,8 +11,7 @@ export interface PrizmLogOptions {
 export function PrizmLogExecution(options: PrizmLogOptions = {}): any {
   const { enabled = true, logArguments = true, logResult = true, logExecutionTime = true } = options;
 
-  // eslint-disable-next-line @typescript-eslint/ban-types
-  return (target: Object, propertyKey: string, descriptor: PropertyDescriptor): PropertyDescriptor => {
+  return (target: NonNullable<unknown>, propertyKey: string, descriptor: PropertyDescriptor): PropertyDescriptor => {
     const originalMethod = descriptor.value;
 
     if (!enabled) return descriptor;

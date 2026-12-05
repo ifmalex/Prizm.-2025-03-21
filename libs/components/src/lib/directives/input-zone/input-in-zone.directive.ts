@@ -10,11 +10,12 @@ import {
   OnInit,
   Optional,
   Output,
+  DOCUMENT
 } from '@angular/core';
 import { PrizmInputZoneService } from './input-zone.service';
 import { map, mapTo, share, switchMap, takeUntil, tap } from 'rxjs/operators';
 import { fromEvent, merge, timer, zip } from 'rxjs';
-import { DOCUMENT } from '@angular/common';
+
 import { NgControl } from '@angular/forms';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 

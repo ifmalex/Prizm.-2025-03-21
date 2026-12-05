@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+
 import {
   ChangeDetectorRef,
   Directive,
@@ -8,6 +8,7 @@ import {
   Inject,
   OnDestroy,
   Renderer2,
+  DOCUMENT
 } from '@angular/core';
 import { prizmBlurNativeFocused, prizmGetNativeFocused, prizmSetNativeFocused } from '../../util';
 import { prizmContainsOrAfter } from '../../util/dom';

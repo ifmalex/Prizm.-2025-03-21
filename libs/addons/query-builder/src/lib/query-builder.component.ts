@@ -198,7 +198,11 @@ export class PrizmQueryBuilderComponent implements OnInit, ControlValueAccessor,
 
   public setDisabledState(isDisabled: boolean): void {
     this._disabled = isDisabled;
-    this._disabled ? this._formArray.disable() : this._formArray.enable();
+    if (this._disabled) {
+      this._formArray.disable();
+    } else {
+      this._formArray.enable();
+    }
     this.cdr.markForCheck();
   }
 

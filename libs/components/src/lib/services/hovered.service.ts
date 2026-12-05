@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Inject, Injectable, NgZone } from '@angular/core';
+
+import { Inject, Injectable, NgZone, DOCUMENT } from '@angular/core';
 import { merge, Observable } from 'rxjs';
 import { distinctUntilChanged, filter, mapTo, startWith, switchMap, take } from 'rxjs/operators';
 import { prizmZoneOptimized } from '../observables/zone-free';

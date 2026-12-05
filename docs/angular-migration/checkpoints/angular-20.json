@@ -1,0 +1,140 @@
+{
+  "stage": 3,
+  "checkpoint": "angular-20",
+  "versions": {
+    "@angular/core": "20.3.36",
+    "@angular/cdk": "20.2.14",
+    "@angular/cli": "20.3.43",
+    "nx": "21.6.11",
+    "typescript": "5.9.3",
+    "jest": "30.5.2",
+    "jest-preset-angular": "17.0.3",
+    "@taiga-ui/core": "4.111.0",
+    "ngx-markdown": "20.1.0",
+    "ngx-mask": "20.0.3"
+  },
+  "checks": [
+    {
+      "label": "ci20",
+      "command": [
+        "npm",
+        "ci",
+        "--strict-peer-deps",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 19.76,
+      "log": "ci20.log",
+      "logSha256": "f6680823c25180528d8cc6d06ab1e7e139d1c6dc6223a43679afc4cf82d4a4ad"
+    },
+    {
+      "label": "migrate20",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "_migrate",
+        "--run-migrations=migrations.json",
+        "--interactive=false"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 189.92,
+      "log": "migrate20.log",
+      "logSha256": "3712607f3b01b6458b8886769ef950950c17812cf6991665d7f4ff82ab3fdece"
+    },
+    {
+      "label": "builds20-final",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 137.68,
+      "log": "builds20-final.log",
+      "logSha256": "24f46c4b427661a45e23ef4abbfcede6edfc65444e39078ee405a06bede65a22"
+    },
+    {
+      "label": "unit20-final2",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 28.14,
+      "log": "unit20-final2.log",
+      "logSha256": "4e9af792ccd00384931aaa111bf97f2cfa69eb2294f0e8e7dbda45875af12ac2"
+    },
+    {
+      "label": "lint20-final2",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 11.56,
+      "log": "lint20-final2.log",
+      "logSha256": "0248686d7b83495f93807c80284b0aa3c45339398c958767f2cfb718cd922a62"
+    },
+    {
+      "label": "browser20",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 7.2,
+      "log": "browser20.log",
+      "logSha256": "e8e4df978add4aae41dc41ec8832d45134972e21c296ea6646d808ad8f69b3d7"
+    },
+    {
+      "label": "e2e-types20",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "run",
+        "doc-pw-e2e:ts-check",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.88,
+      "log": "e2e-types20.log",
+      "logSha256": "ee4a033929450cfc4c165c2ac1868d360a8d569f6a942abcf5b369fe29e3a235"
+    }
+  ],
+  "unitTests": {
+    "passed": 343,
+    "skipped": 17,
+    "failed": 0
+  },
+  "buildTargets": 16,
+  "lintTargets": 20,
+  "browserTestsPassed": 9,
+  "lockSha256": "322392180f9aef62366c7dabac2e058af0903deed474aa824f9214458c408807",
+  "scope": "Broad optional control-flow and animation migrations are deferred to user-gated stage 4.",
+  "environment": {
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  }
+}

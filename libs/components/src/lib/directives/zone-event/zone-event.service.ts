@@ -1,8 +1,8 @@
-import { Inject, Injectable, Optional, SkipSelf } from '@angular/core';
+import { Inject, Injectable, Optional, SkipSelf, DOCUMENT } from '@angular/core';
 import { BehaviorSubject, fromEvent, Observable, Subject } from 'rxjs';
 import { debounceTime, map, mapTo, takeUntil, tap } from 'rxjs/operators';
 import { PrizmZoneEvent } from './model';
-import { DOCUMENT } from '@angular/common';
+
 import { prizmRaceInEmit } from '@prizm-ui/helpers';
 
 @Injectable()

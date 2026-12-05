@@ -6,8 +6,9 @@ import {
   Inject,
   Input,
   Optional,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { PrizmFlagIconsRegistry } from './prizm-flag-icons.registry';
 
 import { PrizmAbstractTestId, prizmPx } from '@prizm-ui/core';

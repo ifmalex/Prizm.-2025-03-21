@@ -12,6 +12,7 @@ import { PrizmComboboxSearchMatcher } from './combobox.model';
 import { PrizmComboboxComponent } from './combobox.component';
 
 @Directive({
+  // eslint-disable-next-line @angular-eslint/directive-selector -- Preserve the public input adapter scoped to prizm-combobox.
   selector: 'prizm-combobox[searchMatcher]',
   exportAs: 'prizmComboboxOption',
   standalone: true,

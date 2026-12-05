@@ -4,12 +4,11 @@
   "projectType": "library",
   "sourceRoot": "libs/components/src",
   "prefix": "zui",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
-      "outputs": [
-        "{workspaceRoot}/dist/libs/components"
-      ],
+      "outputs": ["{workspaceRoot}/dist/libs/components"],
       "options": {
         "project": "libs/components/ng-package.json",
         "tsConfig": "libs/components/tsconfig.lib.prod.json"
@@ -26,21 +25,17 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": [
-        "{workspaceRoot}/coverage/libs/components"
-      ],
+      "outputs": ["{workspaceRoot}/coverage/libs/components"],
       "options": {
         "jestConfig": "libs/components/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "libs/components/tsconfig.spec.json"
       }
     },
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": [
-          "libs/components/src/**/*.ts",
-          "libs/components/src/**/*.html"
-        ]
+        "lintFilePatterns": ["libs/components/src/**/*.ts", "libs/components/src/**/*.html"]
       }
     },
     "build-icons": {
@@ -69,6 +64,5 @@
         "outputDefinitionsVar": "Icon16Defs"
       }
     }
-  },
-  "tags": []
+  }
 }

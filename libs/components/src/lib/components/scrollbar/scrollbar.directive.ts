@@ -1,5 +1,5 @@
-import { DOCUMENT, ViewportScroller } from '@angular/common';
-import { Directive, ElementRef, Inject, Input, NgZone, Optional, Renderer2 } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { Directive, ElementRef, Inject, Input, NgZone, Optional, Renderer2, DOCUMENT } from '@angular/core';
 import { ANIMATION_FRAME, WINDOW } from '@ng-web-apis/common';
 import { fromEvent, merge, Observable } from 'rxjs';
 import { map, switchMap, takeUntil, throttleTime } from 'rxjs/operators';

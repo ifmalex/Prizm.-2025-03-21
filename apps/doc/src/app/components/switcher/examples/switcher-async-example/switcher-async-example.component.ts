@@ -58,13 +58,13 @@ export class SwitcherAsyncExampleComponent {
   constructor(private readonly destroy$: PrizmDestroyService) {}
 
   public toggleIndex(): void {
-    this.selectedIndex === 1 ? (this.selectedIndex = 2) : (this.selectedIndex = 1);
+    this.selectedIndex = this.selectedIndex === 1 ? 2 : 1;
   }
 
   public toggleSwitchers(): void {
-    this.switchers === this.switchersSetA
-      ? this.switchers$$.next(this.switchersSetB)
-      : this.switchers$$.next(this.switchersSetA);
+    this.switchers$$.next(
+      this.switchers === this.switchersSetA ? this.switchersSetB : this.switchersSetA
+    );
   }
 
   public updateIdx(idx: number) {

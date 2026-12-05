@@ -1,4 +1,4 @@
-import { afterRender, AfterViewInit, Directive, inject, Injector, OnDestroy } from '@angular/core';
+import { afterEveryRender, AfterViewInit, Directive, inject, Injector, OnDestroy } from '@angular/core';
 import { PrizmStoreByIndexDirective } from './store-by-index.directive';
 import { PrizmCurrentIndexDirective } from '../current-index.directive';
 import { PRIZM_STORE_ITEM } from './options';
@@ -15,7 +15,7 @@ export class PrizmAddToStoreDirective implements OnDestroy, AfterViewInit {
   private previousIndex?: number;
 
   ngAfterViewInit(): void {
-    afterRender(
+    afterEveryRender(
       () => {
         this.updateIndexIfChange();
       },

@@ -5,6 +5,7 @@ const ValidationPattern = '(T|\\*)((\\+|\\-)(\\d+)(Y|M|d|h|m|s))?((\\+|\\-)(\\d+
 
 @Directive({
   selector:
+    // eslint-disable-next-line @angular-eslint/directive-selector -- Preserve the existing component-scoped public selector.
     'prizm-input-layout-date-relative[ngModel], prizm-input-layout-date-relative[formControl], prizm-input-layout-date-relative[formControlName]',
   providers: [
     {

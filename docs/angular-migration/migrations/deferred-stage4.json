@@ -1,0 +1,13 @@
+{
+  "reason": "Broad control-flow rewrite belongs to user-gated stage 4; structural directives remain supported at this checkpoint.",
+  "migrations": [
+    {
+      "version": "20.0.0",
+      "description": "Converts the entire application to block control flow syntax",
+      "factory": "./bundles/control-flow-migration.cjs#migrate",
+      "optional": true,
+      "package": "@angular/core",
+      "name": "control-flow-migration"
+    }
+  ]
+}

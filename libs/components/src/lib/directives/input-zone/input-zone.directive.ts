@@ -47,7 +47,8 @@ export class PrizmInputZoneDirective {
 
   public getFocusedByIdx(idx = 0) {
     const selected = this.inputZoneService.elements[idx];
-    if (selected) selected.focused;
+    // Preserve the legacy getter evaluation and chainable return value.
+    if (selected) void selected.focused;
     return this;
   }
 

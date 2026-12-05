@@ -8,8 +8,8 @@
     "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
-    "@angular/common": "^19.0.0",
-    "@angular/core": "^19.0.0",
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0",
     "@prizm-ui/theme": "^5.8.0",
     "@prizm-ui/helpers": "^5.8.0"
   },

@@ -4,12 +4,11 @@
   "projectType": "library",
   "sourceRoot": "libs/core/src",
   "prefix": "prizm",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
-      "outputs": [
-        "{workspaceRoot}/dist/libs/core"
-      ],
+      "outputs": ["{workspaceRoot}/dist/libs/core"],
       "options": {
         "project": "libs/core/ng-package.json",
         "tsConfig": "libs/core/tsconfig.lib.prod.json"
@@ -26,23 +25,18 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": [
-        "{workspaceRoot}/coverage/libs/core"
-      ],
+      "outputs": ["{workspaceRoot}/coverage/libs/core"],
       "options": {
         "jestConfig": "libs/core/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "libs/core/tsconfig.spec.json"
       }
     },
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": [
-          "libs/core/src/**/*.ts",
-          "libs/core/src/**/*.html"
-        ]
+        "lintFilePatterns": ["libs/core/src/**/*.ts", "libs/core/src/**/*.html"]
       }
     }
-  },
-  "tags": []
+  }
 }

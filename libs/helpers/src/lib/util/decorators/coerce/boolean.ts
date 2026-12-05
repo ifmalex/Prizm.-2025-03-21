@@ -20,9 +20,11 @@ export function PrizmCoerceBoolean() {
   return function (target: any, key: string, propertyDescriptor?: PropertyDescriptor): void {
     // Choose the strategy based on whether accessors are defined for target property
     // If accessors are defined, leverage them, otherwise create them
-    !!propertyDescriptor && !!propertyDescriptor.set
-      ? coerceUsingAccessors(propertyDescriptor)
-      : coerceWithoutAccessors(target, key);
+    if (propertyDescriptor?.set) {
+      coerceUsingAccessors(propertyDescriptor);
+    } else {
+      coerceWithoutAccessors(target, key);
+    }
   };
 
   /**

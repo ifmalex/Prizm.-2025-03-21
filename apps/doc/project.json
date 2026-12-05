@@ -4,6 +4,7 @@
   "projectType": "application",
   "sourceRoot": "apps/doc/src",
   "prefix": "prizm",
+  "tags": [],
   "targets": {
     "deploy": {
       "executor": "nx:run-commands",
@@ -135,9 +136,9 @@
       "outputs": ["{workspaceRoot}/coverage/apps/doc"],
       "options": {
         "jestConfig": "apps/doc/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "apps/doc/tsconfig.spec.json"
       }
     }
-  },
-  "tags": []
+  }
 }

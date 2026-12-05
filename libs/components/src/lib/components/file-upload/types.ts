@@ -1,4 +1,4 @@
-import { PrizmIconsEnum } from '@prizm-ui/icons/full/source/prizm-icons.model';
+import type { PrizmIconsEnum } from '@prizm-ui/icons/full';
 
 export type PrizmFileValidationErrors = {
   accept?: { expect: string; current: string };

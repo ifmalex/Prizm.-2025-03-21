@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Directive, ElementRef, Inject, Output } from '@angular/core';
+
+import { Directive, ElementRef, Inject, Output, DOCUMENT } from '@angular/core';
 
 import { distinctUntilChanged, map, switchMap, takeUntil } from 'rxjs/operators';
 import { prizmTypedFromEvent } from '../observables/typed-from-event';

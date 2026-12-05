@@ -9,9 +9,9 @@
     "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
-    "@angular/common": "^19.0.0",
-    "@angular/core": "^19.0.0",
-    "@angular/cdk": "^19.0.0",
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/cdk": "^20.0.0",
     "@prizm-ui/helpers": "^5.8.0",
     "@prizm-ui/core": "^5.8.0",
     "@prizm-ui/i18n": "^5.8.0",
@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "tslib": "^2.3.0",
-    "ngx-mask": "19.0.7",
+    "ngx-mask": "20.0.3",
     "@ng-web-apis/common": "^4.14.0",
     "@ng-web-apis/resize-observer": "^4.14.0",
     "@ng-web-apis/intersection-observer": "^4.14.0",

@@ -10,7 +10,6 @@ import { PrizmPureException } from '../exceptions/pure.exception';
  * CAUTION: `this` is not available inside such functions/getters, they must be pure.
  */
 export function prizmPure<T>(
-  // eslint-disable-next-line @typescript-eslint/ban-types
   _target: object,
   propertyKey: string,
   { get, enumerable, value }: TypedPropertyDescriptor<T>

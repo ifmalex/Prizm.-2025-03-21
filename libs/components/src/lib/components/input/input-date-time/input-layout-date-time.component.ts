@@ -10,6 +10,7 @@ import {
   Optional,
   TemplateRef,
   ViewChild,
+  DOCUMENT
 } from '@angular/core';
 import { FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { BehaviorSubject, combineLatest, Observable, of, tap } from 'rxjs';
@@ -49,7 +50,7 @@ import { debounceTime, delay, map, takeUntil } from 'rxjs/operators';
 import { PrizmLifecycleDirective } from '../../../directives/lifecycle';
 import { PolymorphOutletDirective } from '../../../directives/polymorph';
 import { PrizmInputNativeValueNeedChange } from '../../../directives/native-value';
-import { DOCUMENT, NgFor, NgIf } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import { prizmI18nInitWithKeys } from '../../../services';
 import { PrizmDropdownHostComponent } from '../../dropdowns/dropdown-host/dropdown-host.component';
 import { PrizmInputTextModule } from '../input-text/input-text.module';

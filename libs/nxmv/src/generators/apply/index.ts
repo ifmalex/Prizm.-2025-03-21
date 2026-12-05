@@ -51,7 +51,7 @@ function getConfigFilePath(projectRoot: string, configPath: string): string {
  */
 function loadConfig(configPath: string): PrizmNxMvConfig {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- The configuration module is selected at runtime.
     return require(configPath) as PrizmNxMvConfig;
   } catch (error) {
     throw new Error('Cannot get config file');

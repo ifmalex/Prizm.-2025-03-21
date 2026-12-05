@@ -33,7 +33,7 @@ export class NavigationMenuBasicExampleComponent {
   }
 
   public toggleLoading(): void {
-    this.items.length ? (this.items = []) : (this.items = MOKED_ITEMS);
+    this.items = this.items.length ? [] : MOKED_ITEMS;
     this.cdr.detectChanges();
   }
 }

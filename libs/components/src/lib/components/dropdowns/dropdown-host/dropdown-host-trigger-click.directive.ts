@@ -16,6 +16,7 @@ import { filter, switchMap, tap } from 'rxjs/operators';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 
 @Directive({
+  // eslint-disable-next-line @angular-eslint/directive-selector -- Preserve the existing component-scoped public selector.
   selector: 'prizm-dropdown-host[dropdownTrigger="click"]',
   standalone: true,
   exportAs: 'prizmDropdownTriggerClick',

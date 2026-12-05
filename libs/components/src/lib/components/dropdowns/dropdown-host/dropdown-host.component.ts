@@ -16,6 +16,7 @@ import {
   Output,
   TemplateRef,
   ViewChild,
+  DOCUMENT
 } from '@angular/core';
 import {
   PrizmOverlayControl,
@@ -33,7 +34,7 @@ import {
 import { debounceTime, delay, distinctUntilChanged, skip, takeUntil, tap } from 'rxjs/operators';
 import { PrizmDestroyService, prizmGenerateId } from '@prizm-ui/helpers';
 import { BehaviorSubject, Observable, Subject, timer } from 'rxjs';
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { prizmDefaultProp } from '@prizm-ui/core';
 import { PRIZM_DROPDOWN_HOST_OPTIONS, PrizmDropdownHostOptions } from './dropdown-host.options';
 import {

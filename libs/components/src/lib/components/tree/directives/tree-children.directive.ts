@@ -3,6 +3,7 @@ import { PrizmAbstractTestId, prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmHandler } from '../../../types';
 
 @Directive({
+    // eslint-disable-next-line @angular-eslint/directive-selector -- Preserve the existing component-scoped public selector.
     selector: 'prizm-tree[childrenHandler]',
     standalone: false
 })

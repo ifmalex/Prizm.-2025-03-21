@@ -1,5 +1,5 @@
-import { AsyncPipe, DOCUMENT, NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, Inject, NgZone, Optional } from '@angular/core';
+import { AsyncPipe, NgIf } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, Inject, NgZone, Optional, DOCUMENT } from '@angular/core';
 import { ANIMATION_FRAME } from '@ng-web-apis/common';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map, startWith, throttleTime } from 'rxjs/operators';

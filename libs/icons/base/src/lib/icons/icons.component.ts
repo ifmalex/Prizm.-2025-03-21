@@ -6,8 +6,9 @@ import {
   inject,
   Input,
   OnInit,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { PrizmAbstractTestId, prizmIsValidSizeString, prizmPx } from '@prizm-ui/core';
 import { BehaviorSubject, of, switchMap, takeUntil, tap } from 'rxjs';
 import { PrizmDestroyService } from '@prizm-ui/helpers';

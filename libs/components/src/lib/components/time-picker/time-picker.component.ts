@@ -140,9 +140,9 @@ export class PrizmTimePickerComponent extends PrizmAbstractTestId {
     let result = { ...time };
 
     if (Compare.isNotNullish(setZero)) {
-      (result.hours = result.hours ?? 0),
-        (result.minutes = result.minutes ?? 0),
-        (result.seconds = result.seconds ?? 0);
+      result.hours = result.hours ?? 0;
+      result.minutes = result.minutes ?? 0;
+      result.seconds = result.seconds ?? 0;
     }
 
     const min = this.minTime();
@@ -161,14 +161,14 @@ export class PrizmTimePickerComponent extends PrizmAbstractTestId {
 
   private correctValueByMin(time: PrizmTimePickerInternalTime, min: PrizmTime): PrizmTimePickerInternalTime {
     const result = { ...time };
-    Compare.isNotNullish(result.hours) && result.hours < min.hours ? (result.hours = min.hours) : null;
+    if (Compare.isNotNullish(result.hours) && result.hours < min.hours) result.hours = min.hours;
 
     if (result.hours === min.hours && Compare.isNotNullish(result.minutes)) {
-      result.minutes < min.minutes ? (result.minutes = min.minutes) : null;
+      if (result.minutes < min.minutes) result.minutes = min.minutes;
     }
 
     if (result.minutes === min.minutes && Compare.isNotNullish(result.seconds)) {
-      result.seconds < min.seconds ? (result.seconds = min.seconds) : null;
+      if (result.seconds < min.seconds) result.seconds = min.seconds;
     }
 
     return result;
@@ -176,14 +176,14 @@ export class PrizmTimePickerComponent extends PrizmAbstractTestId {
 
   private correctValueByMax(time: PrizmTimePickerInternalTime, max: PrizmTime): PrizmTimePickerInternalTime {
     const result = { ...time };
-    Compare.isNotNullish(result.hours) && result.hours > max.hours ? (result.hours = max.hours) : null;
+    if (Compare.isNotNullish(result.hours) && result.hours > max.hours) result.hours = max.hours;
 
     if (result.hours === max.hours && Compare.isNotNullish(result.minutes)) {
-      result.minutes > max.minutes ? (result.minutes = max.minutes) : null;
+      if (result.minutes > max.minutes) result.minutes = max.minutes;
     }
 
     if (result.minutes === max.minutes && Compare.isNotNullish(result.seconds)) {
-      result.seconds > max.seconds ? (result.seconds = max.seconds) : null;
+      if (result.seconds > max.seconds) result.seconds = max.seconds;
     }
     return result;
   }

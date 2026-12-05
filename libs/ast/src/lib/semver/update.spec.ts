@@ -43,7 +43,7 @@ describe('prizmSemVerUpdate', () => {
       minor: '*',
     };
 
-    expect(() => prizmSemVerUpdate(currentVersion, change)).toThrowError("Can't decrement major below 0.");
+    expect(() => prizmSemVerUpdate(currentVersion, change)).toThrow("Can't decrement major below 0.");
   });
 
   test('should correctly set prerelease and build metadata', () => {

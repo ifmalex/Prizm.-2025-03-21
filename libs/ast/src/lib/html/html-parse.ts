@@ -41,8 +41,8 @@ export const prizmAstHtmlParse = (html: string, options: Partial<PrizmHtmlOption
   // очищаем от пробелов внтури тегов для правильно работы парсера
   html = prizmAstHtmlPrettify(html);
   // Инициализация переменных
-  options || (options = {});
-  options.components || (options.components = empty);
+  if (!options) options = {};
+  if (!options.components) options.components = empty;
   const result: PrizmMaybeHtmlItem[] = [];
   const arr: PrizmMaybeHtmlItem[] = [];
   let current: PrizmMaybeHtmlItem;

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, HostBinding, Inject, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, HostBinding, Inject, ViewChild, DOCUMENT } from '@angular/core';
 import { PrizmToastService } from '@prizm-ui/components';
 import { PrizmThemeService } from '@prizm-ui/theme';
 import { debounceTime, delay, distinctUntilChanged, filter, map, takeUntil, tap } from 'rxjs/operators';
@@ -10,7 +10,7 @@ import {
 import { filterTruthy, PrizmDestroyService } from '@prizm-ui/helpers';
 import { PRIZM_LOG_LEVEL, prizmAssert } from '@prizm-ui/core';
 import { ActivationEnd, Router } from '@angular/router';
-import { DOCUMENT } from '@angular/common';
+
 import { DocDemoService } from './doc-demo.service';
 import { ThemeTokenChangerService } from './theme-token-changer/theme-token-changer.service';
 

@@ -4,14 +4,13 @@
   "projectType": "library",
   "sourceRoot": "libs/icons/base/src",
   "prefix": "prizm",
+  "tags": [],
   "targets": {
     "generate-icons-24": {
       "executor": "@angular-extensions/svg-icons-builder:svg-icons-files-builder",
       "options": {
         "conversionType": "files",
-        "srcFiles": [
-          "libs/icons/base/assets/24/*.svg"
-        ],
+        "srcFiles": ["libs/icons/base/assets/24/*.svg"],
         "outputDirectory": "libs/icons/base/base",
         "interfaceName": "PrizmIcons",
         "typeName": "PrizmIconsType",
@@ -50,9 +49,7 @@
       "options": {
         "conversionType": "files",
         "delimiter": "KEBAB",
-        "srcFiles": [
-          "libs/icons/base/assets/16/*.svg"
-        ],
+        "srcFiles": ["libs/icons/base/assets/16/*.svg"],
         "outputDirectory": "libs/icons/base/full",
         "interfaceName": "PrizmIcons",
         "typeName": "PrizmIconsType",
@@ -87,9 +84,7 @@
     },
     "build": {
       "executor": "@nx/angular:package",
-      "outputs": [
-        "{workspaceRoot}/dist/libs/icons/base"
-      ],
+      "outputs": ["{workspaceRoot}/dist/libs/icons/base"],
       "options": {
         "project": "libs/icons/base/ng-package.json",
         "tsConfig": "libs/icons/base/tsconfig.lib.prod.json"
@@ -106,21 +101,17 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": [
-        "{workspaceRoot}/coverage/libs/icons/base"
-      ],
+      "outputs": ["{workspaceRoot}/coverage/libs/icons/base"],
       "options": {
         "jestConfig": "libs/icons/base/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "libs/icons/base/tsconfig.spec.json"
       }
     },
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": [
-          "libs/icons/base/src/**/*.ts",
-          "libs/icons/base/src/**/*.html"
-        ]
+        "lintFilePatterns": ["libs/icons/base/src/**/*.ts", "libs/icons/base/src/**/*.html"]
       }
     },
     "svg-to-font": {
@@ -152,32 +143,21 @@
     "build-icons-24": {
       "executor": "nx:run-commands",
       "options": {
-        "commands": [
-          "nx generate-icons-24 icons",
-          "nx icons-to-lazy icons",
-          "nx svg-to-font icons"
-        ],
+        "commands": ["nx generate-icons-24 icons", "nx icons-to-lazy icons", "nx svg-to-font icons"],
         "parallel": false
       }
     },
     "build-icons-16": {
       "executor": "nx:run-commands",
       "options": {
-        "commands": [
-          "nx generate-icons-16 icons",
-          "nx icons-16-to-lazy icons",
-          "nx svg-16-to-font icons"
-        ],
+        "commands": ["nx generate-icons-16 icons", "nx icons-16-to-lazy icons", "nx svg-16-to-font icons"],
         "parallel": false
       }
     },
     "build-icons": {
       "executor": "nx:run-commands",
       "options": {
-        "commands": [
-          "nx build-icons-16 icons",
-          "nx build-icons-24 icons"
-        ],
+        "commands": ["nx build-icons-16 icons", "nx build-icons-24 icons"],
         "parallel": false
       }
     },
@@ -199,9 +179,7 @@
         "iconSetNameExportName": "PRIZM_ICONS_SET",
         "iconSetNameFileName": "icon-set"
       },
-      "dependsOn": [
-        "generate-icons-24"
-      ]
+      "dependsOn": ["generate-icons-24"]
     },
     "icons-16-to-lazy": {
       "executor": "local:icons-to-lazy",
@@ -221,10 +199,7 @@
         "iconSetNameExportName": "PRIZM_ICONS_FULL_SET",
         "iconSetNameFileName": "icon-set"
       },
-      "dependsOn": [
-        "generate-icons-16"
-      ]
+      "dependsOn": ["generate-icons-16"]
     }
-  },
-  "tags": []
+  }
 }

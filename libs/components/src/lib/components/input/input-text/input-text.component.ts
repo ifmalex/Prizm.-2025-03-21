@@ -1,5 +1,5 @@
 import {
-  afterRender,
+  afterEveryRender,
   ChangeDetectorRef,
   Component,
   DoCheck,
@@ -172,7 +172,7 @@ export class PrizmInputTextComponent<VALUE extends string | number | null = stri
     super();
     this.nativeElementType = this.elementRef.nativeElement.type;
 
-    afterRender({
+    afterEveryRender({
       read: () => this.updateEmptyState(),
     });
   }

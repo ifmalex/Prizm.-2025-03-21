@@ -4,13 +4,15 @@
   "projectType": "library",
   "sourceRoot": "libs/doc/base/src",
   "prefix": "prizm",
+  "tags": [],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/libs/doc/base"],
       "options": {
         "jestConfig": "libs/doc/base/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "tsConfig": "libs/doc/base/tsconfig.spec.json"
       }
     },
     "lint": {
@@ -19,6 +21,5 @@
         "lintFilePatterns": ["libs/doc/base/src/**/*.ts", "libs/doc/base/src/**/*.html"]
       }
     }
-  },
-  "tags": []
+  }
 }

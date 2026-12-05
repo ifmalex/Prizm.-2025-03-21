@@ -1,8 +1,8 @@
-import { Inject, Injectable, OnDestroy } from '@angular/core';
+import { Inject, Injectable, OnDestroy, DOCUMENT } from '@angular/core';
 import { BehaviorSubject, Observable, Subscription } from 'rxjs';
 import { distinctUntilChanged, map, tap } from 'rxjs/operators';
 import { PrizmTheme } from '../types/theme';
-import { DOCUMENT } from '@angular/common';
+
 
 export const ATT_THEME_KEY = 'data-prizm-theme';
 

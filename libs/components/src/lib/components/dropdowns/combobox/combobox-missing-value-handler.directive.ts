@@ -10,6 +10,7 @@ import { PrizmComboboxMissingValueHandler, PrizmComboboxMissingValueHandlerToken
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Directive({
+  // eslint-disable-next-line @angular-eslint/directive-selector -- Preserve the public input adapter scoped to prizm-combobox.
   selector: 'prizm-combobox[missingValueHandler]',
   standalone: true,
   providers: [

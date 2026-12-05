@@ -1,4 +1,4 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,6 +7,7 @@ import {
   Inject,
   Input,
   TemplateRef,
+  DOCUMENT
 } from '@angular/core';
 import { prizmIsNativeFocusedIn } from '../../util/is-native-focused-in';
 import { PrizmSize, prizmSizeBigger } from '../../util/size-bigger';

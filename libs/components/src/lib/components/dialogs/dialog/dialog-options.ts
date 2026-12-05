@@ -1,8 +1,8 @@
-import { ElementRef, InjectionToken, Provider } from '@angular/core';
+import { ElementRef, InjectionToken, Provider, DOCUMENT } from '@angular/core';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { merge, Observable, Subject } from 'rxjs';
 import { WINDOW } from '@ng-web-apis/common';
-import { DOCUMENT } from '@angular/common';
+
 import { prizmTypedFromEvent } from '../../../observables';
 import { prizmContainsOrAfter, prizmIsCurrentTarget } from '../../../util/dom';
 import { filter, switchMapTo, take, takeUntil } from 'rxjs/operators';

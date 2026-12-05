@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { inject, InjectionToken } from '@angular/core';
+
+import { inject, InjectionToken, DOCUMENT } from '@angular/core';
 import { WINDOW } from '@ng-web-apis/common';
 import { merge, Observable, of, timer } from 'rxjs';
 import {
