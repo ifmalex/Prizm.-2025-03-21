@@ -1,0 +1,64 @@
+{
+  "angular": "18.2.14",
+  "nx": "19.8.13",
+  "typescript": "5.5.4",
+  "checks": {
+    "ci18-verified": {
+      "label": "ci18-verified",
+      "command": [
+        "npm",
+        "ci",
+        "--strict-peer-deps",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 20.77,
+      "log": "ci18-verified.log"
+    },
+    "migrate18-verified": {
+      "label": "migrate18-verified",
+      "command": [
+        "node",
+        "node_modules/nx/bin/nx.js",
+        "migrate",
+        "--run-migrations=migrations.json",
+        "--interactive=false"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 74.97,
+      "log": "migrate18-verified.log"
+    },
+    "unit18": {
+      "label": "unit18",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 186.09,
+      "log": "unit18.log"
+    },
+    "ngc18": {
+      "label": "ngc18",
+      "command": [
+        "node",
+        "node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js",
+        "-p",
+        "apps/doc/tsconfig.app.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 8.24,
+      "log": "ngc18.log"
+    }
+  },
+  "lockSha256": "6157796f7f50fa64809b4629a6024ec7e403ccc2ec39fbd5818a729a69acd233",
+  "scope": "Minor preparation checkpoint; no full package build required before the Angular 19 major gate."
+}
