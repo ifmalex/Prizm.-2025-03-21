@@ -1,4 +1,4 @@
-import { formatFiles, Tree } from '@nx/devkit';
+import { formatFiles, readJson, Tree } from '@nx/devkit';
 import { PrizmNxMvConfig, PrizmNxMvConfigVersion, PrizmNxMvSchema } from './schema';
 import * as fs from 'fs';
 import { copyFolder, difference, getProjectConfigurations, visitAllFiles } from './util';
@@ -209,7 +209,9 @@ export default async function (tree: Tree, schema: PrizmNxMvSchema): Promise<voi
   const varsPassedByCommand = getVarsPassedByCommand(schema);
 
   const configPath = getConfigFilePath(projectRoot, schema.config);
-  const config = loadConfig(configPath);
+  const config = schema.config.endsWith('.json')
+    ? readJson<PrizmNxMvConfig>(tree, schema.config)
+    : loadConfig(configPath);
   const versions = getVersions(config);
 
   const selectedProject = getSelectedProject(versions, schema.name);

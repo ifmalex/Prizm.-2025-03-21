@@ -1,45 +1,13 @@
 {
   "versions": {
-    "v14": {
-      "extFolder": ".ng14",
-      "extFile": ".ng14",
-      "all": true,
-      "rootChange": true
-    },
-    "v15": {
-      "extFolder": ".ng15",
-      "extFile": ".ng15",
+    "v22": {
+      "extFolder": ".ng22",
+      "extFile": ".ng22",
       "all": true,
       "rootChange": true,
-      "remove": ["angular.json"]
-    },
-    "v16": {
-      "extFolder": [".ng16", ".ng15"],
-      "extFile": [".ng16", ".ng15"],
-      "all": true,
-      "rootChange": true,
-      "remove": ["angular.json"]
-    },
-    "v17": {
-      "extFolder": [".ng17", ".ng16", ".ng15"],
-      "extFile": [".ng17", ".ng16", ".ng15"],
-      "all": true,
-      "rootChange": true,
-      "remove": ["angular.json"]
-    },
-    "v18": {
-      "extFolder": [".ng18", ".ng17", ".ng16", ".ng15"],
-      "extFile": [".ng18", ".ng17", ".ng16", ".ng15"],
-      "all": true,
-      "rootChange": true,
-      "remove": ["angular.json"],
       "consts": {
-        "ngVersion": "18.1.3",
-        "nxVersion": "19.5.6"
-      },
-      "vars": {
-        "version": "5.8.0",
-        "v4version": "4.8.1"
+        "ngVersion": "22.3.2",
+        "nxVersion": "24.1.1"
       }
     }
   }

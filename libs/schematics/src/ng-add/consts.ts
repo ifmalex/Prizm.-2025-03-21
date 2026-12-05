@@ -8,24 +8,21 @@ interface ImportingModule {
   packageName: string;
 }
 
+// Read the installed package version so prerelease/local installs stay on one line.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const version: string = require('../../package.json').version;
 export const MAIN_PACKAGES: ReadonlyArray<Package> = [
-  {
-    name: '@prizm-ui/core',
-    version: '5.8.0',
-  },
-  {
-    name: '@prizm-ui/components',
-    version: '5.8.0',
-  },
-  {
-    name: '@prizm-ui/helpers',
-    version: '5.8.0',
-  },
-];
+  'core',
+  'components',
+  'helpers',
+  'i18n',
+  'theme',
+  'icons',
+].map(name => ({ name: `@prizm-ui/${name}`, version }));
 
 export const INSTALL_PACKAGE: Readonly<Package> = {
   name: '@prizm-ui/install',
-  version: '5.8.0',
+  version,
 };
 
 export const MAIN_MODULES: ReadonlyArray<ImportingModule> = [

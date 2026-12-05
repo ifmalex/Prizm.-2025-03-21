@@ -1,0 +1,124 @@
+{
+  "packages": 14,
+  "results": [
+    {
+      "name": "@prizm-ui/addon-query-builder",
+      "externalDependencies": [
+        "@angular/cdk",
+        "@angular/common",
+        "@angular/core",
+        "@angular/forms",
+        "@prizm-ui/components",
+        "@prizm-ui/core",
+        "@prizm-ui/helpers",
+        "@prizm-ui/i18n",
+        "@prizm-ui/icons",
+        "rxjs"
+      ],
+      "exports": 2
+    },
+    {
+      "name": "@prizm-ui/ast",
+      "externalDependencies": ["@nx/devkit", "typescript"],
+      "exports": 6
+    },
+    {
+      "name": "@prizm-ui/charts",
+      "externalDependencies": [
+        "@angular/core",
+        "@antv/g2plot",
+        "@prizm-ui/core",
+        "@prizm-ui/helpers",
+        "@prizm-ui/theme"
+      ],
+      "exports": 2
+    },
+    {
+      "name": "@prizm-ui/components",
+      "externalDependencies": [
+        "@angular/animations",
+        "@angular/cdk",
+        "@angular/common",
+        "@angular/core",
+        "@angular/forms",
+        "@angular/platform-browser",
+        "@ng-web-apis/common",
+        "@ng-web-apis/intersection-observer",
+        "@ng-web-apis/resize-observer",
+        "@prizm-ui/core",
+        "@prizm-ui/helpers",
+        "@prizm-ui/i18n",
+        "@prizm-ui/icons",
+        "@prizm-ui/theme",
+        "ngx-mask",
+        "rxjs"
+      ],
+      "exports": 2
+    },
+    {
+      "name": "@prizm-ui/core",
+      "externalDependencies": ["@angular/core", "rxjs"],
+      "exports": 2
+    },
+    {
+      "name": "@prizm-ui/helpers",
+      "externalDependencies": [
+        "@angular/cdk",
+        "@angular/core",
+        "@angular/forms",
+        "@angular/platform-browser",
+        "@prizm-ui/core",
+        "rxjs",
+        "uuid"
+      ],
+      "exports": 2
+    },
+    {
+      "name": "@prizm-ui/i18n",
+      "externalDependencies": [
+        "@angular/core",
+        "@ng-web-apis/common",
+        "@prizm-ui/core",
+        "@prizm-ui/helpers",
+        "rxjs"
+      ],
+      "exports": 2
+    },
+    {
+      "name": "@prizm-ui/icons",
+      "externalDependencies": ["@angular/core", "@prizm-ui/core", "@prizm-ui/helpers", "rxjs"],
+      "exports": 1809
+    },
+    {
+      "name": "@prizm-ui/flag-icons",
+      "externalDependencies": ["@angular/core", "@prizm-ui/core"],
+      "exports": 2
+    },
+    {
+      "name": "@prizm-ui/icons-loader",
+      "externalDependencies": ["@angular/core", "@prizm-ui/icons"],
+      "exports": 4
+    },
+    {
+      "name": "@prizm-ui/nx-mv",
+      "externalDependencies": ["@nx/devkit", "ejs"],
+      "exports": 0
+    },
+    {
+      "name": "@prizm-ui/nx-plugin",
+      "externalDependencies": ["@nx/devkit", "@prizm-ui/ast"],
+      "exports": 0
+    },
+    {
+      "name": "@prizm-ui/install",
+      "externalDependencies": ["@angular-devkit/core", "@angular-devkit/schematics", "@schematics/angular"],
+      "exports": 0
+    },
+    {
+      "name": "@prizm-ui/theme",
+      "externalDependencies": ["@angular/core", "@prizm-ui/core", "@prizm-ui/helpers", "rxjs"],
+      "exports": 2
+    }
+  ],
+  "errors": []
+}

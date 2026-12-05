@@ -6,42 +6,20 @@
   "prefix": "prizm",
   "tags": [],
   "targets": {
-    "prebuild": {
-      "executor": "@nx/angular:package",
-      "outputs": ["{workspaceRoot}/dist/libs/schematics"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/schematics/ng-package.json",
-        "tsConfig": "libs/schematics/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/schematics/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    },
     "build": {
-      "executor": "nx:run-commands",
-      "dependsOn": [
-        {
-          "target": "build",
-          "dependencies": true
-        }
-      ],
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
       "options": {
-        "parallel": false,
-        "commands": ["nx prebuild schematics", "nx postbuild schematics"]
-      }
-    },
-    "postbuild": {
-      "executor": "nx:run-commands",
-      "options": {
-        "parallel": false,
-        "commands": [
-          "tsc -p ./libs/schematics/tsconfig.schematics.json",
-          "cp ./libs/schematics/src/collection.json ./dist/libs/schematics/src/collection.json",
-          "cp ./libs/schematics/src/ng-add/schema.json ./dist/libs/schematics/src/ng-add/schema.json"
+        "outputPath": "dist/libs/schematics",
+        "tsConfig": "libs/schematics/tsconfig.schematics.json",
+        "packageJson": "libs/schematics/package.json",
+        "main": "libs/schematics/src/index.ts",
+        "assets": [
+          {
+            "input": "libs/schematics/src",
+            "glob": "**/*.json",
+            "output": "src"
+          }
         ]
       }
     },
@@ -52,6 +30,19 @@
           "'libs/schematics/src/**/*.ts'",
           "'libs/schematics/src/**/*.html'"
         ]
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "commands": [
+          {
+            "command": "node --test libs/schematics/test/ng-add.test.cjs",
+            "forwardAllArgs": false
+          }
+        ],
+        "parallel": false
       }
     }
   }

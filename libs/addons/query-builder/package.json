@@ -4,7 +4,14 @@
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@angular/cdk": "^22.0.0"
+    "@angular/cdk": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@prizm-ui/components": "^5.8.0",
+    "@prizm-ui/core": "^5.8.0",
+    "@prizm-ui/helpers": "^5.8.0",
+    "@prizm-ui/i18n": "^5.8.0",
+    "@prizm-ui/icons": "^5.8.0",
+    "rxjs": "^7.8.1"
   },
   "sideEffects": false
 }

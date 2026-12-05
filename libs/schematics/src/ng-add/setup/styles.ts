@@ -1,16 +1,19 @@
 import { JsonArray, workspaces } from '@angular-devkit/core';
 import { Rule, Tree } from '@angular-devkit/schematics';
-import { getWorkspace, updateWorkspace } from '@schematics/angular/utility/workspace';
+import { getWorkspace, writeWorkspace } from '@schematics/angular/utility/workspace';
 import { getProject, getProjectTargetOptions } from '../../utils/get-project';
 import { Schema } from '../schema';
 
 const FONT_ASSET = {
   glob: '**/*',
-  input: 'node_modules/@prizm-ui/components/src/styles/fonts',
-  output: 'assets/prizm-ui/fonts', // TODO test this in real app
+  input: 'node_modules/@prizm-ui/theme/src/styles/fonts',
+  output: 'assets/prizm-ui/fonts',
 };
 
-const INSTALL_STYLES = ['node_modules/@prizm-ui/components/src/styles/styles.less'];
+const INSTALL_STYLES = [
+  'node_modules/@prizm-ui/theme/src/styles/styles.less',
+  'node_modules/@prizm-ui/components/src/styles/styles.less',
+];
 
 const ICON_STYLES = ['node_modules/@prizm-ui/components/src/styles/icons/icons.less'];
 export function addStyles(options: Schema): Rule {
@@ -41,17 +44,37 @@ export function addStylesToAngularJson(
   if (!styles) {
     targetOptions.styles = installStyles;
   } else {
-    targetOptions.styles = [...styles, ...installStyles];
+    targetOptions.styles = [
+      ...styles,
+      ...installStyles.filter(
+        style =>
+          !styles.some(
+            existing =>
+              existing === style ||
+              (typeof existing === 'object' &&
+                existing !== null &&
+                !Array.isArray(existing) &&
+                existing.input === style)
+          )
+      ),
+    ];
   }
 
   // Install assets
   if (!assets) {
     targetOptions.assets = [FONT_ASSET];
   } else {
-    targetOptions.assets = [...assets, FONT_ASSET];
+    targetOptions.assets = assets.some(
+      asset =>
+        typeof asset === 'object' &&
+        asset !== null &&
+        !Array.isArray(asset) &&
+        asset.input === FONT_ASSET.input &&
+        asset.output === FONT_ASSET.output
+    )
+      ? assets
+      : [...assets, FONT_ASSET];
   }
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore
-  return updateWorkspace(workspace);
+  return tree => writeWorkspace(tree, workspace);
 }

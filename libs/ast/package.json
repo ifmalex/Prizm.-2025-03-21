@@ -7,9 +7,14 @@
     "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
-    "lodash": "^4.17.15"
+    "lodash": "^4.17.15",
+    "@nx/devkit": "^24.1.1",
+    "typescript": "~6.0.3"
   },
   "dependencies": {
     "tslib": "^2.3.0"
+  },
+  "engines": {
+    "node": ">=22.22.3"
   }
 }

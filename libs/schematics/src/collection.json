@@ -8,7 +8,7 @@
     },
     "ng-add-setup-project": {
       "private": true,
-      "description": "Sets up the project after dependencies have been installed",
+      "description": "Configures the project before package installation and installer cleanup",
       "factory": "./ng-add/setup/index",
       "schema": "./ng-add/schema.json"
     }

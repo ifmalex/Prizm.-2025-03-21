@@ -6,7 +6,10 @@ export function getProject(
   options: Schema,
   workspace: workspaces.WorkspaceDefinition
 ): workspaces.ProjectDefinition {
-  const projectName: string = options.project || (workspace.extensions.defaultProject?.toString() as string);
+  const projectName: string =
+    options.project ||
+    ((workspace.extensions.defaultProject?.toString() ??
+      (workspace.projects.size === 1 ? [...workspace.projects.keys()][0] : '')) as string);
   const project = workspace.projects.get(projectName);
 
   if (!project) {

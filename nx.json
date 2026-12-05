@@ -1,27 +1,9 @@
 {
   "neverConnectToCloud": true,
-  "affected": {
-    "defaultBase": "master",
-    "legacy": true
-  },
   "cli": {
     "packageManager": "npm"
   },
   "generators": {
-    "@nrwl/angular:application": {
-      "style": "less",
-      "linter": "eslint",
-      "unitTestRunner": "jest",
-      "e2eTestRunner": "cypress"
-    },
-    "@nrwl/angular:library": {
-      "linter": "eslint",
-      "unitTestRunner": "jest"
-    },
-    "@nrwl/angular:component": {
-      "style": "less",
-      "changeDetection": "OnPush"
-    },
     "@nx/angular:application": {
       "style": "css",
       "linter": "eslint",
@@ -206,5 +188,6 @@
         "local/**/*"
       ]
     }
-  ]
+  ],
+  "defaultBase": "main"
 }

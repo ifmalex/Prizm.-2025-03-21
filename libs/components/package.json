@@ -16,7 +16,11 @@
     "@prizm-ui/core": "^5.8.0",
     "@prizm-ui/i18n": "^5.8.0",
     "@prizm-ui/theme": "^5.8.0",
-    "@prizm-ui/icons": "^5.8.0"
+    "@prizm-ui/icons": "^5.8.0",
+    "@angular/animations": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "rxjs": "^7.8.1"
   },
   "dependencies": {
     "tslib": "^2.3.0",

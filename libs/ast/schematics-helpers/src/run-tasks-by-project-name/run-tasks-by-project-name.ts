@@ -9,8 +9,8 @@ import {
 } from '@prizm-ui/ast';
 import { IPrizmAstCodeTask, PrizmAstCodeTaskProcessor } from '@prizm-ui/ast/code';
 import { prizmAstUpdateAllFilesWhen } from '../update-all-files-when';
-import { formatFileWithPrettier } from '../util/prettier';
-import { isEqual } from '@prizm-ui/helpers';
+
+import { isDeepStrictEqual } from 'node:util';
 
 /**
  * Runs schematics on specified files based on provided tasks.
@@ -43,14 +43,13 @@ export async function prizmAstRunSchematicsByTasks(
       entryPath.endsWith('.ts') ||
       (entryPath.endsWith('.html') && templateExecutor.needToChange(prizmAstHtmlParse(fileContent))),
     (entryPath: string, fileContent: string) => {
-      const initialFileContent = fileContent;
       try {
         // Process HTML files using the PrizmHtmlParse and PrizmTemplateTaskProcessor.
         if (entryPath.endsWith('.html')) {
           const parsed = prizmAstHtmlParse(fileContent);
           const processTasks = templateExecutor.processTasks(parsed) as PrizmAstHtmlItem[];
           const updatedFile = prizmAstHtmlStringify(processTasks);
-          if (!isEqual(parsed, prizmAstHtmlParse(fileContent))) fileContent = updatedFile;
+          if (!isDeepStrictEqual(parsed, prizmAstHtmlParse(fileContent))) fileContent = updatedFile;
           // clear storage with delayed tasks
           templateExecutor.clear();
         }
@@ -58,10 +57,6 @@ export async function prizmAstRunSchematicsByTasks(
         else if (entryPath.endsWith('.ts')) {
           const nodeProcessor = new PrizmAstCodeTaskProcessor(codeTasks);
           fileContent = nodeProcessor.processTasks(fileContent);
-        }
-
-        if (options?.runPrettier && initialFileContent !== fileContent) {
-          formatFileWithPrettier(fileContent);
         }
       } catch (error) {
         console.warn('WARNING:prizmAstRunSchematicsByTasks', error);
@@ -72,5 +67,5 @@ export async function prizmAstRunSchematicsByTasks(
   );
 
   // Format all updated files.
-  await formatFiles(tree);
+  if (options?.runPrettier !== false) await formatFiles(tree);
 }
