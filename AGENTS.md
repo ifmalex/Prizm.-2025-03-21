@@ -58,6 +58,7 @@ npx nx run-many --target=lint --all --skip-nx-cache
 npx nx ts-check doc-pw-e2e --skip-nx-cache
 npx nx ts-check doc-e2e --skip-nx-cache
 npm run doc:e2e:pw
+node tools/angular-migration/audit-templates.cjs
 ```
 
 - Для других библиотек выбирайте имя и существующую цель из их `project.json`, например `charts-base`,
@@ -75,6 +76,12 @@ npm run doc:e2e:pw
   ESLint настроен через `eslint.config.mjs`; TypeScript использует bundler resolution без baseUrl.
   Не включайте isolatedModules ради зелёного Jest: проверка типов сохранена и проверена отрицательным контролем.
   Документация сохраняет ZoneJS и явный Eager вместо смены поведения на стандартный OnPush Angular 22.
+- После этапа 4 собственные компоненты используют встроенный control flow и нативные анимации.
+  Новые NgIf/NgFor/NgSwitch и legacy animation bindings запрещены lint/audit guard.
+  Публичные legacy trigger exports сохранены и помечены deprecated; их не удалять без отдельного
+  решения о несовместимом API. Список остаточных зависимостей — в `docs/angular-migration/stage-4-modernization.md`.
+  При изменении overlay проверяйте ожидание leave до удаления DOM, inert, возврат фокуса,
+  NoopAnimations/reduced motion и освобождение MutationObserver/Animation.
 
 ## Совместимость и код
 
