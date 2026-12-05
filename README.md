@@ -6,7 +6,11 @@ The Angular 22 packages have not been released to npm; the published installatio
 refer to released packages. Migration progress and review gates are in [ANGULAR_MIGRATION_PLAN.md](ANGULAR_MIGRATION_PLAN.md).
 
 For this checkout: `npm ci --strict-peer-deps`, `npx playwright install chromium`,
-`npm run ci:verify`, then `npm run ci:browser`. These commands build and verify locally.
+`npm run ci:verify`, `npm run ci:browser`, then `npm run ci:consumer`.
+The last command installs locally packed archives in a temporary Angular 22 application and checks
+zoneless and ZoneJS consumers without publishing packages. It includes the scoped Angular build
+WASM peer override documented in the [stage 7 report](docs/angular-migration/stage-7-consumers.md).
+These commands build and verify locally.
 
 
 <div id="header" align="center">
