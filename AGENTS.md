@@ -83,6 +83,13 @@ node tools/angular-migration/audit-templates.cjs
   При изменении overlay проверяйте ожидание leave до удаления DOM, inert, возврат фокуса,
   NoopAnimations/reduced motion и освобождение MutationObserver/Animation.
 
+- После этапа 5 Playwright использует общий `apps/doc-pw-e2e/src/fixtures.ts` со строгими
+  pageerror/console.error checks. Сохраняйте его в новых сценариях.
+- При переносе шаблонов с проекцией используйте один default ng-content, переиспользуя его через
+  ngTemplateOutlet. Проверяйте видимый текст обеих веток: одна компиляция не выявляет потерю проекции.
+- Вложенный DnD query-builder проверяется реальным переносом между контейнерами; учитывайте движение
+  группы при сортировке родителя. Отчёт и границы покрытия — `docs/angular-migration/stage-5-validation.md`.
+
 ## Совместимость и код
 
 - Сохраняйте публичные экспорты, селекторы, inputs/outputs, поведение форм, CSS-переменные и структуру
