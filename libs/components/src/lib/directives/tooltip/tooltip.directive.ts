@@ -9,34 +9,34 @@ import { PrizmHintDirective } from '../hint/hint.directive';
 import { PrizmTheme } from '@prizm-ui/theme';
 
 @Directive({
-    selector: '[prizmTooltip]:not(ng-container)',
-    providers: [
-        PrizmDestroyService,
-        {
-            provide: PRIZM_HINT_OPTIONS,
-            useExisting: forwardRef(() => PRIZM_TOOLTIP_OPTIONS),
-        },
-    ],
-    hostDirectives: [
-        {
-            directive: PrizmHintDirective,
-            inputs: [
-                'prizmAutoReposition: prizmAutoReposition',
-                'prizmHintHideDelay: prizmTooltipHideDelay',
-                'prizmHintDirection: prizmTooltipDirection',
-                'prizmHintId: prizmTooltipId',
-                'prizmHint: prizmTooltip',
-                'prizmHintShowDelay: prizmTooltipShowDelay',
-                'prizmHintTheme: prizmTooltipTheme',
-                'prizmHintHost: prizmTooltipHost',
-                'prizmHintContext: prizmTooltipContext',
-                'prizmHintCanShow: prizmTooltipCanShow',
-            ],
-            outputs: ['prizmHintShowed: prizmTooltipShowed'],
-        },
-    ],
-    exportAs: 'prizmTooltip',
-    standalone: false
+  selector: '[prizmTooltip]:not(ng-container)',
+  providers: [
+    PrizmDestroyService,
+    {
+      provide: PRIZM_HINT_OPTIONS,
+      useExisting: forwardRef(() => PRIZM_TOOLTIP_OPTIONS),
+    },
+  ],
+  hostDirectives: [
+    {
+      directive: PrizmHintDirective,
+      inputs: [
+        'prizmAutoReposition: prizmAutoReposition',
+        'prizmHintHideDelay: prizmTooltipHideDelay',
+        'prizmHintDirection: prizmTooltipDirection',
+        'prizmHintId: prizmTooltipId',
+        'prizmHint: prizmTooltip',
+        'prizmHintShowDelay: prizmTooltipShowDelay',
+        'prizmHintTheme: prizmTooltipTheme',
+        'prizmHintHost: prizmTooltipHost',
+        'prizmHintContext: prizmTooltipContext',
+        'prizmHintCanShow: prizmTooltipCanShow',
+      ],
+      outputs: ['prizmHintShowed: prizmTooltipShowed'],
+    },
+  ],
+  exportAs: 'prizmTooltip',
+  standalone: false,
 })
 export class PrizmTooltipDirective {
   @Input()
@@ -77,7 +77,8 @@ export class PrizmTooltipDirective {
   }
 
   protected clickedInside = false;
-  @HostListener('document:click', ['$event.target']) public onClick(target: HTMLElement): void {
+  @HostListener('document:click', ['$event.target']) public onClick(target: EventTarget | null): void {
+    if (!(target instanceof Node)) return;
     if (this.hostedHint.overlay?.viewEl?.contains(target)) return;
     const clickedOnElement = this.hostedHint.elementRef.nativeElement.contains(target);
     if (clickedOnElement && !this.clickedInside) this.clickedInside = true;
@@ -85,7 +86,7 @@ export class PrizmTooltipDirective {
     this.hostedHint.show$.next(clickedOnElement);
   }
 
-  @HostListener('document:keydown.esc', ['$event'])
+  @HostListener('document:keydown.esc')
   public closeOnEsc(): void {
     if (this.hostedHint.show) this.hostedHint.show = false;
   }

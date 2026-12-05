@@ -8,6 +8,13 @@
       "optional": true,
       "package": "@angular/core",
       "name": "control-flow-migration"
+    },
+    {
+      "version": "21.0.0",
+      "description": "Converts the entire application to block control flow syntax",
+      "factory": "./bundles/control-flow-migration.cjs#migrate",
+      "package": "@angular/core",
+      "name": "control-flow-migration"
     }
   ]
 }

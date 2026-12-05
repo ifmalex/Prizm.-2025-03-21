@@ -1,5 +1,5 @@
 /* eslint-disable */
-export default {
+module.exports = {
   displayName: 'local',
   preset: '../jest.preset.js',
   transform: {

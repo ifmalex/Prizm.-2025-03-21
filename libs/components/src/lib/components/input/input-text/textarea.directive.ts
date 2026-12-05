@@ -68,7 +68,7 @@ export class PrizmTextareaDirective implements AfterViewInit {
     }
   }
 
-  @HostListener('valueChanged', ['$event']) private valueChanged(event: string): void {
+  @HostListener('valueChanged') protected valueChanged(): void {
     if (this.clone) {
       const nativeEl = this.elementRef.nativeElement;
       this.clone.value = nativeEl.value;

@@ -30,33 +30,33 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-input-carousel',
-    templateUrl: './input-carousel.component.html',
-    styleUrls: ['./input-carousel.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [
-        {
-            provide: PrizmInputControl,
-            useExisting: PrizmInputCarouselComponent,
-        },
-        {
-            provide: NG_VALUE_ACCESSOR,
-            useExisting: forwardRef(() => PrizmInputCarouselComponent),
-            multi: true,
-        },
-        PrizmDestroyService,
-    ],
-    host: {
-        '[class.ng-filled]': '!empty',
-        class: 'prizm-carousel',
-        '[attr.tabindex]': "disabled ? null : '0'",
+  selector: 'prizm-input-carousel',
+  templateUrl: './input-carousel.component.html',
+  styleUrls: ['./input-carousel.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: PrizmInputControl,
+      useExisting: PrizmInputCarouselComponent,
     },
-    imports: [
-        NgIf,
-        PrizmInputCommonModule,
-        PrizmInputCarouselAuxiliaryLeftComponent,
-        PrizmInputCarouselAuxiliaryRightComponent,
-    ]
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => PrizmInputCarouselComponent),
+      multi: true,
+    },
+    PrizmDestroyService,
+  ],
+  host: {
+    '[class.ng-filled]': '!empty',
+    class: 'prizm-carousel',
+    '[attr.tabindex]': "disabled ? null : '0'",
+  },
+  imports: [
+    NgIf,
+    PrizmInputCommonModule,
+    PrizmInputCarouselAuxiliaryLeftComponent,
+    PrizmInputCarouselAuxiliaryRightComponent,
+  ],
 })
 export class PrizmInputCarouselComponent
   extends PrizmInputNgControl<any>
@@ -131,14 +131,14 @@ export class PrizmInputCarouselComponent
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-member-accessibility
-  @HostListener('focus', ['$event'])
+  @HostListener('focus')
   public onFocus(): void {
     this.focused = true;
     this.stateChanges.next();
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-member-accessibility
-  @HostListener('blur', ['$event'])
+  @HostListener('blur')
   public onBlur(): void {
     this.focused = false;
     this.stateChanges.next();
@@ -146,13 +146,13 @@ export class PrizmInputCarouselComponent
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-member-accessibility
-  @HostListener('keydown.arrowleft', ['$event']) onArrowLeft(event: KeyboardEvent): void {
+  @HostListener('keydown.arrowleft', ['$event']) onArrowLeft(event: Event): void {
     event.preventDefault();
     this.stepLeft();
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-member-accessibility
-  @HostListener('keydown.arrowright', ['$event']) onArrowRight(event: KeyboardEvent): void {
+  @HostListener('keydown.arrowright', ['$event']) onArrowRight(event: Event): void {
     event.preventDefault();
     this.stepRight();
   }

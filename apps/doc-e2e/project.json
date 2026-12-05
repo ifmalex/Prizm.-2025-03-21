@@ -7,7 +7,7 @@
     "e2e": {
       "executor": "@nx/cypress:cypress",
       "options": {
-        "cypressConfig": "apps/doc-e2e/cypress.json",
+        "cypressConfig": "apps/doc-e2e/cypress.config.ts",
         "devServerTarget": "doc:serve:development"
       },
       "configurations": {
@@ -21,6 +21,12 @@
       "outputs": ["{options.outputFile}"],
       "options": {
         "lintFilePatterns": ["apps/doc-e2e/**/*.{js,ts}"]
+      }
+    },
+    "ts-check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --project apps/doc-e2e/tsconfig.json --noEmit"
       }
     }
   },

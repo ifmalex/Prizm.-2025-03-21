@@ -13,17 +13,17 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { NgIf } from '@angular/common';
 
 @Component({
-    selector: 'prizm-slider-cnob',
-    template: `<span class="value value--{{ showValueOn }}" *ngIf="value !== null">
+  selector: 'prizm-slider-cnob',
+  template: `<span class="value value--{{ showValueOn }}" *ngIf="value !== null">
     {{ value }}
   </span>`,
-    styleUrls: ['./slider-cnob.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    host: {
-        '[attr.tabindex]': "disabled ? null : '0'",
-        '[attr.disabled]': "disabled ? '' : null",
-    },
-    imports: [NgIf]
+  styleUrls: ['./slider-cnob.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.tabindex]': "disabled ? null : '0'",
+    '[attr.disabled]': "disabled ? '' : null",
+  },
+  imports: [NgIf],
 })
 export class PrizmSliderCnobComponent {
   @Input() @HostBinding('attr.index') index!: number;
@@ -64,7 +64,7 @@ export class PrizmSliderCnobComponent {
     });
   }
 
-  @HostListener('dragstart', ['$event']) private nativeDragStart(event: Event): void {
+  @HostListener('dragstart', ['$event']) protected nativeDragStart(event: Event): void {
     event.preventDefault();
   }
 

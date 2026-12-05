@@ -30,11 +30,11 @@ enum State {
 const LOADER_HEIGHT = 48;
 
 @Component({
-    selector: 'prizm-expand',
-    templateUrl: './expand.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    styleUrls: ['./expand.component.less'],
-    imports: [CommonModule, PrizmLoaderComponent]
+  selector: 'prizm-expand',
+  templateUrl: './expand.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrls: ['./expand.component.less'],
+  imports: [CommonModule, PrizmLoaderComponent],
 })
 export class PrizmExpandComponent extends PrizmAbstractTestId {
   @ViewChild('wrapper')
@@ -71,7 +71,7 @@ export class PrizmExpandComponent extends PrizmAbstractTestId {
 
   @HostBinding('class._expanded')
   @HostBinding('attr.aria-expanded')
-  private expanded_: boolean | null = null;
+  protected expanded_: boolean | null = null;
 
   override readonly testId_ = 'ui-area--expand';
 

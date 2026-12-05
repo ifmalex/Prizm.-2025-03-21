@@ -24,8 +24,8 @@ export class PrizmInputCorrectorDirective implements OnInit {
   @Input('prizmInputCorrector') corrector: ((value: string) => string) | null = null;
   @Input() needCorrect: (value: string) => boolean = () => true;
 
-  @HostListener('paste', [])
-  @HostListener('input', [])
+  @HostListener('paste')
+  @HostListener('input')
   public onInputOrPaste(): void | false {
     this.inputs$.next(this.el.nativeElement.value);
   }

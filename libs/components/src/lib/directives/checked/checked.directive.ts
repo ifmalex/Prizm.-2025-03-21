@@ -31,7 +31,11 @@ export class PrizmCheckedDirective {
     this.updateProperty('checked', false);
   }
 
-  @HostListener('change', ['$event.target'])
+  @HostListener('change')
+  protected onNativeChange(): void {
+    this.onChange(this.element.nativeElement);
+  }
+
   public onChange({ checked }: HTMLInputElement): void {
     this.updateProperty('indeterminate', false);
     this.prizmCheckedChange.emit(checked);

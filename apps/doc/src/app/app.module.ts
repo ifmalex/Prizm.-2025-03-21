@@ -8,7 +8,7 @@ import { AppRoutes } from './app.routes';
 import { TuiDataList, TuiLink } from '@taiga-ui/core';
 import { TuiStringifyContentPipe, TuiSwitch, TuiStringifyPipe } from '@taiga-ui/kit';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MarkdownModule } from 'ngx-markdown';
+import { MarkdownModule, SANITIZE } from 'ngx-markdown';
 import { APP_PROVIDERS } from './app.providers';
 import { PrizmDocLogoModule } from './logo/logo.module';
 import { VersionManagerModule } from './version-manager/version-manager.module';
@@ -67,7 +67,7 @@ registerLocaleData(localeRu);
     LibraryRequirementsModule,
     MarkdownModule.forRoot({
       loader: HttpClient,
-      sanitize: SecurityContext.NONE,
+      sanitize: { provide: SANITIZE, useValue: SecurityContext.NONE },
     }),
   ],
   declarations: [AppComponent],

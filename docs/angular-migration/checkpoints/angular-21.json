@@ -1,0 +1,174 @@
+{
+  "stage": 3,
+  "checkpoint": "angular-21",
+  "versions": {
+    "@angular/core": "21.2.27",
+    "@angular/cdk": "21.2.14",
+    "@angular/cli": "21.2.31",
+    "nx": "22.7.12",
+    "typescript": "5.9.3",
+    "jest": "30.5.2",
+    "jest-preset-angular": "17.0.3",
+    "@taiga-ui/core": "4.111.0",
+    "ngx-markdown": "21.3.0",
+    "ngx-mask": "21.1.0"
+  },
+  "checks": [
+    {
+      "label": "ci21",
+      "command": [
+        "npm",
+        "ci",
+        "--strict-peer-deps",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 47.99,
+      "log": "ci21.log",
+      "logSha256": "5c4ef1878f014391c207ba335ed8135453640c4311346e8666df2ca385c4213a"
+    },
+    {
+      "label": "migrate21-correct-path",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "_migrate",
+        "--run-migrations=migrations.json",
+        "--interactive=false"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 434.83,
+      "log": "migrate21-correct-path.log",
+      "logSha256": "d3c5beec86ee8e544b95067a5508f0e177c1bbdc414611bbd098146bced0cf67"
+    },
+    {
+      "label": "builds21-fixed",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 136.06,
+      "log": "builds21-fixed.log",
+      "logSha256": "1a0367ab65bbec8865f4548a75e0ac823dd959ca05799ac9fac06f58ca44979c"
+    },
+    {
+      "label": "unit21-verified",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 24.39,
+      "log": "unit21-verified.log",
+      "logSha256": "cb7b0ea39f7e2cf92b3ce7de0669e6b93253058c75ec884b0d6c8cfabb55a7c7"
+    },
+    {
+      "label": "lint21-fixed",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 25.42,
+      "log": "lint21-fixed.log",
+      "logSha256": "8184fc064ad178125f96be5d09322b69e2ae3bcf6bf34806e98f49fc684f990b"
+    },
+    {
+      "label": "lint-query21",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "lint",
+        "query-builder",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 1.41,
+      "log": "lint-query21.log",
+      "logSha256": "366de32d23fe451dfe3db6ccd8b2c0d3ee0b50310191aac7ab8db4c23ed918d9"
+    },
+    {
+      "label": "browser21",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 10.36,
+      "log": "browser21.log",
+      "logSha256": "97a2696e46b605eafeeb2dcb38d1bfa1cebaf696c171ac6c02eb1e2b17a4530e"
+    },
+    {
+      "label": "e2e-types21-actual",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "apps/doc-pw-e2e/tsconfig.e2e.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.46,
+      "log": "e2e-types21-actual.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cypress-types21-final",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "apps/doc-e2e/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.51,
+      "log": "cypress-types21-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "unitTests": {
+    "passed": 347,
+    "skipped": 17,
+    "failed": 0
+  },
+  "buildTargets": 16,
+  "lintTargets": 20,
+  "browserTestsPassed": 10,
+  "lockSha256": "9ca38c571ad6d48f90d46de1ea240b3c02d59fba010eb396f63c25e05bfac634",
+  "scope": "Broad control-flow and animation rewrites are deferred to user-gated stage 4; supported directive APIs remain.",
+  "environment": {
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  }
+}

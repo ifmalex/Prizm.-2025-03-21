@@ -21,7 +21,7 @@ export class PrizmAutoResizeDirective implements OnInit, AfterViewInit {
   ) {}
 
   @HostListener(':input')
-  private onInput() {
+  protected onInput() {
     this.resizeIfActive();
   }
 

@@ -46,6 +46,16 @@ test('input mask formats complete values and clears incomplete ones', async ({ p
   await expect(input).toHaveValue('');
 });
 
+test('number input handles arrow keys and paste events without clipboard data', async ({ page }) => {
+  await page.goto('/components/input-number');
+  const input = page.locator('prizm-input-number-basic-example').getByRole('spinbutton');
+  await input.fill('12');
+  await input.press('ArrowUp');
+  await expect(input).toHaveValue('14');
+  await input.evaluate(element => element.dispatchEvent(new ClipboardEvent('paste', { bubbles: true })));
+  await expect(input).toHaveValue('14');
+});
+
 test('dialog closes with Escape and restores focus', async ({ page }) => {
   await page.goto('/components/dialogs/dialog');
   const trigger = page.locator('prizm-dialog-service-example').getByRole('button', { name: 'Show Dialog' });

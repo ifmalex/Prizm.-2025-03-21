@@ -111,10 +111,19 @@ export class PrizmInputNumberComponent extends PrizmInputControl<number> impleme
   }
 
   /* detect minus */
-  @HostListener('input', ['$event.data'])
-  @HostListener('paste', ['$event.clipboardData.getData("Text")'])
   public onInput(data: string) {
     this.input$$.next(data);
+  }
+
+  @HostListener('input', ['$event'])
+  protected onNativeInput(event: Event): void {
+    const data = 'data' in event && typeof event.data === 'string' ? event.data : '';
+    this.onInput(data);
+  }
+
+  @HostListener('paste', ['$event'])
+  protected onPaste(event: ClipboardEvent): void {
+    this.onInput(event.clipboardData?.getData('Text') ?? '');
   }
 
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);
@@ -168,13 +177,13 @@ export class PrizmInputNumberComponent extends PrizmInputControl<number> impleme
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-member-accessibility
-  @HostListener('keydown.arrowdown', ['$event']) onArrowDown(event: KeyboardEvent): void {
+  @HostListener('keydown.arrowdown', ['$event']) onArrowDown(event: Event): void {
     event.preventDefault();
     this.decrement();
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-member-accessibility
-  @HostListener('keydown.arrowup', ['$event']) onArrowUp(event: KeyboardEvent): void {
+  @HostListener('keydown.arrowup', ['$event']) onArrowUp(event: Event): void {
     event.preventDefault();
     this.increment();
   }

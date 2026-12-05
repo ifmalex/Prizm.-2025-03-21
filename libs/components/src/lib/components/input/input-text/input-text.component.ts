@@ -27,7 +27,6 @@ import { PrizmInputControl } from '../common/base/input-control.class';
   template: '',
   host: {
     '[class.ng-filled]': '!empty',
-    '[disabled]': 'disabled',
   },
   exportAs: 'prizmInput',
   styleUrls: ['../common/styles/input.component.less', 'input-textarea.component.less'],
@@ -67,6 +66,7 @@ export class PrizmInputTextComponent<VALUE extends string | number | null = stri
   override hidden = false;
 
   private _disabled = false;
+  private renderedDisabled?: boolean;
 
   @Input()
   @HostBinding('attr.placeholder')
@@ -177,6 +177,16 @@ export class PrizmInputTextComponent<VALUE extends string | number | null = stri
     });
   }
 
+  public override ngDoCheck(): void {
+    super.ngDoCheck();
+    const disabled = this.disabled;
+    if (disabled !== this.renderedDisabled) {
+      // This control is also inherited by the div-based input block.
+      this.renderer2_.setProperty(this.elementRef.nativeElement, 'disabled', disabled);
+      this.renderedDisabled = disabled;
+    }
+  }
+
   public ngOnInit(): void {
     this.initControlListener();
     this.inputHint?.updateHint();
@@ -198,21 +208,21 @@ export class PrizmInputTextComponent<VALUE extends string | number | null = stri
     this.stateChanges.complete();
   }
 
-  @HostListener('focus', ['$event'])
-  private onFocus(): void {
+  @HostListener('focus')
+  protected onFocus(): void {
     this.focused = true;
     this.stateChanges.next();
   }
 
-  @HostListener('blur', ['$event'])
-  private onBlur(): void {
+  @HostListener('blur')
+  protected onBlur(): void {
     this.focused = false;
     this._touched = true;
     this.stateChanges.next();
   }
 
-  @HostListener('keydown.enter', ['$event'])
-  private onEnter(): void {
+  @HostListener('keydown.enter')
+  protected onEnter(): void {
     this.enter.next(this.value);
   }
 

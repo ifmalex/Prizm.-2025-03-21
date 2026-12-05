@@ -12,7 +12,6 @@ import { PrizmInputTextComponent } from './input-text.component';
   template: '<ng-content></ng-content>',
   host: {
     '[class.ng-filled]': '!empty',
-    '[disabled]': 'disabled',
   },
   exportAs: 'prizmInputBlock',
   styleUrls: [

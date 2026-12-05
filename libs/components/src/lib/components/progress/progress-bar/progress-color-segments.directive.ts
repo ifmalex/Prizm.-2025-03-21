@@ -1,3 +1,4 @@
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Directive, ElementRef, Inject, Input } from '@angular/core';
 import { USER_AGENT } from '@ng-web-apis/common';
 import { Observable } from 'rxjs';
@@ -21,8 +22,7 @@ function calculateColorSegments(colors: string[], progressWidth: number): string
 @Directive({
   selector: `progress[prizmProgressBar][prizmProgressColorSegments]`,
   host: {
-    '[$.style.--prizm-progress-color]': `calcSegments$`,
-    '($.style.--prizm-progress-color)': `0`,
+    '[style.--prizm-progress-color]': 'colorSegments()',
   },
   standalone: true,
   providers: [PrizmDestroyService, PrizmResizeService],
@@ -33,6 +33,8 @@ export class PrizmProgressColorSegmentsDirective {
 
   @Input()
   prizmProgressColorSegments: string[] = [];
+
+  protected readonly colorSegments = toSignal(this.calcSegments$, { initialValue: '' });
 
   @prizmPure
   get calcSegments$(): Observable<string> {

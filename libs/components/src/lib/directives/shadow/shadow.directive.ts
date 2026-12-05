@@ -11,7 +11,7 @@ export class PrizmShadowDirective {
   type!: PrizmShadowType;
 
   @HostBinding('style.box-shadow')
-  private get boxShadow(): PrizmShadowValue {
+  protected get boxShadow(): PrizmShadowValue {
     return prizmGetShadow(this.type);
   }
 }

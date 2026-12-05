@@ -1,0 +1,15 @@
+{
+  "reason": "Retain whole-program ts-jest diagnostics. Angular 20 checkpoint proves this setup works with Jest 30; isolatedModules would remove test type diagnostics.",
+  "migrations": [
+    {
+      "version": "22.3.0-beta.3",
+      "requires": {
+        "@angular/core": ">=21.0.0"
+      },
+      "description": "Set 'isolatedModules' to 'true' in TypeScript test configurations for Angular projects.",
+      "factory": "./src/migrations/update-22-3-0/set-isolated-modules",
+      "package": "@nx/angular",
+      "name": "set-isolated-modules-22-3-0"
+    }
+  ]
+}

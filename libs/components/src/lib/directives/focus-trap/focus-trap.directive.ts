@@ -1,4 +1,3 @@
-
 import {
   ChangeDetectorRef,
   Directive,
@@ -8,7 +7,7 @@ import {
   Inject,
   OnDestroy,
   Renderer2,
-  DOCUMENT
+  DOCUMENT,
 } from '@angular/core';
 import { prizmBlurNativeFocused, prizmGetNativeFocused, prizmSetNativeFocused } from '../../util';
 import { prizmContainsOrAfter } from '../../util/dom';
@@ -47,7 +46,8 @@ export class PrizmFocusTrapDirective implements OnDestroy {
   }
 
   @HostListener('window:focusin.silent', ['$event.target'])
-  public onFocusIn(node: Node): void {
+  public onFocusIn(node: EventTarget | null): void {
+    if (!(node instanceof Node)) return;
     if (prizmContainsOrAfter(this.elementRef.nativeElement, node)) {
       this.cdRef.markForCheck();
       return;
