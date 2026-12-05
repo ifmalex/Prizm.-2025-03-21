@@ -59,17 +59,20 @@ npx nx ts-check doc-pw-e2e --skip-nx-cache
 npx nx ts-check doc-e2e --skip-nx-cache
 npm run doc:e2e:pw
 node tools/angular-migration/audit-templates.cjs
+npm run audit:packages
+npm run ci:verify
+npm run ci:browser
 ```
 
 - Для других библиотек выбирайте имя и существующую цель из их `project.json`, например `charts-base`,
   `query-builder`, `icons-loader`, `plugin`, `schematics`, `nxmv`.
 - Сначала запускайте проверки затронутой функциональности; для общей миграции проверяйте все пакеты и
   документацию. После изменения Nx обновляйте команды в этом файле вместе с конфигурацией.
-- Для `nx affected` явно указывайте актуальную базу сравнения: в исходном `nx.json` стоит `master`, хотя
-  рабочая ветка форка — `main`. Не считайте результат с неверной базой полной проверкой.
+- Для `nx affected` используйте актуальную базу: в новой линии Nx defaultBase — main.
+  Проверочный CI выполняет все targets и не зависит от ошибочно выбранной affected-базы.
 - Браузерный target использует установленный Playwright через `nx:run-commands`, собирает документацию
   и проверяет production build на локальном сервере. Chromium устанавливается отдельной командой выше.
-- У девяти проектов пока нет unit-тестов, а часть старых тестов отключена. `passWithNoTests` отражает
+- У восьми проектов пока нет unit-тестов, а часть старых тестов отключена. `passWithNoTests` отражает
   отсутствие тестов и не считается покрытием; новые пропуски не добавляйте для получения зелёного запуска.
 - Не запускайте цели `deploy` и публикацию npm как часть локальных проверок.
 - Nx 24 использует inferred tasks для Jest, ESLint и Cypress. Не возвращайте удалённые executors.
@@ -89,6 +92,14 @@ node tools/angular-migration/audit-templates.cjs
   ngTemplateOutlet. Проверяйте видимый текст обеих веток: одна компиляция не выявляет потерю проекции.
 - Вложенный DnD query-builder проверяется реальным переносом между контейнерами; учитывайте движение
   группы при сортировке родителя. Отчёт и границы покрытия — `docs/angular-migration/stage-5-validation.md`.
+
+- После этапа 6 новая линия содержит только root-конфигурацию Angular 22. Overlays и workflow
+  Angular 14–18 сохранены в legacy-ветке; не накладывайте их на общие исходники Angular 22.
+- Установщик — Node/CommonJS пакет. Его native tests запускают настоящую собранную collection;
+  nx test schematics сначала собирает пакет. Setup выполняется до npm-очистки временного installer.
+- При изменениях manifest/exports/assets запускайте audit:packages после build.
+- Workflow Angular 22 проверяет проекты без npm publish и deploy. Hosted CI и локальные команды
+  имеют отдельные результаты; не объявляйте успешным GitHub Actions только по локальному прогону.
 
 ## Совместимость и код
 

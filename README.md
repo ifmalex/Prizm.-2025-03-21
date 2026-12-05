@@ -1,5 +1,14 @@
 # Prizm UI
 
+This fork's current development line targets Angular 22.3.2 and Nx 24.1.1, with Node 22.22.3
+and npm 11.19.0. Angular 14–18 is preserved in `codex/legacy-angular14-18`.
+The Angular 22 packages have not been released to npm; the published installation examples below
+refer to released packages. Migration progress and review gates are in [ANGULAR_MIGRATION_PLAN.md](ANGULAR_MIGRATION_PLAN.md).
+
+For this checkout: `npm ci --strict-peer-deps`, `npx playwright install chromium`,
+`npm run ci:verify`, then `npm run ci:browser`. These commands build and verify locally.
+
+
 <div id="header" align="center">
   <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExand3eG8wMmVidjNrZmNoeWpwcDJlcmlkNW5hMTN4YTlpODc0bjc2aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9tUN2jZS0mQkdR0AEl/giphy.gif" width="256"/>
 </div>
