@@ -1,14 +1,14 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { PrizmDateTime, PrizmDateTimeRange, PrizmDay, PrizmDayRange, PrizmTime } from '@prizm-ui/components';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tap } from 'rxjs/operators';
 
 @Component({
-    selector: 'prizm-input-layout-date-time-range-base-example',
-    templateUrl: './input-layout-date-time-range-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-input-layout-date-time-range-base-example',
+  templateUrl: './input-layout-date-time-range-base-example.component.html',
+  styles: [
+    `
       :host {
         --prizm-input-layout-width: 23rem;
       }
@@ -22,8 +22,9 @@ import { tap } from 'rxjs/operators';
         margin-right: 24px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmInputLayoutDateTimeRangeBaseExampleComponent implements OnInit {
   readonly value = new FormControl(

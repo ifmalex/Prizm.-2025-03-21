@@ -10,6 +10,7 @@ import {
   OnInit,
   Output,
   Self,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { PrizmInputControl, PrizmInputHintDirective } from '../common';
 import { AbstractControl, NgControl, Validators } from '@angular/forms';
@@ -28,6 +29,7 @@ import { prizmIconsMinus, prizmIconsPlus } from '@prizm-ui/icons/full/source';
   styleUrls: ['../common/styles/input.component.less'],
   template: '',
   providers: [PrizmDestroyService, { provide: PrizmInputControl, useExisting: PrizmInputNumberComponent }],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class PrizmInputNumberComponent extends PrizmInputControl<number> implements OnInit {

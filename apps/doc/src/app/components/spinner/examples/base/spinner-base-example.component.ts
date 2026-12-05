@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-spinner-base-example',
-    templateUrl: './spinner-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-spinner-base-example',
+  templateUrl: './spinner-base-example.component.html',
+  styles: [
+    `
       .box {
         margin-bottom: 2rem;
 
@@ -20,7 +20,8 @@ import { Component } from '@angular/core';
         }
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSpinnerBaseExampleComponent {}

@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-tree-base-example',
-    templateUrl: './tree-base-example.component.html',
-    standalone: false
+  selector: 'prizm-tree-base-example',
+  templateUrl: './tree-base-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class TreeBaseExampleComponent {}

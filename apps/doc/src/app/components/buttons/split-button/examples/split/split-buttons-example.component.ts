@@ -1,11 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsTriangleDown } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-split-buttons-example',
-    styles: [
-        `
+  selector: 'prizm-split-buttons-example',
+  styles: [
+    `
       .box {
         margin-bottom: 2rem;
 
@@ -19,9 +19,10 @@ import { prizmIconsTriangleDown } from '@prizm-ui/icons/full/source';
         }
       }
     `,
-    ],
-    templateUrl: './split-buttons-example.component.html',
-    standalone: false
+  ],
+  templateUrl: './split-buttons-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSplitButtonsExampleComponent {
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);

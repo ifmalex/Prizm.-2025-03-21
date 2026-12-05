@@ -4,12 +4,12 @@
   "projectType": "library",
   "sourceRoot": "libs/ast/src",
   "prefix": "prizm",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
-      "outputs": [
-        "{workspaceRoot}/dist/libs/ast"
-      ],
+      "outputs": ["{workspaceRoot}/dist/libs/ast"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "libs/ast/ng-package.json",
         "tsConfig": "libs/ast/tsconfig.lib.prod.json"
@@ -21,37 +21,33 @@
         "development": {
           "tsConfig": "libs/ast/tsconfig.lib.json"
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "test": {
       "executor": "nx:run-commands",
-      "outputs": [
-        "{workspaceRoot}/coverage/libs/ast"
-      ],
+      "outputs": ["{workspaceRoot}/coverage/libs/ast"],
       "options": {
         "command": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./libs/ast/jest.config.ts --runInBand"
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": [
-          "libs/ast/src/**/*.ts",
-          "libs/ast/src/**/*.html",
-          "libs/ast/schematics-helpers/**/*.ts",
-          "libs/ast/schematics-helpers/**/*.html",
-          "libs/ast/code/**/*.ts",
-          "libs/ast/code/**/*.html",
-          "libs/ast/from-cb3-to-prizm/**/*.ts",
-          "libs/ast/from-cb3-to-prizm/**/*.html",
-          "libs/ast/cb3-template-examples/**/*.ts",
-          "libs/ast/cb3-template-examples/**/*.html",
-          "libs/ast/cb3-code-examples/**/*.ts",
-          "libs/ast/cb3-code-examples/**/*.html"
+        "args": [
+          "--no-error-on-unmatched-pattern",
+          "'libs/ast/src/**/*.ts'",
+          "'libs/ast/src/**/*.html'",
+          "'libs/ast/schematics-helpers/**/*.ts'",
+          "'libs/ast/schematics-helpers/**/*.html'",
+          "'libs/ast/code/**/*.ts'",
+          "'libs/ast/code/**/*.html'",
+          "'libs/ast/from-cb3-to-prizm/**/*.ts'",
+          "'libs/ast/from-cb3-to-prizm/**/*.html'",
+          "'libs/ast/cb3-template-examples/**/*.ts'",
+          "'libs/ast/cb3-template-examples/**/*.html'",
+          "'libs/ast/cb3-code-examples/**/*.ts'",
+          "'libs/ast/cb3-code-examples/**/*.html'"
         ]
       }
     }
-  },
-  "tags": []
+  }
 }

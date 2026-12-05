@@ -1,7 +1,7 @@
 import { IconsSvgToFontSchema } from './schema';
 import * as fs from 'fs';
 import * as path from 'path';
-import * as SVGFixer from 'oslllo-svg-fixer';
+import SVGFixer from 'oslllo-svg-fixer';
 import { FontAssetType, generateFonts, OtherAssetType } from 'fantasticon';
 import { createDirectoriesSafely } from '../../util';
 

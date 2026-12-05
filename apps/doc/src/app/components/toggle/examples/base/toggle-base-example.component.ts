@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import {
@@ -9,17 +9,18 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-toggle-base-example',
-    templateUrl: './toggle-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-toggle-base-example',
+  templateUrl: './toggle-base-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmToggleBaseExampleComponent implements OnInit {
   public value = true;

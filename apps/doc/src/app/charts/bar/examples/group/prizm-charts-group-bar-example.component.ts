@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmThemeService } from '@prizm-ui/theme';
 import { PrizmChartsBarItem, PrizmChartsBarOptions } from '@prizm-ui/charts';
 
 @Component({
-    selector: 'prizm-charts-bar-group-example',
-    templateUrl: './prizm-charts-group-bar-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-charts-bar-group-example',
+  templateUrl: './prizm-charts-group-bar-example.component.html',
+  styles: [
+    `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmChartsBarGroupExampleComponent {
   public data: PrizmChartsBarItem[] = [

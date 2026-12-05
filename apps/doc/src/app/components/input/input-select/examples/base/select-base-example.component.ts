@@ -1,19 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 import { PrizmSelectStringify } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-select-base-example',
-    templateUrl: './select-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-select-base-example',
+  templateUrl: './select-base-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSelectBaseExampleComponent {
   readonly items = [

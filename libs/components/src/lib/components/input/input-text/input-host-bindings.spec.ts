@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PrizmCheckedDirective } from '../../../directives/checked/checked.directive';
 import { PrizmInputBlockComponent } from './input-block.component';
@@ -6,6 +6,7 @@ import { PrizmInputBlockComponent } from './input-block.component';
 @Component({
   standalone: true,
   imports: [PrizmCheckedDirective, PrizmInputBlockComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<input [prizmChecked]="checked" (prizmCheckedChange)="changed($event)" />
     <div prizmInput [disabled]="disabled"></div>`,
 })

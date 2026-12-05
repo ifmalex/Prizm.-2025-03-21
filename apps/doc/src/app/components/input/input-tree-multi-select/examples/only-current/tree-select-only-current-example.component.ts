@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 
 type TreeSelectItem = {
@@ -7,10 +7,10 @@ type TreeSelectItem = {
 };
 
 @Component({
-    selector: 'prizm-tree-select-only-current-example',
-    templateUrl: './tree-select-only-current-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-tree-select-only-current-example',
+  templateUrl: './tree-select-only-current-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
@@ -23,8 +23,9 @@ type TreeSelectItem = {
         white-space: nowrap;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmTreeSelectOnlyCurrentExampleComponent {
   readonly items: TreeSelectItem[] = [

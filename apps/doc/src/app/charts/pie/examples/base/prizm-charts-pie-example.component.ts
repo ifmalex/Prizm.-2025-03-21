@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmChartsPieItem, PrizmChartsPieOptions } from '@prizm-ui/charts';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-    selector: 'prizm-charts-pie-example',
-    templateUrl: './prizm-charts-pie-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-charts-pie-example',
+  templateUrl: './prizm-charts-pie-example.component.html',
+  styles: [
+    `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmChartsPieExampleComponent {
   data: PrizmChartsPieItem[] = [

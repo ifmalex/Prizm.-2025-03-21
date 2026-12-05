@@ -9,6 +9,7 @@
     "build": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "libs/addons/query-builder/ng-package.json",
         "tsConfig": "libs/addons/query-builder/tsconfig.lib.prod.json"
@@ -20,20 +21,7 @@
         "development": {
           "tsConfig": "libs/addons/query-builder/tsconfig.lib.json"
         }
-      },
-      "defaultConfiguration": "production"
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "libs/addons/query-builder/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/addons/query-builder/tsconfig.spec.json"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     }
   }
 }

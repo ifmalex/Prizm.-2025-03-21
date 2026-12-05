@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, Input } from '@angular/core';
+import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Scatter } from '@antv/g2plot';
 import { prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
@@ -6,11 +6,12 @@ import { PrizmChartsScatterItem, PrizmChartsScatterOptions, PrizmChartsScatterOr
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'prizm-charts-scatter',
-    templateUrl: './prizm-charts-scatter.component.html',
-    styleUrls: ['./prizm-charts-scatter.component.less'],
-    exportAs: 'prizmChartsScatter',
-    imports: [CommonModule]
+  selector: 'prizm-charts-scatter',
+  templateUrl: './prizm-charts-scatter.component.html',
+  styleUrls: ['./prizm-charts-scatter.component.less'],
+  exportAs: 'prizmChartsScatter',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule],
 })
 export class PrizmChartsScatterComponent<
   T extends Record<string, unknown>,

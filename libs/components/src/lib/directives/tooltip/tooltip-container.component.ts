@@ -1,11 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { map } from 'rxjs/operators';
 import { PrizmHintContainerComponent } from '../hint/hint-container.component';
 
 @Component({
-    selector: 'prizm-tooltip-container',
-    template: `
+  selector: 'prizm-tooltip-container',
+  template: `
     <div class="box prizm-font-main-body-14" prizmFocusTrap>
       <prizm-scrollbar visibility="hidden">
         <ng-container *polymorphOutlet="content() as data; context: context">
@@ -40,9 +40,10 @@ import { PrizmHintContainerComponent } from '../hint/hint-container.component';
       </ng-container>
     </div>
   `,
-    styleUrls: ['./tooltip-container.component.less'],
-    providers: [PrizmDestroyService],
-    standalone: false
+  styleUrls: ['./tooltip-container.component.less'],
+  providers: [PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmTooltipContainerComponent extends PrizmHintContainerComponent implements OnInit {
   position$ = this.prizmOverlayControl.position.pos$.pipe(map(({ extra }) => extra));

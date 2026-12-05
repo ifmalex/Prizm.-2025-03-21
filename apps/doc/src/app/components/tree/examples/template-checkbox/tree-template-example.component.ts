@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmHandler } from '@prizm-ui/components';
 import { PRIZM_EMPTY_ARRAY } from '@prizm-ui/core';
 
@@ -7,9 +7,10 @@ interface TreeNode {
   readonly children?: readonly TreeNode[];
 }
 @Component({
-    selector: 'prizm-tree-template-checkbox-example',
-    templateUrl: './tree-template-example.component.html',
-    standalone: false
+  selector: 'prizm-tree-template-checkbox-example',
+  templateUrl: './tree-template-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class TreeTemplateExampleComponent {
   map = new Map<TreeNode, boolean>();

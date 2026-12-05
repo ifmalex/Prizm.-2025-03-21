@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-    selector: 'prizm-combobox-with-list-item-template-example',
-    templateUrl: './combobox-with-list-item-template-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-combobox-with-list-item-template-example',
+  templateUrl: './combobox-with-list-item-template-example.component.html',
+  styles: [
+    `
       .item {
         display: flex;
         gap: 0.5rem;
@@ -18,8 +18,9 @@ import { UntypedFormControl } from '@angular/forms';
         border-radius: 2px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmComboboxWithListItemTemplateExampleComponent {
   readonly items = ['Красный', 'Зеленый', 'Синий'];

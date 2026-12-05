@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { PrizmDateTimeRange, PrizmDay, PrizmDayRange, PrizmTime, PrizmTimeRange } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-input-layout-date-time-range-form-group-example',
-    templateUrl: './input-layout-date-time-range-form-group-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-input-layout-date-time-range-form-group-example',
+  templateUrl: './input-layout-date-time-range-form-group-example.component.html',
+  styles: [
+    `
       :host {
         --prizm-input-layout-width: 23rem;
       }
@@ -16,8 +16,9 @@ import { PrizmDateTimeRange, PrizmDay, PrizmDayRange, PrizmTime, PrizmTimeRange 
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmInputLayoutDateTimeRangeFormGroupExampleComponent {
   formGroup = new FormGroup({

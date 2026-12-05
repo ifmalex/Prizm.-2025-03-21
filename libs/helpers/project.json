@@ -9,6 +9,7 @@
     "build": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/libs/helpers"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "libs/helpers/ng-package.json",
         "tsConfig": "libs/helpers/tsconfig.lib.prod.json"
@@ -20,22 +21,15 @@
         "development": {
           "tsConfig": "libs/helpers/tsconfig.lib.json"
         }
-      },
-      "defaultConfiguration": "production"
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/helpers"],
-      "options": {
-        "jestConfig": "libs/helpers/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/helpers/tsconfig.spec.json"
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["libs/helpers/src/**/*.ts", "libs/helpers/src/**/*.html"]
+        "args": [
+          "--no-error-on-unmatched-pattern",
+          "'libs/helpers/src/**/*.ts'",
+          "'libs/helpers/src/**/*.html'"
+        ]
       }
     }
   }

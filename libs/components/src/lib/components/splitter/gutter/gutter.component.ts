@@ -1,17 +1,25 @@
-import { Component, ElementRef, HostBinding, Input, TemplateRef } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostBinding,
+  Input,
+  TemplateRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { PrizmSplitterOrientation } from '../types';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 import { PrizmSplitterGutterDefaultComponent } from './gutter-default.component';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'prizm-splitter-gutter',
-    templateUrl: `./gutter.component.html`,
-    styleUrls: ['./gutter.component.less'],
-    host: {
-        '[class]': 'orientation',
-    },
-    imports: [CommonModule, PrizmSplitterGutterDefaultComponent]
+  selector: 'prizm-splitter-gutter',
+  templateUrl: `./gutter.component.html`,
+  styleUrls: ['./gutter.component.less'],
+  host: {
+    '[class]': 'orientation',
+  },
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule, PrizmSplitterGutterDefaultComponent],
 })
 export class PrizmSplitterGutterComponent extends PrizmAbstractTestId {
   @Input() areaBefore!: number;

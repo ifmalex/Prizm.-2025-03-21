@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, HostBinding, Inject, ViewChild, DOCUMENT } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  HostBinding,
+  Inject,
+  ViewChild,
+  DOCUMENT,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { PrizmToastService } from '@prizm-ui/components';
 import { PrizmThemeService } from '@prizm-ui/theme';
 import { debounceTime, delay, distinctUntilChanged, filter, map, takeUntil, tap } from 'rxjs/operators';
@@ -31,6 +39,7 @@ prizmAssert.enabled = [PRIZM_LOG_LEVEL.error, PRIZM_LOG_LEVEL.log, PRIZM_LOG_LEV
       useClass: DocDemoService,
     },
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AppComponent implements AfterViewInit {

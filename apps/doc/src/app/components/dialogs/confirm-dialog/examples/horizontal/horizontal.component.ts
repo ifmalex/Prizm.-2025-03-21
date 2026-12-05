@@ -1,21 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmConfirmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { takeUntil } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 
 @Component({
-    selector: 'prizm-dialog-horizontal-example',
-    templateUrl: './horizontal.component.html',
-    styles: [
-        `
+  selector: 'prizm-dialog-horizontal-example',
+  templateUrl: './horizontal.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    providers: [PrizmDestroyService],
-    standalone: false
+  ],
+  providers: [PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDialogHorizontalExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = Object.values(PrizmOverlayInsidePlacement);

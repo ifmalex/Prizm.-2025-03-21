@@ -1,26 +1,27 @@
-import { Component, DestroyRef, inject, Inject } from '@angular/core';
+import { Component, DestroyRef, inject, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmButtonComponent, PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { MyDialogService } from './my-custom-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'prizm-dialog-custom-service-example',
-    templateUrl: './dialog-custom-service-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-dialog-custom-service-example',
+  templateUrl: './dialog-custom-service-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    imports: [PrizmButtonComponent],
-    providers: [
-        {
-            provide: PrizmDialogService,
-            useClass: MyDialogService,
-        },
-    ]
+  ],
+  imports: [PrizmButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  providers: [
+    {
+      provide: PrizmDialogService,
+      useClass: MyDialogService,
+    },
+  ],
 })
 export class PrizmDialogCustomServiceExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = Object.values(PrizmOverlayInsidePlacement);

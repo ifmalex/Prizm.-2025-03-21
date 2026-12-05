@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { PrizmSplitterOrientation } from '../types';
 
@@ -9,6 +9,7 @@ import { PrizmSplitterOrientation } from '../types';
   host: {
     '[class]': 'orientation',
   },
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class PrizmSplitterGutterDefaultComponent {

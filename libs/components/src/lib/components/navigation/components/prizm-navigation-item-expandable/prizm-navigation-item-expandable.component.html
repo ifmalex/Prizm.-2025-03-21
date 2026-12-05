@@ -2,7 +2,7 @@
   <div
     class="nav"
     [class.nav_active]="isActive$ | async"
-    [prizmHintOnOverflow]="menuItem?.title"
+    [prizmHintOnOverflow]="$safeNavigationMigration(menuItem?.title)"
     [prizmHintOnOverflowEl]="title"
     (click)="navClick()"
   >
@@ -33,7 +33,7 @@
       ></prizm-navigation-item-simple>
 
       <prizm-navigation-item-expandable
-        *ngIf="$any(item?.children?.length) > 0"
+        *ngIf="$any($safeNavigationMigration(item?.children?.length)) > 0"
         [data]="item"
         [deep]="deep + 1"
         [isExpanded]="item.isExpanded"

@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmComboboxSearchMatcher } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-combobox-full-width-example',
-    templateUrl: './combobox-full-width-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-combobox-full-width-example',
+  templateUrl: './combobox-full-width-example.component.html',
+  styles: [
+    `
       :host {
         --prizm-input-layout-width: 100%;
       }
@@ -16,8 +16,9 @@ import { PrizmComboboxSearchMatcher } from '@prizm-ui/components';
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmComboboxFullWidthExampleComponent {
   readonly items = [

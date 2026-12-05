@@ -1,19 +1,20 @@
-import { Component, DestroyRef, inject, Inject } from '@angular/core';
+import { Component, DestroyRef, inject, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmSidebarService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-sidebar-hidden-footer-example',
-    templateUrl: './hidden-footer.component.html',
-    styles: [
-        `
+  selector: 'prizm-sidebar-hidden-footer-example',
+  templateUrl: './hidden-footer.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSidebarHiddenFooterExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = [

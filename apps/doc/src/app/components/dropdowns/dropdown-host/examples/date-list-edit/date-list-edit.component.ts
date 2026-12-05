@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Injector, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Injector, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmDateTime, PrizmDay, PrizmTime } from '@prizm-ui/components';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
@@ -17,10 +17,11 @@ type DateItem = {
 };
 
 @Component({
-    selector: 'prizm-dropdown-host-date-list-edit-example',
-    templateUrl: './date-list-edit.component.html',
-    styleUrls: ['./date-list-edit.component.less'],
-    standalone: false
+  selector: 'prizm-dropdown-host-date-list-edit-example',
+  templateUrl: './date-list-edit.component.html',
+  styleUrls: ['./date-list-edit.component.less'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDropdownHostDateListEditExampleComponent {
   open = false;

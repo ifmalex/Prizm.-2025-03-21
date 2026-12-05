@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import {
   PrizmSelectIdentityMatcher,
@@ -14,17 +14,18 @@ type PrizmItem = {
   name: string;
 };
 @Component({
-    selector: 'prizm-select-with-object-example',
-    templateUrl: './select-with-object-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-select-with-object-example',
+  templateUrl: './select-with-object-example.component.html',
+  styles: [
+    `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSelectWithObjectExampleComponent {
   readonly items: PrizmItem[] = [

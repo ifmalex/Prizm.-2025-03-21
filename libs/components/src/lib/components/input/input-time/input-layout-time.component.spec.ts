@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -7,10 +7,11 @@ import { PrizmInputCommonModule } from '../common';
 import { PrizmInputLayoutTimeComponent } from './input-layout-time.component';
 
 @Component({
-    imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputLayoutTimeComponent],
-    template: `<prizm-input-layout>
+  imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputLayoutTimeComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<prizm-input-layout>
     <prizm-input-layout-time [formControl]="control" [strict]="true" [items]="items" />
-  </prizm-input-layout>`
+  </prizm-input-layout>`,
 })
 class TestHostComponent {
   control = new FormControl(new PrizmTime(12, 0));

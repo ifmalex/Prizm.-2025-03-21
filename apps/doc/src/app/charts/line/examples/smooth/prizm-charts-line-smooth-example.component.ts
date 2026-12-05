@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmThemeService } from '@prizm-ui/theme';
 import { PrizmChartsLineItem } from '@prizm-ui/charts';
 
 @Component({
-    selector: 'prizm-charts-line-smooth-example',
-    templateUrl: './prizm-charts-line-smooth-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-charts-line-smooth-example',
+  templateUrl: './prizm-charts-line-smooth-example.component.html',
+  styles: [
+    `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmChartsLinesSmoothExampleComponent {
   public data: PrizmChartsLineItem[] = [

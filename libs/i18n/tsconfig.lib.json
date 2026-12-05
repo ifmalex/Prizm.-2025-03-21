@@ -8,7 +8,8 @@
     "inlineSources": true,
     "types": [],
     "useDefineForClassFields": false,
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "rootDir": ".."
   },
   "exclude": ["src/test-setup.ts", "**/*.spec.ts", "jest.config.ts"],
   "include": ["**/*.ts"]

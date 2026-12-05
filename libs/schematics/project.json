@@ -9,6 +9,7 @@
     "prebuild": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/libs/schematics"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "libs/schematics/ng-package.json",
         "tsConfig": "libs/schematics/tsconfig.lib.json"
@@ -18,21 +19,20 @@
           "tsConfig": "libs/schematics/tsconfig.lib.prod.json"
         },
         "development": {}
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "build": {
       "executor": "nx:run-commands",
-      "options": {
-        "parallel": false,
-        "commands": ["nx prebuild schematics", "nx postbuild schematics"]
-      },
       "dependsOn": [
         {
           "target": "build",
-          "projects": "dependencies"
+          "dependencies": true
         }
-      ]
+      ],
+      "options": {
+        "parallel": false,
+        "commands": ["nx prebuild schematics", "nx postbuild schematics"]
+      }
     },
     "postbuild": {
       "executor": "nx:run-commands",
@@ -45,19 +45,13 @@
         ]
       }
     },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/schematics"],
-      "options": {
-        "jestConfig": "libs/schematics/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/schematics/tsconfig.spec.json"
-      }
-    },
     "lint": {
-      "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["libs/schematics/src/**/*.ts", "libs/schematics/src/**/*.html"]
+        "args": [
+          "--no-error-on-unmatched-pattern",
+          "'libs/schematics/src/**/*.ts'",
+          "'libs/schematics/src/**/*.html'"
+        ]
       }
     }
   }

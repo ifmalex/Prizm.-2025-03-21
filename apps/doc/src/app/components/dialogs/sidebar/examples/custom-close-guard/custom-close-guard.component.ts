@@ -1,20 +1,21 @@
-import { Component, DestroyRef, inject, Inject } from '@angular/core';
+import { Component, DestroyRef, inject, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmSidebarService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { of } from 'rxjs';
 
 @Component({
-    selector: 'prizm-sidebar-custom-close-guard-example',
-    templateUrl: './custom-close-guard.component.html',
-    styles: [
-        `
+  selector: 'prizm-sidebar-custom-close-guard-example',
+  templateUrl: './custom-close-guard.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSidebarCustomCloseGuardExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = [

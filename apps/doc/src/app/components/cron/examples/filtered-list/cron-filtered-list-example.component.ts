@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   PrizmCronPeriod,
   PrizmCronTabSpecifiedList,
@@ -7,17 +7,18 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-cron-filtered-list-example',
-    templateUrl: './cron-filtered-list-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-cron-filtered-list-example',
+  templateUrl: './cron-filtered-list-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmCronFilteredListExampleComponent {
   public value = true;

@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmChartsColumnOptions } from '@prizm-ui/charts';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-    selector: 'prizm-charts-column-base-example',
-    templateUrl: './prizm-charts-column-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-charts-column-base-example',
+  templateUrl: './prizm-charts-column-example.component.html',
+  styles: [
+    `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmChartsColumnExampleComponent {
   public data = [

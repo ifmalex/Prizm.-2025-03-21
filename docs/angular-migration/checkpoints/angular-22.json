@@ -1,0 +1,199 @@
+{
+  "stage": 3,
+  "checkpoint": "angular-22",
+  "versions": {
+    "@angular/core": "22.3.2",
+    "@angular/cdk": "22.3.2",
+    "@angular/cli": "22.3.0",
+    "nx": "24.1.1",
+    "typescript": "6.0.3",
+    "jest": "30.5.2",
+    "jest-preset-angular": "17.0.3",
+    "@taiga-ui/core": "4.111.0",
+    "ngx-markdown": "22.1.1",
+    "ngx-mask": "22.3.2"
+  },
+  "checks": [
+    {
+      "label": "ci22-verified",
+      "command": ["npm", "ci", "--strict-peer-deps", "--no-audit", "--no-fund"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 25.43,
+      "log": "ci22-verified.log",
+      "logSha256": "39bc6a6f11a85e2d56b0d62e51e21fecb03110465932c1b871d2f7a1359a7491"
+    },
+    {
+      "label": "migrate22",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "_migrate",
+        "--run-migrations=migrations.json",
+        "--interactive=false"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 550.03,
+      "log": "migrate22.log",
+      "logSha256": "4330007fac83a5a858f0542b000c5cbf767ecea5610b8aba7b78cd1b3390a81c"
+    },
+    {
+      "label": "infer-lint22",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "generate",
+        "@nx/eslint:convert-to-inferred",
+        "--all",
+        "--no-interactive"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 2.25,
+      "log": "infer-lint22.log",
+      "logSha256": "8ee9361c9b2e96004c15f7e97fd07ecf8993778c1dabbcd8d953757820879a7c"
+    },
+    {
+      "label": "builds22-verified",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 157.22,
+      "log": "builds22-verified.log",
+      "logSha256": "6a0feff4a85b72064dc5ab34692839431d48bc4511ee09375d0bd6f61ec2fa46"
+    },
+    {
+      "label": "unit22-verified",
+      "command": ["npm", "test", "--", "--skip-nx-cache", "--outputStyle=stream-without-prefixes"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 28.74,
+      "log": "unit22-verified.log",
+      "logSha256": "3485e0fc4179d6add0b87fcca3fe494ddbb487a061eab8a09f0b4e4adf9b90ea"
+    },
+    {
+      "label": "lint22-complete",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 17.41,
+      "log": "lint22-complete.log",
+      "logSha256": "c81cb9bfffd1e3f8acab94113e0adbe40814adf10fd359ff5a5c12fd12924ec4"
+    },
+    {
+      "label": "browser22",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 7.65,
+      "log": "browser22.log",
+      "logSha256": "7093844c1ec5fb5922893dbfa2438c9fa7902fc341cb1fafdbfadbf2b817b1e4"
+    },
+    {
+      "label": "e2e-types22-verified",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "apps/doc-pw-e2e/tsconfig.e2e.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.48,
+      "log": "e2e-types22-verified.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cypress-types22-verified",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "apps/doc-e2e/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.54,
+      "log": "cypress-types22-verified.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "graph22-verified",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "graph",
+        "--file=/private/tmp/prizm-stage3-evidence-20261204/graph22-verified-data.json"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 1.96,
+      "log": "graph22-verified.log",
+      "logSha256": "e800a75b5b7787f7aa15d9f2eb16ee3fa4eee2038b530c6a0040c8950c6f31b5"
+    },
+    {
+      "label": "audit22-complete",
+      "command": ["node", "tools/angular-migration/audit-change-detection.cjs", "a94124678"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 5.99,
+      "log": "audit22-complete.log",
+      "logSha256": "120a4654818c7a88c74c6a633909c0c6d5b9eb3e7bc0e45accaa8ad62aa2f253"
+    },
+    {
+      "label": "wasm-parser22",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {parseSync} from 'oxc-parser'; import {__napiBindingTarget} from './node_modules/oxc-parser/src-js/bindings.js'; const result = parseSync('sample.ts', 'const value: number = 42;'); if (__napiBindingTarget !== 'wasm32-wasi' || result.errors.length || result.program.body[0].type !== 'VariableDeclaration') throw new Error('WASM parser verification failed'); console.log(JSON.stringify({binding:__napiBindingTarget,errors:result.errors.length,node:result.program.body[0].type}));"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.07,
+      "log": "wasm-parser22.log",
+      "logSha256": "57f9a4ff668b22d3430d1d45339de2dc54eac952e8651021ae29bb33b008c10d"
+    }
+  ],
+  "unitTests": {
+    "passed": 348,
+    "skipped": 17,
+    "failed": 0
+  },
+  "buildTargets": 16,
+  "lintTargets": 20,
+  "browserTestsPassed": 10,
+  "lockSha256": "a65e05af7a9d9eee42e442baca59707a753693a5ceeb43d8db5bbf34a3d1dcb7",
+  "scope": "Broad control-flow and animation rewrites are deferred to user-gated stage 4; supported directive APIs remain.",
+  "environment": {
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  }
+}

@@ -1,15 +1,16 @@
-import { Component, ElementRef, Injector, Input } from '@angular/core';
+import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsWaterfallItem, PrizmChartsWaterfallOptions, PrizmChartsWaterfallOrigin } from './model';
 import { Waterfall } from '@antv/g2plot';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'prizm-charts-waterfall',
-    templateUrl: './prizm-charts-waterfall.component.html',
-    styleUrls: ['./prizm-charts-waterfall.component.less'],
-    exportAs: 'prizmChartsWaterfall',
-    imports: [CommonModule]
+  selector: 'prizm-charts-waterfall',
+  templateUrl: './prizm-charts-waterfall.component.html',
+  styleUrls: ['./prizm-charts-waterfall.component.less'],
+  exportAs: 'prizmChartsWaterfall',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule],
 })
 export class PrizmChartsWaterfallComponent<
   T extends Record<string, unknown>,

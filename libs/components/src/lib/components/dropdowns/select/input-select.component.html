@@ -4,7 +4,7 @@
     *prizmLet="items && value | prizmCallFunc: getFullObjectOfCurrent : itemList as val"
     [content]="dropdown"
     [isOpen]="$any(opened$ | async)"
-    [prizmDropdownHost]="layoutComponent?.el?.nativeElement"
+    [prizmDropdownHost]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
     [prizmDropdownHostWidth]="dropdownWidth"
     [prizmDropdownMinHeight]="minDropdownHeight"
     [prizmDropdownMaxHeight]="maxDropdownHeight"
@@ -29,8 +29,8 @@
             val
               | prizmCallFunc
                 : stringifyForInner
-                : layoutComponent?.outer
-                : layoutComponent?.label
+                : $safeNavigationMigration(layoutComponent?.outer)
+                : $safeNavigationMigration(layoutComponent?.label)
                 : placeholder
                 : nullContent
               | async as text
@@ -119,7 +119,7 @@
         (prizmOnDestroy)="onTouch()"
       >
         <ng-container *ngIf="items?.length; else emptyTemplate">
-          <ng-container *polymorphOutlet="customItemDataList?.template">
+          <ng-container *polymorphOutlet="$safeNavigationMigration(customItemDataList?.template)">
             <prizm-input-select-item *ngFor="let item of items" [item]="item"></prizm-input-select-item>
           </ng-container>
         </ng-container>

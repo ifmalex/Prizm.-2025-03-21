@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 import { PRIZM_LANGUAGE, PRIZM_RUSSIAN_LANGUAGE } from '@prizm-ui/i18n';
 import { of } from 'rxjs';
@@ -9,30 +9,31 @@ type TreeSelectItem = {
 };
 
 @Component({
-    selector: 'prizm-tree-select-i18n-example',
-    templateUrl: './tree-select-i18n-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-tree-select-i18n-example',
+  templateUrl: './tree-select-i18n-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    providers: [
-        /** INFO: you can change from dictionary as here
-         * or also you can pass param
-         * searchLabel OR emptyListTemplate
-         * */
-        {
-            provide: PRIZM_LANGUAGE,
-            useValue: of({
-                ...PRIZM_RUSSIAN_LANGUAGE,
-                search: 'поиск (из словаря)',
-            }),
-        },
-    ],
-    standalone: false
+  ],
+  providers: [
+    /** INFO: you can change from dictionary as here
+     * or also you can pass param
+     * searchLabel OR emptyListTemplate
+     * */
+    {
+      provide: PRIZM_LANGUAGE,
+      useValue: of({
+        ...PRIZM_RUSSIAN_LANGUAGE,
+        search: 'поиск (из словаря)',
+      }),
+    },
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmTreeSelectI18nExampleComponent {
   readonly items: TreeSelectItem[] = [

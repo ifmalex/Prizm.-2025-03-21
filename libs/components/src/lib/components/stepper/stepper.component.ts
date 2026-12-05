@@ -7,6 +7,7 @@ import {
   Output,
   QueryList,
   TemplateRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 
 import { merge, Observable } from 'rxjs';
@@ -18,14 +19,15 @@ import { PrizmStepperSelectorComponent } from './stepper-selector.component';
 import { prizmEmptyQueryList } from '@prizm-ui/helpers';
 
 @Component({
-    selector: 'prizm-stepper',
-    templateUrl: './stepper.component.html',
-    styleUrls: ['./stepper.component.less'],
-    host: {
-        class: 'prizm-stepper',
-        '[class.vertical]': 'vertical',
-    },
-    imports: [CommonModule, PrizmStepperSelectorComponent]
+  selector: 'prizm-stepper',
+  templateUrl: './stepper.component.html',
+  styleUrls: ['./stepper.component.less'],
+  host: {
+    class: 'prizm-stepper',
+    '[class.vertical]': 'vertical',
+  },
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule, PrizmStepperSelectorComponent],
 })
 export class PrizmStepperComponent extends PrizmAbstractTestId implements AfterContentInit {
   @Input() title = '';

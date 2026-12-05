@@ -6,7 +6,7 @@
     [active]="singleLine"
     [class.hidden]="singleLine"
     [reserveSpace]="layoutComponent?.status === 'default' ? { x: 48 } : { x: 76 }"
-    [host]="layoutComponent?.el?.nativeElement"
+    [host]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
     prizmOverflowHost
   >
     <prizm-chips-item

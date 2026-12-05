@@ -1,13 +1,13 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmConfirmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { takeUntil } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 
 @Component({
-    selector: 'prizm-dialog-footer-template-example',
-    templateUrl: './footer-template.component.html',
-    styles: [
-        `
+  selector: 'prizm-dialog-footer-template-example',
+  templateUrl: './footer-template.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
@@ -25,9 +25,10 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
         }
       }
     `,
-    ],
-    providers: [PrizmDestroyService],
-    standalone: false
+  ],
+  providers: [PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDialogFooterTemplateExampleComponent {
   @ViewChild('footerTemp', { read: TemplateRef }) footerTemp!: TemplateRef<any>;

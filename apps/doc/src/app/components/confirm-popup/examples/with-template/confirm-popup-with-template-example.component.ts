@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmOverlayOutsidePlacement } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-confirm-popup-with-template-example',
-    templateUrl: './confirm-popup-with-template-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-confirm-popup-with-template-example',
+  templateUrl: './confirm-popup-with-template-example.component.html',
+  styles: [
+    `
       .box {
         max-width: 288px;
         padding: 8px;
@@ -41,8 +41,9 @@ import { PrizmOverlayOutsidePlacement } from '@prizm-ui/components';
         }
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmConfirmPopupWithTemplateExampleComponent {
   direction = PrizmOverlayOutsidePlacement.RIGHT;

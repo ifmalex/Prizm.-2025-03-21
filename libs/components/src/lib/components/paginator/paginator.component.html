@@ -13,7 +13,9 @@
     <div class="rows-selector" *ngIf="!paginatorOptions?.noRowsSelector">
       <prizm-input-layout [forceClear]="false" [outer]="true" label="" size="s">
         <prizm-input-select
-          [items]="$any(this.rowsCountOptions?.length) > 0 ? this.rowsCountOptions : [rows]"
+          [items]="
+            $any($safeNavigationMigration(this.rowsCountOptions?.length)) > 0 ? this.rowsCountOptions : [rows]
+          "
           [disabled]="disabled"
           [ngModel]="rows"
           [ngModelOptions]="{ standalone: true }"

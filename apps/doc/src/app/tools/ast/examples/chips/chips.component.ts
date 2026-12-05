@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   PrizmAstHtmlItem,
   prizmAstHtmlParse,
@@ -9,17 +9,18 @@ import {
 import { ZyfraCheckboxTemplateTasks } from '@prizm-ui/ast/cb3-template-examples';
 
 @Component({
-    selector: 'prizm-ast-chips-example',
-    templateUrl: './chips.component.html',
-    styles: [
-        `
+  selector: 'prizm-ast-chips-example',
+  templateUrl: './chips.component.html',
+  styles: [
+    `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmAstChipsExampleComponent implements OnInit {
   readonly tasks: PrizmTemplateTask[] = ZyfraCheckboxTemplateTasks;

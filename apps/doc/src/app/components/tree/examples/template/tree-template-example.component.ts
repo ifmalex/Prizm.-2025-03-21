@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmHandler } from '@prizm-ui/components';
 import { PRIZM_EMPTY_ARRAY } from '@prizm-ui/core';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
@@ -15,18 +15,19 @@ export interface TreeNode {
 }
 
 @Component({
-    selector: 'prizm-tree-template-example',
-    templateUrl: './tree-template-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-tree-template-example',
+  templateUrl: './tree-template-example.component.html',
+  styles: [
+    `
       .wrapper {
         display: flex;
         gap: 8px;
         align-items: center;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class TreeTemplateExampleComponent {
   readonly data: TreeNode = {

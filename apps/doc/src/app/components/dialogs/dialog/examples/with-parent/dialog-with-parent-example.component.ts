@@ -1,20 +1,30 @@
-import { Component, DestroyRef, ElementRef, inject, Inject, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  Inject,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-dialog-service-with-parent-example',
-    templateUrl: './dialog-with-parent-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-dialog-service-with-parent-example',
+  templateUrl: './dialog-with-parent-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDialogServiceWithParentExampleComponent {
   @ViewChild('contentExample') contentExample!: TemplateRef<never>;

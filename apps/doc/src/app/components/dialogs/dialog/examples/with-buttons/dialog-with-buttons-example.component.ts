@@ -1,19 +1,28 @@
-import { Component, DestroyRef, inject, Inject, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject,
+  Inject,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-dialog-service-with-buttons-example',
-    templateUrl: './dialog-with-buttons-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-dialog-service-with-buttons-example',
+  templateUrl: './dialog-with-buttons-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDialogServiceWithButtonsExampleComponent {
   @ViewChild('footerTemp', { read: TemplateRef }) footerTemp!: TemplateRef<any>;

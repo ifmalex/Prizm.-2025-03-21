@@ -1,18 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmDay, PrizmTime } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-input-layout-date-time-custom-time-picker-example',
-    templateUrl: './input-layout-date-time-custom-time-picker-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-input-layout-date-time-custom-time-picker-example',
+  templateUrl: './input-layout-date-time-custom-time-picker-example.component.html',
+  styles: [
+    `
       [prizmButton] {
         margin-right: 24px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmInputLayoutDateTimeCustomPickerExampleComponent {
   public readonly control = new UntypedFormControl([new PrizmDay(2022, 2, 15), new PrizmTime(12, 30)]);

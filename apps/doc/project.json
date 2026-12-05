@@ -17,6 +17,7 @@
     "build": {
       "executor": "@angular-builders/custom-webpack:browser",
       "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
       "options": {
         "customWebpackConfig": {
           "path": "apps/doc/webpack.config.ts"
@@ -104,11 +105,11 @@
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "executor": "@angular-builders/custom-webpack:dev-server",
+      "defaultConfiguration": "development",
       "configurations": {
         "production": {
           "browserTarget": "doc:build:production"
@@ -116,8 +117,7 @@
         "development": {
           "browserTarget": "doc:build:development"
         }
-      },
-      "defaultConfiguration": "development"
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
@@ -126,18 +126,8 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["apps/doc/src/**/*.ts", "apps/doc/src/**/*.html"]
-      }
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/apps/doc"],
-      "options": {
-        "jestConfig": "apps/doc/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "apps/doc/tsconfig.spec.json"
+        "args": ["--no-error-on-unmatched-pattern", "'apps/doc/src/**/*.ts'", "'apps/doc/src/**/*.html'"]
       }
     }
   }

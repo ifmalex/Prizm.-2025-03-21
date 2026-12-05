@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-scrollbar-visible-example',
-    templateUrl: './scrollbar-visible-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-scrollbar-visible-example',
+  templateUrl: './scrollbar-visible-example.component.html',
+  styles: [
+    `
       .box {
         width: 16rem;
         height: 9.75rem;
@@ -15,7 +15,8 @@ import { Component } from '@angular/core';
         padding: 0 0.6875rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmScrollbarVisibleExampleComponent {}

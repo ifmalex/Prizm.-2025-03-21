@@ -9,6 +9,7 @@
     "build": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/libs/charts/base"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "libs/charts/base/ng-package.json",
         "tsConfig": "libs/charts/base/tsconfig.lib.prod.json"
@@ -20,22 +21,15 @@
         "development": {
           "tsConfig": "libs/charts/base/tsconfig.lib.json"
         }
-      },
-      "defaultConfiguration": "production"
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/charts/base"],
-      "options": {
-        "jestConfig": "libs/charts/base/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/charts/base/tsconfig.spec.json"
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["libs/charts/base/src/**/*.ts", "libs/charts/base/src/**/*.html"]
+        "args": [
+          "--no-error-on-unmatched-pattern",
+          "'libs/charts/base/src/**/*.ts'",
+          "'libs/charts/base/src/**/*.html'"
+        ]
       }
     }
   }

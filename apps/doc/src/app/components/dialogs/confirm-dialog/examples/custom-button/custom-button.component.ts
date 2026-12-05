@@ -1,22 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmConfirmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { delay, startWith, takeUntil } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { of } from 'rxjs';
 
 @Component({
-    selector: 'prizm-dialog-custom-button-example',
-    templateUrl: './custom-button.component.html',
-    styles: [
-        `
+  selector: 'prizm-dialog-custom-button-example',
+  templateUrl: './custom-button.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    providers: [PrizmDestroyService],
-    standalone: false
+  ],
+  providers: [PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDialogCustomButtonExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = Object.values(PrizmOverlayInsidePlacement);

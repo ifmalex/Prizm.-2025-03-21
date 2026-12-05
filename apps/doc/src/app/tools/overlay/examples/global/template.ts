@@ -1,4 +1,12 @@
-import { Component, ElementRef, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import {
   PrizmOverlayControl,
   PrizmOverlayGlobalPosition,
@@ -7,10 +15,10 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-overlay-global-example',
-    templateUrl: './template.html',
-    styles: [
-        `
+  selector: 'prizm-overlay-global-example',
+  templateUrl: './template.html',
+  styles: [
+    `
       .box {
         background: darkseagreen;
         padding: 8px;
@@ -19,8 +27,9 @@ import {
         margin-left: 8px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmOverlayExampleGlobalComponent implements OnInit, OnDestroy {
   @ViewChild('elementRef', { read: ElementRef, static: true }) elementRef!: ElementRef;

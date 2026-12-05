@@ -9,7 +9,7 @@
     class="dropdown"
     *ngIf="data.length > 0"
     [class.dropdown_active]="openDropdown"
-    [prizmHint]="data[currentScreenIdx]?.title"
+    [prizmHint]="$safeNavigationMigration(data[currentScreenIdx]?.title)"
     [prizmHintCanShow]="prizmIsTextOverflow(title)"
     (click)="openDropdown = !openDropdown"
   >
@@ -36,7 +36,7 @@
       class="screen-list__item"
       *ngFor="let item of data; let i = index"
       [class.selected]="i === currentScreenIdx"
-      [prizmHint]="item?.title"
+      [prizmHint]="$safeNavigationMigration(item?.title)"
       [prizmHintCanShow]="prizmIsTextOverflow(title)"
       (click)="changeScreen(i)"
     >

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { prizmObservable } from '@prizm-ui/core';
 import { BehaviorSubject, Observable, ReplaySubject, Subject } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -6,17 +6,18 @@ import { tap } from 'rxjs/operators';
 const symbol = Symbol('test symbol');
 
 @Component({
-    selector: 'prizm-observable-base-example',
-    templateUrl: './base.component.html',
-    styles: [
-        `
+  selector: 'prizm-observable-base-example',
+  templateUrl: './base.component.html',
+  styles: [
+    `
       .block {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmObservableBaseExampleComponent {
   @prizmObservable()

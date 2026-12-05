@@ -8,6 +8,7 @@ import {
   OnInit,
   Output,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { WA_WINDOW, WA_LOCAL_STORAGE } from '@ng-web-apis/common';
 import { TuiSwipeService } from '@taiga-ui/cdk';
@@ -22,6 +23,7 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
   styleUrls: [`./main.style.less`],
   encapsulation: ViewEncapsulation.None,
   providers: [TuiSwipeService, PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PrizmDocMainComponent implements OnInit {

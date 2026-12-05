@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsComponent, PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmIconsFullRegistry, PrizmIconsRegistry } from '@prizm-ui/icons/core';
 
@@ -18,10 +18,11 @@ import {
 import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
 
 @Component({
-    selector: 'prizm-icons-base-example',
-    templateUrl: './icons-base-example.component.html',
-    styleUrls: ['./icons-base-example.component.less'],
-    imports: [PrizmIconsComponent, PrizmIconsFullComponent, PrizmIfLanguageDirective]
+  selector: 'prizm-icons-base-example',
+  templateUrl: './icons-base-example.component.html',
+  styleUrls: ['./icons-base-example.component.less'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [PrizmIconsComponent, PrizmIconsFullComponent, PrizmIfLanguageDirective],
 })
 export class PrizmIconsBaseExampleComponent implements OnInit {
   readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);

@@ -5,14 +5,14 @@
     #dropdownHostRef
     [content]="dropdown"
     [isOpen]="opened()"
-    [prizmDropdownHost]="layoutComponent?.el?.nativeElement"
+    [prizmDropdownHost]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
     [prizmDropdownHostWidth]="dropdownWidth"
     [prizmDropdownMinHeight]="minDropdownHeight"
     [prizmDropdownMaxHeight]="maxDropdownHeight"
     [autoReposition]="!!dropdownAutoReposition"
     [dropdownStyles]="dropdownStyles"
     [dropdownDisabled]="dropdownDisabled()"
-    [dropdownTriggerElement]="layoutComponent?.el?.nativeElement"
+    [dropdownTriggerElement]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
     [dropdownClasses]="dropdownClasses"
     (isOpenChange)="onChangeModalVisible($event)"
     dropdownTrigger="click"
@@ -20,7 +20,11 @@
     @let focused_ = (focused$$ | async) || false;
     @let text =
       val
-        | prizmCallFunc: stringifyForInner : layoutComponent?.outer : layoutComponent?.label : placeholder
+        | prizmCallFunc
+          : stringifyForInner
+          : $safeNavigationMigration(layoutComponent?.outer)
+          : $safeNavigationMigration(layoutComponent?.label)
+          : placeholder
         | async;
     @if (valueTemplate) {
       @if (!focused_) {
@@ -113,7 +117,7 @@
         (prizmOnDestroy)="onTouch()"
       >
         <ng-container *ngIf="items?.length; else emptyTemplate">
-          <ng-container *polymorphOutlet="customItemDataList?.template">
+          <ng-container *polymorphOutlet="$safeNavigationMigration(customItemDataList?.template)">
             <prizm-combobox-item *ngFor="let item of items" [item]="item"></prizm-combobox-item>
           </ng-container>
         </ng-container>

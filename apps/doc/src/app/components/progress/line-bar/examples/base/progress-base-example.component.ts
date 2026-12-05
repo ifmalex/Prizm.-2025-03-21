@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { timer } from 'rxjs';
 import { map, startWith, takeWhile } from 'rxjs/operators';
 
 @Component({
-    selector: 'prizm-progress-base-example',
-    templateUrl: './progress-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-progress-base-example',
+  templateUrl: './progress-base-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
@@ -35,8 +35,9 @@ import { map, startWith, takeWhile } from 'rxjs/operators';
         }
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmProgressBaseExampleComponent {
   readonly value$ = timer(300, 500).pipe(

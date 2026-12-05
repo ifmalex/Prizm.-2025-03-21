@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import {
   PrizmMultiSelectIdentityMatcher,
@@ -6,7 +6,7 @@ import {
   PrizmMultiSelectItemStringifyItem,
   PrizmPaginatorOutput,
 } from '@prizm-ui/components';
-import { PrizmDestroyService } from 'libs/helpers/src/lib/services/destroy';
+import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { BehaviorSubject, Observable, delay, of, takeUntil, tap } from 'rxjs';
 
 export const locations = [
@@ -113,18 +113,19 @@ export type City = {
 };
 
 @Component({
-    selector: 'prizm-multi-select-async-example',
-    templateUrl: './multi-select-async-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-multi-select-async-example',
+  templateUrl: './multi-select-async-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    providers: [PrizmDestroyService],
-    standalone: false
+  ],
+  providers: [PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmInputMultiSelectAsyncExampleComponent implements OnInit {
   public isLoading = true;

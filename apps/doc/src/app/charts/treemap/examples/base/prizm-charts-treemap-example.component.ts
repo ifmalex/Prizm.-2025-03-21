@@ -1,18 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-    selector: 'prizm-charts-treemap-example',
-    templateUrl: './prizm-charts-treemap-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-charts-treemap-example',
+  templateUrl: './prizm-charts-treemap-example.component.html',
+  styles: [
+    `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmChartsTreemapExampleComponent {
   public data = {

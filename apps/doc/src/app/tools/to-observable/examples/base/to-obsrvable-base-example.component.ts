@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { delay } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
-    selector: 'prizm-to-observable-base-example',
-    templateUrl: './to-obsrvable-base-example.component.html',
-    standalone: false
+  selector: 'prizm-to-observable-base-example',
+  templateUrl: './to-obsrvable-base-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmToObservableBaseExampleComponent {
   delay = delay(3000);

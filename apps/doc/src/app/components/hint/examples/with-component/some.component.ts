@@ -1,16 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-hint-some-component',
-    template: `
+  selector: 'prizm-hint-some-component',
+  template: `
     <div>Header</div>
     <div class="button-box">
       <button *ngFor="let item of items" prizmButton>{{ item }}</button>
     </div>
     <div>Footer</div>
   `,
-    styles: [
-        `
+  styles: [
+    `
       .button-box {
         display: grid;
         grid-template-rows: 1fr;
@@ -22,8 +22,9 @@ import { Component } from '@angular/core';
         width: 100%;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmHintSomeComponent {
   readonly items = ['Edit', 'Download', 'Rename', 'Edit', 'Download', 'Rename', 'Delete'];

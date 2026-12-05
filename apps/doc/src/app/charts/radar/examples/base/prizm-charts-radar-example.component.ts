@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmChartsRadarItem, PrizmChartsRadarOptions } from '@prizm-ui/charts';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-    selector: 'prizm-charts-radar-example',
-    templateUrl: './prizm-charts-radar-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-charts-radar-example',
+  templateUrl: './prizm-charts-radar-example.component.html',
+  styles: [
+    `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmChartsRadarExampleComponent {
   public data: PrizmChartsRadarItem[] = [

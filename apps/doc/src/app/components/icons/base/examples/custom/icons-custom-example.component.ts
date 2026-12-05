@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsComponent } from '@prizm-ui/icons';
 import { PrizmIcon, PrizmIconsRegistry } from '@prizm-ui/icons/core';
 
@@ -7,10 +7,11 @@ import { PrizmIcon, PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
 
 @Component({
-    selector: 'prizm-icons-custom-example',
-    templateUrl: './icons-custom-example.component.html',
-    styleUrls: ['./icons-custom-example.component.less'],
-    imports: [PrizmIconsComponent, PrizmIfLanguageDirective]
+  selector: 'prizm-icons-custom-example',
+  templateUrl: './icons-custom-example.component.html',
+  styleUrls: ['./icons-custom-example.component.less'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [PrizmIconsComponent, PrizmIfLanguageDirective],
 })
 export class PrizmIconsCustomExampleComponent implements OnInit {
   readonly iconsBaseRegistry = inject(PrizmIconsRegistry);

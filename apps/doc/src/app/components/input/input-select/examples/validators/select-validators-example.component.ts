@@ -1,18 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
-    selector: 'prizm-select-validators-example',
-    templateUrl: './select-validators-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-select-validators-example',
+  templateUrl: './select-validators-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSelectValidatorsExampleComponent {
   value: string | null = null;

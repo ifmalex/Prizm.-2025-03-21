@@ -1,11 +1,20 @@
-import { Component, DestroyRef, inject, Inject, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject,
+  Inject,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmOverlayInsidePlacement, PrizmSidebarService } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-sidebar-custom-wrapper-style-example',
-    templateUrl: './custom-wrapper-style.component.html',
-    standalone: false
+  selector: 'prizm-sidebar-custom-wrapper-style-example',
+  templateUrl: './custom-wrapper-style.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSidebarCustomWrapperStyleExampleComponent {
   @ViewChild('contentExample') contentExample!: TemplateRef<any>;

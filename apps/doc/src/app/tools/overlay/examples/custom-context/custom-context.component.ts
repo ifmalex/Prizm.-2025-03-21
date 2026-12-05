@@ -7,6 +7,7 @@ import {
   OnInit,
   TemplateRef,
   ViewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import {
   PrizmOverlayControl,
@@ -16,10 +17,10 @@ import {
 } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-overlay-custom-context',
-    templateUrl: './custom-context.component.html',
-    styles: [
-        `
+  selector: 'prizm-overlay-custom-context',
+  templateUrl: './custom-context.component.html',
+  styles: [
+    `
       .box {
         background: darkseagreen;
         padding: 8px;
@@ -28,8 +29,9 @@ import {
         margin-top: 3px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmOverlayCustomContextExampleComponent implements OnInit, OnDestroy {
   @ViewChild('elementRef', { read: ElementRef, static: true }) elementRef!: ElementRef;

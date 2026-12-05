@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-error-page-base-example',
-    templateUrl: './base.component.html',
-    styles: [
-        `
+  selector: 'prizm-error-page-base-example',
+  templateUrl: './base.component.html',
+  styles: [
+    `
       :host {
         display: block;
         height: 56.25vh;
@@ -30,7 +30,8 @@ import { Component } from '@angular/core';
         }
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmErrorPageBaseComponent {}

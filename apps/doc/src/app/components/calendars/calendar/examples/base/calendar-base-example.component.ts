@@ -1,18 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmDay, PrizmDayWithStatus } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-calendar-base-example',
-    templateUrl: './calendar-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-calendar-base-example',
+  templateUrl: './calendar-base-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmCalendarBaseExampleComponent {
   public day = new PrizmDay(2017, 0, 15);

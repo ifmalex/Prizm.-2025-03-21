@@ -1,4 +1,4 @@
-import { Component, Optional, Self } from '@angular/core';
+import { Component, Optional, Self, ChangeDetectionStrategy } from '@angular/core';
 import { ControlValueAccessor, NgControl } from '@angular/forms';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { PrizmInputControl } from '../common/base/input-control.class';
@@ -20,6 +20,7 @@ import { PrizmInputTextComponent } from './input-text.component';
     'input-textarea.component.less',
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [{ provide: PrizmInputControl, useExisting: PrizmInputBlockComponent }, PrizmDestroyService],
 })
 export class PrizmInputBlockComponent extends PrizmInputTextComponent implements ControlValueAccessor {

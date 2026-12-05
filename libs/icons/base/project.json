@@ -8,6 +8,7 @@
   "targets": {
     "generate-icons-24": {
       "executor": "@angular-extensions/svg-icons-builder:svg-icons-files-builder",
+      "dependsOn": [],
       "options": {
         "conversionType": "files",
         "srcFiles": ["libs/icons/base/assets/24/*.svg"],
@@ -41,11 +42,11 @@
           ]
         },
         "compileSources": false
-      },
-      "dependsOn": []
+      }
     },
     "generate-icons-16": {
       "executor": "@angular-extensions/svg-icons-builder:svg-icons-files-builder",
+      "dependsOn": [],
       "options": {
         "conversionType": "files",
         "delimiter": "KEBAB",
@@ -79,12 +80,12 @@
           ]
         },
         "compileSources": false
-      },
-      "dependsOn": []
+      }
     },
     "build": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/libs/icons/base"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "libs/icons/base/ng-package.json",
         "tsConfig": "libs/icons/base/tsconfig.lib.prod.json"
@@ -96,26 +97,20 @@
         "development": {
           "tsConfig": "libs/icons/base/tsconfig.lib.json"
         }
-      },
-      "defaultConfiguration": "production"
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/icons/base"],
-      "options": {
-        "jestConfig": "libs/icons/base/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/icons/base/tsconfig.spec.json"
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["libs/icons/base/src/**/*.ts", "libs/icons/base/src/**/*.html"]
+        "args": [
+          "--no-error-on-unmatched-pattern",
+          "'libs/icons/base/src/**/*.ts'",
+          "'libs/icons/base/src/**/*.html'"
+        ]
       }
     },
     "svg-to-font": {
       "executor": "local:svg-to-font",
+      "dependsOn": [],
       "options": {
         "src": "libs/icons/base/assets/24",
         "dist": "libs/icons/base/src/styles/icons-base",
@@ -124,11 +119,11 @@
         "css": true,
         "fixSvgForFont": true,
         "pathToOutputFixedSvg": "dist/icons-base-font-24"
-      },
-      "dependsOn": []
+      }
     },
     "svg-16-to-font": {
       "executor": "local:svg-to-font",
+      "dependsOn": [],
       "options": {
         "src": "libs/icons/base/assets/16",
         "dist": "libs/icons/base/src/styles/icons-full",
@@ -137,8 +132,7 @@
         "css": true,
         "fixSvgForFont": true,
         "pathToOutputFixedSvg": "dist/icons-base-font-16"
-      },
-      "dependsOn": []
+      }
     },
     "build-icons-24": {
       "executor": "nx:run-commands",
@@ -163,6 +157,7 @@
     },
     "icons-to-lazy": {
       "executor": "local:icons-to-lazy",
+      "dependsOn": ["generate-icons-24"],
       "options": {
         "pathToFolder": "libs/icons/base/base/source",
         "pathToOutputFile": "libs/icons/base/base/lazy/icons.ts",
@@ -178,11 +173,11 @@
         "generateIconSet": false,
         "iconSetNameExportName": "PRIZM_ICONS_SET",
         "iconSetNameFileName": "icon-set"
-      },
-      "dependsOn": ["generate-icons-24"]
+      }
     },
     "icons-16-to-lazy": {
       "executor": "local:icons-to-lazy",
+      "dependsOn": ["generate-icons-16"],
       "options": {
         "pathToFolder": "libs/icons/base/full/source",
         "pathToOutputFile": "libs/icons/base/full/lazy/icons.ts",
@@ -198,8 +193,7 @@
         "generateIconSet": false,
         "iconSetNameExportName": "PRIZM_ICONS_FULL_SET",
         "iconSetNameFileName": "icon-set"
-      },
-      "dependsOn": ["generate-icons-16"]
+      }
     }
   }
 }

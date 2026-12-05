@@ -1,10 +1,11 @@
-import { Component, HostBinding, Injector, Input, OnDestroy } from '@angular/core';
+import { Component, HostBinding, Injector, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmAbstractTestId, prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmChartsThemeService } from '../service/charts-theme.service';
 import { PrizmChartTheme } from '../theme/types';
 @Component({
-    template: '',
-    standalone: false
+  template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export abstract class PrizmChartsAbstractComponent<
     ORIGIN extends Record<string, any>,

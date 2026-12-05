@@ -2,7 +2,7 @@
   #dropdownHostRef
   [content]="dropdown"
   [isOpen]="$any(opened$ | async)"
-  [prizmDropdownHost]="layoutComponent?.el?.nativeElement"
+  [prizmDropdownHost]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
   [prizmDropdownHostWidth]="dropdownWidth"
   [prizmDropdownMinHeight]="minDropdownHeight"
   [prizmDropdownMaxHeight]="maxDropdownHeight"
@@ -10,7 +10,7 @@
   [dropdownStyles]="dropdownStyles"
   [dropdownClasses]="dropdownClasses"
   [ngSwitch]="layoutComponent?.outer"
-  [dropdownTriggerElement]="layoutComponent?.el?.nativeElement"
+  [dropdownTriggerElement]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
   [dropdownDisabled]="disabled"
   [prizmFocusable]="true"
   (isOpenChange)="changeParentFocusedClass($event); $event && searchInputControl.setValue('')"

@@ -1,0 +1,21 @@
+{
+  "label": "jest-typecheck-negative22",
+  "command": [
+    "node",
+    "node_modules/jest/bin/jest.js",
+    "--config",
+    "libs/helpers/jest.config.ts",
+    "--runInBand",
+    "--no-color",
+    "--runTestsByPath",
+    "libs/helpers/src/typecheck-negative-control.spec.ts"
+  ],
+  "exitCode": 1,
+  "timeout": false,
+  "seconds": 1.8,
+  "log": "jest-typecheck-negative22.log",
+  "expectedExitCode": 1,
+  "verifiedDiagnostic": "TS2322",
+  "temporaryFixtureRemoved": true,
+  "logSha256": "4c967747f49cccae6bc0c2ac23c8e5fe7ff610cf5dae90704da903f92c4c1eea"
+}

@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmSelectSearchMatcher } from '@prizm-ui/components';
 import { BehaviorSubject, timer } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
 @Component({
-    selector: 'prizm-select-with-backend-search-example',
-    templateUrl: './select-with-backend-search-example.component.html',
-    standalone: false
+  selector: 'prizm-select-with-backend-search-example',
+  templateUrl: './select-with-backend-search-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSelectWithBackendSearchExampleComponent {
   value = true;

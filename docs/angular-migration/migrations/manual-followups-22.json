@@ -1,0 +1,16 @@
+{
+  "deterministicMigrationsApplied": 55,
+  "promptFollowupsReviewed": 7,
+  "flatConfig": "Converted root and 20 projects; preserved Angular 21 rules; no remaining eslintrc configs, local rules or removed formatters. FlatCompat retained for shared presets.",
+  "banTypes": "No remaining active config references; obsolete directives were removed at Angular 20.",
+  "cypress16": "Removed-API source audit and typecheck passed; nxE2EPreset restores development/production server orchestration. Legacy Cypress browser suites not run; primary runtime validation is Playwright Chromium.",
+  "inferredTargets": {
+    "test": 18,
+    "build": 16,
+    "lint": 20
+  },
+  "remainingRemovedExecutors": [],
+  "eslint10": "Compatible peers, Node 22.22.3, graph and full lint passed; new preset checks deferred as documented.",
+  "runtimeTestsWithSuites": 9,
+  "emptyTestTargets": 9
+}

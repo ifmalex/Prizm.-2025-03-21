@@ -1,12 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsUserCard } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-dropdown-host-example-nested',
-    templateUrl: './template.html',
-    styles: [
-        `
+  selector: 'prizm-dropdown-host-example-nested',
+  templateUrl: './template.html',
+  styles: [
+    `
       .box {
         display: flex;
         flex-flow: column;
@@ -18,8 +18,9 @@ import { prizmIconsUserCard } from '@prizm-ui/icons/full/source';
         width: 100%;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDropdownHostExampleNestedComponent {
   open = false;

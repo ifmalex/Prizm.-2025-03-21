@@ -1,18 +1,19 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmButtonComponent, PrizmHintDirective } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-hint-with-custom-context-example',
-    templateUrl: './hint-with-custom-context-example.component.html',
-    imports: [PrizmHintDirective, PrizmButtonComponent],
-    styles: [
-        `
+  selector: 'prizm-hint-with-custom-context-example',
+  templateUrl: './hint-with-custom-context-example.component.html',
+  imports: [PrizmHintDirective, PrizmButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ]
+  ],
 })
 export class PrizmHintWithCustomContextExampleComponent {
   public context = { name: 'Moscow', country: 'Russia' };

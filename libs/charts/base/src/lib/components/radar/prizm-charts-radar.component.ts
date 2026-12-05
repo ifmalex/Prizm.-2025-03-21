@@ -1,15 +1,16 @@
-import { Component, ElementRef, Injector, Input } from '@angular/core';
+import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Radar } from '@antv/g2plot';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsRadarItem, PrizmChartsRadarOptions, PrizmChartsRadarOrigin } from './model';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'prizm-charts-radar',
-    templateUrl: './prizm-charts-radar.component.html',
-    styleUrls: ['./prizm-charts-radar.component.less'],
-    exportAs: 'prizmChartsRadar',
-    imports: [CommonModule]
+  selector: 'prizm-charts-radar',
+  templateUrl: './prizm-charts-radar.component.html',
+  styleUrls: ['./prizm-charts-radar.component.less'],
+  exportAs: 'prizmChartsRadar',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule],
 })
 export class PrizmChartsRadarComponent<
   T extends Record<string, unknown>,

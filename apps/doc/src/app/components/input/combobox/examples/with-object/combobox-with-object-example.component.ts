@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import {
   PrizmComboboxIdentityMatcher,
@@ -14,17 +14,18 @@ type PrizmItem = {
   name: string;
 };
 @Component({
-    selector: 'prizm-combobox-with-object-example',
-    templateUrl: './combobox-with-object-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-combobox-with-object-example',
+  templateUrl: './combobox-with-object-example.component.html',
+  styles: [
+    `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmComboboxWithObjectExampleComponent {
   readonly items: PrizmItem[] = [

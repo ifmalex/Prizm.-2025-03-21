@@ -13,6 +13,7 @@ import {
   OnInit,
   Output,
   Renderer2,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NgControl, Validators } from '@angular/forms';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
@@ -31,6 +32,7 @@ import { PrizmInputControl } from '../common/base/input-control.class';
   exportAs: 'prizmInput',
   styleUrls: ['../common/styles/input.component.less', 'input-textarea.component.less'],
   providers: [{ provide: PrizmInputControl, useExisting: PrizmInputTextComponent }, PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class PrizmInputTextComponent<VALUE extends string | number | null = string>

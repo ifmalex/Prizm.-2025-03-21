@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmInputLayoutComponent } from '../common/input-layout/input-layout.component';
 import { PrizmInputNumberComponent } from './input-number.component';
 import { PrizmInputCommonModule } from '../common';
@@ -6,8 +6,8 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronDown, prizmIconsChevronUp } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-input-number-auxiliary-controls',
-    template: `<div class="container">
+  selector: 'prizm-input-number-auxiliary-controls',
+  template: `<div class="container">
     <button
       [size]="size"
       [interactive]="!inputNumber.disabled"
@@ -23,8 +23,9 @@ import { prizmIconsChevronDown, prizmIconsChevronUp } from '@prizm-ui/icons/full
       prizmInputIconButton="chevron-down"
     ></button>
   </div> `,
-    styleUrls: ['./input-number-auxiliary-controls.component.less'],
-    imports: [PrizmInputCommonModule]
+  styleUrls: ['./input-number-auxiliary-controls.component.less'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [PrizmInputCommonModule],
 })
 export class PrizmInputNumberDefaultControlsComponent {
   @Input() inputNumber!: PrizmInputNumberComponent;

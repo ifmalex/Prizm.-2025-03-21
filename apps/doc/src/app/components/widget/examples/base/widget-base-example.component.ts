@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-widget-base-example',
-    templateUrl: './widget-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-widget-base-example',
+  templateUrl: './widget-base-example.component.html',
+  styles: [
+    `
       prizm-widget {
         color: var(--prizm-text-icon-secondary);
         font-style: normal;
@@ -13,7 +13,8 @@ import { Component } from '@angular/core';
         display: block;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmWidgetBaseExampleComponent {}

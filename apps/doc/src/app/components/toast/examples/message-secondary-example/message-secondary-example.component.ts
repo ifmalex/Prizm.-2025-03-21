@@ -1,12 +1,12 @@
-import { Component, TemplateRef } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmToastAppearance, PrizmToastPosition, PrizmToastService } from '@prizm-ui/components';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-    selector: 'prizm-message-secondary-example',
-    templateUrl: './message-secondary-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-message-secondary-example',
+  templateUrl: './message-secondary-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 10px;
@@ -51,8 +51,9 @@ import { UntypedFormControl } from '@angular/forms';
         }
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmToastSecondaryExampleComponent {
   readonly containerId = 'inline-container-secondary';

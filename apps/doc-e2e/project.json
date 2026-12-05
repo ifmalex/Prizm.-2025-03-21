@@ -3,24 +3,24 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/doc-e2e/src",
   "projectType": "application",
+  "tags": [],
+  "implicitDependencies": ["doc"],
   "targets": {
     "e2e": {
-      "executor": "@nx/cypress:cypress",
       "options": {
-        "cypressConfig": "apps/doc-e2e/cypress.config.ts",
-        "devServerTarget": "doc:serve:development"
+        "config-file": "./cypress.config.ts"
       },
       "configurations": {
         "production": {
-          "devServerTarget": "doc:serve:production"
+          "env": {
+            "webServerCommand": "nx run doc:serve:production"
+          }
         }
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": ["apps/doc-e2e/**/*.{js,ts}"]
+        "args": ["--no-error-on-unmatched-pattern", "'apps/doc-e2e/**/*.{js,ts}'"]
       }
     },
     "ts-check": {
@@ -29,7 +29,5 @@
         "command": "tsc --project apps/doc-e2e/tsconfig.json --noEmit"
       }
     }
-  },
-  "tags": [],
-  "implicitDependencies": ["doc"]
+  }
 }

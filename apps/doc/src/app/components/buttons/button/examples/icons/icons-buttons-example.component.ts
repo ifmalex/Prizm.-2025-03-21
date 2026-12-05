@@ -1,12 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsUserCard } from '@prizm-ui/icons/full/source';
 import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-icons-buttons-example',
-    styles: [
-        `
+  selector: 'prizm-icons-buttons-example',
+  styles: [
+    `
       .box {
         margin-bottom: 2rem;
 
@@ -20,9 +20,10 @@ import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/component
         }
       }
     `,
-    ],
-    imports: [PrizmButtonComponent, PrizmCounterDirective],
-    templateUrl: './icons-buttons-example.component.html'
+  ],
+  imports: [PrizmButtonComponent, PrizmCounterDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  templateUrl: './icons-buttons-example.component.html',
 })
 export class prizmIconsButtonsExampleComponent {
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);

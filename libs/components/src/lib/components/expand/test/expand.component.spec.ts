@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { PRIZM_EXPAND_LOADED } from '../expand.const';
 import { PrizmExpandModule } from '../expand.module';
@@ -8,6 +8,7 @@ const ANIMATION_DELAY = 900;
 
 describe('expand', () => {
   @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
       <prizm-expand [expanded]="expanded">
         <ng-template prizmExpandContent>
@@ -15,8 +16,8 @@ describe('expand', () => {
         </ng-template>
       </prizm-expand>
     `,
-    standalone: false
-})
+    standalone: false,
+  })
   class TestComponent {
     @ViewChild('content')
     content!: ElementRef<HTMLDivElement>;

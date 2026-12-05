@@ -56,7 +56,10 @@
             <ng-container
               *ngIf="context.supportButton"
               [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{ button: context.supportButton, defaultText: dictionary?.continue }"
+              [ngTemplateOutletContext]="{
+                button: context.supportButton,
+                defaultText: $safeNavigationMigration(dictionary?.continue),
+              }"
             >
             </ng-container>
           </div>
@@ -64,14 +67,20 @@
             <ng-container
               *ngIf="context.cancelButton"
               [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{ button: context.cancelButton, defaultText: dictionary?.cancel }"
+              [ngTemplateOutletContext]="{
+                button: context.cancelButton,
+                defaultText: $safeNavigationMigration(dictionary?.cancel),
+              }"
             >
             </ng-container>
 
             <ng-container
               *ngIf="context.confirmButton"
               [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{ button: context.confirmButton, defaultText: dictionary?.confirm }"
+              [ngTemplateOutletContext]="{
+                button: context.confirmButton,
+                defaultText: $safeNavigationMigration(dictionary?.confirm),
+              }"
             >
             </ng-container>
           </div>

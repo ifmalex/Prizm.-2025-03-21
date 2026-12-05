@@ -61,7 +61,7 @@ export class PrizmSplitterAreaComponent extends PrizmAbstractTestId {
   }
 
   get hidden(): boolean {
-    return this.elementRef.nativeElement.hidden;
+    return Boolean(this.elementRef.nativeElement.hidden);
   }
 
   public setCurrentSize(size: number): void {

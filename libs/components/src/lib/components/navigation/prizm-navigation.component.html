@@ -6,7 +6,7 @@
   ></prizm-navigation-item-simple>
 
   <prizm-navigation-item-expandable
-    *ngIf="$any(item?.children?.length) > 0"
+    *ngIf="$any($safeNavigationMigration(item?.children?.length)) > 0"
     [data]="$any(item)"
     [deep]="1"
     [isExpanded]="item.isExpanded"

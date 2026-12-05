@@ -8,6 +8,7 @@ import {
   QueryList,
   ViewChildren,
   inject,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { PrizmStepperSelectorItemDirective } from './stepper-selector-item.directive';
 import { PrizmStepperStepDirective } from './stepper-step.directive';
@@ -19,15 +20,16 @@ import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsCircleCheckFill, prizmIconsCircleExclamationFill } from '@prizm-ui/icons/base/source';
 
 @Component({
-    selector: 'prizm-stepper-selector',
-    templateUrl: './stepper-selector.component.html',
-    styleUrls: ['./stepper-selector.component.less'],
-    animations: [
-        trigger('inOut', [
-            transition(':enter', [style({ opacity: 0 }), animate('300ms', style({ opacity: 1 }))]),
-        ]),
-    ],
-    imports: [CommonModule, PrizmStepperSelectorItemDirective, PrizmIconsComponent]
+  selector: 'prizm-stepper-selector',
+  templateUrl: './stepper-selector.component.html',
+  styleUrls: ['./stepper-selector.component.less'],
+  animations: [
+    trigger('inOut', [
+      transition(':enter', [style({ opacity: 0 }), animate('300ms', style({ opacity: 1 }))]),
+    ]),
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule, PrizmStepperSelectorItemDirective, PrizmIconsComponent],
 })
 export class PrizmStepperSelectorComponent extends PrizmAbstractTestId {
   @Input() steps: PrizmStepperStepDirective[] = [];

@@ -6,18 +6,8 @@
   "tags": [],
   "targets": {
     "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": ["libs/plugin/**/*.ts"]
-      }
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/plugin"],
-      "options": {
-        "jestConfig": "libs/plugin/jest.config.ts",
-        "passWithNoTests": true
+        "args": ["--no-error-on-unmatched-pattern", "'libs/plugin/**/*.ts'"]
       }
     },
     "build": {

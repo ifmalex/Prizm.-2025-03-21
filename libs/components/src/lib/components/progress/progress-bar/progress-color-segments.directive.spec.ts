@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { USER_AGENT } from '@ng-web-apis/common';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
@@ -9,6 +9,7 @@ import { PrizmProgressColorSegmentsDirective } from './progress-color-segments.d
 @Component({
   standalone: true,
   imports: [PrizmProgressColorSegmentsDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<progress prizmProgressBar [prizmProgressColorSegments]="colors"></progress>`,
 })
 class TestHostComponent {

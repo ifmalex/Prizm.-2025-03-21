@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsAgendaFill } from '@prizm-ui/icons/base/source';
 import { PrizmIconsEnum } from '@prizm-ui/icons/base';
 
 @Component({
-    selector: 'prizm-icons-your-icon-set-example',
-    styles: [
-        `
+  selector: 'prizm-icons-your-icon-set-example',
+  styles: [
+    `
       .box {
         margin-bottom: 2rem;
 
@@ -20,9 +20,10 @@ import { PrizmIconsEnum } from '@prizm-ui/icons/base';
         }
       }
     `,
-    ],
-    templateUrl: './icons-your-icon-set-example.component.html',
-    standalone: false
+  ],
+  templateUrl: './icons-your-icon-set-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmIconsYourIconSetExampleComponent {
   readonly PrizmIconSvgEnum = PrizmIconsEnum;

@@ -1,5 +1,5 @@
 import { PrizmDestroyService } from '@prizm-ui/helpers';
-import { Component, HostListener, Input } from '@angular/core';
+import { Component, HostListener, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmInputControl } from '../input';
 import { PrizmInputTextComponent } from '../input/input-text/input-text.component';
 
@@ -24,6 +24,7 @@ interface IPrizmChipsComponent {
   },
   styleUrls: ['../input/common/styles/input.component.less'],
   providers: [{ provide: PrizmInputControl, useExisting: PrizmInputChipsComponent }, PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PrizmInputChipsComponent extends PrizmInputTextComponent {

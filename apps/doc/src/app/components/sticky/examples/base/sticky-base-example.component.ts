@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-sticky-base-example',
-    templateUrl: './sticky-base-example.component.html',
-    styleUrls: ['./sticky-base-example.component.less'],
-    styles: [
-        `
+  selector: 'prizm-sticky-base-example',
+  templateUrl: './sticky-base-example.component.html',
+  styleUrls: ['./sticky-base-example.component.less'],
+  styles: [
+    `
       prizm-sticky {
         padding: 16px;
         color: var(--prizm-text-icon-secondary);
@@ -14,8 +14,9 @@ import { Component } from '@angular/core';
         font-size: 14px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmStickyBaseExampleComponent {
   readonly cols = new Array(100).map((_, idx) => idx + 1);

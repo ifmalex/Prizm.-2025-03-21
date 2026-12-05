@@ -11,13 +11,19 @@ import {
   RendererFactory2,
   TemplateRef,
   ViewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { PrizmOverlayService } from './overlay.service';
 
 const CONTENT_CONTEXT = new InjectionToken<string>('overlay regression context');
 
-@Component({ selector: 'test-overlay-content', standalone: true, template: '{{ label }} {{ context }}' })
+@Component({
+  selector: 'test-overlay-content',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '{{ label }} {{ context }}',
+})
 class OverlayContentComponent implements OnDestroy {
   @Input() label = '';
   readonly context = inject(CONTENT_CONTEXT);
@@ -31,6 +37,7 @@ class OverlayContentComponent implements OnDestroy {
 @Component({
   selector: 'test-overlay-template',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<ng-template #content let-context>{{ context.label }}</ng-template>',
 })
 class OverlayTemplateComponent {
@@ -38,8 +45,10 @@ class OverlayTemplateComponent {
 }
 
 @Component({
-    selector: 'test-module-overlay-content', template: '{{ label }}',
-    standalone: false
+  selector: 'test-module-overlay-content',
+  template: '{{ label }}',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 class ModuleOverlayContentComponent {
   @Input() label = '';

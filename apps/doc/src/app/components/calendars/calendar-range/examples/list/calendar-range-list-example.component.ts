@@ -1,18 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmDay, PrizmDayRange, PrizmDayRangePeriod } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-calendar-range-list-example',
-    templateUrl: './calendar-range-list-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-calendar-range-list-example',
+  templateUrl: './calendar-range-list-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmCalendarRangeListExampleComponent {
   public value: PrizmDayRange = new PrizmDayRange(new PrizmDay(2022, 1, 7), new PrizmDay(2022, 2, 14));

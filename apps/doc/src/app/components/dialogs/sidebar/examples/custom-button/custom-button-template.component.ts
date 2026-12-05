@@ -1,4 +1,12 @@
-import { Component, DestroyRef, Inject, TemplateRef, ViewChild, inject } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  Inject,
+  TemplateRef,
+  ViewChild,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmSidebarService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
@@ -7,17 +15,18 @@ import { of } from 'rxjs';
 import { delay, startWith } from 'rxjs/operators';
 
 @Component({
-    selector: 'prizm-sidebar-custom-button-template-example',
-    templateUrl: './custom-button-template.component.html',
-    styles: [
-        `
+  selector: 'prizm-sidebar-custom-button-template-example',
+  templateUrl: './custom-button-template.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSidebarCustomButtonTemplateExampleComponent {
   public positionVariants: PrizmOverlayInsidePlacement[] = [

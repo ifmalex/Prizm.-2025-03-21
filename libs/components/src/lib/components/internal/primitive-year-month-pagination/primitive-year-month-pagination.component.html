@@ -10,7 +10,7 @@
         (click)="onMonthClick($event)"
         type="button"
       >
-        {{ value?.month | prizmMonth | async }}
+        {{ $safeNavigationMigration(value?.month) | prizmMonth | async }}
 
         <prizm-icons-full *ngIf="!oneMonth" name="triangle-down"></prizm-icons-full>
       </button>

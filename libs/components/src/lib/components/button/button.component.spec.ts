@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PrizmButtonComponent } from './button.component';
 
 @Component({
-    imports: [PrizmButtonComponent],
-    template: `<button prizmButton [tabindex]="tabIndex" [disabled]="disabled">Action</button>`
+  imports: [PrizmButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<button prizmButton [tabindex]="tabIndex" [disabled]="disabled">Action</button>`,
 })
 class TestHostComponent {
   tabIndex: number | null = -1;

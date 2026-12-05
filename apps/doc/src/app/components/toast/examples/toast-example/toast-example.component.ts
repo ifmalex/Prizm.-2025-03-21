@@ -1,12 +1,12 @@
-import { Component, TemplateRef } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmToastService, PrizmToastPosition } from '@prizm-ui/components';
 import { UntypedFormControl } from '@angular/forms';
 
 @Component({
-    selector: 'prizm-toast-example',
-    templateUrl: './toast-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-toast-example',
+  templateUrl: './toast-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 10px;
@@ -46,8 +46,9 @@ import { UntypedFormControl } from '@angular/forms';
         }
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmToastExampleComponent {
   readonly data = [

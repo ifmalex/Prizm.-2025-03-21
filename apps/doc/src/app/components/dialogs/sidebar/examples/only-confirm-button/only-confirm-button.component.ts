@@ -1,19 +1,28 @@
-import { Component, DestroyRef, inject, Inject, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject,
+  Inject,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmSidebarService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-sidebar-only-confirm-button-example',
-    templateUrl: './only-confirm-button.component.html',
-    styles: [
-        `
+  selector: 'prizm-sidebar-only-confirm-button-example',
+  templateUrl: './only-confirm-button.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSidebarOnlyConfirmButtonExampleComponent {
   @ViewChild('contentExample') contentExample!: TemplateRef<any>;

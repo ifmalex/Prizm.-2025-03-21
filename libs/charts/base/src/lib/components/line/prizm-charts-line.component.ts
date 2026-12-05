@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, Input } from '@angular/core';
+import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Line } from '@antv/g2plot';
 import { prizmChartsSetDefaultThemes } from '../../theme/util';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
@@ -9,6 +9,7 @@ import { PrizmChartsLineItem, PrizmChartsLineOptions, PrizmChartsLineOrigin } fr
   templateUrl: './prizm-charts-line.component.html',
   styleUrls: ['./prizm-charts-line.component.less'],
   exportAs: 'prizmChartsLine',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class PrizmChartsLineComponent<T = unknown> extends PrizmChartsAbstractComponent<

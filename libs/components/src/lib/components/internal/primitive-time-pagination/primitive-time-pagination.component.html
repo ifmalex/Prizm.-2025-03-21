@@ -8,7 +8,7 @@
       (click)="updateActiveMode('hours')"
       type="button"
     >
-      {{ (value?.hours | prizmNumberWithZero) ?? dictionary.hours }}
+      {{ ($safeNavigationMigration(value?.hours) | prizmNumberWithZero) ?? dictionary.hours }}
     </button>
     <div class="time-separator">:</div>
     <button
@@ -20,7 +20,7 @@
       (click)="updateActiveMode('minutes')"
       type="button"
     >
-      {{ (value?.minutes | prizmNumberWithZero) ?? dictionary.minutes }}
+      {{ ($safeNavigationMigration(value?.minutes) | prizmNumberWithZero) ?? dictionary.minutes }}
     </button>
     <div class="time-separator">:</div>
     <button
@@ -32,7 +32,7 @@
       (click)="updateActiveMode('seconds')"
       type="button"
     >
-      {{ (value?.seconds | prizmNumberWithZero) ?? dictionary.seconds }}
+      {{ ($safeNavigationMigration(value?.seconds) | prizmNumberWithZero) ?? dictionary.seconds }}
     </button>
   }
 </div>

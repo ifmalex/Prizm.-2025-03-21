@@ -1,11 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmInputCarousel } from './types';
 import { NgIf } from '@angular/common';
 import { PrizmInputCommonModule } from '../common';
 
 @Component({
-    selector: 'prizm-input-carousel-auxiliary-left',
-    template: `
+  selector: 'prizm-input-carousel-auxiliary-left',
+  template: `
     <button
       *ngIf="!carousel.lightMode && !carousel.disabled"
       [interactive]="true"
@@ -21,16 +21,17 @@ import { PrizmInputCommonModule } from '../common';
       prizmInputIconButton="chevron-left"
     ></button>
   `,
-    styles: [
-        `
+  styles: [
+    `
       :host {
         display: flex;
         align-items: center;
         height: 100%;
       }
     `,
-    ],
-    imports: [NgIf, PrizmInputCommonModule]
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgIf, PrizmInputCommonModule],
 })
 export class PrizmInputCarouselAuxiliaryLeftComponent {
   @Input() carousel!: PrizmInputCarousel;

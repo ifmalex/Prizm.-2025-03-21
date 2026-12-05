@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmToastService } from '@prizm-ui/components';
 import { BehaviorSubject } from 'rxjs';
 import { FormControl } from '@angular/forms';
 
 @Component({
-    selector: 'prizm-zone-event-base-example',
-    templateUrl: './base.component.html',
-    styles: [
-        `
+  selector: 'prizm-zone-event-base-example',
+  templateUrl: './base.component.html',
+  styles: [
+    `
       :host {
         display: flex;
         flex-direction: column;
@@ -21,8 +21,9 @@ import { FormControl } from '@angular/forms';
         background-color: rgba(0, 0, 0, 0.1);
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmZoneEventBaseExampleComponent {
   readonly activeControl = new FormControl(true);

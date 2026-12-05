@@ -2,7 +2,8 @@
   "extends": "./tsconfig.lib.json",
   "compilerOptions": {
     "declarationMap": false,
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "rootDir": "../.."
   },
   "angularCompilerOptions": {
     "compilationMode": "partial"

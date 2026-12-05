@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
-    selector: 'prizm-combobox-virtual-scroll-example',
-    templateUrl: './combobox-virtual-scroll-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-combobox-virtual-scroll-example',
+  templateUrl: './combobox-virtual-scroll-example.component.html',
+  styles: [
+    `
       prizm-scrollbar {
         height: 200px;
         width: 100%;
@@ -15,8 +15,9 @@ import { UntypedFormControl, Validators } from '@angular/forms';
         height: 200px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmComboboxVirtualScrollExampleComponent {
   readonly items = new Array(1000).fill('ITEM').map((item, idx) => `${item} #${idx + 1}`);

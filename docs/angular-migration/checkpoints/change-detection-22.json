@@ -1,0 +1,13 @@
+{
+  "baseLocalCommit": "a94124678",
+  "baseRemoteCommit": "13d0023af8004c029fd17a86c91fb6962f8d7aba",
+  "baseTree": "f362315fec60fbd894068a8a4d26680d51965a02",
+  "componentsCompared": 722,
+  "missedAfterManualCorrection": [],
+  "manualCorrection": "libs/components/src/lib/components/expand/test/expand.component.spec.ts:TestComponent",
+  "command": [
+    "node",
+    "tools/angular-migration/audit-change-detection.cjs",
+    "13d0023af8004c029fd17a86c91fb6962f8d7aba"
+  ]
+}

@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-outline-buttons-example',
-    styles: [
-        `
+  selector: 'prizm-outline-buttons-example',
+  styles: [
+    `
       .box {
         margin-bottom: 2rem;
 
@@ -19,8 +19,9 @@ import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/component
         }
       }
     `,
-    ],
-    imports: [PrizmButtonComponent, PrizmCounterDirective],
-    templateUrl: './outline-buttons-example.component.html'
+  ],
+  imports: [PrizmButtonComponent, PrizmCounterDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  templateUrl: './outline-buttons-example.component.html',
 })
 export class PrizmOutlineButtonsExampleComponent {}

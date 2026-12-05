@@ -1,12 +1,22 @@
-import { Component, DestroyRef, ElementRef, inject, Inject, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  Inject,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { PrizmOverlayInsidePlacement, PrizmSidebarService } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-sidebar-with-parent-example',
-    templateUrl: './with-parent.component.html',
-    standalone: false
+  selector: 'prizm-sidebar-with-parent-example',
+  templateUrl: './with-parent.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSidebarWithParentExampleComponent {
   @ViewChild('contentExample') contentExample!: TemplateRef<never>;

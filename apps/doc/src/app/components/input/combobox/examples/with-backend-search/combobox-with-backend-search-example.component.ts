@@ -1,13 +1,14 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormControl } from '@angular/forms';
 import { BehaviorSubject, Subject, timer } from 'rxjs';
 import { debounceTime, tap } from 'rxjs/operators';
 
 @Component({
-    selector: 'prizm-combobox-with-backend-search-example',
-    templateUrl: './combobox-with-backend-search-example.component.html',
-    standalone: false
+  selector: 'prizm-combobox-with-backend-search-example',
+  templateUrl: './combobox-with-backend-search-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmComboboxWithBackendSearchExampleComponent implements OnInit {
   value = true;

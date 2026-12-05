@@ -3,21 +3,23 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/doc-pw-e2e/src",
   "projectType": "application",
+  "tags": [],
+  "implicitDependencies": ["doc"],
   "targets": {
     "e2e": {
       "executor": "nx:run-commands",
-      "options": {
-        "command": "playwright test --config apps/doc-pw-e2e/playwright.config.ts"
-      },
-      "configurations": {
-        "production": {}
-      },
       "dependsOn": [
         {
           "target": "build",
           "projects": ["doc"]
         }
-      ]
+      ],
+      "options": {
+        "command": "playwright test --config apps/doc-pw-e2e/playwright.config.ts"
+      },
+      "configurations": {
+        "production": {}
+      }
     },
     "ts-check": {
       "executor": "nx:run-commands",
@@ -30,13 +32,9 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": ["apps/doc-pw-e2e/**/*.{ts,tsx,js,jsx}"]
+        "args": ["--no-error-on-unmatched-pattern", "'apps/doc-pw-e2e/**/*.{ts,tsx,js,jsx}'"]
       }
     }
-  },
-  "tags": [],
-  "implicitDependencies": ["doc"]
+  }
 }

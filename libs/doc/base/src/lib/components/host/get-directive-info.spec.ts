@@ -1,12 +1,23 @@
 /* eslint-disable @angular-eslint/directive-selector  */
 /* eslint-disable @angular-eslint/component-selector */
 /* eslint-disable @angular-eslint/no-input-rename, @angular-eslint/no-output-rename -- Alias regression fixtures. */
-import { Component, Directive, EventEmitter, input, Input, output, Output } from '@angular/core';
+import {
+  Component,
+  Directive,
+  EventEmitter,
+  input,
+  Input,
+  output,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { prizmGetListDirectiveInputsOutputs } from './get-directive-info';
 
 // Test components and directives
-@Component({ standalone: false,
+@Component({
+  standalone: false,
   selector: 'app-test-component',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 class TestComponent {
@@ -14,26 +25,29 @@ class TestComponent {
   @Output() outputProp = new EventEmitter<void>();
 }
 
-@Directive({ standalone: false,
-  selector: '[appTestDirective]',
-})
+@Directive({ standalone: false, selector: '[appTestDirective]' })
 class TestDirective {
   @Input() directiveInput!: string;
   @Output() directiveOutput = new EventEmitter<void>();
 }
 
-@Component({ standalone: false,
+@Component({
+  standalone: false,
   selector: 'app-no-input-output',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 class NoInputOutputComponent {}
 
-@Directive({ standalone: false,
-  selector: '[appNoInputOutputDirective]',
-})
+@Directive({ standalone: false, selector: '[appNoInputOutputDirective]' })
 class NoInputOutputDirective {}
 
-@Component({ standalone: false, selector: 'app-aliased-component', template: '' })
+@Component({
+  standalone: false,
+  selector: 'app-aliased-component',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '',
+})
 class AliasedComponent {
   @Input('externalInput') internalInput!: string;
   @Output('externalOutput') internalOutput = new EventEmitter<void>();

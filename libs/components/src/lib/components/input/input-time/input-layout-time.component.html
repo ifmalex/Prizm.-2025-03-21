@@ -5,7 +5,7 @@
   [prizmDropdownHostWidth]="!timePickerCustomTemplate ? '100%' : 'auto'"
   [isOpen]="interactive && open && (!!filtered.length || !!timePickerCustomTemplate)"
   [closeByEsc]="true"
-  [prizmDropdownHost]="layoutComponent?.el?.nativeElement"
+  [prizmDropdownHost]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
   (isOpenChange)="onOpen($event)"
 >
   <input
@@ -35,7 +35,7 @@
     (prizmAfterViewInit)="markAsTouched()"
   >
     <ng-container *ngIf="items?.length || timePickerCustomTemplate">
-      <ng-container *polymorphOutlet="timePickerCustomTemplate?.prizmTimeTemplate">
+      <ng-container *polymorphOutlet="$safeNavigationMigration(timePickerCustomTemplate?.prizmTimeTemplate)">
         <prizm-listing-item
           *ngFor="let item of filtered; let idx = index"
           [selected]="value && item.isSameTime(value)"

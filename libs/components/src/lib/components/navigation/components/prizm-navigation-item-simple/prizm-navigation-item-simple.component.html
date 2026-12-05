@@ -2,7 +2,7 @@
   class="nav"
   #container
   [class.nav_active]="isActive$ | async"
-  [prizmHintOnOverflow]="menuItem?.title"
+  [prizmHintOnOverflow]="$safeNavigationMigration(menuItem?.title)"
   [prizmHintOnOverflowEl]="title"
   (click)="navClick()"
 >
@@ -19,7 +19,7 @@
     <div
       class="indicator indicator_{{ menuItem?.indicatorStatus }}"
       *ngIf="menuItem?.indicatorValue && menuItem?.indicatorStatus"
-      [prizmHint]="$any(menuItem?.indicatorValue)"
+      [prizmHint]="$any($safeNavigationMigration(menuItem?.indicatorValue))"
     >
       {{ menuItem?.indicatorValue }}
     </div>

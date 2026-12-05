@@ -1,22 +1,23 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmConfirmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { takeUntil } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { PrizmDocDocumentationComponent } from '@prizm-ui/doc';
 
 @Component({
-    selector: 'prizm-dialog-service-example',
-    templateUrl: './base.component.html',
-    styles: [
-        `
+  selector: 'prizm-dialog-service-example',
+  templateUrl: './base.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    providers: [PrizmDestroyService],
-    standalone: false
+  ],
+  providers: [PrizmDestroyService],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDialogServiceExampleComponent {
   @ViewChild('doc') doc!: PrizmDocDocumentationComponent;

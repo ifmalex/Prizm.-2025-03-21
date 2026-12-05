@@ -1,21 +1,30 @@
-import { Component, DestroyRef, inject, Inject, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject,
+  Inject,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmSidebarService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { PrizmDocDocumentationComponent } from '@prizm-ui/doc';
 import { tap } from 'rxjs/operators';
 
 @Component({
-    selector: 'prizm-sidebar-service-example',
-    templateUrl: './base.component.html',
-    styles: [
-        `
+  selector: 'prizm-sidebar-service-example',
+  templateUrl: './base.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSidebarServiceExampleComponent {
   @ViewChild('contentExample') contentExample!: TemplateRef<any>;

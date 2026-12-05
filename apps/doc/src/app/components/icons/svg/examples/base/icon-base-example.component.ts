@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-icon-base-example',
-    templateUrl: './icon-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-icon-base-example',
+  templateUrl: './icon-base-example.component.html',
+  styles: [
+    `
       .icons-24 {
         font-size: 24px;
         color: var(--prizm-status-info-primary-default);
@@ -14,7 +14,8 @@ import { Component } from '@angular/core';
         color: var(--prizm-status-info-primary-default);
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmIconSvgBaseExampleComponent {}

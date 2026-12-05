@@ -5,7 +5,7 @@
   [closeByEsc]="true"
   [closeOnOutsideClick]="closeOnOutsideClick"
   [isOpen]="open && canOpen"
-  [prizmDropdownHost]="layoutComponent?.el?.nativeElement"
+  [prizmDropdownHost]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
   (isOpenChange)="onOpenChange($event)"
   prizmDropdownHostWidth="auto"
 >

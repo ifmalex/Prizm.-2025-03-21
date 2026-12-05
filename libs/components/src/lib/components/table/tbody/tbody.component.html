@@ -86,7 +86,7 @@
   let-rowIdx="rowIdx"
 >
   <ng-container
-    [ngTemplateOutlet]="$any(row?.template)"
+    [ngTemplateOutlet]="$any($safeNavigationMigration(row?.template))"
     [ngTemplateOutletContext]="{
       $implicit: item,
       rowIdx: rowIdx,
@@ -128,7 +128,7 @@
     <ng-container
       *ngIf="
         row?.prizmRowGetChildren && item
-          | prizmCallFunc: $any(row?.prizmRowGetChildren)
+          | prizmCallFunc: $any($safeNavigationMigration(row?.prizmRowGetChildren))
           | prizmCallFunc: sortChildren
           | async as children;
         else treeLoadingTemplateRef
@@ -143,7 +143,7 @@
           first as childFirst;
           last as childLast;
           count as childCount;
-          trackBy: $any(row?.prizmRowTrackBy)
+          trackBy: $any($safeNavigationMigration(row?.prizmRowTrackBy))
         "
         [template]="templateRowElement"
         [context]="
@@ -151,7 +151,7 @@
             item: childItem,
             rowIdx: childIndex,
             parentIdx: index,
-            getRowId: $any(row?.prizmRowGetRowId),
+            getRowId: $any($safeNavigationMigration(row?.prizmRowGetRowId)),
             parentItem: item,
             deepLevel: (deepLevel ?? 0) + 1,
             first: childFirst,

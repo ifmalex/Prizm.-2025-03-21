@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, Input, ViewChild } from '@angular/core';
+import { Component, ElementRef, Injector, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Column } from '@antv/g2plot';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsColumnOptions, PrizmChartsColumnOrigin } from './model';
@@ -6,11 +6,12 @@ import { PrizmChartsAreaItem } from '../area';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'prizm-charts-column',
-    templateUrl: './prizm-charts-column.component.html',
-    styleUrls: ['./prizm-charts-column.component.less'],
-    exportAs: 'prizmChartsColumn',
-    imports: [CommonModule]
+  selector: 'prizm-charts-column',
+  templateUrl: './prizm-charts-column.component.html',
+  styleUrls: ['./prizm-charts-column.component.less'],
+  exportAs: 'prizmChartsColumn',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule],
 })
 export class PrizmChartsColumnComponent<
   T extends Record<string, unknown>,

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmDay, PrizmTime } from '@prizm-ui/components';
 import { addDays, addHours, addMonths } from 'date-fns';
@@ -9,10 +9,10 @@ type DateItem = {
 };
 
 @Component({
-    selector: 'prizm-dropdown-host-date-list-example',
-    templateUrl: './date-list.component.html',
-    styles: [
-        `
+  selector: 'prizm-dropdown-host-date-list-example',
+  templateUrl: './date-list.component.html',
+  styles: [
+    `
       .box {
         padding: 16px;
       }
@@ -58,8 +58,9 @@ type DateItem = {
         gap: 8px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDropdownHostDateListExampleComponent implements OnInit {
   open = false;

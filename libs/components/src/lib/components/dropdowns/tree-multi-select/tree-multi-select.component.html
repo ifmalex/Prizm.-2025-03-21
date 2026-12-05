@@ -2,7 +2,7 @@
   #dropdownHostRef
   [content]="dropdown"
   [isOpen]="$any(opened$ | async)"
-  [prizmDropdownHost]="layoutComponent?.el?.nativeElement"
+  [prizmDropdownHost]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
   [prizmDropdownHostWidth]="'100%'"
   [prizmDropdownMinHeight]="20"
   [autoReposition]="false"

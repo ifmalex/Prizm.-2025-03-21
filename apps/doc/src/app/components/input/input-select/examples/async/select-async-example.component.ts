@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 import {
   PrizmSelectIdentityMatcher,
@@ -14,17 +14,18 @@ type PrizmItem = {
   name: string;
 };
 @Component({
-    selector: 'prizm-select-async-example',
-    templateUrl: './select-async-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-select-async-example',
+  templateUrl: './select-async-example.component.html',
+  styles: [
+    `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmSelectAsyncExampleComponent {
   readonly items: PrizmItem[] = [

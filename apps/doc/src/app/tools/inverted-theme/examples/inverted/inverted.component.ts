@@ -1,11 +1,11 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-    selector: 'prizm-theme-inverted-example',
-    templateUrl: './inverted.component.html',
-    styles: [
-        `
+  selector: 'prizm-theme-inverted-example',
+  templateUrl: './inverted.component.html',
+  styles: [
+    `
       .block {
         display: flex;
         gap: 1rem;
@@ -16,8 +16,9 @@ import { PrizmThemeService } from '@prizm-ui/theme';
         border: 1px solid #ccc;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmThemeInvertedExampleComponent {
   @ViewChild('zone', { static: true, read: ElementRef }) el!: ElementRef;

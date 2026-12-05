@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -8,10 +8,11 @@ import { PrizmInputCommonModule } from '../common';
 import { PrizmInputLayoutDateTimeComponent } from './input-layout-date-time.component';
 
 @Component({
-    imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputLayoutDateTimeComponent],
-    template: `<prizm-input-layout>
+  imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputLayoutDateTimeComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<prizm-input-layout>
     <prizm-input-layout-date-time [formControl]="control" [timeMode]="mode" />
-  </prizm-input-layout>`
+  </prizm-input-layout>`,
 })
 class TestHostComponent {
   mode: 'HH:MM' | 'HH:MM:SS' | 'HH:MM:SS.MSS' = 'HH:MM:SS';

@@ -1,21 +1,22 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 import { PrizmComboboxSearchMatcher, PrizmComboboxStringify } from '@prizm-ui/components';
 import { Subject } from 'rxjs';
 import { map, startWith, tap } from 'rxjs/operators';
 
 @Component({
-    selector: 'prizm-combobox-missing-value-handler-example',
-    templateUrl: './combobox-missing-value-handler-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-combobox-missing-value-handler-example',
+  templateUrl: './combobox-missing-value-handler-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmComboboxMissingValueHandlerExampleComponent {
   protected items = [

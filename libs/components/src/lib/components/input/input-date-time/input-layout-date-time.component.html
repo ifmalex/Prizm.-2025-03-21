@@ -3,7 +3,7 @@
   #prizmDropdownHostComponent
   [style.--prizm-dropdown-host-width]="'100%'"
   [canOpen]="!disabled"
-  [prizmDropdownHost]="layoutComponent?.el?.nativeElement"
+  [prizmDropdownHost]="$safeNavigationMigration(layoutComponent?.el?.nativeElement)"
   [content]="$any(getTemplate(dropdownTimeTemplate, dropdownDateTemplate))"
   [prizmDropdownHostWidth]="openTimeTemplate && !timePickerCustomTemplate ? '100%' : 'auto'"
   [isOpen]="!disabled && (openTimeTemplate || open)"
@@ -108,11 +108,11 @@
     (prizmOnDestroy)="openTimeTemplate = false"
     prizmLifecycle
   >
-    <ng-container *polymorphOutlet="timePickerCustomTemplate?.prizmTimeTemplate">
+    <ng-container *polymorphOutlet="$safeNavigationMigration(timePickerCustomTemplate?.prizmTimeTemplate)">
       <ng-container>
         <prizm-listing-item
           *ngFor="let item of timeItems | prizmTimeConstraints: calendarValue : _min : _max; let idx = index"
-          [selected]="value?.[1] && item.isSameTime($any(value?.[1]))"
+          [selected]="value?.[1] && item.isSameTime($any($safeNavigationMigration(value?.[1])))"
           (click)="$event.stopPropagation(); onTimeMenuClick(item, $event)"
         >
           {{ item }}

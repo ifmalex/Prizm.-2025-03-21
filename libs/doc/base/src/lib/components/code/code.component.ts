@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input } from '@angular/core';
+import { Component, HostBinding, Input, ChangeDetectionStrategy } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 
@@ -7,10 +7,11 @@ import { prizmRawLoad } from '../../utils/raw-load';
 import { tuiTryParseMarkdownCodeBlock } from './parse-code-block';
 
 @Component({
-    selector: `prizm-doc-code`,
-    templateUrl: `./code.template.html`,
-    styleUrls: [`./code.style.less`],
-    standalone: false
+  selector: `prizm-doc-code`,
+  templateUrl: `./code.template.html`,
+  styleUrls: [`./code.style.less`],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDocCodeComponent {
   private readonly rawLoader$$ = new BehaviorSubject<RawLoaderContent>(``);

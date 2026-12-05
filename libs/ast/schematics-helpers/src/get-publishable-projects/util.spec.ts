@@ -1,4 +1,4 @@
-import * as mockFs from 'mock-fs';
+import mockFs from 'mock-fs';
 import { Tree, readProjectConfiguration, getProjects } from '@nx/devkit';
 import { prizmAstGetPublishableProjects } from './util';
 

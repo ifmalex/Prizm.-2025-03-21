@@ -1,13 +1,21 @@
-import { Component, DestroyRef, inject, Inject, TemplateRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject,
+  Inject,
+  TemplateRef,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-dialog-service-result-handling-example',
-    templateUrl: './dialog-result-handling-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-dialog-service-result-handling-example',
+  templateUrl: './dialog-result-handling-example.component.html',
+  styles: [
+    `
       .content {
         padding: 8px;
       }
@@ -17,8 +25,9 @@ import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/compo
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmDialogServiceResultHandlingExampleComponent {
   @ViewChild('footerTemp', { read: TemplateRef }) footerTemp!: TemplateRef<any>;

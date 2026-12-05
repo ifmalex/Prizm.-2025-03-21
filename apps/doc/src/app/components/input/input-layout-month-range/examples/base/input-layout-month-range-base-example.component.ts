@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmDay, PrizmMonth, PrizmMonthRange } from '@prizm-ui/components';
 
 @Component({
-    selector: 'prizm-input-layout-month-range-base-example',
-    templateUrl: './input-layout-month-range-base-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-input-layout-month-range-base-example',
+  templateUrl: './input-layout-month-range-base-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmInputLayoutMonthRangeBaseExampleComponent {
   public readonly control = new UntypedFormControl(

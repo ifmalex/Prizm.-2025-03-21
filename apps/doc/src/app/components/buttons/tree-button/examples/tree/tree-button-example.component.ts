@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-tree-buttons-example',
-    styles: [
-        `
+  selector: 'prizm-tree-buttons-example',
+  styles: [
+    `
       .box {
         margin-bottom: 2rem;
 
@@ -17,8 +17,9 @@ import { Component } from '@angular/core';
         }
       }
     `,
-    ],
-    templateUrl: './tree-button-example.component.html',
-    standalone: false
+  ],
+  templateUrl: './tree-button-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmTreeButtonsExampleComponent {}

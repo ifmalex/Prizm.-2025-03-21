@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsEnum } from '@prizm-ui/icons/base';
 import { prizmIconsGear8Edge } from '@prizm-ui/icons/base/source/gear-8-edge';
 import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
@@ -6,10 +6,10 @@ import { prizmIconsSnakeCup } from '@prizm-ui/icons/base/source/snake-cup';
 import { prizmIconsCalendarPlus } from '@prizm-ui/icons/base/source/calendar-plus';
 
 @Component({
-    selector: 'prizm-widget-with-templates-example',
-    templateUrl: './widget-with-templates-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-widget-with-templates-example',
+  templateUrl: './widget-with-templates-example.component.html',
+  styles: [
+    `
       prizm-widget {
         color: var(--prizm-text-icon-secondary);
         font-style: normal;
@@ -17,8 +17,9 @@ import { prizmIconsCalendarPlus } from '@prizm-ui/icons/base/source/calendar-plu
         font-size: 14px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmWidgetWithTemplatesExampleComponent {
   readonly PrizmIconSvgEnum = PrizmIconsEnum;

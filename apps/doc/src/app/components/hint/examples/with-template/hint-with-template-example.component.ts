@@ -1,16 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-hint-with-template-example',
-    templateUrl: './hint-with-template-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-hint-with-template-example',
+  templateUrl: './hint-with-template-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmHintWithTemplateExampleComponent {}

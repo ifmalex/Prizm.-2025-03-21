@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmChartsGaugeOptions } from '@prizm-ui/charts';
 import { PrizmThemeService } from '@prizm-ui/theme';
 
 @Component({
-    selector: 'prizm-charts-gauge-example',
-    templateUrl: './prizm-charts-gauge-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-charts-gauge-example',
+  templateUrl: './prizm-charts-gauge-example.component.html',
+  styles: [
+    `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmChartsGaugeExampleComponent {
   public options: PrizmChartsGaugeOptions = {

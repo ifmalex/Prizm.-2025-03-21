@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   PrizmIconsSvgRegistry,
   prizmIconSvgDateTimeCalendarPlus,
@@ -8,9 +8,10 @@ import {
 } from '../../../../../icons-svg';
 
 @Component({
-    selector: 'prizm-icon-svg-example',
-    templateUrl: './icon-svg-example.component.html',
-    standalone: false
+  selector: 'prizm-icon-svg-example',
+  templateUrl: './icon-svg-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmIconSvgSvgExampleComponent {
   readonly PrizmIconSvgEnum = PrizmIconSvgEnum;

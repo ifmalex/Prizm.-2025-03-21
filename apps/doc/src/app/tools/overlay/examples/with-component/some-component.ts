@@ -1,15 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'prizm-overlay-some-component',
-    template: `
+  selector: 'prizm-overlay-some-component',
+  template: `
     <div class="header">Header</div>
     <div class="button-box">
       <button *ngFor="let item of items" prizmButton>{{ item }}</button>
     </div>
   `,
-    styles: [
-        `
+  styles: [
+    `
       :host {
         display: block;
         width: 100%;
@@ -33,8 +33,9 @@ import { Component } from '@angular/core';
         width: 100%;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmOverlaySomeComponent {
   readonly items = ['Edit', 'Download'];

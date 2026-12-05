@@ -1,10 +1,11 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { POLYMORPH_CONTEXT } from '@prizm-ui/components';
 
 @Component({
-    template: `FROM COMPONENT {{ context.a }}`,
-    styles: [],
-    standalone: false
+  template: `FROM COMPONENT {{ context.a }}`,
+  styles: [],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmPolymorphSubComponentExampleComponent {
   constructor(

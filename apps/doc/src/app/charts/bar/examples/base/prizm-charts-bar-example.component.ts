@@ -1,19 +1,20 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmThemeService } from '@prizm-ui/theme';
 import { PrizmChartsBarComponent, PrizmChartsBarOptions } from '@prizm-ui/charts';
 
 @Component({
-    selector: 'prizm-charts-bar-example',
-    templateUrl: './prizm-charts-bar-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-charts-bar-example',
+  templateUrl: './prizm-charts-bar-example.component.html',
+  styles: [
+    `
       .block {
         width: 100%;
         height: 300px;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmChartsBarExampleComponent implements AfterViewInit {
   @ViewChild('bar') bar!: PrizmChartsBarComponent<any>;

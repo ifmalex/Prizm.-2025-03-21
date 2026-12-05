@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, Validators } from '@angular/forms';
 import { BehaviorSubject, delay } from 'rxjs';
 
@@ -8,17 +8,18 @@ type TreeSelectItem = {
 };
 
 @Component({
-    selector: 'prizm-tree-select-transform-example',
-    templateUrl: './tree-select-transform-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-tree-select-transform-example',
+  templateUrl: './tree-select-transform-example.component.html',
+  styles: [
+    `
       .box {
         display: flex;
         gap: 1rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmTreeSelectTransformExampleComponent {
   protected items: TreeSelectItem[] = [

@@ -6,19 +6,9 @@
   "prefix": "prizm",
   "tags": [],
   "targets": {
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/test"],
-      "options": {
-        "jestConfig": "libs/test/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/test/tsconfig.spec.json"
-      }
-    },
     "lint": {
-      "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["libs/test/**/*.ts", "libs/test/**/*.html"]
+        "args": ["--no-error-on-unmatched-pattern", "'libs/test/**/*.ts'", "'libs/test/**/*.html'"]
       }
     }
   }

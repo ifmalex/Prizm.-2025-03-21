@@ -5,7 +5,7 @@
     [areaAfter]="$any(gutter.areaAfter)"
     [order]="$any(gutter.order)"
     [orientation]="orientation"
-    [template]="$any(customGutter?.template)"
+    [template]="$any($safeNavigationMigration(customGutter?.template))"
   >
   </prizm-splitter-gutter>
   <ng-content select="prizm-splitter-area"></ng-content>

@@ -1,20 +1,21 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsUserCheck } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-combobox-with-template-example',
-    templateUrl: './combobox-with-template-example.component.html',
-    styles: [
-        `
+  selector: 'prizm-combobox-with-template-example',
+  templateUrl: './combobox-with-template-example.component.html',
+  styles: [
+    `
       .item {
         display: flex;
         gap: 0.5rem;
       }
     `,
-    ],
-    standalone: false
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class PrizmComboboxWithTemplateExampleComponent {
   readonly items = ['Красный', 'Зеленый', 'Синий'];

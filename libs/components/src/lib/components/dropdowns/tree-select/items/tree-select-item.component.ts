@@ -12,6 +12,7 @@ import {
   Renderer2,
   ViewChild,
   ViewContainerRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 import {
@@ -35,25 +36,26 @@ import { PrizmTreeSelectSearchDirective } from '../search';
 import { PrizmLifecycleDirective } from '../../../../directives';
 
 @Component({
-    selector: 'prizm-input-tree-select-item',
-    templateUrl: './tree-select-item.component.html',
-    styleUrl: './tree-select-item.component.less',
-    providers: [PrizmDestroyService],
-    hostDirectives: [
-        {
-            directive: PrizmDisabledDirective,
-            inputs: ['disabled'],
-            outputs: ['disabledChange'],
-        },
-    ],
-    imports: [
-        PrizmButtonComponent,
-        NgIf,
-        PrizmIconsFullComponent,
-        PrizmCallFuncPipe,
-        AsyncPipe,
-        PrizmLifecycleDirective,
-    ]
+  selector: 'prizm-input-tree-select-item',
+  templateUrl: './tree-select-item.component.html',
+  styleUrl: './tree-select-item.component.less',
+  providers: [PrizmDestroyService],
+  hostDirectives: [
+    {
+      directive: PrizmDisabledDirective,
+      inputs: ['disabled'],
+      outputs: ['disabledChange'],
+    },
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    PrizmButtonComponent,
+    NgIf,
+    PrizmIconsFullComponent,
+    PrizmCallFuncPipe,
+    AsyncPipe,
+    PrizmLifecycleDirective,
+  ],
 })
 export class PrizmTreeSelectItemComponent<T> extends PrizmAbstractTestId implements OnInit {
   get opened() {
