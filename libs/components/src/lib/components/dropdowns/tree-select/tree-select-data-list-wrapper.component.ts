@@ -8,7 +8,7 @@ import {
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
-import { NgIf, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { PrizmDataListDirective, PrizmDataListWrapperComponent } from '../../data-list';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 import { PrizmTreeSelectItemsDirective } from './tree-select-items.directive';
@@ -25,33 +25,32 @@ import { PolymorphOutletDirective, PrizmAutoFocusDirective } from '../../../dire
 import { FormsModule } from '@angular/forms';
 
 @Component({
-    selector: 'prizm-input-tree-select-data-list-wrapper',
-    templateUrl: './tree-select-data-list-wrapper.component.html',
-    styleUrl: './tree-select-data-list-wrapper.component.less',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        NgIf,
-        NgTemplateOutlet,
-        PrizmDataListWrapperComponent,
-        PrizmInputTextComponent,
-        PolymorphOutletDirective,
-        FormsModule,
-        PrizmInputCommonModule,
-        PrizmAutoFocusDirective,
-    ],
-    providers: [
-        PrizmDestroyService,
-        {
-            provide: PRIZM_TREE_SELECT_ITEMS_VIEW_CONTAINER_REF,
-            useFactory: () => new BehaviorSubject(null),
-        },
-    ],
-    hostDirectives: [
-        {
-            directive: PrizmTreeSelectItemsDirective,
-            inputs: ['items'],
-        },
-    ]
+  selector: 'prizm-input-tree-select-data-list-wrapper',
+  templateUrl: './tree-select-data-list-wrapper.component.html',
+  styleUrl: './tree-select-data-list-wrapper.component.less',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    NgTemplateOutlet,
+    PrizmDataListWrapperComponent,
+    PrizmInputTextComponent,
+    PolymorphOutletDirective,
+    FormsModule,
+    PrizmInputCommonModule,
+    PrizmAutoFocusDirective,
+  ],
+  providers: [
+    PrizmDestroyService,
+    {
+      provide: PRIZM_TREE_SELECT_ITEMS_VIEW_CONTAINER_REF,
+      useFactory: () => new BehaviorSubject(null),
+    },
+  ],
+  hostDirectives: [
+    {
+      directive: PrizmTreeSelectItemsDirective,
+      inputs: ['items'],
+    },
+  ],
 })
 export class PrizmTreeSelectDataListWrapperComponent
   extends PrizmAbstractTestId

@@ -1,4 +1,3 @@
-
 import { inject, InjectionToken, DOCUMENT } from '@angular/core';
 import { WINDOW } from '@ng-web-apis/common';
 import { merge, Observable, of, timer } from 'rxjs';
@@ -18,6 +17,7 @@ import {
 import { prizmTypedFromEvent } from '../observables/typed-from-event';
 import { prizmGetActualTarget } from '../util/dom/get-actual-target';
 import { prizmGetDocumentOrShadowRoot } from '../util/dom/prizm-get-document-or-shadow-root';
+import { PRIZM_REMOVED_ELEMENT } from './removed-element';
 
 export const PRIZM_ACTIVE_ELEMENT = new InjectionToken<Observable<EventTarget | null>>(
   `Active element on the document for ActiveZone`,
@@ -73,6 +73,7 @@ function isValidFocusout(target: any, removedElement: Element | null = null): bo
     prizmGetDocumentOrShadowRoot(target).activeElement !== target &&
     // Not due to button/input becoming disabled
     !target.disabled &&
+    target.isConnected !== false &&
     // Not due to element being removed from DOM
     (!removedElement || !removedElement.contains(target))
   );
@@ -86,7 +87,4 @@ function shadowRootActiveElement(root: Document): Observable<EventTarget | null>
       map(({ relatedTarget }) => relatedTarget)
     )
   );
-}
-function PRIZM_REMOVED_ELEMENT(PRIZM_REMOVED_ELEMENT: any): never {
-  throw new Error('Function not implemented.');
 }

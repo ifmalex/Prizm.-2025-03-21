@@ -14,7 +14,7 @@ import {
 import { PrizmSwitcherSize } from './switcher.interface';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
 import { BehaviorSubject } from 'rxjs';
-import { CommonModule } from '@angular/common';
+
 import { SWITCHER_CONTAINER, SWITCHER_VIEW_CONTAINER } from './swithcer.const';
 import {
   filterNotNullish,
@@ -40,7 +40,7 @@ import { debounceTime } from 'rxjs/operators';
   templateUrl: './switcher.component.html',
   styleUrls: ['./switcher.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, PrizmDisabledDirective],
+  imports: [PrizmDisabledDirective],
   providers: [
     prizmSetDefaultSize('l'),
     PrizmDestroyService,

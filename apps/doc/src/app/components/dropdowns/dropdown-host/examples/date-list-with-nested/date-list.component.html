@@ -16,12 +16,13 @@
     </div>
     <div class="box">
       <div class="list">
-        <prizm-radio-button
-          *ngFor="let item of data"
-          [label]="item.title"
-          [value]="item.range"
-          (click)="select(item)"
-        ></prizm-radio-button>
+        @for (item of data; track item) {
+          <prizm-radio-button
+            [label]="item.title"
+            [value]="item.range"
+            (click)="select(item)"
+          ></prizm-radio-button>
+        }
         <prizm-radio-button
           [label]="'Произвольный диапазон'"
           [value]="null"

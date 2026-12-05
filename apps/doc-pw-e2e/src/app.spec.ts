@@ -2,7 +2,11 @@ import { expect, test } from '@playwright/test';
 
 let pageErrors: string[];
 
-test.beforeEach(({ page }) => {
+test.beforeEach(async ({ page }) => {
+  // External analytics is outside the UI contract; local tests must not depend on its TLS/network.
+  await page.route('https://mc.yandex.ru/metrika/tag.js', route =>
+    route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
+  );
   pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('console', message => {
@@ -128,4 +132,79 @@ test('chart demo resizes by dragging and stops after mouse release', async ({ pa
   const width = (await content.boundingBox())!.width;
   await page.mouse.move(box!.x - 200, box!.y + box!.height / 2);
   expect((await content.boundingBox())!.width).toBe(width);
+});
+
+test('native dialog leave finishes before DOM removal and restores focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/components/dialogs/dialog');
+  const trigger = page.locator('prizm-dialog-service-example').getByRole('button', { name: 'Show Dialog' });
+  await trigger.click();
+  const dialog = page.locator('prizm-dialog');
+  await expect(dialog).toHaveClass(/prizm-dialog-enter/);
+  await dialog.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)));
+  await page.keyboard.press('Escape');
+  const overlay = page.locator('prizm-overlay');
+  await expect(overlay).toHaveAttribute('aria-hidden', 'true');
+  await expect(overlay).toHaveJSProperty('inert', true);
+  await expect(overlay).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('reduced motion disables native dialog animations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/components/dialogs/dialog');
+  const trigger = page.locator('prizm-dialog-service-example').getByRole('button', { name: 'Show Dialog' });
+  await trigger.click();
+  await expect(page.locator('prizm-dialog')).toBeVisible();
+  expect(
+    await page.locator('prizm-dialog').evaluate(element => getComputedStyle(element).animationDuration)
+  ).toBe('0s');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('prizm-overlay')).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('accordion preserves content while height animations finish or reverse', async ({ page }) => {
+  await page.goto('/components/accordion');
+  const item = page.locator('prizm-accordion-basic-example prizm-accordion-item').first();
+  const content = item.locator('.accordion__content');
+  const original = await content.elementHandle();
+  await expect.poll(() => content.evaluate(element => element.getBoundingClientRect().height)).toBe(0);
+  await item.locator('.accordion__header').click();
+  await expect
+    .poll(() => content.evaluate(element => element.getBoundingClientRect().height))
+    .toBeGreaterThan(32);
+  await content.evaluate(element =>
+    Promise.all(element.getAnimations().map(animation => animation.finished))
+  );
+  await item.locator('.accordion__header').click();
+  await expect.poll(() => content.evaluate(element => element.getBoundingClientRect().height)).toBe(0);
+  expect(await original!.evaluate(element => element.isConnected)).toBe(true);
+  await item.locator('.accordion__header').click();
+  await item.locator('.accordion__header').click();
+  await expect.poll(() => content.evaluate(element => element.getBoundingClientRect().height)).toBe(0);
+});
+
+test('navigation expands and collapses without destroying its children', async ({ page }) => {
+  await page.goto('/components/navigation');
+  const item = page.locator('prizm-navigation-item-expandable').first();
+  const children = item.locator(':scope > .container > .expandable');
+  const toggle = item.locator(':scope > .container > .nav > .nav__chevron');
+  await children.evaluate(element =>
+    Promise.all(element.getAnimations().map(animation => animation.finished))
+  );
+  const initial = await children.evaluate(element => element.getBoundingClientRect().height);
+  await toggle.click();
+  if (initial === 0) {
+    await expect
+      .poll(() => children.evaluate(element => element.getBoundingClientRect().height))
+      .toBeGreaterThan(0);
+  } else {
+    await expect.poll(() => children.evaluate(element => element.getBoundingClientRect().height)).toBe(0);
+  }
+  await children.evaluate(element =>
+    Promise.all(element.getAnimations().map(animation => animation.finished))
+  );
+  await toggle.click();
+  await expect.poll(() => children.evaluate(element => element.getBoundingClientRect().height)).toBe(initial);
 });

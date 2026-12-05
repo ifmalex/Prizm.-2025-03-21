@@ -1,1 +1,3 @@
-<span *ngFor="let item of content" [class.marked]="item?.marked">{{ item.substr }}</span>
+@for (item of content; track item) {
+  <span [class.marked]="item?.marked">{{ item.substr }}</span>
+}

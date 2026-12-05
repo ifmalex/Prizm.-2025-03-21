@@ -1,4 +1,4 @@
-import { NgClass, NgIf, NgStyle } from '@angular/common';
+import { NgClass, NgStyle } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -13,7 +13,7 @@ import {
   SimpleChanges,
   ViewChild,
   ViewChildren,
-  DOCUMENT
+  DOCUMENT,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { PrizmDestroyService, prizmEmptyQueryList } from '@prizm-ui/helpers';
@@ -25,21 +25,21 @@ import { PrizmSliderCnobValuePosition, PrizmSliderOrientation, PrizmSliderValue 
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 
 @Component({
-    selector: 'prizm-slider',
-    templateUrl: './slider.component.html',
-    styleUrls: ['./slider.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    host: {
-        class: `prizm-slider`,
-        '[class.horizontal]': 'isHorizontal',
-        '[class.vertical]': '!isHorizontal',
-        '[attr.disabled]': "isDisabled ? '' : null",
-    },
-    providers: [
-        { provide: NG_VALUE_ACCESSOR, useExisting: PrizmSliderComponent, multi: true },
-        PrizmDestroyService,
-    ],
-    imports: [NgIf, NgClass, NgStyle, PrizmSliderCnobComponent]
+  selector: 'prizm-slider',
+  templateUrl: './slider.component.html',
+  styleUrls: ['./slider.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: `prizm-slider`,
+    '[class.horizontal]': 'isHorizontal',
+    '[class.vertical]': '!isHorizontal',
+    '[attr.disabled]': "isDisabled ? '' : null",
+  },
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: PrizmSliderComponent, multi: true },
+    PrizmDestroyService,
+  ],
+  imports: [NgClass, NgStyle, PrizmSliderCnobComponent],
 })
 export class PrizmSliderComponent
   extends PrizmAbstractTestId

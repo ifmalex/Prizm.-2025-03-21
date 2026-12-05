@@ -6,13 +6,12 @@ import { tuiPure } from '@taiga-ui/cdk';
 import { PrizmDocSourceCodePathOptions } from '../../interfaces/source-code-path-options';
 import { PRIZM_DOC_SOURCE_CODE_TEXT } from '../../tokens/i18n';
 import { PRIZM_DOC_SOURCE_CODE } from '../../tokens/source-code';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: `prizm-doc-source-code`,
   templateUrl: `./source-code.template.html`,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, PolymorpheusTemplate, PolymorpheusOutlet, TuiButton],
+  imports: [PolymorpheusTemplate, PolymorpheusOutlet, TuiButton],
 })
 export class PrizmDocSourceCodeComponent {
   @Input()

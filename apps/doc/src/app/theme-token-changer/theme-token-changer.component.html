@@ -32,25 +32,28 @@
 
   <div>
     <prizm-scrollbar class="box">
-      <ng-container *ngIf="theme$ | async as theme; else loadingTemplate">
+      @if (theme$ | async; as theme) {
         <prizm-doc-documentation
           [hasTestId]="false"
           heading="Base variables"
           hostComponentKey="Base variables"
         >
-          <ng-template
-            *ngFor="let token of tokens"
-            [documentationPropertyName]="token"
-            [documentationPropertyValue]="tokenChangerService.getTokenValue(token, theme)"
-            [urlUpdate]="false"
-            (documentationPropertyValueChange)="tokenChangerService.updateTokenValue(token, theme, $event)"
-            documentationPropertyType="string"
-            documentationPropertyMode="css-var"
-          >
-            {{ token }}
-          </ng-template>
+          @for (token of tokens; track token) {
+            <ng-template
+              [documentationPropertyName]="token"
+              [documentationPropertyValue]="tokenChangerService.getTokenValue(token, theme)"
+              [urlUpdate]="false"
+              (documentationPropertyValueChange)="tokenChangerService.updateTokenValue(token, theme, $event)"
+              documentationPropertyType="string"
+              documentationPropertyMode="css-var"
+            >
+              {{ token }}
+            </ng-template>
+          }
         </prizm-doc-documentation>
-      </ng-container>
+      } @else {
+        <div class="loading">Загрузка</div>
+      }
     </prizm-scrollbar>
   </div>
 </div>
@@ -71,7 +74,3 @@
 <!--      {{ token }}-->
 <!--    </ng-template>-->
 <!--  </prizm-doc-documentation>-->
-
-<ng-template #loadingTemplate>
-  <div class="loading">Загрузка</div>
-</ng-template>

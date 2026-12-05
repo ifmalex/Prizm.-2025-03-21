@@ -10,17 +10,20 @@ export interface PrizmDurationOptions {
   params: { duration: number };
 }
 
-export const prizmFadeIn = trigger('prizmFadeIn', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmFadeIn = /* @__PURE__ */ trigger('prizmFadeIn', [
   transition(':enter', [style({ opacity: 0 }), animate(TRANSITION, style({ opacity: 1 }))], DURATION),
   transition(':leave', [style({ opacity: 1 }), animate(TRANSITION, style({ opacity: 0 }))], DURATION),
 ]);
 
-export const prizmHeightCollapse = trigger('prizmHeightCollapse', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmHeightCollapse = /* @__PURE__ */ trigger('prizmHeightCollapse', [
   transition(':enter', [style({ height: 0 }), animate(TRANSITION, style({ height: '*' }))], DURATION),
   transition(':leave', [style({ height: '*' }), animate(TRANSITION, style({ height: 0 }))], DURATION),
 ]);
 
-export const prizmHeightCollapseList = trigger('prizmHeightCollapseList', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmHeightCollapseList = /* @__PURE__ */ trigger('prizmHeightCollapseList', [
   transition(
     '* => *',
     [
@@ -43,12 +46,14 @@ export const prizmHeightCollapseList = trigger('prizmHeightCollapseList', [
   ),
 ]);
 
-export const prizmWidthCollapse = trigger('prizmWidthCollapse', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmWidthCollapse = /* @__PURE__ */ trigger('prizmWidthCollapse', [
   transition(':enter', [style({ width: 0 }), animate(TRANSITION, style({ width: '*' }))], DURATION),
   transition(':leave', [style({ width: '*' }), animate(TRANSITION, style({ width: 0 }))], DURATION),
 ]);
 
-export const prizmWidthCollapseList = trigger('prizmWidthCollapseList', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmWidthCollapseList = /* @__PURE__ */ trigger('prizmWidthCollapseList', [
   transition(
     '* => *',
     [
@@ -63,7 +68,8 @@ export const prizmWidthCollapseList = trigger('prizmWidthCollapseList', [
   ),
 ]);
 
-export const prizmFadeInList = trigger('prizmFadeInList', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmFadeInList = /* @__PURE__ */ trigger('prizmFadeInList', [
   transition(
     '* => *',
     [
@@ -86,7 +92,8 @@ export const prizmFadeInList = trigger('prizmFadeInList', [
   ),
 ]);
 
-export const prizmFadeInTop = trigger('prizmFadeInTop', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmFadeInTop = /* @__PURE__ */ trigger('prizmFadeInTop', [
   transition(
     ':enter',
     [
@@ -105,7 +112,8 @@ export const prizmFadeInTop = trigger('prizmFadeInTop', [
   ),
 ]);
 
-export const prizmFadeInBottom = trigger('prizmFadeInBottom', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmFadeInBottom = /* @__PURE__ */ trigger('prizmFadeInBottom', [
   transition(
     ':enter',
     [
@@ -124,7 +132,8 @@ export const prizmFadeInBottom = trigger('prizmFadeInBottom', [
   ),
 ]);
 
-export const prizmDropdownAnimation = trigger('prizmDropdownAnimation', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmDropdownAnimation = /* @__PURE__ */ trigger('prizmDropdownAnimation', [
   transition(
     `* => ${PrizmDropdownAnimation.FadeInTop}`,
     [
@@ -159,7 +168,8 @@ export const prizmDropdownAnimation = trigger('prizmDropdownAnimation', [
   ),
 ]);
 
-export const prizmScaleIn = trigger('prizmScaleIn', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmScaleIn = /* @__PURE__ */ trigger('prizmScaleIn', [
   transition(
     ':enter',
     [style({ transform: 'scale(0)' }), animate(TRANSITION, style({ transform: 'scale(1)' }))],
@@ -172,7 +182,8 @@ export const prizmScaleIn = trigger('prizmScaleIn', [
   ),
 ]);
 
-export const prizmScaleInList = trigger('prizmScaleInList', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmScaleInList = /* @__PURE__ */ trigger('prizmScaleInList', [
   transition(
     '* => *',
     [
@@ -197,7 +208,8 @@ export const prizmScaleInList = trigger('prizmScaleInList', [
   ),
 ]);
 
-export const prizmSlideIn = trigger('prizmSlideIn', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideIn = /* @__PURE__ */ trigger('prizmSlideIn', [
   transition(
     `* => left`,
     [style({ transform: 'translateX(-100%)' }), animate(TRANSITION, style({ transform: 'translateX(0)' }))],
@@ -220,7 +232,8 @@ export const prizmSlideIn = trigger('prizmSlideIn', [
   ),
 ]);
 
-export const prizmSlideInLeft = trigger('prizmSlideInLeft', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideInLeft = /* @__PURE__ */ trigger('prizmSlideInLeft', [
   transition(
     ':enter',
     [style({ transform: 'translateX(-100%)' }), animate(TRANSITION, style({ transform: 'translateX(0)' }))],
@@ -233,7 +246,8 @@ export const prizmSlideInLeft = trigger('prizmSlideInLeft', [
   ),
 ]);
 
-export const prizmSlideInLeftList = trigger('prizmSlideInLeftList', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideInLeftList = /* @__PURE__ */ trigger('prizmSlideInLeftList', [
   transition(
     '* => *',
     [
@@ -258,7 +272,8 @@ export const prizmSlideInLeftList = trigger('prizmSlideInLeftList', [
   ),
 ]);
 
-export const prizmSlideInRight = trigger('prizmSlideInRight', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideInRight = /* @__PURE__ */ trigger('prizmSlideInRight', [
   transition(
     ':enter',
     [style({ transform: 'translateX(100%)' }), animate(TRANSITION, style({ transform: 'translateX(0)' }))],
@@ -271,7 +286,8 @@ export const prizmSlideInRight = trigger('prizmSlideInRight', [
   ),
 ]);
 
-export const prizmSlideInRightList = trigger('prizmSlideInRightList', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideInRightList = /* @__PURE__ */ trigger('prizmSlideInRightList', [
   transition(
     '* => *',
     [
@@ -296,7 +312,8 @@ export const prizmSlideInRightList = trigger('prizmSlideInRightList', [
   ),
 ]);
 
-export const prizmSlideInTop = trigger('prizmSlideInTop', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideInTop = /* @__PURE__ */ trigger('prizmSlideInTop', [
   transition(
     ':enter',
     [
@@ -315,7 +332,8 @@ export const prizmSlideInTop = trigger('prizmSlideInTop', [
   ),
 ]);
 
-export const prizmSlideInTopList = trigger('prizmSlideInTopList', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideInTopList = /* @__PURE__ */ trigger('prizmSlideInTopList', [
   transition(
     '* => *',
     [
@@ -340,7 +358,8 @@ export const prizmSlideInTopList = trigger('prizmSlideInTopList', [
   ),
 ]);
 
-export const prizmSlideInBottom = trigger('prizmSlideInBottom', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideInBottom = /* @__PURE__ */ trigger('prizmSlideInBottom', [
   transition(
     ':enter',
     [style({ transform: 'translateY(-100%)' }), animate(TRANSITION, style({ transform: 'translateY(0)' }))],
@@ -353,7 +372,8 @@ export const prizmSlideInBottom = trigger('prizmSlideInBottom', [
   ),
 ]);
 
-export const prizmSlideInBottomList = trigger('prizmSlideInBottomList', [
+/** @deprecated Legacy Angular trigger; use native CSS or animate.enter/animate.leave. */
+export const prizmSlideInBottomList = /* @__PURE__ */ trigger('prizmSlideInBottomList', [
   transition(
     '* => *',
     [

@@ -28,38 +28,36 @@ import {
   PrizmStringifyDirective,
 } from '@prizm-ui/helpers';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
-import { AsyncPipe, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { PrizmHintDirective } from '../../directives';
 import { PrizmChipsItemComponent } from './chips-item';
 import { PrizmInputLayoutComponent } from '../input';
 
 @Component({
-    selector: 'prizm-chips',
-    templateUrl: './chips.component.html',
-    styleUrls: ['./chips.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [
-        {
-            provide: NG_VALUE_ACCESSOR,
-            useExisting: forwardRef(() => PrizmChipsComponent),
-            multi: true,
-        },
-        PrizmDestroyService,
-    ],
-    hostDirectives: [],
-    imports: [
-        NgIf,
-        NgFor,
-        AsyncPipe,
-        PrizmChipsItemComponent,
-        PrizmCallFuncPipe,
-        PrizmLetDirective,
-        PrizmHintDirective,
-        PrizmOverflowItemDirective,
-        PrizmOverflowHostDirective,
-        PrizmContextDirective,
-        PrizmContextGetByKysPipe,
-    ]
+  selector: 'prizm-chips',
+  templateUrl: './chips.component.html',
+  styleUrls: ['./chips.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => PrizmChipsComponent),
+      multi: true,
+    },
+    PrizmDestroyService,
+  ],
+  hostDirectives: [],
+  imports: [
+    AsyncPipe,
+    PrizmChipsItemComponent,
+    PrizmCallFuncPipe,
+    PrizmLetDirective,
+    PrizmHintDirective,
+    PrizmOverflowItemDirective,
+    PrizmOverflowHostDirective,
+    PrizmContextDirective,
+    PrizmContextGetByKysPipe,
+  ],
 })
 export class PrizmChipsComponent<T = any>
   extends PrizmAbstractTestId

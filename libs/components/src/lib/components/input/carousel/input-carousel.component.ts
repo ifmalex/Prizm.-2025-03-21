@@ -18,7 +18,7 @@ import { PrizmInputCarouselContent } from './carousel-content/carousel-content.i
 import { PrizmInputCommonModule, PrizmInputNgControl } from '../common';
 import { takeUntil, tap } from 'rxjs/operators';
 import { PrizmInputCarousel } from './types';
-import { NgIf } from '@angular/common';
+
 import { PrizmInputCarouselAuxiliaryLeftComponent } from './input-carousel-auxiliary-left.component';
 import { PrizmInputCarouselAuxiliaryRightComponent } from './input-carousel-auxiliary-right.component';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
@@ -52,7 +52,6 @@ import {
     '[attr.tabindex]': "disabled ? null : '0'",
   },
   imports: [
-    NgIf,
     PrizmInputCommonModule,
     PrizmInputCarouselAuxiliaryLeftComponent,
     PrizmInputCarouselAuxiliaryRightComponent,

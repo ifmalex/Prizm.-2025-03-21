@@ -5,24 +5,22 @@
   [closeByEsc]="true"
   prizmDropdownHostWidth="100%"
 >
-  <ng-container *ngFor="let item of items; let idx = index">
-    <ng-container *ngIf="idx === currentIdx">
+  @for (item of items; track item; let idx = $index) {
+    @if (idx === currentIdx) {
       <ng-container *ngTemplateOutlet="item.template as data; context: context"></ng-container>
-    </ng-container>
-  </ng-container>
+    }
+  }
 </prizm-dropdown-host>
 
 <ng-template #dropdown>
   <prizm-data-list class="block">
-    <ng-container *ngIf="items?.length">
-      <prizm-listing-item
-        *ngFor="let item of items; let idx = index"
-        [selected]="idx === currentIdx"
-        (click)="select(idx)"
-      >
-        {{ item.name }}
-      </prizm-listing-item>
-    </ng-container>
+    @if (items?.length) {
+      @for (item of items; track item; let idx = $index) {
+        <prizm-listing-item [selected]="idx === currentIdx" (click)="select(idx)">
+          {{ item.name }}
+        </prizm-listing-item>
+      }
+    }
   </prizm-data-list>
 </ng-template>
 

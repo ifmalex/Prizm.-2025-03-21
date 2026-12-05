@@ -5,7 +5,9 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   template: `
     <div>Header</div>
     <div class="button-box">
-      <button *ngFor="let item of items" prizmButton>{{ item }}</button>
+      @for (item of items; track item) {
+        <button prizmButton>{{ item }}</button>
+      }
     </div>
     <div>Footer</div>
   `,

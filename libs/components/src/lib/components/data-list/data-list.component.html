@@ -4,14 +4,17 @@
 
 <ng-container *polymorphOutlet="content as data">
   <div class="body">
-    <prizm-scrollbar
-      *ngIf="scroll !== 'none'; else simpleTemplate"
-      [visibility]="$any(scroll)"
-      [style.min-height]="minDropdownHeight"
-      [style.max-height]="maxDropdownHeight"
-    >
-      <ng-container *ngTemplateOutlet="simpleTemplate"></ng-container>
-    </prizm-scrollbar>
+    @if (scroll !== 'none') {
+      <prizm-scrollbar
+        [visibility]="$any(scroll)"
+        [style.min-height]="minDropdownHeight"
+        [style.max-height]="maxDropdownHeight"
+      >
+        <ng-container *ngTemplateOutlet="simpleTemplate"></ng-container>
+      </prizm-scrollbar>
+    } @else {
+      <ng-content></ng-content>
+    }
 
     <ng-template #simpleTemplate>
       <ng-content></ng-content>

@@ -1,10 +1,11 @@
-<prizm-tree
-  *ngFor="let item of data.children"
-  [prizmTreeController]="true"
-  [value]="item"
-  [content]="content"
-  [childrenHandler]="handler"
-></prizm-tree>
+@for (item of data.children; track item) {
+  <prizm-tree
+    [prizmTreeController]="true"
+    [value]="item"
+    [content]="content"
+    [childrenHandler]="handler"
+  ></prizm-tree>
+}
 
 <ng-template #content let-item>
   {{ item.text }}

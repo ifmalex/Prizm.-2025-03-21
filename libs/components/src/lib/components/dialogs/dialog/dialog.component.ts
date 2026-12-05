@@ -1,8 +1,16 @@
-import { ChangeDetectionStrategy, Component, HostBinding, Inject, inject, Input } from '@angular/core';
+import {
+  ANIMATION_MODULE_TYPE,
+  ChangeDetectionStrategy,
+  Component,
+  HostBinding,
+  Inject,
+  inject,
+  Input,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 import { PRIZM_ANIMATIONS_DURATION } from '../../../tokens';
 import { PRIZM_DIALOG_CLOSE_STREAM, PRIZM_DIALOG_PROVIDERS } from './dialog-options';
-import { PrizmAnimationOptions, prizmFadeIn, prizmSlideInTop } from '../../../animations';
+import type { PrizmAnimationOptions } from '../../../animations/types';
 import { prizmPure } from '@prizm-ui/core';
 import { takeUntil } from 'rxjs/operators';
 import { PrizmDestroyService, PrizmToTypePipe } from '@prizm-ui/helpers';
@@ -19,7 +27,7 @@ import {
   PrizmHintOnOverflowDirective,
 } from '../../../directives';
 import { PrizmAbstractTestId } from '../../../abstract/interactive';
-import { CommonModule } from '@angular/common';
+
 import { PrizmTheme, PrizmThemeModule } from '@prizm-ui/theme';
 import { PrizmButtonComponent } from '../../button';
 import { PrizmScrollbarModule } from '../../scrollbar';
@@ -27,26 +35,38 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsXmark } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-dialog',
-    templateUrl: './dialog.component.html',
-    styleUrls: ['./dialog.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: PRIZM_DIALOG_PROVIDERS,
-    animations: [prizmSlideInTop, prizmFadeIn],
-    imports: [
-        CommonModule,
-        PolymorphModule,
-        PrizmThemeModule,
-        PrizmButtonComponent,
-        PrizmFocusTrapDirective,
-        PrizmToTypePipe,
-        PrizmScrollbarModule,
-        PrizmHintOnOverflowDirective,
-    ]
+  host: { 'animate.enter': 'prizm-dialog-enter' },
+  selector: 'prizm-dialog',
+  templateUrl: './dialog.component.html',
+  styleUrls: ['./dialog.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: PRIZM_DIALOG_PROVIDERS,
+  imports: [
+    PolymorphModule,
+    PrizmThemeModule,
+    PrizmButtonComponent,
+    PrizmFocusTrapDirective,
+    PrizmToTypePipe,
+    PrizmScrollbarModule,
+    PrizmHintOnOverflowDirective,
+  ],
 })
 export class PrizmDialogComponent<O = unknown, DATA = unknown> extends PrizmAbstractTestId {
   @Input()
   public context!: PrizmBaseDialogContext<O, PrizmDialogOptions<O, DATA>>;
+
+  @HostBinding('style.--prizm-animation-duration')
+  protected get nativeDuration(): string {
+    return this.nativeAnimationDisabled ? '0ms' : this.duration + 'ms';
+  }
+
+  @HostBinding('attr.data-prizm-overlay-animation')
+  protected get nativeOverlayDuration(): number {
+    return this.nativeAnimationDisabled ? 0 : this.duration;
+  }
+
+  private readonly nativeAnimationDisabled =
+    inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations';
 
   @Input()
   public close!: () => void;
@@ -65,8 +85,6 @@ export class PrizmDialogComponent<O = unknown, DATA = unknown> extends PrizmAbst
     return this.context.id as string;
   }
 
-  @HostBinding('@prizmSlideInTop')
-  @HostBinding('@prizmFadeIn')
   public get slideInTop(): PrizmAnimationOptions {
     return this.animation;
   }
@@ -118,7 +136,7 @@ export class PrizmDialogComponent<O = unknown, DATA = unknown> extends PrizmAbst
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);
 
   constructor(
-    @Inject(PRIZM_ANIMATIONS_DURATION) private readonly duration: number,
+    @Inject(PRIZM_ANIMATIONS_DURATION) protected readonly duration: number,
     @Inject(PRIZM_DIALOG_CLOSE_STREAM) readonly close$: Observable<unknown>,
     private readonly destroy$: PrizmDestroyService
   ) {

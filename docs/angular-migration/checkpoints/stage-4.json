@@ -1,0 +1,275 @@
+{
+  "stage": 4,
+  "base": "ee4b61d8bca196fbca303943ca488115994c26a7",
+  "versions": {
+    "@angular/core": "22.3.2",
+    "@angular/cdk": "22.3.2",
+    "@angular/cli": "22.3.0",
+    "nx": "24.1.1",
+    "typescript": "6.0.3",
+    "jest": "30.5.2",
+    "jest-preset-angular": "17.0.3",
+    "@taiga-ui/core": "4.111.0"
+  },
+  "environment": {
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  },
+  "checks": [
+    {
+      "label": "ci4-final",
+      "command": ["npm", "ci", "--strict-peer-deps", "--no-audit", "--no-fund", "--offline"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 26.38,
+      "log": "ci4-final.log",
+      "logSha256": "31725eb480e2e5117ac7f8b74f13e300f08c16e9490075e028bfb3e8164857a7"
+    },
+    {
+      "label": "control-flow4-projects",
+      "command": [
+        "node",
+        "--max-old-space-size=8192",
+        "node_modules/nx/dist/bin/nx.js",
+        "generate",
+        "@angular/core:control-flow",
+        "--path=",
+        "--format=false",
+        "--no-interactive"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 12.67,
+      "log": "control-flow4-projects.log",
+      "logSha256": "8b70d2dfdabd0a90f26162ac13e68461e06d0f405a32a18cfe9943532226848e"
+    },
+    {
+      "label": "control-flow4-scoped",
+      "command": [
+        "node",
+        "--max-old-space-size=8192",
+        "node_modules/nx/dist/bin/nx.js",
+        "generate",
+        "@angular/core:control-flow",
+        "--path=",
+        "--format=false",
+        "--no-interactive"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 12.21,
+      "log": "control-flow4-scoped.log",
+      "logSha256": "0378f6c007b880f99590d62a1d28b15c02504125b16d54c4136303642efce8e9"
+    },
+    {
+      "label": "builds4-verified",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run-many",
+        "--target=build",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 156.22,
+      "log": "builds4-verified.log",
+      "logSha256": "ee375a2790bc91445eb6d6e8798ca78a1e142f37364528aca16215a675290a4f"
+    },
+    {
+      "label": "unit4-ready",
+      "command": ["npm", "test", "--", "--skip-nx-cache", "--outputStyle=stream-without-prefixes"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 32.4,
+      "log": "unit4-ready.log",
+      "logSha256": "a5f43a8615897dd77754be74cc1afefe7ee2e6b40c30f84aae373e55344c81eb"
+    },
+    {
+      "label": "lint4-ready",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run-many",
+        "--target=lint",
+        "--all",
+        "--parallel=2",
+        "--skip-nx-cache",
+        "--outputStyle=stream-without-prefixes"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 17.54,
+      "log": "lint4-ready.log",
+      "logSha256": "6e95cf4ca0f390cec858d94a90c5cbe3d9fd91de2115b90e6d758f2ff67f8d4a"
+    },
+    {
+      "label": "browser4-verified",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "apps/doc-pw-e2e/playwright.config.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 13.23,
+      "log": "browser4-verified.log",
+      "logSha256": "bf990293b406a3d345420249256dacc86161372ef11e970a0b87c900fceaed95"
+    },
+    {
+      "label": "e2e-types4-final",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "apps/doc-pw-e2e/tsconfig.e2e.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.49,
+      "log": "e2e-types4-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cypress-types4-final",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "apps/doc-e2e/tsconfig.json",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 0.5,
+      "log": "cypress-types4-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "audit4",
+      "command": ["node", "tools/angular-migration/audit-templates.cjs"],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 1.11,
+      "log": "audit4.log",
+      "logSha256": "8b6c4771105f03219d134fda8937526e42821c1b8588b667f076ea1f7cc36dce"
+    },
+    {
+      "label": "http4",
+      "command": [
+        "node",
+        "node_modules/jest/bin/jest.js",
+        "--config",
+        "apps/doc/jest.config.ts",
+        "--runInBand",
+        "--no-color",
+        "--runTestsByPath",
+        "apps/doc/src/app/components/file-upload/file-upload-http.spec.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 24.86,
+      "log": "http4.log",
+      "logSha256": "86d82c20dbdfa168b25fdc0f7e53dc77c1af16e5d4d02db7c42193c4afb7903a"
+    },
+    {
+      "label": "unit4-keys",
+      "command": [
+        "node",
+        "node_modules/jest/bin/jest.js",
+        "--config",
+        "libs/components/jest.config.ts",
+        "--runInBand",
+        "--no-color",
+        "--runTestsByPath",
+        "libs/components/src/lib/components/table/tbody/tbody-control-flow.spec.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 3.18,
+      "log": "unit4-keys.log",
+      "logSha256": "7b1741503e5211ca8677368bde66c286754d42986fd9e546c19867b8976a1bbb"
+    },
+    {
+      "label": "unit4-timing",
+      "command": [
+        "node",
+        "node_modules/jest/bin/jest.js",
+        "--config",
+        "libs/components/jest.config.ts",
+        "--runInBand",
+        "--no-color",
+        "--runTestsByPath",
+        "libs/components/src/lib/components/scrollbar/scroll-controls-animation.spec.ts",
+        "libs/components/src/lib/animations/collapse.directive.spec.ts"
+      ],
+      "exitCode": 0,
+      "timeout": false,
+      "seconds": 1.93,
+      "log": "unit4-timing.log",
+      "logSha256": "d4bdec19b347fb179895fa039546cb1a8c1011e161da0c80507aa63540ad78d7"
+    }
+  ],
+  "unitTests": {
+    "passed": 362,
+    "skipped": 17,
+    "failed": 0,
+    "passedSuites": 114,
+    "skippedSuites": 4
+  },
+  "testTargets": 18,
+  "targetsWithTests": 9,
+  "emptyTestTargets": 9,
+  "buildTargets": 16,
+  "lintTargets": 20,
+  "browserTestsPassed": 14,
+  "lockSha256": "f7835cecd1d5fd49fae824331dd1f8588bf281e9f368b12ef0c8453633e085cd",
+  "audit": {
+    "htmlTemplates": 682,
+    "inlineTemplates": 47,
+    "legacyTemplateBindings": [],
+    "legacyCommonImports": [],
+    "legacyComponentAnimations": [],
+    "animationCompatibilityFiles": ["libs/components/src/lib/animations/animations.ts"],
+    "privateAngularApiFiles": [
+      "libs/doc/base/src/lib/components/host/get-directive-info.ts",
+      "libs/doc/base/src/lib/components/host/host-element.service.ts"
+    ]
+  },
+  "publicLegacyTriggerExportsRetained": 20,
+  "initialBundleMB": 5.87,
+  "unchangedInitialBundleErrorBudgetMB": 6,
+  "baselineDiagnostic": {
+    "label": "baseline-table-remount4",
+    "command": [
+      "node",
+      "node_modules/jest/bin/jest.js",
+      "--config",
+      "libs/components/jest.config.ts",
+      "--runInBand",
+      "--no-color",
+      "--runTestsByPath",
+      "libs/components/src/lib/components/table/tbody/stage4-baseline-comparison.spec.ts",
+      "-t",
+      "documents Angular view reuse"
+    ],
+    "exitCode": 1,
+    "timeout": false,
+    "seconds": 12.33,
+    "log": "baseline-table-remount4.log",
+    "expectedExitCode": 1,
+    "verifiedDiagnostic": "NG0100",
+    "baseCode": "ee4b61d8bca196fbca303943ca488115994c26a7 (equivalent stage 3 source)",
+    "temporaryFixtureRemoved": true,
+    "logSha256": "3a0e5943e8f33198a6156b85dd184cd39b62026b58f8c05153a65a3ae2802691"
+  },
+  "deployRun": false,
+  "stage5Started": false,
+  "externalAnalytics": "Only https://mc.yandex.ru/metrika/tag.js is stubbed in Playwright. Application console/page errors remain strict."
+}

@@ -107,16 +107,18 @@
           </tr>
         </ng-container>
 
-        <ng-container #footerTemplate *ngIf="$any(i) + 1 === products.length">
-          <tr prizmTr>
-            <td class="format__number" [prizmStickyBottom]="true" prizmTd></td>
-            <td [prizmStickyBottom]="true" prizmTd></td>
-            <td [prizmStickyBottom]="true" prizmTd></td>
-            <td class="format__number" [prizmStickyBottom]="true" prizmTd>
-              {{ sum }}
-            </td>
-          </tr>
-        </ng-container>
+        @if ($any(i) + 1 === products.length) {
+          <ng-container #footerTemplate>
+            <tr prizmTr>
+              <td class="format__number" [prizmStickyBottom]="true" prizmTd></td>
+              <td [prizmStickyBottom]="true" prizmTd></td>
+              <td [prizmStickyBottom]="true" prizmTd></td>
+              <td class="format__number" [prizmStickyBottom]="true" prizmTd>
+                {{ sum }}
+              </td>
+            </tr>
+          </ng-container>
+        }
       </ng-container>
     </tbody>
   </table>

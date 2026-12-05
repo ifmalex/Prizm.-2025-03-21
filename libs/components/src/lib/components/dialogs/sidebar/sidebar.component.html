@@ -1,107 +1,111 @@
 <div class="box" [prizmTheme]="theme" prizmFocusTrap>
-  <div
-    class="header prizm-font-title-h4"
-    *ngIf="context.headerTemplate ?? context.header"
-    [ngSwitch]="!!context.headerTemplate"
-  >
-    <ng-container *ngSwitchCase="true">
-      <ng-container *polymorphOutlet="context.headerTemplate as headerTemplate; context: context">
-        {{ headerTemplate }}
-      </ng-container>
-    </ng-container>
-    <ng-container *ngSwitchDefault>
-      <ng-container *polymorphOutlet="context.header as data; context: context">
-        <div class="title" #host [prizmHintOnOverflow]="context.header" [prizmHintOnOverflowEl]="host">
-          {{ data }}
-        </div>
-      </ng-container>
-      <button
-        *ngIf="context.closeable"
-        [size]="'m'"
-        [icon]="'xmark'"
-        (click)="closeSidebar()"
-        appearanceType="ghost"
-        appearance="secondary"
-        prizmIconButton
-      ></button>
-    </ng-container>
-  </div>
+  @if (context.headerTemplate ?? context.header) {
+    <div class="header prizm-font-title-h4">
+      @switch (!!context.headerTemplate) {
+        @case (true) {
+          <ng-container *polymorphOutlet="context.headerTemplate as headerTemplate; context: context">
+            {{ headerTemplate }}
+          </ng-container>
+        }
+        @default {
+          <ng-container *polymorphOutlet="context.header as data; context: context">
+            <div class="title" #host [prizmHintOnOverflow]="context.header" [prizmHintOnOverflowEl]="host">
+              {{ data }}
+            </div>
+          </ng-container>
+          @if (context.closeable) {
+            <button
+              [size]="'m'"
+              [icon]="'xmark'"
+              (click)="closeSidebar()"
+              appearanceType="ghost"
+              appearance="secondary"
+              prizmIconButton
+            ></button>
+          }
+        }
+      }
+    </div>
+  }
 
   <div class="content prizm-font-main-body-14">
     <ng-container *polymorphOutlet="context.outerContent as outerContent">
-      <ng-container *ngIf="outerContent; else innerTemplate">
+      @if (outerContent) {
         {{ outerContent }}
-      </ng-container>
-      <ng-template #innerTemplate>
+      } @else {
         <prizm-scrollbar class="scrollbar full-height" [visibility]="context.scrollbarVisibility ?? 'auto'">
           <div class="full-height" *polymorphOutlet="context.content as text; context: context">
             {{ text }}
           </div>
         </prizm-scrollbar>
-      </ng-template>
+      }
     </ng-container>
   </div>
 
-  <div class="footer prizm-font-btn-links-14" *ngIf="!context.hideFooter">
-    @let dictionary = dictionary$ | async;
-    <ng-container *ngIf="context.footer; else notFooter">
-      <div *polymorphOutlet="context.footer as footer; context: context">
-        {{ footer }}
-      </div>
-    </ng-container>
-    <ng-template #notFooter>
-      <ng-container>
-        <div class="horizontal">
-          <div class="left">
-            <ng-container
-              *ngIf="context.supportButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.supportButton,
-                defaultText: $safeNavigationMigration(dictionary?.continue),
-              }"
-            >
-            </ng-container>
-          </div>
-          <div class="right">
-            <ng-container
-              *ngIf="context.cancelButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.cancelButton,
-                defaultText: $safeNavigationMigration(dictionary?.cancel),
-              }"
-            >
-            </ng-container>
-
-            <ng-container
-              *ngIf="context.confirmButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.confirmButton,
-                defaultText: $safeNavigationMigration(dictionary?.confirm),
-              }"
-            >
-            </ng-container>
-          </div>
+  @if (!context.hideFooter) {
+    <div class="footer prizm-font-btn-links-14">
+      @let dictionary = dictionary$ | async;
+      @if (context.footer) {
+        <div *polymorphOutlet="context.footer as footer; context: context">
+          {{ footer }}
         </div>
-      </ng-container>
+      } @else {
+        <ng-container>
+          <div class="horizontal">
+            <div class="left">
+              @if (context.supportButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.supportButton,
+                    defaultText: $safeNavigationMigration(dictionary?.continue),
+                  }"
+                >
+                </ng-container>
+              }
+            </div>
+            <div class="right">
+              @if (context.cancelButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.cancelButton,
+                    defaultText: $safeNavigationMigration(dictionary?.cancel),
+                  }"
+                >
+                </ng-container>
+              }
 
-      <ng-template #buttonTemplate let-button="button" let-defaultText="defaultText">
-        <button
-          [style]="button.style"
-          [appearance]="button.appearance"
-          [appearanceType]="button.appearanceType"
-          [disabled]="$any(button.disabled ?? false | prizmToObservable | async)"
-          [showLoader]="$any(button.showLoader ?? false | prizmToObservable | async)"
-          [size]="button.size"
-          [icon]="button.icon"
-          (click)="button.action(context)"
-          prizmButton
-        >
-          {{ button.text ?? defaultText }}
-        </button>
-      </ng-template>
-    </ng-template>
-  </div>
+              @if (context.confirmButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.confirmButton,
+                    defaultText: $safeNavigationMigration(dictionary?.confirm),
+                  }"
+                >
+                </ng-container>
+              }
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #buttonTemplate let-button="button" let-defaultText="defaultText">
+          <button
+            [style]="button.style"
+            [appearance]="button.appearance"
+            [appearanceType]="button.appearanceType"
+            [disabled]="$any(button.disabled ?? false | prizmToObservable | async)"
+            [showLoader]="$any(button.showLoader ?? false | prizmToObservable | async)"
+            [size]="button.size"
+            [icon]="button.icon"
+            (click)="button.action(context)"
+            prizmButton
+          >
+            {{ button.text ?? defaultText }}
+          </button>
+        </ng-template>
+      }
+    </div>
+  }
 </div>

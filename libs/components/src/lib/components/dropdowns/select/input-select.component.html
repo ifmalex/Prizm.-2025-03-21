@@ -69,7 +69,7 @@
         (blur)="focused$$.next(false)"
         prizmInput
       >
-        <ng-container *ngIf="isNotNullish(val); else placeholderTemplate">
+        @if (isNotNullish(val)) {
           <ng-container
             *polymorphOutlet="
               valueTemplate as content;
@@ -90,27 +90,28 @@
               {{ text }}
             </ng-container>
           </ng-container>
-        </ng-container>
-        <ng-template #placeholderTemplate>
+        } @else {
           <div class="placeholder">{{ placeholder }}</div>
-        </ng-template>
+        }
       </div>
     </ng-template>
 
     <ng-template #dropdown>
-      <div class="list-search-item" *ngIf="searchable">
-        <prizm-input-layout [label]="searchLabelTranslation$ | async">
-          <input
-            class="input-search"
-            [ngModel]="printing$.value"
-            [ngModelOptions]="{ standalone: true }"
-            (ngModelChange)="dropdownHostRef.reCalculatePositions(1000 / 16); printing$.next($event)"
-            prizmInput
-            prizmAutoFocus
-          />
-          <button [interactive]="true" prizmInputIconButton="magnifying-glass" prizm-input-right></button>
-        </prizm-input-layout>
-      </div>
+      @if (searchable) {
+        <div class="list-search-item">
+          <prizm-input-layout [label]="searchLabelTranslation$ | async">
+            <input
+              class="input-search"
+              [ngModel]="printing$.value"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="dropdownHostRef.reCalculatePositions(1000 / 16); printing$.next($event)"
+              prizmInput
+              prizmAutoFocus
+            />
+            <button [interactive]="true" prizmInputIconButton="magnifying-glass" prizm-input-right></button>
+          </prizm-input-layout>
+        </div>
+      }
       <prizm-data-list
         class="block"
         *prizmLet="(filteredItems$ | async) ?? [] as items"
@@ -118,18 +119,19 @@
         [style.--prizm-data-list-border]="0"
         (prizmOnDestroy)="onTouch()"
       >
-        <ng-container *ngIf="items?.length; else emptyTemplate">
+        @if (items?.length) {
           <ng-container *polymorphOutlet="$safeNavigationMigration(customItemDataList?.template)">
-            <prizm-input-select-item *ngFor="let item of items" [item]="item"></prizm-input-select-item>
+            @for (item of items; track item) {
+              <prizm-input-select-item [item]="item"></prizm-input-select-item>
+            }
           </ng-container>
-        </ng-container>
-        <ng-template #emptyTemplate>
+        } @else {
           <div class="empty-template">
             <ng-container *polymorphOutlet="emptyContent as content">
               {{ content }}
             </ng-container>
           </div>
-        </ng-template>
+        }
       </prizm-data-list>
     </ng-template>
   </prizm-dropdown-host>

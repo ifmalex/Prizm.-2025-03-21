@@ -4,30 +4,31 @@
   [disabled]="disabled"
   [tabIndex]="(isActiveTab$ | async) ? -1 : ''"
 >
-  <div class="page__icon" *ngIf="icon">
-    <ng-container *polymorphOutlet="icon; context: $any({ idx: idx$ | async, tab: this })">
-      <prizm-icons-full class="icon icon__mark" [size]="16" [name]="$any(icon)"> </prizm-icons-full>
-    </ng-container>
-  </div>
-  <span class="page__title" *ngIf="content">
-    <ng-container *polymorphOutlet="content; context: $any({ idx: idx$ | async, tab: this })">
-      {{ content }}
-    </ng-container>
-  </span>
+  @if (icon) {
+    <div class="page__icon">
+      <ng-container *polymorphOutlet="icon; context: $any({ idx: idx$ | async, tab: this })">
+        <prizm-icons-full class="icon icon__mark" [size]="16" [name]="$any(icon)"> </prizm-icons-full>
+      </ng-container>
+    </div>
+  }
+  @if (content) {
+    <span class="page__title">
+      <ng-container *polymorphOutlet="content; context: $any({ idx: idx$ | async, tab: this })">
+        {{ content }}
+      </ng-container>
+    </span>
+  }
   <prizm-counter
     [value]="count"
     [status]="_counterOptions.status"
     [disabled]="_counterOptions.disabled"
     [maxValue]="_counterOptions.maxValue"
   ></prizm-counter>
-  <div
-    class="page__cancel"
-    *ngIf="closable && !disabled"
-    [prizmHint]="closeText$ | async"
-    (click)="onClose($event)"
-  >
-    <ng-container *polymorphOutlet="closeIcon; context: $any({ idx: idx$ | async, tab: this })">
-      <prizm-icons-full class="icon" [name]="$any(closeIcon)" [size]="16"></prizm-icons-full>
-    </ng-container>
-  </div>
+  @if (closable && !disabled) {
+    <div class="page__cancel" [prizmHint]="closeText$ | async" (click)="onClose($event)">
+      <ng-container *polymorphOutlet="closeIcon; context: $any({ idx: idx$ | async, tab: this })">
+        <prizm-icons-full class="icon" [name]="$any(closeIcon)" [size]="16"></prizm-icons-full>
+      </ng-container>
+    </div>
+  }
 </button>

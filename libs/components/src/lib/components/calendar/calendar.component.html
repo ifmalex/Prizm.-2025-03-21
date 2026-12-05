@@ -1,5 +1,5 @@
 <div class="calendar-host">
-  <ng-container *ngIf="year || clickedMonth; else calendar">
+  @if (year || clickedMonth) {
     <prizm-primitive-year-month-pagination
       class="z-pagination"
       [min]="computedMinViewedMonth"
@@ -14,17 +14,17 @@
       automation-id="prizm-calendar__pagination"
     ></prizm-primitive-year-month-pagination>
     <prizm-scrollbar class="z-scrollbar" automation-id="prizm-calendar__scrollbar">
-      <prizm-primitive-year-picker
-        *ngIf="year; else monthPickerTemplate"
-        [min]="min"
-        [max]="max"
-        [initialItem]="year"
-        [value]="value"
-        [rangeState]="rangeState"
-        (yearClick)="onPickerYearClick($event)"
-        automation-id="prizm-calendar__year"
-      ></prizm-primitive-year-picker>
-      <ng-template #monthPickerTemplate>
+      @if (year) {
+        <prizm-primitive-year-picker
+          [min]="min"
+          [max]="max"
+          [initialItem]="year"
+          [value]="value"
+          [rangeState]="rangeState"
+          (yearClick)="onPickerYearClick($event)"
+          automation-id="prizm-calendar__year"
+        ></prizm-primitive-year-picker>
+      } @else {
         <prizm-primitive-month-picker
           [min]="min"
           [max]="max"
@@ -35,10 +35,9 @@
           (monthClick)="onPickerMonthClick($event)"
           automation-id="prizm-calendar__year"
         ></prizm-primitive-month-picker>
-      </ng-template>
+      }
     </prizm-scrollbar>
-  </ng-container>
-  <ng-template #calendar>
+  } @else {
     <prizm-primitive-year-month-pagination
       class="z-pagination"
       [min]="computedMinViewedMonth"
@@ -68,5 +67,5 @@
         <ng-content select="[header]"></ng-content>
       </ng-container>
     </prizm-primitive-calendar>
-  </ng-template>
+  }
 </div>

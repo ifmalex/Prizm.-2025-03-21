@@ -214,3 +214,20 @@
     margin: 8px 0 8px 12px;
   }
 }
+
+.prizm-step-enter {
+  animation: prizm-step-in var(--prizm-step-animation-duration, 300ms) linear both;
+}
+@keyframes prizm-step-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prizm-step-enter {
+    animation-duration: 0ms;
+  }
+}

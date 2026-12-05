@@ -23,75 +23,85 @@
     <ng-template #columnWrapper let-column="column"> </ng-template>
     @let dictionary = dictionary$ | async;
     <ng-container *polymorphOutlet="$any(context.footer); context: context">
-      <ng-container [ngSwitch]="!context.showByVertical">
-        <div class="horizontal" *ngSwitchCase="true">
-          <div class="left">
-            <ng-container
-              *ngIf="context.supportButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.supportButton,
-                defaultText: $safeNavigationMigration(dictionary?.continue),
-              }"
-            >
-            </ng-container>
-          </div>
-          <div class="right">
-            <ng-container
-              *ngIf="context.cancelButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.cancelButton,
-                defaultText: $safeNavigationMigration(dictionary?.cancel),
-              }"
-            >
-            </ng-container>
+      @switch (!context.showByVertical) {
+        @case (true) {
+          <div class="horizontal">
+            <div class="left">
+              @if (context.supportButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.supportButton,
+                    defaultText: $safeNavigationMigration(dictionary?.continue),
+                  }"
+                >
+                </ng-container>
+              }
+            </div>
+            <div class="right">
+              @if (context.cancelButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.cancelButton,
+                    defaultText: $safeNavigationMigration(dictionary?.cancel),
+                  }"
+                >
+                </ng-container>
+              }
 
-            <ng-container
-              *ngIf="context.confirmButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.confirmButton,
-                defaultText: $safeNavigationMigration(dictionary?.confirm),
-              }"
-            >
-            </ng-container>
+              @if (context.confirmButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.confirmButton,
+                    defaultText: $safeNavigationMigration(dictionary?.confirm),
+                  }"
+                >
+                </ng-container>
+              }
+            </div>
           </div>
-        </div>
-        <div class="vertical" *ngSwitchDefault>
-          <div class="top">
-            <ng-container
-              *ngIf="context.confirmButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.confirmButton,
-                defaultText: $safeNavigationMigration(dictionary?.confirm),
-              }"
-            >
-            </ng-container>
-            <ng-container
-              *ngIf="context.supportButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.supportButton,
-                defaultText: $safeNavigationMigration(dictionary?.continue),
-              }"
-            >
-            </ng-container>
+        }
+        @default {
+          <div class="vertical">
+            <div class="top">
+              @if (context.confirmButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.confirmButton,
+                    defaultText: $safeNavigationMigration(dictionary?.confirm),
+                  }"
+                >
+                </ng-container>
+              }
+              @if (context.supportButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.supportButton,
+                    defaultText: $safeNavigationMigration(dictionary?.continue),
+                  }"
+                >
+                </ng-container>
+              }
+            </div>
+            <div class="bottom" [class.extra-margin]="context.confirmButton && context.supportButton">
+              @if (context.cancelButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.cancelButton,
+                    defaultText: $safeNavigationMigration(dictionary?.cancel),
+                  }"
+                >
+                </ng-container>
+              }
+            </div>
           </div>
-          <div class="bottom" [class.extra-margin]="context.confirmButton && context.supportButton">
-            <ng-container
-              *ngIf="context.cancelButton"
-              [ngTemplateOutlet]="buttonTemplate"
-              [ngTemplateOutletContext]="{
-                button: context.cancelButton,
-                defaultText: $safeNavigationMigration(dictionary?.cancel),
-              }"
-            >
-            </ng-container>
-          </div>
-        </div>
-      </ng-container>
+        }
+      }
     </ng-container>
 
     <ng-template #buttonTemplate let-button="button" let-defaultText="defaultText">

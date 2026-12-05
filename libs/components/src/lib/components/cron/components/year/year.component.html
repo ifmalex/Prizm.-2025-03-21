@@ -1,6 +1,6 @@
 <div class="blocks">
   <ng-container *prizmLet="cronI18n$ | async as cronI18n">
-    <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.every)">
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.every)) {
       <label
         class="every value-block block"
         *prizmLet="cronUiState.TYPES.every as currentType"
@@ -19,9 +19,9 @@
           {{ cronI18n | prizmPluck: ['everyYear'] }}
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.after)">
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.after)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.after as currentType"
@@ -56,9 +56,9 @@
           ></prizm-cron-carousel>
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.specified)">
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.specified)) {
       <label
         class="block"
         *prizmLet="cronUiState.TYPES.specified as currentType"
@@ -131,9 +131,9 @@
           ></prizm-cron-schedule>
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.between)">
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.between)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.between as currentType"
@@ -167,6 +167,6 @@
           ></prizm-cron-carousel>
         </div>
       </label>
-    </ng-container>
+    }
   </ng-container>
 </div>

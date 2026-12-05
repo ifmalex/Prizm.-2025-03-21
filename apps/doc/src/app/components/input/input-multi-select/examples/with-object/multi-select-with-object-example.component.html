@@ -13,9 +13,12 @@
 </prizm-input-layout>
 
 <ng-template #valueTemplate let-value>
-  <div class="item" *ngIf="value.obj.id !== -1; else allTemplate">
-    <prizm-icons-full name="user-check"></prizm-icons-full>
-    <span>{{ value.stringify }}</span>
-  </div>
-  <ng-template #allTemplate> Выбрать все </ng-template>
+  @if (value.obj.id !== -1) {
+    <div class="item">
+      <prizm-icons-full name="user-check"></prizm-icons-full>
+      <span>{{ value.stringify }}</span>
+    </div>
+  } @else {
+    Выбрать все
+  }
 </ng-template>

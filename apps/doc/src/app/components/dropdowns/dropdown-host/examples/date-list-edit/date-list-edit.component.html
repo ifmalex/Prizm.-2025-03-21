@@ -13,7 +13,7 @@
       </div>
       <div class="box">
         <div class="list">
-          <ng-container *ngIf="addItem && addItem === selection">
+          @if (addItem && addItem === selection) {
             <ng-container
               [ngTemplateOutlet]="itemTemplate"
               [ngTemplateOutletContext]="{
@@ -25,8 +25,8 @@
               }"
               [ngTemplateOutletInjector]="injector"
             ></ng-container>
-          </ng-container>
-          <ng-container *ngFor="let item of data; let idx = index; trackBy: trackBy">
+          }
+          @for (item of data; track trackBy(idx); let idx = $index) {
             <ng-container
               [ngTemplateOutlet]="itemTemplate"
               [ngTemplateOutletContext]="{
@@ -38,7 +38,7 @@
               }"
               [ngTemplateOutletInjector]="injector"
             ></ng-container>
-          </ng-container>
+          }
         </div>
       </div>
       <div class="footer" footer>
@@ -57,32 +57,37 @@
 
   <ng-template #itemTemplate let-item="item" let-elem="elem" let-zone="zone" let-idx="idx" let-isNew="isNew">
     <div class="list-item" *prizmLet="item.range | prizmCallFunc: convertDate as dateArr">
-      <div class="item-content" [ngSwitch]="item === selection">
-        <div class="edit-block" *ngSwitchCase="true">
-          <prizm-input-layout label="От">
-            <prizm-input-layout-date-time
-              #from
-              [prizmEventZoneParent]="zone"
-              [ngModel]="$safeNavigationMigration(selection?.range?.[0])"
-              (ngModelChange)="changeDate($any($event), $any(to.value))"
-            ></prizm-input-layout-date-time>
-          </prizm-input-layout>
+      <div class="item-content">
+        @switch (item === selection) {
+          @case (true) {
+            <div class="edit-block">
+              <prizm-input-layout label="От">
+                <prizm-input-layout-date-time
+                  #from
+                  [prizmEventZoneParent]="zone"
+                  [ngModel]="$safeNavigationMigration(selection?.range?.[0])"
+                  (ngModelChange)="changeDate($any($event), $any(to.value))"
+                ></prizm-input-layout-date-time>
+              </prizm-input-layout>
 
-          <prizm-input-layout label="До">
-            <prizm-input-layout-date-time
-              #to
-              [ngModel]="$safeNavigationMigration(selection?.range?.[1])"
-              [prizmEventZoneParent]="zone"
-              (ngModelChange)="changeDate($any(from.value), $any($event))"
-            ></prizm-input-layout-date-time>
-          </prizm-input-layout>
-        </div>
-        <prizm-radio-button
-          *ngSwitchDefault
-          [value]="item.range"
-          [label]="(dateArr[0] | date: 'short') + ' - ' + (dateArr[1] | date: 'short')"
-          (click)="select(item)"
-        ></prizm-radio-button>
+              <prizm-input-layout label="До">
+                <prizm-input-layout-date-time
+                  #to
+                  [ngModel]="$safeNavigationMigration(selection?.range?.[1])"
+                  [prizmEventZoneParent]="zone"
+                  (ngModelChange)="changeDate($any(from.value), $any($event))"
+                ></prizm-input-layout-date-time>
+              </prizm-input-layout>
+            </div>
+          }
+          @default {
+            <prizm-radio-button
+              [value]="item.range"
+              [label]="(dateArr[0] | date: 'short') + ' - ' + (dateArr[1] | date: 'short')"
+              (click)="select(item)"
+            ></prizm-radio-button>
+          }
+        }
       </div>
       <div class="btns">
         <!--        <prizm-icon-->

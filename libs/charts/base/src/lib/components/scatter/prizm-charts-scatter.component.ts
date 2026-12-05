@@ -3,7 +3,6 @@ import { Scatter } from '@antv/g2plot';
 import { prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsScatterItem, PrizmChartsScatterOptions, PrizmChartsScatterOrigin } from './model';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'prizm-charts-scatter',
@@ -11,7 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./prizm-charts-scatter.component.less'],
   exportAs: 'prizmChartsScatter',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
+  imports: [],
 })
 export class PrizmChartsScatterComponent<
   T extends Record<string, unknown>,

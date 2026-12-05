@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, HostBinding, inject, Input } from '
 import { prizmGetShadow, PrizmShadowType } from '../../directives/shadow';
 import { PrizmShadowValue } from '../../directives/shadow/models';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
-import { CommonModule } from '@angular/common';
+
 import { PRIZM_CARD_OPTIONS, prizmCardDefaultOptions, PrizmCardOptions } from './card-options';
 
 @Component({
@@ -10,7 +10,7 @@ import { PRIZM_CARD_OPTIONS, prizmCardDefaultOptions, PrizmCardOptions } from '.
   templateUrl: './card.component.html',
   styleUrls: ['./card.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
+  imports: [],
 })
 export class PrizmCardComponent extends PrizmAbstractTestId {
   private options: PrizmCardOptions = {

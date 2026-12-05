@@ -1,20 +1,24 @@
 <ng-container *prizmLet="refresh$ | async as bars">
-  <div
-    class="bar bar_vertical"
-    *ngIf="bars[0]"
-    [@prizmFadeIn]="animation"
-    [class.bar_has-horizontal]="bars[1]"
-    prizmScrollbarWrapper
-  >
-    <div class="thumb" prizmScrollbar="vertical"></div>
-  </div>
-  <div
-    class="bar bar_horizontal"
-    *ngIf="bars[1]"
-    [@prizmFadeIn]="animation"
-    [class.bar_has-vertical]="bars[0]"
-    prizmScrollbarWrapper
-  >
-    <div class="thumb" prizmScrollbar="horizontal"></div>
-  </div>
+  @if (bars[0]) {
+    <div
+      class="bar bar_vertical"
+      animate.enter="prizm-fade-enter"
+      animate.leave="prizm-fade-leave"
+      [class.bar_has-horizontal]="bars[1]"
+      prizmScrollbarWrapper
+    >
+      <div class="thumb" prizmScrollbar="vertical"></div>
+    </div>
+  }
+  @if (bars[1]) {
+    <div
+      class="bar bar_horizontal"
+      animate.enter="prizm-fade-enter"
+      animate.leave="prizm-fade-leave"
+      [class.bar_has-vertical]="bars[0]"
+      prizmScrollbarWrapper
+    >
+      <div class="thumb" prizmScrollbar="horizontal"></div>
+    </div>
+  }
 </ng-container>

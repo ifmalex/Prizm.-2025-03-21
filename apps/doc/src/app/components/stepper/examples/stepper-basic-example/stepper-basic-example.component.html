@@ -186,20 +186,21 @@
     >
       Предыдущий шаг
     </button>
-    <button
-      *ngIf="currentStep !== 5"
-      [disabled]="toNextStepDisabled"
-      (click)="toNextStep()"
-      prizmButton
-      appearanceType="outline"
-      appearance="primary"
-      size="l"
-    >
-      Следующий шаг
-    </button>
+    @if (currentStep !== 5) {
+      <button
+        [disabled]="toNextStepDisabled"
+        (click)="toNextStep()"
+        prizmButton
+        appearanceType="outline"
+        appearance="primary"
+        size="l"
+      >
+        Следующий шаг
+      </button>
+    }
 
-    <button *ngIf="currentStep === 5" prizmButton appearanceType="outline" appearance="success" size="l">
-      Завершить
-    </button>
+    @if (currentStep === 5) {
+      <button prizmButton appearanceType="outline" appearance="success" size="l">Завершить</button>
+    }
   </div>
 </prizm-stepper>

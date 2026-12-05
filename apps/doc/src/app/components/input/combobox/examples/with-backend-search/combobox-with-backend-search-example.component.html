@@ -9,9 +9,11 @@
   >
     <prizm-loader *prizmComboboxDataList [showLoader]="showLoader" [overlay]="true">
       <prizm-scrollbar [visibility]="'visible'">
-        <prizm-combobox-item *ngFor="let item of items" [item]="item">
-          {{ item }}
-        </prizm-combobox-item>
+        @for (item of items; track item) {
+          <prizm-combobox-item [item]="item">
+            {{ item }}
+          </prizm-combobox-item>
+        }
       </prizm-scrollbar>
     </prizm-loader>
   </prizm-combobox>

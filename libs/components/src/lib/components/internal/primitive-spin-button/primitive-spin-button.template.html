@@ -1,6 +1,6 @@
+@if (spinTexts$ | async; as texts) {
 <div
   class="z-wrapper"
-  *ngIf="spinTexts$ | async as texts"
   #wrapper
   prizmPreventDefault="mousedown"
   [prizmFocusable]="computedFocusable"
@@ -44,3 +44,4 @@
   ></button>
   <!--  [appearanceType]='mode'-->
 </div>
+}

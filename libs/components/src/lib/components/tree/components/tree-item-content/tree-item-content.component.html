@@ -1,12 +1,13 @@
-<button
-  class="z-button"
-  *ngIf="isExpandable"
-  [icon]="(context.$implicit.expanded$ | async) ? 'chevron-down' : 'chevron-right'"
-  [class.t-button_expanded]="isExpanded"
-  (click)="onClick()"
-  prizmIconButton
-  appearance="secondary"
-  appearanceType="ghost"
-  size="xs"
-></button>
+@if (isExpandable) {
+  <button
+    class="z-button"
+    [icon]="(context.$implicit.expanded$ | async) ? 'chevron-down' : 'chevron-right'"
+    [class.t-button_expanded]="isExpanded"
+    (click)="onClick()"
+    prizmIconButton
+    appearance="secondary"
+    appearanceType="ghost"
+    size="xs"
+  ></button>
+}
 <ng-container [ngTemplateOutlet]="context.template"></ng-container>

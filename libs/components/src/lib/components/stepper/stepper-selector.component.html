@@ -1,5 +1,5 @@
 <ul class="steps">
-  <ng-container *ngFor="let step of steps; last as isLastStep; first as isFirstStep; index as index">
+  @for (step of steps; track step; let isLastStep = $last; let isFirstStep = $first; let index = $index) {
     <li>
       <button
         class="step step--{{ step.status }} step--{{ index }}"
@@ -11,30 +11,31 @@
         (click)="clickOnStep(step.index)"
         (keydown)="onKeyDown($event, step.index)"
       >
-        <span
-          class="step__index"
-          *ngIf="!(currentStep === step.index && step.status !== 'default') && step.status !== null"
-          [@inOut]
-        >
-          {{ step.index }}
-        </span>
+        @if (!(currentStep === step.index && step.status !== 'default') && step.status !== null) {
+          <span class="step__index" animate.enter="prizm-step-enter">
+            {{ step.index }}
+          </span>
+        }
         <!--        <prizm-icon-->
         <!--          class="step__icon"-->
         <!--          *ngIf="(currentStep === step.index && step.status !== 'default') || step.status === null"-->
-        <!--          [@inOut]-->
+        <!--          animate.enter="prizm-step-enter"-->
         <!--          [size]="24"-->
         <!--          [iconClass]="step.status === 'success' ? 'success-circle-fill' : 'alerts-circle-fill'"-->
         <!--        ></prizm-icon>-->
-        <prizm-icons
-          class="step__icon"
-          *ngIf="(currentStep === step.index && step.status !== 'default') || step.status === null"
-          [@inOut]
-          [size]="24"
-          [name]="step.status === 'success' ? 'circle-check-fill' : 'circle-exclamation-fill'"
-        ></prizm-icons>
+        @if ((currentStep === step.index && step.status !== 'default') || step.status === null) {
+          <prizm-icons
+            class="step__icon"
+            animate.enter="prizm-step-enter"
+            [size]="24"
+            [name]="step.status === 'success' ? 'circle-check-fill' : 'circle-exclamation-fill'"
+          ></prizm-icons>
+        }
         <span class="step__title">{{ step.title }}</span>
       </button>
     </li>
-    <li class="line" *ngIf="!isLastStep" [ngClass]="{ 'line--first': isFirstStep }"></li>
-  </ng-container>
+    @if (!isLastStep) {
+      <li class="line" [ngClass]="{ 'line--first': isFirstStep }"></li>
+    }
+  }
 </ul>

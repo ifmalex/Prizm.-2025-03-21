@@ -5,7 +5,7 @@ import { RouterModule } from '@angular/router';
 import { PrizmButtonComponent, PrizmFileUploadComponent, PrizmToastModule } from '@prizm-ui/components';
 import { PrizmFileUploadExampleComponent } from './file-upload-example.component';
 import { PrizmFileUploadBasicExampleComponent } from './examples/basic/basic.component';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { fakeFileUploadProvider } from './interceptor';
 import { PrizmFileAutoUploadExampleComponent } from './examples/auto-upload/auto-upload.component';
 import { PrizmFileUploadI18nExampleComponent } from './examples/i18n/file-upload-i18n-example.component';
@@ -22,7 +22,6 @@ import { PrizmFileUploadCustomActionsComponent } from './examples/file-upload-cu
     PrizmFileUploadComponent,
     PrizmToastModule,
     RouterModule.forChild(prizmDocGenerateRoutes(PrizmFileUploadExampleComponent)),
-    HttpClientModule,
     PrizmButtonComponent,
     FormsModule,
     ReactiveFormsModule,
@@ -37,6 +36,6 @@ import { PrizmFileUploadCustomActionsComponent } from './examples/file-upload-cu
     PrizmFileUploadWithInitFilesComponent,
     PrizmFileUploadCustomActionsComponent,
   ],
-  providers: [fakeFileUploadProvider],
+  providers: [provideHttpClient(withInterceptorsFromDi(), withXhr()), fakeFileUploadProvider],
 })
 export class PrizmFileUploadExampleModule {}

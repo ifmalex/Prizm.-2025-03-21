@@ -10,7 +10,7 @@
   [value]="item"
   prizmComboboxOption
 >
-  <ng-container *ngIf="!parent.isNullish(item)">
+  @if (!parent.isNullish(item)) {
     @let text = item | prizmCallFunc: parent.stringify | prizmToObservable | async;
     <span
       class="text"
@@ -32,5 +32,5 @@
         {{ text }}
       </ng-container>
     </span>
-  </ng-container>
+  }
 </div>

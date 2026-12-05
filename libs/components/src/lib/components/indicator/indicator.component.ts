@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
 import { IndicatorStatus, IndicatorType } from './indicator.models';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
-import { NgIf } from '@angular/common';
+
 import { PrizmIconsComponent } from '@prizm-ui/icons';
 import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsCheck, prizmIconsExclamation, prizmIconsInfo } from '@prizm-ui/icons/base/source';
 
 @Component({
-    selector: 'prizm-indicator',
-    templateUrl: './indicator.component.html',
-    styleUrls: ['./indicator.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [NgIf, PrizmIconsComponent]
+  selector: 'prizm-indicator',
+  templateUrl: './indicator.component.html',
+  styleUrls: ['./indicator.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PrizmIconsComponent],
 })
 export class PrizmIndicatorComponent extends PrizmAbstractTestId {
   @Input() public type: IndicatorType = 'simple';

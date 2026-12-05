@@ -1,10 +1,12 @@
 <div class="box prizm-font-main-body-14" prizmFocusTrap>
   <div class="content">
-    <div class="title prizm-font-dynamic-title-h4" *ngIf="context.title">
-      <ng-container *polymorphOutlet="context.title as data; context: context">
-        {{ data }}
-      </ng-container>
-    </div>
+    @if (context.title) {
+      <div class="title prizm-font-dynamic-title-h4">
+        <ng-container *polymorphOutlet="context.title as data; context: context">
+          {{ data }}
+        </ng-container>
+      </div>
+    }
     <div class="description prizm-font-main-body-14">
       <ng-container *polymorphOutlet="content() as data; context: context">
         {{ data }}
@@ -15,37 +17,40 @@
         <ng-container>
           <div class="vertical">
             <div class="top">
-              <ng-container
-                *ngIf="context.confirmButton"
-                [ngTemplateOutlet]="buttonTemplate"
-                [ngTemplateOutletContext]="{
-                  button: context.confirmButton,
-                  defaultText: $safeNavigationMigration(dictionary?.confirm),
-                }"
-              >
-              </ng-container>
-              <ng-container
-                *ngIf="context.supportButton"
-                [ngTemplateOutlet]="buttonTemplate"
-                [ngTemplateOutletContext]="
-                  $any({
-                    button: context.supportButton,
-                    defaultText: $safeNavigationMigration(dictionary?.quit),
-                  })
-                "
-              >
-              </ng-container>
+              @if (context.confirmButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.confirmButton,
+                    defaultText: $safeNavigationMigration(dictionary?.confirm),
+                  }"
+                >
+                </ng-container>
+              }
+              @if (context.supportButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="
+                    $any({
+                      button: context.supportButton,
+                      defaultText: $safeNavigationMigration(dictionary?.quit),
+                    })
+                  "
+                >
+                </ng-container>
+              }
             </div>
             <div class="bottom">
-              <ng-container
-                *ngIf="context.cancelButton"
-                [ngTemplateOutlet]="buttonTemplate"
-                [ngTemplateOutletContext]="{
-                  button: context.cancelButton,
-                  defaultText: $safeNavigationMigration(dictionary?.cancel),
-                }"
-              >
-              </ng-container>
+              @if (context.cancelButton) {
+                <ng-container
+                  [ngTemplateOutlet]="buttonTemplate"
+                  [ngTemplateOutletContext]="{
+                    button: context.cancelButton,
+                    defaultText: $safeNavigationMigration(dictionary?.cancel),
+                  }"
+                >
+                </ng-container>
+              }
             </div>
           </div>
         </ng-container>

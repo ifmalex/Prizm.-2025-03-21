@@ -42,12 +42,13 @@
 <hr />
 <p>Position</p>
 <div style="display: flex; gap: 1rem; flex-wrap: wrap">
-  <prizm-radio-button
-    class="toast-position-button-{{ item.val }}"
-    *ngFor="let item of data"
-    [formControl]="formControl"
-    [label]="item.label"
-    [name]="appearance"
-    [value]="item.val"
-  ></prizm-radio-button>
+  @for (item of data; track item) {
+    <prizm-radio-button
+      class="toast-position-button-{{ item.val }}"
+      [formControl]="formControl"
+      [label]="item.label"
+      [name]="appearance"
+      [value]="item.val"
+    ></prizm-radio-button>
+  }
 </div>

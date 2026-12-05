@@ -8,7 +8,9 @@
     <circle class="z-circle" cx="50" cy="50" r="50" stroke-dasharray="314"></circle>
   </svg>
 
-  <div class="z-text" *ngIf="hasText" [class.z-text_horizontal]="isHorizontal">
-    <ng-container [ngTemplateOutlet]="textContent"></ng-container>
-  </div>
+  @if (hasText) {
+    <div class="z-text" [class.z-text_horizontal]="isHorizontal">
+      <ng-container [ngTemplateOutlet]="textContent"></ng-container>
+    </div>
+  }
 </div>

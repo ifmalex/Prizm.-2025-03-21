@@ -14,7 +14,7 @@ import { switchMap } from 'rxjs/operators';
 import { prizmIsTextOverflow$ } from '../../../util/dom/is-textoverflow';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { PrizmCallFuncPipe, PrizmLetDirective } from '@prizm-ui/helpers';
 import {
   PrizmElementReadyDirective,
@@ -26,20 +26,19 @@ import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsXmarkMini } from '@prizm-ui/icons/base/source';
 
 @Component({
-    selector: 'prizm-chips-item',
-    templateUrl: './chips-item.component.html',
-    styleUrls: ['./chips-item.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        AsyncPipe,
-        NgIf,
-        PrizmCallFuncPipe,
-        PrizmLifecycleDirective,
-        PrizmElementReadyDirective,
-        PrizmLetDirective,
-        PrizmIconsComponent,
-        PrizmHintOnOverflowDirective,
-    ]
+  selector: 'prizm-chips-item',
+  templateUrl: './chips-item.component.html',
+  styleUrls: ['./chips-item.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    AsyncPipe,
+    PrizmCallFuncPipe,
+    PrizmLifecycleDirective,
+    PrizmElementReadyDirective,
+    PrizmLetDirective,
+    PrizmIconsComponent,
+    PrizmHintOnOverflowDirective,
+  ],
 })
 export class PrizmChipsItemComponent extends PrizmAbstractTestId {
   @Input()

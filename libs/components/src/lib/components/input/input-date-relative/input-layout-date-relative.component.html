@@ -31,17 +31,18 @@
   </prizm-data-list>
 
   <ng-template #menuItemsTemplate let-items="items">
-    <prizm-listing-item
-      *ngFor="let item of items"
-      [selected]="item.active"
-      (click)="onMenuItemClick($event, item)"
-      tabindex="0"
-    >
-      <ng-container leftBox>
-        <prizm-icons class="relative-menu-icon prizm-base-icons" [size]="16" [name]="item.icon"></prizm-icons>
-      </ng-container>
-      {{ item.label }}
-    </prizm-listing-item>
+    @for (item of items; track item) {
+      <prizm-listing-item [selected]="item.active" (click)="onMenuItemClick($event, item)" tabindex="0">
+        <ng-container leftBox>
+          <prizm-icons
+            class="relative-menu-icon prizm-base-icons"
+            [size]="16"
+            [name]="item.icon"
+          ></prizm-icons>
+        </ng-container>
+        {{ item.label }}
+      </prizm-listing-item>
+    }
   </ng-template>
 </ng-template>
 
@@ -52,8 +53,9 @@
     (click)="focusableElementRef.elementRef.nativeElement.click()"
     prizmInputIconButton="clock-rotate-right"
   ></button>
-  <ng-container *ngFor="let button of rightButtons$ | async" [ngTemplateOutlet]="button.template">
-  </ng-container>
+  @for (button of rightButtons$ | async; track button) {
+    <ng-container [ngTemplateOutlet]="button.template"> </ng-container>
+  }
 </ng-container>
 
 <ng-template [enable]="!!ngControl.errors?.requiredPattern" prizmInputStatusText status="danger">

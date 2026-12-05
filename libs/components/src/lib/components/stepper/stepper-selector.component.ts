@@ -1,5 +1,5 @@
-import { animate, style, transition, trigger } from '@angular/animations';
 import {
+  ANIMATION_MODULE_TYPE,
   Component,
   EventEmitter,
   HostBinding,
@@ -23,15 +23,14 @@ import { prizmIconsCircleCheckFill, prizmIconsCircleExclamationFill } from '@pri
   selector: 'prizm-stepper-selector',
   templateUrl: './stepper-selector.component.html',
   styleUrls: ['./stepper-selector.component.less'],
-  animations: [
-    trigger('inOut', [
-      transition(':enter', [style({ opacity: 0 }), animate('300ms', style({ opacity: 1 }))]),
-    ]),
-  ],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, PrizmStepperSelectorItemDirective, PrizmIconsComponent],
 })
 export class PrizmStepperSelectorComponent extends PrizmAbstractTestId {
+  @HostBinding('style.--prizm-step-animation-duration')
+  protected readonly nativeDuration =
+    inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations' ? '0ms' : '300ms';
+
   @Input() steps: PrizmStepperStepDirective[] = [];
 
   @Input() currentStep!: number;

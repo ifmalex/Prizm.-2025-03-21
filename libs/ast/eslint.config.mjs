@@ -32,7 +32,7 @@ const eslintConfig = [
   {
     files: ['**/*.html'],
     rules: {
-      '@angular-eslint/template/prefer-control-flow': 'off',
+      '@angular-eslint/template/prefer-control-flow': 'error',
       // Preserve Angular 21 template checks; accessibility review belongs to stage 5.
       '@angular-eslint/template/elements-content': 'off',
       '@angular-eslint/template/label-has-associated-control': 'off',

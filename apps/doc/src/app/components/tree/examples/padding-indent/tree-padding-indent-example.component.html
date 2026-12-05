@@ -1,13 +1,14 @@
 <!-- Use [usePaddingIndent]="true"  -->
 <div class="padding-indent">
-  <prizm-tree
-    *ngFor="let item of data.children"
-    [prizmTreeController]="true"
-    [value]="item"
-    [content]="content"
-    [childrenHandler]="handler"
-    [usePaddingIndent]="true"
-  ></prizm-tree>
+  @for (item of data.children; track item) {
+    <prizm-tree
+      [prizmTreeController]="true"
+      [value]="item"
+      [content]="content"
+      [childrenHandler]="handler"
+      [usePaddingIndent]="true"
+    ></prizm-tree>
+  }
 </div>
 
 <ng-template #content let-item>

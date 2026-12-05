@@ -5,60 +5,62 @@
       <code>tuiMode</code>
     </a>
   </ng-template>
-  <ng-container *ngIf="isMobile; else desktop">
-    <tui-select
-      class="t-mode"
-      tuiTextfieldSize="s"
-      [tuiTextfieldCleaner]="true"
-      [tuiHintContent]="tooltip"
-      [formControl]="modeControl"
-    >
-      tuiMode
-      <tui-data-list-wrapper *tuiDataList [items]="items"></tui-data-list-wrapper>
-    </tui-select>
-  </ng-container>
-  <ng-template #desktop>
-    tuiMode:
-    <tui-tooltip describeId="form" [content]="tooltip"></tui-tooltip>
-    <div class="t-group" tuiGroup [collapsed]="true">
-      <label tuiBlock="s" appearance="">
-        <input
-          tuiRadio
-          type="radio"
-          tuiBlock
-          class="tui-group__auto-width-item"
-          nativeId="form"
-          [value]="null"
-          [formControl]="modeControl"
-        />
-        null
-      </label>
-      <label tuiBlock="s" appearance="">
-        <input
-          tuiRadio
-          type="radio"
-          tuiBlock
-          class="tui-group__auto-width-item"
-          value="onDark"
-          nativeId="form"
-          [formControl]="modeControl"
-        />
-        onDark
-      </label>
-      <label tuiBlock="s" appearance="">
-        <input
-          tuiRadio
-          type="radio"
-          tuiBlock
-          class="tui-group__auto-width-item"
-          value="onLight"
-          nativeId="form"
-          [formControl]="modeControl"
-        />
-        onLight
-      </label>
-    </div>
-  </ng-template>
+  @if (isMobile) {
+
+  <tui-select
+    class="t-mode"
+    tuiTextfieldSize="s"
+    [tuiTextfieldCleaner]="true"
+    [tuiHintContent]="tooltip"
+    [formControl]="modeControl"
+  >
+    tuiMode
+    <tui-data-list-wrapper *tuiDataList [items]="items"></tui-data-list-wrapper>
+  </tui-select>
+
+  } @else { tuiMode:
+  <tui-tooltip describeId="form" [content]="tooltip"></tui-tooltip>
+  <div class="t-group" tuiGroup [collapsed]="true">
+    <label tuiBlock="s" appearance="">
+      <input
+        tuiRadio
+        type="radio"
+        tuiBlock
+        class="tui-group__auto-width-item"
+        nativeId="form"
+        [value]="null"
+        [formControl]="modeControl"
+      />
+      null
+    </label>
+    <label tuiBlock="s" appearance="">
+      <input
+        tuiRadio
+        type="radio"
+        tuiBlock
+        class="tui-group__auto-width-item"
+        value="onDark"
+        nativeId="form"
+        [formControl]="modeControl"
+      />
+      onDark
+    </label>
+    <label tuiBlock="s" appearance="">
+      <input
+        tuiRadio
+        type="radio"
+        tuiBlock
+        class="tui-group__auto-width-item"
+        value="onLight"
+        nativeId="form"
+        [formControl]="modeControl"
+      />
+      onLight
+    </label>
+  </div>
+
+  }
+
   <label tuiLabel>
     <input tuiCheckbox type="checkbox" class="t-checkbox" size="s" [(ngModel)]="opaque" />
     {{ texts[1] }}
@@ -72,7 +74,8 @@
   [class.t-wrapper_transparent]="!opaque"
 >
   <div class="t-content" id="demoContent" #content>
-    <form class="t-form" *ngIf="testForm" [formGroup]="testForm">
+    @if (testForm) {
+    <form class="t-form" [formGroup]="testForm">
       <div class="t-input-wrapper">
         <ng-container [ngTemplateOutlet]="template"></ng-container>
       </div>
@@ -100,6 +103,7 @@
         </ng-template>
       </tui-expand>
     </form>
+    }
     <ng-content></ng-content>
   </div>
   <button class="t-resizer" tabindex="-1" (mousedown)="onDragStart($event)">

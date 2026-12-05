@@ -1,24 +1,35 @@
-import { AsyncPipe, NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, Inject, NgZone, Optional, DOCUMENT } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import {
+  ANIMATION_MODULE_TYPE,
+  inject,
+  HostBinding,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Inject,
+  NgZone,
+  Optional,
+  DOCUMENT,
+} from '@angular/core';
 import { ANIMATION_FRAME } from '@ng-web-apis/common';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map, startWith, throttleTime } from 'rxjs/operators';
-import { prizmFadeIn } from '../../animations';
 import { prizmZoneOptimized } from '../../observables';
 import { PRIZM_ANIMATION_OPTIONS, PRIZM_SCROLL_REF } from '../../tokens';
-import { AnimationOptions } from '@angular/animations';
+import type { PrizmAnimationOptions } from '../../animations/types';
+type AnimationOptions = Omit<PrizmAnimationOptions, 'value'>;
 import { PrizmAbstractTestId } from '../../abstract/interactive';
 import { PrizmLetDirective } from '@prizm-ui/helpers';
 import { PrizmScrollbarWrapperDirective } from './scrollbar-wrapper.directive';
 import { PrizmScrollbarDirective } from './scrollbar.directive';
 
 @Component({
-    selector: 'prizm-scroll-controls',
-    templateUrl: './scroll-controls.component.html',
-    styleUrls: ['./scroll-controls.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    animations: [prizmFadeIn],
-    imports: [NgIf, AsyncPipe, PrizmLetDirective, PrizmScrollbarWrapperDirective, PrizmScrollbarDirective]
+  selector: 'prizm-scroll-controls',
+  templateUrl: './scroll-controls.component.html',
+  styleUrls: ['./scroll-controls.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+
+  imports: [AsyncPipe, PrizmLetDirective, PrizmScrollbarWrapperDirective, PrizmScrollbarDirective],
 })
 export class PrizmScrollControlsComponent extends PrizmAbstractTestId {
   override readonly testId_ = 'ui_scroll_controls';
@@ -35,6 +46,21 @@ export class PrizmScrollControlsComponent extends PrizmAbstractTestId {
     value: '',
     ...this.options,
   } as const;
+
+  private readonly nativeAnimationsDisabled =
+    inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations';
+
+  @HostBinding('style.--prizm-animation-duration')
+  protected get nativeDuration(): string {
+    return this.nativeAnimationsDisabled ? '0ms' : (this.options.params?.duration ?? 300) + 'ms';
+  }
+
+  @HostBinding('style.--prizm-animation-delay')
+  protected get nativeDelay(): string {
+    if (this.nativeAnimationsDisabled) return '0ms';
+    const delay = this.options.delay ?? 0;
+    return typeof delay === 'number' || /^\d+(\.\d+)?$/.test(delay) ? delay + 'ms' : delay;
+  }
 
   constructor(
     @Inject(PRIZM_ANIMATION_OPTIONS) private readonly options: AnimationOptions,

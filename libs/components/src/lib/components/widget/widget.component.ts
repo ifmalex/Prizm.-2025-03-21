@@ -2,24 +2,18 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
 import { PolymorphContent, PolymorphOutletDirective } from '../../directives';
 import { PrizmShadowType } from '../../directives/shadow';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
-import { CommonModule } from '@angular/common';
+
 import { PrizmCardComponent } from '../card';
 import { PrizmThemeModule } from '@prizm-ui/theme';
 import { PrizmButtonComponent } from '../button';
 
 @Component({
-    selector: 'prizm-widget',
-    templateUrl: './widget.component.html',
-    styleUrls: ['./widget.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [],
-    imports: [
-        CommonModule,
-        PrizmCardComponent,
-        PrizmThemeModule,
-        PolymorphOutletDirective,
-        PrizmButtonComponent,
-    ]
+  selector: 'prizm-widget',
+  templateUrl: './widget.component.html',
+  styleUrls: ['./widget.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [],
+  imports: [PrizmCardComponent, PrizmThemeModule, PolymorphOutletDirective, PrizmButtonComponent],
 })
 export class PrizmWidgetComponent extends PrizmAbstractTestId {
   @Input() public header: PolymorphContent = '';

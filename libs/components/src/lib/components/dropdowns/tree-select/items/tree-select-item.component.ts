@@ -23,7 +23,7 @@ import {
 import { PrizmButtonComponent } from '../../../button';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronMiniRight } from '@prizm-ui/icons/full/source/chevron-mini-right';
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmTreeSelectItemDirective } from './tree-select-item.directive';
 import { BehaviorSubject } from 'rxjs';
@@ -50,7 +50,6 @@ import { PrizmLifecycleDirective } from '../../../../directives';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     PrizmButtonComponent,
-    NgIf,
     PrizmIconsFullComponent,
     PrizmCallFuncPipe,
     AsyncPipe,

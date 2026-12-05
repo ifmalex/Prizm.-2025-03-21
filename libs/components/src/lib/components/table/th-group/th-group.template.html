@@ -1,6 +1,4 @@
 <ng-content selector="th[prizmTh]"></ng-content>
-<ng-container *ngIf="heads$ | async as headings">
-  <ng-container *ngFor="let head of headings">
-    <ng-container *ngIf="head?.template" [ngTemplateOutlet]="head.template"></ng-container>
-  </ng-container>
-</ng-container>
+@if (heads$ | async; as headings) { @for (head of headings; track head) { @if (head?.template) {
+<ng-container [ngTemplateOutlet]="head.template"></ng-container>
+} } }

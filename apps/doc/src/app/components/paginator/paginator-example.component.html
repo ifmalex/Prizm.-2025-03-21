@@ -32,7 +32,9 @@
       <div>
         <ng-container>
           Любое содержимое
-          <pre *ngIf="content">{{ content | json }}</pre>
+          @if (content) {
+            <pre>{{ content | json }}</pre>
+          }
         </ng-container>
         <ng-container></ng-container>
       </div>

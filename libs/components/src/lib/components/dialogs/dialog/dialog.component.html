@@ -1,25 +1,28 @@
 <div class="host" [prizmTheme]="theme" prizmFocusTrap>
   <ng-container *polymorphOutlet="context.outerHeader as data; context: context">
-    <div class="header prizm-font-title-h4" *ngIf="context.header || context.outerHeader">
-      <div
-        class="title"
-        #host
-        *polymorphOutlet="context.header as data; context: context"
-        [prizmHintOnOverflow]="data"
-        [prizmHintOnOverflowEl]="host"
-      >
-        {{ data }}
+    @if (context.header || context.outerHeader) {
+      <div class="header prizm-font-title-h4">
+        <div
+          class="title"
+          #host
+          *polymorphOutlet="context.header as data; context: context"
+          [prizmHintOnOverflow]="data"
+          [prizmHintOnOverflowEl]="host"
+        >
+          {{ data }}
+        </div>
+        @if (context.closeable) {
+          <button
+            (click)="close()"
+            size="m"
+            appearanceType="ghost"
+            appearance="secondary"
+            prizmIconButton
+            icon="xmark"
+          ></button>
+        }
       </div>
-      <button
-        *ngIf="context.closeable"
-        (click)="close()"
-        size="m"
-        appearanceType="ghost"
-        appearance="secondary"
-        prizmIconButton
-        icon="xmark"
-      ></button>
-    </div>
+    }
   </ng-container>
 
   <div class="content prizm-font-main-body-14">
@@ -30,24 +33,28 @@
     </prizm-scrollbar>
   </div>
 
-  <div class="footer prizm-font-btn-links-14" *ngIf="footer" [style]="context.footerStyle">
-    <ng-container *polymorphOutlet="footer as data; context: context">
-      <div class="buttons" *ngIf="isFooterArray; else temp">
-        <button
-          *ngFor="let footerButton of data | prizmToType: BUTTONS"
-          [style]="footerButton.style"
-          [appearance]="footerButton.appearance"
-          [appearanceType]="footerButton.appearanceType"
-          [size]="context.size"
-          (click)="footerButton.action(context)"
-          prizmButton
-        >
-          {{ footerButton.text }}
-        </button>
-      </div>
-      <ng-template #temp>
-        {{ data }}
-      </ng-template>
-    </ng-container>
-  </div>
+  @if (footer) {
+    <div class="footer prizm-font-btn-links-14" [style]="context.footerStyle">
+      <ng-container *polymorphOutlet="footer as data; context: context">
+        @if (isFooterArray) {
+          <div class="buttons">
+            @for (footerButton of data | prizmToType: BUTTONS; track footerButton) {
+              <button
+                [style]="footerButton.style"
+                [appearance]="footerButton.appearance"
+                [appearanceType]="footerButton.appearanceType"
+                [size]="context.size"
+                (click)="footerButton.action(context)"
+                prizmButton
+              >
+                {{ footerButton.text }}
+              </button>
+            }
+          </div>
+        } @else {
+          {{ data }}
+        }
+      </ng-container>
+    </div>
+  }
 </div>

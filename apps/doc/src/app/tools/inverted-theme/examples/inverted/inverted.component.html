@@ -22,11 +22,13 @@
   </div>
 </div>
 
-<div *ngIf="el">
-  <p>
-    Parent theme: <b>{{ theme.getByElement(zone) }}</b>
-  </p>
-  <p>
-    Inverted theme: <b>{{ invetedThemeValue }}</b>
-  </p>
-</div>
+@if (el) {
+  <div>
+    <p>
+      Parent theme: <b>{{ theme.getByElement(zone) }}</b>
+    </p>
+    <p>
+      Inverted theme: <b>{{ invetedThemeValue }}</b>
+    </p>
+  </div>
+}

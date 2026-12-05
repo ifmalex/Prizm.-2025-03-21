@@ -10,20 +10,21 @@ import {
 } from '@angular/core';
 import { PrizmSliderCnobValuePosition } from './types';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'prizm-slider-cnob',
-  template: `<span class="value value--{{ showValueOn }}" *ngIf="value !== null">
-    {{ value }}
-  </span>`,
+  template: `@if (value !== null) {
+    <span class="value value--{{ showValueOn }}">
+      {{ value }}
+    </span>
+  }`,
   styleUrls: ['./slider-cnob.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[attr.tabindex]': "disabled ? null : '0'",
     '[attr.disabled]': "disabled ? '' : null",
   },
-  imports: [NgIf],
+  imports: [],
 })
 export class PrizmSliderCnobComponent {
   @Input() @HostBinding('attr.index') index!: number;

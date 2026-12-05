@@ -1,11 +1,13 @@
 <prizm-accordion>
-  <prizm-accordion-item *ngFor="let item of items" [title]="title">
-    <ng-template #title>
-      <span class="custom" [prizmHint]="item.hint"> {{ item.title }} </span>
-    </ng-template>
+  @for (item of items; track item) {
+    <prizm-accordion-item [title]="title">
+      <ng-template #title>
+        <span class="custom" [prizmHint]="item.hint"> {{ item.title }} </span>
+      </ng-template>
 
-    <ng-template prizmAccordionContent>
-      {{ item.description }}
-    </ng-template>
-  </prizm-accordion-item>
+      <ng-template prizmAccordionContent>
+        {{ item.description }}
+      </ng-template>
+    </prizm-accordion-item>
+  }
 </prizm-accordion>

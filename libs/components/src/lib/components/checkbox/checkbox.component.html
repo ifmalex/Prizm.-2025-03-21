@@ -10,17 +10,15 @@
       'checkbox__icon--indeterminate': indeterminate,
     }"
   >
-    <ng-container *ngIf="indeterminate === true; else showMarkTemplate">
+    @if (indeterminate === true) {
       <prizm-icons [size]="16" name="minus"></prizm-icons>
-    </ng-container>
-
-    <ng-template #showMarkTemplate>
+    } @else {
       <prizm-icons
         [class.hidden]="!(indeterminate === false && checked === true)"
         [size]="16"
         name="check"
       ></prizm-icons>
-    </ng-template>
+    }
   </div>
 </div>
 

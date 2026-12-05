@@ -21,29 +21,33 @@
     <div>Слева иконка этого компонента, с справа из нового сета.</div>
     <div>Для копирование названия название нажмите на соотвествующую иконку</div>
 
-    <div *ngFor="let def of defs">
-      <h5 class="title">{{ def.dir }}</h5>
+    @for (def of defs; track def) {
+      <div>
+        <h5 class="title">{{ def.dir }}</h5>
 
-      <div class="icons">
-        <div class="icon-def" *ngFor="let name of def.data">
-          <div class="icons-block">
-            <prizm-icons-svg
-              [prizmHint]="'С копировать старое название иконки <' + name + '>'"
-              [size]="24"
-              [name]="name"
-              (click)="copy(name)"
-            ></prizm-icons-svg>
-            <prizm-icons
-              [prizmHint]="'С копировать новое название иконки <' + prizmIconsSvgGetNameByOld(name) + '>'"
-              [size]="24"
-              [name]="name"
-              (click)="copy(prizmIconsSvgGetNameByOld(name))"
-            ></prizm-icons>
-          </div>
-          <div class="name" [title]="name">{{ name }}</div>
+        <div class="icons">
+          @for (name of def.data; track name) {
+            <div class="icon-def">
+              <div class="icons-block">
+                <prizm-icons-svg
+                  [prizmHint]="'С копировать старое название иконки <' + name + '>'"
+                  [size]="24"
+                  [name]="name"
+                  (click)="copy(name)"
+                ></prizm-icons-svg>
+                <prizm-icons
+                  [prizmHint]="'С копировать новое название иконки <' + prizmIconsSvgGetNameByOld(name) + '>'"
+                  [size]="24"
+                  [name]="name"
+                  (click)="copy(prizmIconsSvgGetNameByOld(name))"
+                ></prizm-icons>
+              </div>
+              <div class="name" [title]="name">{{ name }}</div>
+            </div>
+          }
         </div>
       </div>
-    </div>
+    }
   </ng-template>
 
   <ng-template prizmDocPageTab prizmDocHost>

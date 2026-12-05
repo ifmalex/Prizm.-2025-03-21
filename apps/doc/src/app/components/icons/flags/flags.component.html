@@ -22,9 +22,11 @@
 
     <div>
       <div class="icons">
-        <div class="icon-def" *ngFor="let flag of nameVariants" [title]="flag">
-          <prizm-flag-icons [size]="30" [name]="flag"></prizm-flag-icons>
-        </div>
+        @for (flag of nameVariants; track flag) {
+          <div class="icon-def" [title]="flag">
+            <prizm-flag-icons [size]="30" [name]="flag"></prizm-flag-icons>
+          </div>
+        }
       </div>
     </div>
   </ng-template>

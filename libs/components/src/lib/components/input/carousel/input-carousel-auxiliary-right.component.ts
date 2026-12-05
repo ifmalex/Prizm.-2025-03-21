@@ -1,25 +1,27 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmInputCarousel } from './types';
-import { NgIf } from '@angular/common';
+
 import { PrizmInputCommonModule } from '../common';
 
 @Component({
   selector: 'prizm-input-carousel-auxiliary-right',
   template: `
-    <button
-      *ngIf="!carousel.disabled"
-      [interactive]="true"
-      [disabled]="!!carousel.carouselContent?.controlsState?.stepRightCtrlDisabled"
-      (click)="carousel.stepRight()"
-      prizmInputIconButton="chevron-right"
-    ></button>
-    <button
-      *ngIf="!carousel.disabled && !carousel.lightMode"
-      [interactive]="true"
-      [disabled]="!!carousel.carouselContent?.controlsState?.rightCtrlDisabled"
-      (click)="carousel.right()"
-      prizmInputIconButton="chevrons-double-right"
-    ></button>
+    @if (!carousel.disabled) {
+      <button
+        [interactive]="true"
+        [disabled]="!!carousel.carouselContent?.controlsState?.stepRightCtrlDisabled"
+        (click)="carousel.stepRight()"
+        prizmInputIconButton="chevron-right"
+      ></button>
+    }
+    @if (!carousel.disabled && !carousel.lightMode) {
+      <button
+        [interactive]="true"
+        [disabled]="!!carousel.carouselContent?.controlsState?.rightCtrlDisabled"
+        (click)="carousel.right()"
+        prizmInputIconButton="chevrons-double-right"
+      ></button>
+    }
   `,
   styles: [
     `
@@ -31,7 +33,7 @@ import { PrizmInputCommonModule } from '../common';
     `,
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgIf, PrizmInputCommonModule],
+  imports: [PrizmInputCommonModule],
 })
 export class PrizmInputCarouselAuxiliaryRightComponent {
   @Input() carousel!: PrizmInputCarousel;

@@ -9,13 +9,13 @@
     emptyListTemplate="Ничего не найдено (из переменной)"
   >
     <prizm-data-list-wrapper *prizmDataList>
-      <ng-container *ngFor="let arrItem of items">
+      @for (arrItem of items; track arrItem) {
         <prizm-input-tree-select-item *prizmInputTreeSelectItem="arrItem; let item = item">
           <div class="value">
             {{ item.value }}
           </div>
         </prizm-input-tree-select-item>
-      </ng-container>
+      }
     </prizm-data-list-wrapper>
   </prizm-input-tree-select>
 </prizm-input-layout>

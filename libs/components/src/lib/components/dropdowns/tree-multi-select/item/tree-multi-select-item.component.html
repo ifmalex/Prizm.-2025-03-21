@@ -1,32 +1,27 @@
 <div class="item" [class.selected]="value | prizmCallFunc: isSelected$ | async">
   <div class="icon-with-checkbox" [attr.data--checkbox-position]="checkboxPosition">
-    <prizm-checkbox
-      *ngIf="isSelected(); else intermediateOtUnselectedTemplate"
-      [class.readonly]="true"
-      [checked]="true"
-    ></prizm-checkbox>
-    <ng-template #intermediateOtUnselectedTemplate>
-      <prizm-checkbox
-        *ngIf="hasSelectedChildren(); else unselectedTemplate"
-        [checked]="false"
-        [indeterminate]="true"
-      ></prizm-checkbox>
-    </ng-template>
-    <ng-template #unselectedTemplate>
-      <prizm-checkbox [checked]="false"></prizm-checkbox>
-    </ng-template>
+    @if (isSelected()) {
+      <prizm-checkbox [class.readonly]="true" [checked]="true"></prizm-checkbox>
+    } @else {
+      @if (hasSelectedChildren()) {
+        <prizm-checkbox [checked]="false" [indeterminate]="true"></prizm-checkbox>
+      } @else {
+        <prizm-checkbox [checked]="false"></prizm-checkbox>
+      }
+    }
 
-    <button
-      class="icon-toggle"
-      *ngIf="children.length"
-      [icon]="iconTemplate"
-      [class.opened]="opened"
-      (click)="onToggle($event)"
-      prizmIconButton
-      appearanceType="ghost"
-      appearance="primary"
-      size="s"
-    ></button>
+    @if (children.length) {
+      <button
+        class="icon-toggle"
+        [icon]="iconTemplate"
+        [class.opened]="opened"
+        (click)="onToggle($event)"
+        prizmIconButton
+        appearanceType="ghost"
+        appearance="primary"
+        size="s"
+      ></button>
+    }
   </div>
 
   <ng-template #iconTemplate>

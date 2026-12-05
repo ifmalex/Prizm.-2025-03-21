@@ -1,9 +1,13 @@
 <div class="icon">
   <button [icon]="icon" prizmIconButton size="l" appearanceType="ghost" appearance="secondary"></button>
 
-  <div class="indicator indicator_{{ status }}" *ngIf="alertsCount" [prizmHint]="alertsCount">
-    {{ alertsCount }}
-  </div>
+  @if (alertsCount) {
+    <div class="indicator indicator_{{ status }}" [prizmHint]="alertsCount">
+      {{ alertsCount }}
+    </div>
+  }
 </div>
 
-<span class="title" *ngIf="title">{{ title }}</span>
+@if (title) {
+  <span class="title">{{ title }}</span>
+}

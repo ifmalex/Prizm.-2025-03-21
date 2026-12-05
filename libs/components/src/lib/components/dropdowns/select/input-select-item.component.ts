@@ -7,27 +7,26 @@ import {
 } from '@prizm-ui/helpers';
 import { PolymorphOutletDirective } from '../../../directives/polymorph';
 import { PrizmInputSelectOptionDirective } from './input-select-option.directive';
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { PrizmHintDirective } from '../../../directives';
 import { PrizmSelectInputComponent } from './input-select.component';
 
 @Component({
-    selector: 'prizm-input-select-item',
-    templateUrl: './input-select-item.component.html',
-    styleUrls: ['./input-select-item.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        NgIf,
-        PrizmInputSelectOptionDirective,
-        PrizmCallFuncPipe,
-        PrizmLetDirective,
-        PrizmHintDirective,
-        PolymorphOutletDirective,
-        PrizmToObservablePipe,
-        AsyncPipe,
-    ],
-    providers: [PrizmDestroyService],
-    exportAs: 'prizmSelectInputItem'
+  selector: 'prizm-input-select-item',
+  templateUrl: './input-select-item.component.html',
+  styleUrls: ['./input-select-item.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    PrizmInputSelectOptionDirective,
+    PrizmCallFuncPipe,
+    PrizmLetDirective,
+    PrizmHintDirective,
+    PolymorphOutletDirective,
+    PrizmToObservablePipe,
+    AsyncPipe,
+  ],
+  providers: [PrizmDestroyService],
+  exportAs: 'prizmSelectInputItem',
 })
 export class PrizmSelectInputItemComponent<T> {
   @Input() item!: T;

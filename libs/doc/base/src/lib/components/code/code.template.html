@@ -1,5 +1,5 @@
-<p class="t-header" *ngIf="filename">{{ filename }}</p>
-<pre
-  class="t-code"
-  *ngFor="let content of processor$ | async"
-><code [lineNumbers]="lineNumbers" [highlight]="content"></code></pre>
+@if (filename) {
+<p class="t-header">{{ filename }}</p>
+} @for (content of processor$ | async; track content) {
+<pre class="t-code"><code [lineNumbers]="lineNumbers" [highlight]="content"></code></pre>
+}

@@ -24,20 +24,19 @@
     </button>
   </div>
 
-  <div class="expandable" [@expand]="isExpanded ? 'expanded' : 'init'">
-    <ng-container *ngFor="let item of menuItem?.children ?? []">
-      <prizm-navigation-item-simple
-        *ngIf="!item?.children"
-        [data]="item"
-        [deep]="deep + 1"
-      ></prizm-navigation-item-simple>
+  <div class="expandable" [prizmCollapse]="!isExpanded">
+    @for (item of menuItem?.children ?? []; track item) {
+      @if (!item?.children) {
+        <prizm-navigation-item-simple [data]="item" [deep]="deep + 1"></prizm-navigation-item-simple>
+      }
 
-      <prizm-navigation-item-expandable
-        *ngIf="$any($safeNavigationMigration(item?.children?.length)) > 0"
-        [data]="item"
-        [deep]="deep + 1"
-        [isExpanded]="item.isExpanded"
-      ></prizm-navigation-item-expandable>
-    </ng-container>
+      @if ($any($safeNavigationMigration(item?.children?.length)) > 0) {
+        <prizm-navigation-item-expandable
+          [data]="item"
+          [deep]="deep + 1"
+          [isExpanded]="item.isExpanded"
+        ></prizm-navigation-item-expandable>
+      }
+    }
   </div>
 </div>

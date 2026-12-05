@@ -25,50 +25,54 @@
     (expandedItemsMapChanged)="expandedItemsMapChanged($event)"
     (expandedGroupsMapChangedEvent)="expandedGroupsMapChangedEvent($event)"
   >
-    <prizm-navigation-menu-group
-      *ngIf="fruitsGroup$ | async as group"
-      [icon]="'carbon'"
-      [title]="group.title"
-      [groupId]="group.title"
-      [items]="group.items"
-      [itemExtraTemplate]="itemExtraTemplate"
-      [toolbarConfig]="$any(group.toolbarConfig)"
-      top
-    ></prizm-navigation-menu-group>
-    <prizm-navigation-menu-group
-      *ngIf="musicalInstrumentsGroup$ | async as group"
-      [icon]="'pulse'"
-      [title]="group.title"
-      [groupId]="group.title"
-      [items]="group.items"
-      [itemExtraTemplate]="itemExtraTemplate"
-      [toolbarConfig]="$any(group.toolbarConfig)"
-      [searchConfig]="{ searchSource: 'group' }"
-      [emptySearchResultMessageConfig]="{
-        title: 'This could be configured',
-        subtitle:
-          'Current group has { searchSource: \'group\' and will not filter items on top toolbar search query change }',
-      }"
-      top
-    ></prizm-navigation-menu-group>
-    <prizm-navigation-menu-group
-      *ngIf="noGroupAppearanceGroup$ | async as group"
-      [hideGroupAppearance]="true"
-      [groupId]="group.title"
-      [items]="group.items"
-      [itemExtraTemplate]="itemExtraTemplate"
-      [toolbarConfig]="$any(group.toolbarConfig)"
-      top
-    ></prizm-navigation-menu-group>
-    <prizm-navigation-menu-group
-      *ngIf="longNamesGroup$ | async as group"
-      [title]="group.title"
-      [groupId]="group.title"
-      [items]="group.items"
-      [itemExtraTemplate]="itemExtraTemplate"
-      [toolbarConfig]="$any(group.toolbarConfig)"
-      bottom
-    ></prizm-navigation-menu-group>
+    @if (fruitsGroup$ | async; as group) {
+      <prizm-navigation-menu-group
+        [icon]="'carbon'"
+        [title]="group.title"
+        [groupId]="group.title"
+        [items]="group.items"
+        [itemExtraTemplate]="itemExtraTemplate"
+        [toolbarConfig]="$any(group.toolbarConfig)"
+        top
+      ></prizm-navigation-menu-group>
+    }
+    @if (musicalInstrumentsGroup$ | async; as group) {
+      <prizm-navigation-menu-group
+        [icon]="'pulse'"
+        [title]="group.title"
+        [groupId]="group.title"
+        [items]="group.items"
+        [itemExtraTemplate]="itemExtraTemplate"
+        [toolbarConfig]="$any(group.toolbarConfig)"
+        [searchConfig]="{ searchSource: 'group' }"
+        [emptySearchResultMessageConfig]="{
+          title: 'This could be configured',
+          subtitle:
+            'Current group has { searchSource: \'group\' and will not filter items on top toolbar search query change }',
+        }"
+        top
+      ></prizm-navigation-menu-group>
+    }
+    @if (noGroupAppearanceGroup$ | async; as group) {
+      <prizm-navigation-menu-group
+        [hideGroupAppearance]="true"
+        [groupId]="group.title"
+        [items]="group.items"
+        [itemExtraTemplate]="itemExtraTemplate"
+        [toolbarConfig]="$any(group.toolbarConfig)"
+        top
+      ></prizm-navigation-menu-group>
+    }
+    @if (longNamesGroup$ | async; as group) {
+      <prizm-navigation-menu-group
+        [title]="group.title"
+        [groupId]="group.title"
+        [items]="group.items"
+        [itemExtraTemplate]="itemExtraTemplate"
+        [toolbarConfig]="$any(group.toolbarConfig)"
+        bottom
+      ></prizm-navigation-menu-group>
+    }
   </prizm-navigation-menu>
 </ng-template>
 

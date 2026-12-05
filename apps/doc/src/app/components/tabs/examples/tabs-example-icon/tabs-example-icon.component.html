@@ -1,11 +1,12 @@
 <div class="container">
   <prizm-tabs (activeTabIndexChange)="tabClick()" type="contained">
-    <prizm-tab
-      *ngFor="let item of tabs"
-      [count]="$any(item.count)"
-      [icon]="$any(item.icon)"
-      [closable]="!!item.closable"
-      [disabled]="!!item.disabled"
-    ></prizm-tab>
+    @for (item of tabs; track item) {
+      <prizm-tab
+        [count]="$any(item.count)"
+        [icon]="$any(item.icon)"
+        [closable]="!!item.closable"
+        [disabled]="!!item.disabled"
+      ></prizm-tab>
+    }
   </prizm-tabs>
 </div>

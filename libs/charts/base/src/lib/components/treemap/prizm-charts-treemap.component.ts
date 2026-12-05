@@ -2,7 +2,6 @@ import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from 
 import { Treemap } from '@antv/g2plot';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsTreemapData, PrizmChartsTreemapOptions, PrizmChartsTreemapOrigin } from './model';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'prizm-charts-treemap',
@@ -10,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./prizm-charts-treemap.component.less'],
   exportAs: 'prizmChartsTreemap',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
+  imports: [],
 })
 export class PrizmChartsTreemapComponent<
   T extends Record<string, unknown>,

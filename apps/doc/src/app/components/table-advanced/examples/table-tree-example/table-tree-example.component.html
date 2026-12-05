@@ -39,9 +39,9 @@
       <tr prizmThGroup>
         <th *prizmHead="'name'" [sorter]="sorter" prizmTh>Наименование</th>
         <th *prizmHead="'category'" prizmTh>Категория</th>
-        <ng-container *ngIf="showFormatNumber">
+        @if (showFormatNumber) {
           <th *prizmHead="'amount'" prizmTh>Количество</th>
-        </ng-container>
+        }
       </tr>
     </thead>
 
@@ -72,25 +72,27 @@
                 (openChange)="$event ? trElement.showChildren(i) : trElement.hideChildren(i)"
               >
               </prizm-tree-button>
-              <button
-                *ngIf="item.code === '1_1_2' && item.name === '* Name 1_1_2'"
-                (click)="updateProduct(false)"
-                appearance="danger"
-                size="s"
-                appearanceType="ghost"
-                prizmIconButton
-                icon="account-remove"
-              ></button>
+              @if (item.code === '1_1_2' && item.name === '* Name 1_1_2') {
+                <button
+                  (click)="updateProduct(false)"
+                  appearance="danger"
+                  size="s"
+                  appearanceType="ghost"
+                  prizmIconButton
+                  icon="account-remove"
+                ></button>
+              }
               <span>{{ item.name }}</span>
-              <button
-                *ngIf="item.code === '1_1_2' && item.name === 'Name 1_1_2'"
-                (click)="updateProduct(true)"
-                appearance="secondary"
-                size="s"
-                appearanceType="ghost"
-                prizmIconButton
-                icon="account-plus"
-              ></button>
+              @if (item.code === '1_1_2' && item.name === 'Name 1_1_2') {
+                <button
+                  (click)="updateProduct(true)"
+                  appearance="secondary"
+                  size="s"
+                  appearanceType="ghost"
+                  prizmIconButton
+                  icon="account-plus"
+                ></button>
+              }
             </div>
           </td>
           <td *prizmCell="'category'" prizmTd>
@@ -100,11 +102,11 @@
             {{ first ? '#first' : '' }}
             {{ last ? '#last' : '' }}
           </td>
-          <ng-container *ngIf="showFormatNumber">
+          @if (showFormatNumber) {
             <td class="format__number" *prizmCell="'amount'" prizmTd>
               {{ item.count | spaceNumber: '0.0-0' }}
             </td>
-          </ng-container>
+          }
         </tr>
       </ng-container>
     </tbody>

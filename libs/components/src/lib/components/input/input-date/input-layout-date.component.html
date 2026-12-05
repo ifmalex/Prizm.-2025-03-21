@@ -35,11 +35,13 @@
       prizmPreventDefault="mousedown"
       automation-id="prizm-input-date__calendar"
     ></prizm-calendar>
-    <div class="z-button" *ngIf="items.length === 1" prizmPreventDefault="mousedown">
-      <button (click)="onDayClick(items[0].day)" prizmLink type="button">
-        {{ items[0] }}
-      </button>
-    </div>
+    @if (items.length === 1) {
+      <div class="z-button" prizmPreventDefault="mousedown">
+        <button (click)="onDayClick(items[0].day)" prizmLink type="button">
+          {{ items[0] }}
+        </button>
+      </div>
+    }
   </ng-template>
 </prizm-dropdown-host>
 
@@ -50,6 +52,7 @@
     (click)="onOpenChange(!open)"
     prizmInputIconButton="calendar-blank"
   ></button>
-  <ng-container *ngFor="let button of rightButtons$ | async" [ngTemplateOutlet]="button.template">
-  </ng-container>
+  @for (button of rightButtons$ | async; track button) {
+    <ng-container [ngTemplateOutlet]="button.template"> </ng-container>
+  }
 </ng-container>

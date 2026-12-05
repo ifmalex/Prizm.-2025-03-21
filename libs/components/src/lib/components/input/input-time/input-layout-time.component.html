@@ -34,16 +34,15 @@
     [scroll]="timePickerCustomTemplate ? 'none' : 'auto'"
     (prizmAfterViewInit)="markAsTouched()"
   >
-    <ng-container *ngIf="items?.length || timePickerCustomTemplate">
+    @if (items?.length || timePickerCustomTemplate) {
       <ng-container *polymorphOutlet="$safeNavigationMigration(timePickerCustomTemplate?.prizmTimeTemplate)">
-        <prizm-listing-item
-          *ngFor="let item of filtered; let idx = index"
-          [selected]="value && item.isSameTime(value)"
-          (click)="onMenuClick(item)"
-          >{{ item }}
-        </prizm-listing-item>
+        @for (item of filtered; track item; let idx = $index) {
+          <prizm-listing-item [selected]="value && item.isSameTime(value)" (click)="onMenuClick(item)"
+            >{{ item }}
+          </prizm-listing-item>
+        }
       </ng-container>
-    </ng-container>
+    }
   </prizm-data-list>
 </ng-template>
 
@@ -54,6 +53,7 @@
     (click)="onOpen(!open)"
     prizmInputIconButton="clock"
   ></button>
-  <ng-container *ngFor="let button of rightButtons$ | async" [ngTemplateOutlet]="button.template">
-  </ng-container>
+  @for (button of rightButtons$ | async; track button) {
+    <ng-container [ngTemplateOutlet]="button.template"> </ng-container>
+  }
 </ng-container>

@@ -11,7 +11,7 @@
   [value]="item"
   prizmInputSelectOption
 >
-  <ng-container *ngIf="!parent.isNullish(item); else nullContentTemplate">
+  @if (!parent.isNullish(item)) {
     <span
       class="text"
       #elem
@@ -36,13 +36,11 @@
         {{ text }}
       </ng-container>
     </span>
-  </ng-container>
-
-  <ng-template #nullContentTemplate>
-    <ng-container *ngIf="parent.nullContent">
+  } @else {
+    @if (parent.nullContent) {
       <ng-container *polymorphOutlet="parent.nullContent as content">
         {{ content }}
       </ng-container>
-    </ng-container>
-  </ng-template>
+    }
+  }
 </div>

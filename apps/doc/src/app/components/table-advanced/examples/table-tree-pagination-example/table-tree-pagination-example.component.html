@@ -4,7 +4,7 @@
 
 <br />
 
-<ng-container *ngIf="entities$ | async as entities">
+@if (entities$ | async; as entities) {
   <table class="table" #prizmTableElement="prizmTable" [columns]="['name']" prizmTable size="s">
     <thead>
       <tr prizmThGroup>
@@ -48,4 +48,4 @@
       </ng-container>
     </tbody>
   </table>
-</ng-container>
+}

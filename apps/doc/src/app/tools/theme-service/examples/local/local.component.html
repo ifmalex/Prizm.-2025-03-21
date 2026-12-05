@@ -14,6 +14,8 @@
   </prizm-widget>
 </div>
 
-<div *ngIf="el">
-  Current theme: <b>{{ theme.getByElement(zone) }}</b>
-</div>
+@if (el) {
+  <div>
+    Current theme: <b>{{ theme.getByElement(zone) }}</b>
+  </div>
+}

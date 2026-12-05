@@ -26,7 +26,7 @@ import { PrizmMarkerHandler } from '../../../types/marker-handler';
 import { PrizmAbstractTestId } from '../../../abstract/interactive';
 import { PrizmRangeState } from '../../../@core/enums';
 import { PrizmMapperPipe } from '../../../pipes';
-import { CommonModule } from '@angular/common';
+
 import { PrizmScrollbarModule } from '../../scrollbar';
 import { PrizmCalendarComponent } from '../../calendar';
 import { PrizmDateTimeRange } from '../../../@core';
@@ -35,12 +35,12 @@ import { PrizmDateTimeRange } from '../../../@core';
  * @internal
  */
 @Component({
-    selector: `prizm-primitive-calendar-range`,
-    templateUrl: `./primitive-calendar-range.component.html`,
-    styleUrls: [`./primitive-calendar-range.component.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [PrizmDestroyService],
-    imports: [PrizmMapperPipe, CommonModule, PrizmScrollbarModule, PrizmCalendarComponent]
+  selector: `prizm-primitive-calendar-range`,
+  templateUrl: `./primitive-calendar-range.component.html`,
+  styleUrls: [`./primitive-calendar-range.component.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [PrizmDestroyService],
+  imports: [PrizmMapperPipe, PrizmScrollbarModule, PrizmCalendarComponent],
 })
 export class PrizmPrimitiveCalendarRangeComponent extends PrizmAbstractTestId implements OnInit {
   @Input()

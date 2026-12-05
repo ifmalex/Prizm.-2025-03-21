@@ -1,11 +1,11 @@
 <prizm-input-layout label="Validators">
   <prizm-input-tree-select #input [stringify]="stringify" [getChildren]="getChildren" [formControl]="control">
     <prizm-data-list-wrapper *prizmDataList>
-      <ng-container *ngFor="let arrItem of items$ | async">
+      @for (arrItem of items$ | async; track arrItem) {
         <prizm-input-tree-select-item *prizmInputTreeSelectItem="arrItem; let item = item">
           {{ item.value }}
         </prizm-input-tree-select-item>
-      </ng-container>
+      }
     </prizm-data-list-wrapper>
   </prizm-input-tree-select>
 </prizm-input-layout>

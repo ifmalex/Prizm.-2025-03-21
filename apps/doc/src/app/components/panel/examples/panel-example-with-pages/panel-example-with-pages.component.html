@@ -2,16 +2,17 @@
   <prizm-panel>
     <div class="pages" header>
       <prizm-tabs (activeTabIndexChange)="activeTabIndexChange()">
-        <prizm-tab
-          *ngFor="let item of pages"
-          [disabled]="!!item.disabled"
-          [closable]="true"
-          [icon]="$any(item.icon)"
-          [content]="$any(item.title)"
-          [type]="'contained'"
-          (closeTab)="tabCancelClick(item)"
-        >
-        </prizm-tab>
+        @for (item of pages; track item) {
+          <prizm-tab
+            [disabled]="!!item.disabled"
+            [closable]="true"
+            [icon]="$any(item.icon)"
+            [content]="$any(item.title)"
+            [type]="'contained'"
+            (closeTab)="tabCancelClick(item)"
+          >
+          </prizm-tab>
+        }
       </prizm-tabs>
     </div>
   </prizm-panel>

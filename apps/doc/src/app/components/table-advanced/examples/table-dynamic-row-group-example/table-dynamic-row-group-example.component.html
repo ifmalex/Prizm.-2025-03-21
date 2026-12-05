@@ -28,15 +28,17 @@
           </td>
           <td prizmTd>{{ item.name }}<br /></td>
           <td prizmTd>{{ item.category }}</td>
-          <ng-container [ngSwitch]="i % 2 === 0">
-            <ng-container *ngSwitchCase="true">
+
+          @switch (i % 2 === 0) {
+            @case (true) {
               <td prizmTd>{{ item.name }}</td>
               <td prizmTd>{{ item.category }}</td>
-            </ng-container>
-            <ng-container *ngSwitchCase="false">
+            }
+            @case (false) {
               <td [colspan]="2" prizmTd>{{ item.name }}</td>
-            </ng-container>
-          </ng-container>
+            }
+          }
+
           <td class="format__number" prizmTd>{{ item.count | spaceNumber: '0.0-0' }}</td>
         </tr>
       </ng-container>

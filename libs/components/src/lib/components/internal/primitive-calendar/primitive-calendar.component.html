@@ -2,12 +2,13 @@
   <ng-content select="[header]"></ng-content>
 </div>
 <div class="z-row z-row_weekday prizm-font-main-body-12">
-  <div
-    class="z-cell"
-    *ngFor="let day of weekDays$ | async; let i = index"
-    [class.z-cell_weekend]="i > 4"
-    [innerText]="day | prizmCallFunc: capitalizeFirstLetter"
-  ></div>
+  @for (day of weekDays$ | async; track day; let i = $index) {
+    <div
+      class="z-cell"
+      [class.z-cell_weekend]="i > 4"
+      [innerText]="day | prizmCallFunc: capitalizeFirstLetter"
+    ></div>
+  }
 </div>
 <div *prizmLet="month | prizmCalendarSheet: true as sheet">
   <div
@@ -17,40 +18,43 @@
   >
     <ng-container *prizmRepeatTimes="let colIndex of sheet[rowIndex].length">
       <ng-container *prizmLet="sheet[rowIndex][colIndex] as item">
-        <div
-          class="z-cell"
-          *ngIf="!itemIsUnavailable(item) || showAdjacent"
-          [class.z-cell_today]="itemIsToday(item)"
-          [class.z-cell_interval]="itemIsInterval(item)"
-          [attr.data-range]="getItemRange(item)"
-          [attr.data-state]="getItemState(item)"
-          (prizmHoveredChange)="onItemHovered($event && item)"
-          (prizmPressedChange)="onItemPressed($event && item)"
-          (click)="onItemClick(item)"
-          automation-id="prizm-primitive-calendar__cell"
-        >
+        @if (!itemIsUnavailable(item) || showAdjacent) {
           <div
-            class="z-item prizm-font-btn-links-14"
-            [class.z-item_unavailable]="itemIsUnavailable(item)"
-            [class.z-item_weekend]="item.isWeekend"
-            automation-id="prizm-primitive-calendar__item"
+            class="z-cell"
+            [class.z-cell_today]="itemIsToday(item)"
+            [class.z-cell_interval]="itemIsInterval(item)"
+            [attr.data-range]="getItemRange(item)"
+            [attr.data-state]="getItemState(item)"
+            (prizmHoveredChange)="onItemHovered($event && item)"
+            (prizmPressedChange)="onItemPressed($event && item)"
+            (click)="onItemClick(item)"
+            automation-id="prizm-primitive-calendar__cell"
           >
-            {{ item.day }}
             <div
-              class="z-status"
-              *ngIf="item | prizmCallFunc: getDayStatus : daysWithStatus as dayStatus"
-              [style.--prizm-status-day-color]="dayStatus"
-              [attr.data-prizm-status]="dayStatus"
-            ></div>
-            <div
-              class="z-dots"
-              *ngIf="item | prizmMapper: toMarkers : itemIsToday(item) : !!getItemRange(item) as markers"
+              class="z-item prizm-font-btn-links-14"
+              [class.z-item_unavailable]="itemIsUnavailable(item)"
+              [class.z-item_weekend]="item.isWeekend"
+              automation-id="prizm-primitive-calendar__item"
             >
-              <div class="z-dot"></div>
-              <div class="z-dot" *ngIf="markers.length > 1"></div>
+              {{ item.day }}
+              @if (item | prizmCallFunc: getDayStatus : daysWithStatus; as dayStatus) {
+                <div
+                  class="z-status"
+                  [style.--prizm-status-day-color]="dayStatus"
+                  [attr.data-prizm-status]="dayStatus"
+                ></div>
+              }
+              @if (item | prizmMapper: toMarkers : itemIsToday(item) : !!getItemRange(item); as markers) {
+                <div class="z-dots">
+                  <div class="z-dot"></div>
+                  @if (markers.length > 1) {
+                    <div class="z-dot"></div>
+                  }
+                </div>
+              }
             </div>
           </div>
-        </div>
+        }
       </ng-container>
     </ng-container>
   </div>

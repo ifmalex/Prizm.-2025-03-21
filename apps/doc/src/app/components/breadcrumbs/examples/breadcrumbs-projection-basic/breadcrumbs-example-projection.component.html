@@ -1,7 +1,7 @@
 <prizm-breadcrumbs>
-  <ng-container *ngFor="let item of breadcrumbs$ | async">
+  @for (item of breadcrumbs$ | async; track item) {
     <a *prizmBreadcrumb [routerLink]="item.link">
       {{ item.name }}
     </a>
-  </ng-container>
+  }
 </prizm-breadcrumbs>

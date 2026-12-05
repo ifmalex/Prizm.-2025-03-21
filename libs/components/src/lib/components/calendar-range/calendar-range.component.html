@@ -1,4 +1,4 @@
-<ng-container *ngIf="!items.length; else presets">
+@if (!items.length) {
   <prizm-primitive-calendar-range
     [markerHandler]="markerHandler"
     [min]="min | prizmMapper: maxLengthMapper : value : maxLength : true"
@@ -24,8 +24,7 @@
       <ng-content select="[headerTo]"></ng-content>
     </ng-container>
   </prizm-primitive-calendar-range>
-</ng-container>
-<ng-template #presets>
+} @else {
   <div class="z-wrapper">
     <prizm-calendar
       [value]="value"
@@ -46,28 +45,32 @@
       role="menu"
       automation-id="prizm-calendar-range__menu"
     >
-      <button
-        class="button-list"
-        *ngFor="let item of items | prizmMapper: mapper : min : max : minLength : (otherDateText$ | async)"
-        [attr.aria-checked]="isItemActive(item)"
-        (keydown.enter.prevent)="onItemSelect(item)"
-        (keydown.space.prevent)="onItemSelect(item)"
-        (click)="onItemSelect(item)"
-        prizmPreventDefault="mousedown"
-        role="menuitemradio"
-        prizmButton
-        appearanceType="ghost"
-        appearance="primary"
-        automation-id="prizm-calendar-range__menu__item"
-      >
-        <div class="btn-content">
-          <span>{{ item }}</span>
-          <prizm-icons-full
-            [style.visibility]="isItemActive(item) ? '' : 'hidden'"
-            name="check"
-          ></prizm-icons-full>
-        </div>
-      </button>
+      @for (
+        item of items | prizmMapper: mapper : min : max : minLength : (otherDateText$ | async);
+        track item
+      ) {
+        <button
+          class="button-list"
+          [attr.aria-checked]="isItemActive(item)"
+          (keydown.enter.prevent)="onItemSelect(item)"
+          (keydown.space.prevent)="onItemSelect(item)"
+          (click)="onItemSelect(item)"
+          prizmPreventDefault="mousedown"
+          role="menuitemradio"
+          prizmButton
+          appearanceType="ghost"
+          appearance="primary"
+          automation-id="prizm-calendar-range__menu__item"
+        >
+          <div class="btn-content">
+            <span>{{ item }}</span>
+            <prizm-icons-full
+              [style.visibility]="isItemActive(item) ? '' : 'hidden'"
+              name="check"
+            ></prizm-icons-full>
+          </div>
+        </button>
+      }
     </prizm-data-list>
   </div>
-</ng-template>
+}

@@ -8,11 +8,12 @@
 </prizm-input-layout>
 
 <ng-template #valueTemplate let-value let-nullContent="nullContent">
-  <div class="item" *ngIf="value; else empty">
-    <prizm-icons-full [style.color]="getColor(value)" name="user-check"></prizm-icons-full>
-    <span>{{ value }}</span>
-  </div>
-  <ng-template #empty>
+  @if (value) {
+    <div class="item">
+      <prizm-icons-full [style.color]="getColor(value)" name="user-check"></prizm-icons-full>
+      <span>{{ value }}</span>
+    </div>
+  } @else {
     {{ nullContent }}
-  </ng-template>
+  }
 </ng-template>

@@ -23,10 +23,12 @@
   class="sub-text x-margin prizm-font-input-text-14px"
   *prizmLet="languageSwitcher.language$ | async as language"
 >
-  <span *ngIf="language === 'russian'; else baseTemplate"> Индустриальная дизайн-система </span>
-  <ng-template #baseTemplate>
+  @if (language === 'russian') {
+    <span> Индустриальная дизайн-система </span>
+  } @else {
     <span> Industrial design system </span>
-  </ng-template>
+  }
+
   <a class="icon" target="_blank" href="https://github.com/zyfra/Prizm">
     <prizm-icons-svg [size]="24" [name]="githubSvgName"></prizm-icons-svg>
   </a>

@@ -79,8 +79,9 @@
     (click)="openTimeDropdown(!openTimeTemplate)"
     prizmInputIconButton="clock"
   ></button>
-  <ng-container *ngFor="let button of rightButtons$ | async" [ngTemplateOutlet]="button.template">
-  </ng-container>
+  @for (button of rightButtons$ | async; track button) {
+    <ng-container [ngTemplateOutlet]="button.template"> </ng-container>
+  }
 </ng-container>
 <ng-template #dropdownDateTemplate>
   <prizm-calendar
@@ -98,28 +99,34 @@
 </ng-template>
 
 <ng-template #dropdownTimeTemplate>
-  <prizm-data-list
-    class="block"
-    *ngIf="timeItems.length || timePickerCustomTemplate"
-    [style.--prizm-data-list-border]="0"
-    [defaultStyle]="!timePickerCustomTemplate"
-    [scroll]="timePickerCustomTemplate ? 'none' : 'auto'"
-    (prizmAfterViewInit)="markAsTouched(); prizmDropdownHostComponent.reCalculatePositions()"
-    (prizmOnDestroy)="openTimeTemplate = false"
-    prizmLifecycle
-  >
-    <ng-container *polymorphOutlet="$safeNavigationMigration(timePickerCustomTemplate?.prizmTimeTemplate)">
-      <ng-container>
-        <prizm-listing-item
-          *ngFor="let item of timeItems | prizmTimeConstraints: calendarValue : _min : _max; let idx = index"
-          [selected]="value?.[1] && item.isSameTime($any($safeNavigationMigration(value?.[1])))"
-          (click)="$event.stopPropagation(); onTimeMenuClick(item, $event)"
-        >
-          {{ item }}
-        </prizm-listing-item>
+  @if (timeItems.length || timePickerCustomTemplate) {
+    <prizm-data-list
+      class="block"
+      [style.--prizm-data-list-border]="0"
+      [defaultStyle]="!timePickerCustomTemplate"
+      [scroll]="timePickerCustomTemplate ? 'none' : 'auto'"
+      (prizmAfterViewInit)="markAsTouched(); prizmDropdownHostComponent.reCalculatePositions()"
+      (prizmOnDestroy)="openTimeTemplate = false"
+      prizmLifecycle
+    >
+      <ng-container *polymorphOutlet="$safeNavigationMigration(timePickerCustomTemplate?.prizmTimeTemplate)">
+        <ng-container>
+          @for (
+            item of timeItems | prizmTimeConstraints: calendarValue : _min : _max;
+            track item;
+            let idx = $index
+          ) {
+            <prizm-listing-item
+              [selected]="value?.[1] && item.isSameTime($any($safeNavigationMigration(value?.[1])))"
+              (click)="$event.stopPropagation(); onTimeMenuClick(item, $event)"
+            >
+              {{ item }}
+            </prizm-listing-item>
+          }
+        </ng-container>
       </ng-container>
-    </ng-container>
-  </prizm-data-list>
+    </prizm-data-list>
+  }
 </ng-template>
 
 <ng-template [enable]="!!ngControl.errors?.requiredPattern" prizmInputStatusText status="danger">

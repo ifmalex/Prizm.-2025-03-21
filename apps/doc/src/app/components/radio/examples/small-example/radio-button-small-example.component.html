@@ -1,10 +1,11 @@
 <div class="container">
-  <prizm-radio-button
-    *ngFor="let item of data"
-    [formControl]="form"
-    [label]="item"
-    [value]="item"
-    [size]="size"
-    [name]="size"
-  ></prizm-radio-button>
+  @for (item of data; track item) {
+    <prizm-radio-button
+      [formControl]="form"
+      [label]="item"
+      [value]="item"
+      [size]="size"
+      [name]="size"
+    ></prizm-radio-button>
+  }
 </div>

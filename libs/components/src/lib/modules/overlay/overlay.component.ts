@@ -1,5 +1,9 @@
+import { prizmAnimateOverlayLeave } from '../../animations/native';
 import {
   AfterViewInit,
+  AnimationCallbackEvent,
+  ANIMATION_MODULE_TYPE,
+  inject,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
@@ -23,12 +27,13 @@ import { cssClass, EventBus, objToCss } from './utils';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'prizm-overlay',
-    templateUrl: './overlay.component.html',
-    styleUrls: ['./overlay.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [PrizmDestroyService],
-    imports: [CommonModule, PrizmThemeModule]
+  selector: 'prizm-overlay',
+  host: { '(animate.leave)': 'onNativeLeave($event)' },
+  templateUrl: './overlay.component.html',
+  styleUrls: ['./overlay.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [PrizmDestroyService],
+  imports: [CommonModule, PrizmThemeModule],
 })
 export class PrizmOverlayComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('compOutlet', { read: ViewContainerRef }) compOutlet!: ViewContainerRef;
@@ -63,6 +68,25 @@ export class PrizmOverlayComponent implements OnInit, AfterViewInit, OnDestroy {
     private readonly overlayElRef: ElementRef<HTMLElement>
   ) {
     this.parentInjector = Injector;
+  }
+
+  private readonly nativeAnimationsDisabled =
+    inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations';
+
+  protected onNativeLeave(event: AnimationCallbackEvent): void {
+    const root = event.target as HTMLElement;
+    const animations = prizmAnimateOverlayLeave(root, this.nativeAnimationsDisabled);
+    if (!animations.length) {
+      event.animationComplete();
+      return;
+    }
+    root.inert = true;
+    root.setAttribute('aria-hidden', 'true');
+    root.style.pointerEvents = 'none';
+    Promise.all(animations.map(animation => animation.finished.catch(() => {}))).then(() => {
+      animations.forEach(animation => animation.cancel());
+      event.animationComplete();
+    });
   }
 
   public ngOnInit(): void {

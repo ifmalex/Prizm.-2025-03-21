@@ -5,7 +5,6 @@
     [ngModel]="value"
     [ngModelOptions]="{ standalone: true }"
     [lightMode]="true"
-    [ngSwitch]="!!template"
     (ngModelChange)="valueChange.emit((value = $event))"
   >
     <ng-container *polymorphOutlet="template as value; context: { content: content.currentValue }">

@@ -249,12 +249,13 @@
       </ng-template>
 
       <ng-template #valueTemp let-value let-nullContent="nullContent">
-        <div class="item" *ngIf="value; else empty">
-          <span class="text-short">{{ value }}</span>
-        </div>
-        <ng-template #empty>
+        @if (value) {
+          <div class="item">
+            <span class="text-short">{{ value }}</span>
+          </div>
+        } @else {
           {{ nullContent }}
-        </ng-template>
+        }
       </ng-template>
 
       <ng-template

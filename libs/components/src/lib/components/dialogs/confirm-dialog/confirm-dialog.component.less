@@ -100,3 +100,22 @@
 .scrollbar {
   max-height: var(--prizm-confirm-dialog-max-scrollbar-height, 60vh);
 }
+
+:host.prizm-dialog-enter {
+  animation: prizm-dialog-enter var(--prizm-animation-duration, 300ms) ease-in-out both;
+}
+@keyframes prizm-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host.prizm-dialog-enter {
+    animation-duration: 0ms;
+  }
+}

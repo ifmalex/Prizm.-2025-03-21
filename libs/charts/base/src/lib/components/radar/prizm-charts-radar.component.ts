@@ -2,7 +2,6 @@ import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from 
 import { Radar } from '@antv/g2plot';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsRadarItem, PrizmChartsRadarOptions, PrizmChartsRadarOrigin } from './model';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'prizm-charts-radar',
@@ -10,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./prizm-charts-radar.component.less'],
   exportAs: 'prizmChartsRadar',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
+  imports: [],
 })
 export class PrizmChartsRadarComponent<
   T extends Record<string, unknown>,

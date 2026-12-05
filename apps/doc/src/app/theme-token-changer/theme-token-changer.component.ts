@@ -7,7 +7,7 @@ import {
   PrizmThemeService,
 } from '@prizm-ui/theme';
 import { PrizmAddonDocModule } from '@prizm-ui/doc';
-import { AsyncPipe, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { of, switchMap } from 'rxjs';
 import { debounceTime, delay, filter, map, startWith } from 'rxjs/operators';
 import { PrizmScrollbarComponent, PrizmToggleComponent } from '@prizm-ui/components';
@@ -31,8 +31,6 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     PrizmAddonDocModule,
-    NgFor,
-    NgIf,
     AsyncPipe,
     FormsModule,
     ReactiveFormsModule,

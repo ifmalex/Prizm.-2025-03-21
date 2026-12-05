@@ -17,7 +17,9 @@
 <br />
 <h1>Chips:</h1>
 <div>
-  <span *ngFor="let chips of chipsControl.value ?? []">
-    {{ chips }}
-  </span>
+  @for (chips of chipsControl.value ?? []; track chips) {
+    <span>
+      {{ chips }}
+    </span>
+  }
 </div>

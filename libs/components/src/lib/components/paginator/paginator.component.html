@@ -1,197 +1,199 @@
 <div class="container" *prizmLet="paginator$ | async as language">
   <div class="content">
-    <span
-      class="rows rows__count"
-      *ngIf="!paginatorOptions?.noRowsSelector && !paginatorOptions?.noRowsSelectorLabel"
-    >
-      <ng-container
-        *polymorphOutlet="textOnPage ? textOnPage : (language | prizmPluck: ['linesOnPage']) as title"
-      >
-        {{ title }}
-      </ng-container>
-    </span>
-    <div class="rows-selector" *ngIf="!paginatorOptions?.noRowsSelector">
-      <prizm-input-layout [forceClear]="false" [outer]="true" label="" size="s">
-        <prizm-input-select
-          [items]="
-            $any($safeNavigationMigration(this.rowsCountOptions?.length)) > 0 ? this.rowsCountOptions : [rows]
-          "
-          [disabled]="disabled"
-          [ngModel]="rows"
-          [ngModelOptions]="{ standalone: true }"
-          [nullContent]="$any(null)"
-          (ngModelChange)="changeRows($event)"
-        ></prizm-input-select>
-      </prizm-input-layout>
-    </div>
+    @if (!paginatorOptions?.noRowsSelector && !paginatorOptions?.noRowsSelectorLabel) {
+      <span class="rows rows__count">
+        <ng-container
+          *polymorphOutlet="textOnPage ? textOnPage : (language | prizmPluck: ['linesOnPage']) as title"
+        >
+          {{ title }}
+        </ng-container>
+      </span>
+    }
+    @if (!paginatorOptions?.noRowsSelector) {
+      <div class="rows-selector">
+        <prizm-input-layout [forceClear]="false" [outer]="true" label="" size="s">
+          <prizm-input-select
+            [items]="
+              $any($safeNavigationMigration(this.rowsCountOptions?.length)) > 0
+                ? this.rowsCountOptions
+                : [rows]
+            "
+            [disabled]="disabled"
+            [ngModel]="rows"
+            [ngModelOptions]="{ standalone: true }"
+            [nullContent]="$any(null)"
+            (ngModelChange)="changeRows($event)"
+          ></prizm-input-select>
+        </prizm-input-layout>
+      </div>
+    }
   </div>
 
   <div class="content">
-    <span class="rows rows__show" *ngIf="!paginatorOptions?.noInfo" [hidden]="disabled">
-      <span data-testid="paginator-i18n-lines-shown">
-        {{ language | prizmPluck: ['linesShown'] }}
+    @if (!paginatorOptions?.noInfo) {
+      <span class="rows rows__show" [hidden]="disabled">
+        <span data-testid="paginator-i18n-lines-shown">
+          {{ language | prizmPluck: ['linesShown'] }}
+        </span>
+        <span data-testid="paginator-lines-shown"> {{ (currentPage - 1) * rows + 1 }} </span>-
+        <span data-testid="paginator-total-count">
+          {{ currentPage * rows > $any(totalRecords) ? totalRecords : currentPage * rows }}
+        </span>
+        <span data-testid="paginator-i18n-from-text">
+          {{ language | prizmPluck: ['fromText'] }}
+        </span>
+        <span data-testid="paginator-real-total-record">
+          {{ realTotalRecord }}
+        </span>
       </span>
-      <span data-testid="paginator-lines-shown"> {{ (currentPage - 1) * rows + 1 }} </span>-
-      <span data-testid="paginator-total-count">
-        {{ currentPage * rows > $any(totalRecords) ? totalRecords : currentPage * rows }}
-      </span>
-      <span data-testid="paginator-i18n-from-text">
-        {{ language | prizmPluck: ['fromText'] }}
-      </span>
-      <span data-testid="paginator-real-total-record">
-        {{ realTotalRecord }}
-      </span>
-    </span>
-    <div
-      class="paginator paginator__finite"
-      *ngIf="paginatorType === 'finite' && paginationGenerator() as pagingData"
-    >
-      <button
-        class="control control_left"
-        *ngIf="!paginatorOptions.noToFirstPageBtn"
-        [icon]="'chevrons-double-left'"
-        [disabled]="disabled || currentPage === 1"
-        (click)="toFirstPage()"
-        prizmIconButton
-        appearanceType="ghost"
-        appearance="secondary"
-        size="m"
-      ></button>
-      <button
-        class="control control_left"
-        *ngIf="!leftButtonLabel; else leftLabelBtn"
-        [icon]="'angle-left'"
-        [disabled]="disabled || currentPage === 1"
-        (click)="decrease()"
-        prizmIconButton
-        appearanceType="ghost"
-        appearance="secondary"
-        size="m"
-      ></button>
-      <ng-template #leftLabelBtn>
-        <button
-          class="control control_left"
-          *ngIf="leftButtonLabel"
-          [icon]="'angle-left'"
-          [disabled]="disabled || currentPage === 1"
-          (click)="decrease()"
-          prizmButton
-          appearanceType="ghost"
-          appearance="secondary"
-          size="m"
-        >
-          {{ leftButtonLabel }}
-        </button>
-      </ng-template>
-
-      <ng-container *ngIf="!paginatorOptions?.noPages">
-        <ng-container *ngIf="pagingData.left">
+    }
+    @if (paginatorType === 'finite' && paginationGenerator(); as pagingData) {
+      <div class="paginator paginator__finite">
+        @if (!paginatorOptions.noToFirstPageBtn) {
           <button
-            class="page"
-            [disabled]="disabled"
-            (click)="changePage(pagingData.left)"
+            class="control control_left"
+            [icon]="'chevrons-double-left'"
+            [disabled]="disabled || currentPage === 1"
+            (click)="toFirstPage()"
+            prizmIconButton
+            appearanceType="ghost"
+            appearance="secondary"
+            size="m"
+          ></button>
+        }
+        @if (!leftButtonLabel) {
+          <button
+            class="control control_left"
+            [icon]="'angle-left'"
+            [disabled]="disabled || currentPage === 1"
+            (click)="decrease()"
+            prizmIconButton
+            appearanceType="ghost"
+            appearance="secondary"
+            size="m"
+          ></button>
+        } @else {
+          @if (leftButtonLabel) {
+            <button
+              class="control control_left"
+              [icon]="'angle-left'"
+              [disabled]="disabled || currentPage === 1"
+              (click)="decrease()"
+              prizmButton
+              appearanceType="ghost"
+              appearance="secondary"
+              size="m"
+            >
+              {{ leftButtonLabel }}
+            </button>
+          }
+        }
+
+        @if (!paginatorOptions?.noPages) {
+          @if (pagingData.left) {
+            <button
+              class="page"
+              [disabled]="disabled"
+              (click)="changePage(pagingData.left)"
+              prizmButton
+              appearanceType="ghost"
+              appearance="secondary"
+              size="m"
+            >
+              {{ pagingData.left }}
+            </button>
+            @if (pagingData.left + 1 !== pagingData.mid[0]) {
+              <div class="dots" [class.dots_disabled]="disabled">...</div>
+            }
+          }
+
+          @for (page of pagingData.mid; track page) {
+            <button
+              class="page"
+              [disabled]="disabled"
+              [pseudoPressed]="page === currentPage"
+              (click)="changePage(page)"
+              prizmButton
+              appearanceType="ghost"
+              appearance="secondary"
+              size="m"
+            >
+              {{ page }}
+            </button>
+          }
+
+          @if (pagingData.right) {
+            @if (pagingData.right - 1 !== pagingData.mid[pagingData.mid.length - 1]) {
+              <div class="dots" [class.dots_disabled]="disabled">...</div>
+            }
+            <button
+              class="page"
+              [disabled]="disabled"
+              (click)="changePage(pagingData.right)"
+              prizmButton
+              appearanceType="ghost"
+              appearance="secondary"
+              size="m"
+            >
+              {{ pagingData.right }}
+            </button>
+          }
+        }
+
+        @if (!rightButtonLabel) {
+          <button
+            class="control control_right"
+            [icon]="'angle-right'"
+            [disabled]="disabled || currentPage === pagesCount"
+            (click)="increase()"
+            prizmIconButton
+            appearanceType="ghost"
+            appearance="secondary"
+            size="m"
+          ></button>
+        } @else {
+          <button
+            class="control_right"
+            [iconRight]="'angle-right'"
+            [disabled]="disabled || currentPage === pagesCount"
+            (click)="increase()"
             prizmButton
             appearanceType="ghost"
             appearance="secondary"
             size="m"
           >
-            {{ pagingData.left }}
+            {{ rightButtonLabel }}
           </button>
-          <div
-            class="dots"
-            *ngIf="pagingData.left + 1 !== pagingData.mid[0]"
-            [class.dots_disabled]="disabled"
-          >
-            ...
-          </div>
-        </ng-container>
+        }
 
-        <button
-          class="page"
-          *ngFor="let page of pagingData.mid"
-          [disabled]="disabled"
-          [pseudoPressed]="page === currentPage"
-          (click)="changePage(page)"
-          prizmButton
-          appearanceType="ghost"
-          appearance="secondary"
-          size="m"
-        >
-          {{ page }}
-        </button>
-
-        <ng-container *ngIf="pagingData.right">
-          <div
-            class="dots"
-            *ngIf="pagingData.right - 1 !== pagingData.mid[pagingData.mid.length - 1]"
-            [class.dots_disabled]="disabled"
-          >
-            ...
-          </div>
+        @if (!paginatorOptions.noToLastPageBtn) {
           <button
-            class="page"
-            [disabled]="disabled"
-            (click)="changePage(pagingData.right)"
-            prizmButton
+            class="control control_right"
+            [icon]="'chevrons-double-right'"
+            [disabled]="disabled || currentPage === pagesCount"
+            (click)="toLastPage()"
+            prizmIconButton
             appearanceType="ghost"
             appearance="secondary"
             size="m"
-          >
-            {{ pagingData.right }}
-          </button>
-        </ng-container>
-      </ng-container>
+          ></button>
+        }
+      </div>
+    }
 
-      <button
-        class="control control_right"
-        *ngIf="!rightButtonLabel; else rightLabelBtn"
-        [icon]="'angle-right'"
-        [disabled]="disabled || currentPage === pagesCount"
-        (click)="increase()"
-        prizmIconButton
-        appearanceType="ghost"
-        appearance="secondary"
-        size="m"
-      ></button>
-      <ng-template #rightLabelBtn>
+    @if (paginatorType === 'infinite') {
+      <div class="paginator paginator__infinite">
         <button
-          class="control_right"
-          [iconRight]="'angle-right'"
-          [disabled]="disabled || currentPage === pagesCount"
+          [disabled]="disabled || showMoreDisabled"
           (click)="increase()"
           prizmButton
           appearanceType="ghost"
-          appearance="secondary"
+          appearance="primary"
           size="m"
         >
-          {{ rightButtonLabel }}
+          {{ moreButtonLabel ? moreButtonLabel : (language | prizmPluck: ['moreButtonLabel']) }}
         </button>
-      </ng-template>
-
-      <button
-        class="control control_right"
-        *ngIf="!paginatorOptions.noToLastPageBtn"
-        [icon]="'chevrons-double-right'"
-        [disabled]="disabled || currentPage === pagesCount"
-        (click)="toLastPage()"
-        prizmIconButton
-        appearanceType="ghost"
-        appearance="secondary"
-        size="m"
-      ></button>
-    </div>
-
-    <div class="paginator paginator__infinite" *ngIf="paginatorType === 'infinite'">
-      <button
-        [disabled]="disabled || showMoreDisabled"
-        (click)="increase()"
-        prizmButton
-        appearanceType="ghost"
-        appearance="primary"
-        size="m"
-      >
-        {{ moreButtonLabel ? moreButtonLabel : (language | prizmPluck: ['moreButtonLabel']) }}
-      </button>
-    </div>
+      </div>
+    }
   </div>
 </div>

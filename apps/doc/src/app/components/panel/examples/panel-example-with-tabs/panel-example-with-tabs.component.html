@@ -2,14 +2,15 @@
   <prizm-panel>
     <div class="tabs" header>
       <prizm-tabs (activeTabIndexChange)="activeTabIndexChange()" (closeClick)="tabCancelClick()">
-        <prizm-tab
-          *ngFor="let item of tabs"
-          [disabled]="!!item.disabled"
-          [icon]="$any(item.icon)"
-          [content]="$any(item.title)"
-          [type]="'line'"
-        >
-        </prizm-tab>
+        @for (item of tabs; track item) {
+          <prizm-tab
+            [disabled]="!!item.disabled"
+            [icon]="$any(item.icon)"
+            [content]="$any(item.title)"
+            [type]="'line'"
+          >
+          </prizm-tab>
+        }
       </prizm-tabs>
     </div>
   </prizm-panel>

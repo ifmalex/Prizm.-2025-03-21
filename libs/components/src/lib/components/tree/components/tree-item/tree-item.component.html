@@ -7,15 +7,16 @@
 >
   <ng-container *polymorphOutlet="content; context: { $implicit: this, template: template }"> </ng-container>
 </div>
-<prizm-expand
-  class="prizm-tree-item__children prizm-font-main-body-12"
-  *ngIf="isExpandable"
-  [expanded]="expanded$ | async"
-  role="group"
->
-  <div>
-    <ng-content select="prizm-tree-item"></ng-content>
-    <ng-content select="prizm-tree"></ng-content>
-  </div>
-</prizm-expand>
-<ng-container *ngIf="attached$ | async"></ng-container>
+@if (isExpandable) {
+  <prizm-expand
+    class="prizm-tree-item__children prizm-font-main-body-12"
+    [expanded]="expanded$ | async"
+    role="group"
+  >
+    <div>
+      <ng-content select="prizm-tree-item"></ng-content>
+      <ng-content select="prizm-tree"></ng-content>
+    </div>
+  </prizm-expand>
+}
+@if (attached$ | async) {}

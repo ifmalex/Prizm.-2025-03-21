@@ -7,7 +7,9 @@
 
 <ng-template #content let-value let-node="node">
   <div class="wrapper">
-    <prizm-icons-full *ngIf="value.icon" [name]="value.icon" size="16"></prizm-icons-full>
+    @if (value.icon) {
+      <prizm-icons-full [name]="value.icon" size="16"></prizm-icons-full>
+    }
     {{ value.text }}
   </div>
 </ng-template>

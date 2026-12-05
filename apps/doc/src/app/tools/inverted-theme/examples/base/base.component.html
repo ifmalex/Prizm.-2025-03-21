@@ -17,6 +17,8 @@
   </div>
 </div>
 
-<div *ngIf="themeValue">
-  Current theme value: <b>{{ themeValue }}</b>
-</div>
+@if (themeValue) {
+  <div>
+    Current theme value: <b>{{ themeValue }}</b>
+  </div>
+}

@@ -13,13 +13,9 @@
   >
     <ng-content></ng-content>
   </div>
-  <button
-    class="chips-cancel"
-    *ngIf="deletable"
-    [disabled]="disabled"
-    (click)="deleted.emit($event)"
-    type="button"
-  >
-    <prizm-icons [size]="16" name="xmark-mini"></prizm-icons>
-  </button>
+  @if (deletable) {
+    <button class="chips-cancel" [disabled]="disabled" (click)="deleted.emit($event)" type="button">
+      <prizm-icons [size]="16" name="xmark-mini"></prizm-icons>
+    </button>
+  }
 </button>

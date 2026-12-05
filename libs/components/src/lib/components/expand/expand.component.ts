@@ -1,4 +1,4 @@
-import { CommonModule, NgIfContext } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -25,6 +25,12 @@ enum State {
   Loading,
   Prepared,
   Animated,
+}
+
+/** Structurally compatible with the previous public NgIfContext<boolean> template contract. */
+export interface PrizmExpandTemplateContext {
+  $implicit: boolean;
+  ngIf: boolean;
 }
 
 const LOADER_HEIGHT = 48;
@@ -67,7 +73,7 @@ export class PrizmExpandComponent extends PrizmAbstractTestId {
   }
 
   @ContentChild(PrizmExpandContentDirective, { read: TemplateRef })
-  public content: TemplateRef<NgIfContext<boolean>> | null = null;
+  public content: TemplateRef<PrizmExpandTemplateContext> | null = null;
 
   @HostBinding('class._expanded')
   @HostBinding('attr.aria-expanded')

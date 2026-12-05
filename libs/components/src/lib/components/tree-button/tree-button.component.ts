@@ -3,17 +3,17 @@ import { prizmDefaultProp } from '@prizm-ui/core';
 import { PolymorphContent } from '../../directives/polymorph/types/content';
 import { PolymorphModule } from '../../directives';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
-import { CommonModule } from '@angular/common';
+
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronDown, prizmIconsChevronRight } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: `prizm-tree-button`,
-    templateUrl: `./tree-button.component.html`,
-    styleUrls: [`./tree-button.component.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [PolymorphModule, CommonModule, PrizmIconsFullComponent],
-    exportAs: 'prizmTreeButton'
+  selector: `prizm-tree-button`,
+  templateUrl: `./tree-button.component.html`,
+  styleUrls: [`./tree-button.component.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PolymorphModule, PrizmIconsFullComponent],
+  exportAs: 'prizmTreeButton',
 })
 export class PrizmTreeButtonComponent<T extends Partial<Record<keyof T, any>>> {
   @Input()

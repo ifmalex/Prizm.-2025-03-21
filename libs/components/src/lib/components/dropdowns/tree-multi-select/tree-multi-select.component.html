@@ -6,7 +6,6 @@
   [prizmDropdownHostWidth]="'100%'"
   [prizmDropdownMinHeight]="20"
   [autoReposition]="false"
-  [ngSwitch]="layoutComponent?.outer"
   [prizmFocusable]="true"
   (isOpenChange)="changeParentFocusedClass($event); opened$$.next($event)"
   (click)="safeOpenModal()"
@@ -36,9 +35,11 @@
 </ng-template>
 
 <ng-container *prizmInputLayoutInBody>
-  <div class="in-body-chips-box" *ngIf="treeSelectSelectedDirective.value?.length">
-    <ng-container [ngTemplateOutlet]="chipsTemplate"> </ng-container>
-  </div>
+  @if (treeSelectSelectedDirective.value?.length) {
+    <div class="in-body-chips-box">
+      <ng-container [ngTemplateOutlet]="chipsTemplate"> </ng-container>
+    </div>
+  }
 </ng-container>
 
 <ng-container *prizmInputLayoutRight>

@@ -1,7 +1,7 @@
-import { AnimationOptions } from '@angular/animations';
-
-export interface PrizmAnimationOptions extends AnimationOptions {
+export interface PrizmAnimationOptions {
   readonly value: string;
+  delay?: number | string;
+  params?: { [name: string]: any };
 }
 
 export const enum PrizmDropdownAnimation {

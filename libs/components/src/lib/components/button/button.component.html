@@ -9,19 +9,23 @@
   [focused]="computedFocusVisible"
 >
   <span class="z-content" [style.visibility]="showLoader ? 'hidden' : ''">
-    <ng-container
-      *ngIf="icon"
-      [ngTemplateOutlet]="showIconTemp"
-      [ngTemplateOutletContext]="{ icon: icon }"
-    ></ng-container>
+    @if (icon) {
+      <ng-container
+        [ngTemplateOutlet]="showIconTemp"
+        [ngTemplateOutletContext]="{ icon: icon }"
+      ></ng-container>
+    }
     <div class="text prizm-font-btn-links-14"><ng-content></ng-content></div>
-    <ng-container
-      *ngIf="iconRight"
-      [ngTemplateOutlet]="showIconTemp"
-      [ngTemplateOutletContext]="{ icon: iconRight }"
-    ></ng-container>
+    @if (iconRight) {
+      <ng-container
+        [ngTemplateOutlet]="showIconTemp"
+        [ngTemplateOutletContext]="{ icon: iconRight }"
+      ></ng-container>
+    }
   </span>
-  <prizm-loader class="z-loader" *ngIf="showLoader" [size]="loaderSize" [inheritColor]="true"></prizm-loader>
+  @if (showLoader) {
+    <prizm-loader class="z-loader" [size]="loaderSize" [inheritColor]="true"></prizm-loader>
+  }
 </prizm-wrapper>
 
 <ng-template #showIconTemp let-icon="icon">

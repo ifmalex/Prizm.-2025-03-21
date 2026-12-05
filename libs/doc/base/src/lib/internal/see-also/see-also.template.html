@@ -1,5 +1,5 @@
 <h5 class="t-header">{{ text }}</h5>
-<ng-container *ngFor="let item of seeAlso; last as last">
-  <a tuiLink [routerLink]="getRouterLink(item) | async"> {{ item }} </a>
-  <ng-container *ngIf="!last">{{ ', ' }}</ng-container>
-</ng-container>
+@for (item of seeAlso; track item; let last = $last) {
+
+<a tuiLink [routerLink]="getRouterLink(item) | async"> {{ item }} </a>
+@if (!last) { {{ ', ' }} } }

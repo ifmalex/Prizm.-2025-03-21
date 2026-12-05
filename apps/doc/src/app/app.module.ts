@@ -12,7 +12,7 @@ import { MarkdownModule, SANITIZE } from 'ngx-markdown';
 import { APP_PROVIDERS } from './app.providers';
 import { PrizmDocLogoModule } from './logo/logo.module';
 import { VersionManagerModule } from './version-manager/version-manager.module';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
 import { PrizmAccordionModule, PrizmToastModule, PrizmToggleComponent } from '@prizm-ui/components';
@@ -52,7 +52,6 @@ registerLocaleData(localeRu);
     TuiLink,
     VersionManagerModule,
     PrizmToastModule,
-    HttpClientModule,
     PrizmAccordionModule,
     DesignSystemModule,
     ForDevelopersModule,
@@ -72,6 +71,7 @@ registerLocaleData(localeRu);
   ],
   declarations: [AppComponent],
   providers: [
+    provideHttpClient(withInterceptorsFromDi(), withXhr()),
     ...prizmLanguageSwitcher(async lang => {
       if (lang === 'russian') return PRIZM_RUSSIAN_LANGUAGE;
       if (lang === 'english') return { ...PRIZM_ENGLISH_LANGUAGE };

@@ -27,7 +27,6 @@ import { PrizmSplitterAreaComponent } from './area/area.component';
 import { PrizmSplitterService } from './splitter.service';
 import { PrizmSplitterCustomGutterDirective } from './custom-gutter.directive';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
-import { CommonModule } from '@angular/common';
 
 type AreaRealSize = { area: PrizmSplitterAreaComponent; realSize: number; realMinSize: number };
 type GutterData = { areaBefore: number; areaAfter: number; order: number };
@@ -40,7 +39,7 @@ type GutterData = { areaBefore: number; areaAfter: number; order: number };
   host: {
     '[class]': "'prizm-spliiter ' + orientation",
   },
-  imports: [CommonModule, PrizmSplitterGutterComponent],
+  imports: [PrizmSplitterGutterComponent],
 })
 export class PrizmSplitterComponent extends PrizmAbstractTestId implements AfterViewInit, AfterContentInit {
   @Input() orientation: PrizmSplitterOrientation = 'horizontal';

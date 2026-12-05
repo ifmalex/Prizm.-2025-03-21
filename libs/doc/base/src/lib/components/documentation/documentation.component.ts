@@ -1,5 +1,5 @@
+import { prizmPure } from '@prizm-ui/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { animate, style, transition, trigger } from '@angular/animations';
 import {
   AfterContentInit,
   DestroyRef,
@@ -41,9 +41,6 @@ import { orderBy, prizmEmptyQueryList, PrizmFormControlHelpers } from '@prizm-ui
           key: 'index',
         }) as PrizmHostComponentInfo,
     },
-  ],
-  animations: [
-    trigger(`emitEvent`, [transition(`:increment`, [style({ opacity: 1 }), animate(`500ms ease-in`)])]),
   ],
   standalone: false,
 })
@@ -228,6 +225,7 @@ export class PrizmDocDocumentationComponent implements AfterContentInit {
     return prizmInspectAny(data, 2);
   }
 
+  @prizmPure
   public updateOnChanges(
     connectors: QueryList<PrizmDocDocumentationPropertyConnectorDirective<any>>,
     propertiesInnerConnectors: QueryList<PrizmDocDocumentationPropertyConnectorDirective<any>>

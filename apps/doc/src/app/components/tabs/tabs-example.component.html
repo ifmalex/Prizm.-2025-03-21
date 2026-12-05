@@ -60,22 +60,23 @@
           [canShowMenu]="canShowMenu"
           prizmDocHostElementKey="PrizmTabsComponent"
         >
-          <prizm-tab
-            #elementTab
-            *ngIf="!removed"
-            [prizmDocHostElement]="elementTab"
-            [icon]="icon"
-            [content]="content"
-            [closable]="closable"
-            [type]="type"
-            [disabled]="disabled"
-            [count]="count"
-            [counterOptions]="counterOptions"
-            [style.--prizm-tab-button-max-width]="prizmTabButtonMaxWidth"
-            (closeTab)="removeTab()"
-            prizmDocHostElementKey="PrizmTabComponent"
-          >
-          </prizm-tab>
+          @if (!removed) {
+            <prizm-tab
+              #elementTab
+              [prizmDocHostElement]="elementTab"
+              [icon]="icon"
+              [content]="content"
+              [closable]="closable"
+              [type]="type"
+              [disabled]="disabled"
+              [count]="count"
+              [counterOptions]="counterOptions"
+              [style.--prizm-tab-button-max-width]="prizmTabButtonMaxWidth"
+              (closeTab)="removeTab()"
+              prizmDocHostElementKey="PrizmTabComponent"
+            >
+            </prizm-tab>
+          }
           <prizm-tab
             [icon]="icon"
             [closable]="closable"
@@ -88,17 +89,18 @@
             content="Big Tab 2"
           >
           </prizm-tab>
-          <prizm-tab
-            *ngFor="let item of simpleTabs"
-            [icon]="icon"
-            [closable]="closable"
-            [type]="type"
-            [closeIcon]="$any(closeIcon)"
-            [disabled]="disabled"
-            [style.--prizm-tab-button-max-width]="prizmTabButtonMaxWidth"
-            [content]="item.title ?? ''"
-          >
-          </prizm-tab>
+          @for (item of simpleTabs; track item) {
+            <prizm-tab
+              [icon]="icon"
+              [closable]="closable"
+              [type]="type"
+              [closeIcon]="$any(closeIcon)"
+              [disabled]="disabled"
+              [style.--prizm-tab-button-max-width]="prizmTabButtonMaxWidth"
+              [content]="item.title ?? ''"
+            >
+            </prizm-tab>
+          }
         </prizm-tabs>
       </div>
     </prizm-doc-demo>

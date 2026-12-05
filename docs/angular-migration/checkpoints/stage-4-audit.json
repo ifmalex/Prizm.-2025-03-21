@@ -1,0 +1,14 @@
+{
+  "htmlTemplates": 682,
+  "inlineTemplates": 47,
+  "legacyTemplateBindings": [],
+  "legacyCommonImports": [],
+  "legacyComponentAnimations": [],
+  "animationCompatibilityFiles": [
+    "libs/components/src/lib/animations/animations.ts"
+  ],
+  "privateAngularApiFiles": [
+    "libs/doc/base/src/lib/components/host/get-directive-info.ts",
+    "libs/doc/base/src/lib/components/host/host-element.service.ts"
+  ]
+}

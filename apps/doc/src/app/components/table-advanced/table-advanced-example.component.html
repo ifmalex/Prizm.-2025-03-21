@@ -199,16 +199,17 @@
         Border style
       </ng-template>
 
-      <ng-template
-        *ngIf="false"
-        [(documentationPropertyValue)]="columns"
-        [documentationPropertyValues]="columnsVarians"
-        documentationPropertyName="columns"
-        documentationPropertyType="string[]"
-        documentationPropertyMode="input"
-      >
-        Columns
-      </ng-template>
+      @if (false) {
+        <ng-template
+          [(documentationPropertyValue)]="columns"
+          [documentationPropertyValues]="columnsVarians"
+          documentationPropertyName="columns"
+          documentationPropertyType="string[]"
+          documentationPropertyMode="input"
+        >
+          Columns
+        </ng-template>
+      }
     </prizm-doc-documentation>
   </ng-template>
 

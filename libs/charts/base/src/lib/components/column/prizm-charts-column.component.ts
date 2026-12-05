@@ -3,7 +3,6 @@ import { Column } from '@antv/g2plot';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsColumnOptions, PrizmChartsColumnOrigin } from './model';
 import { PrizmChartsAreaItem } from '../area';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'prizm-charts-column',
@@ -11,7 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./prizm-charts-column.component.less'],
   exportAs: 'prizmChartsColumn',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
+  imports: [],
 })
 export class PrizmChartsColumnComponent<
   T extends Record<string, unknown>,

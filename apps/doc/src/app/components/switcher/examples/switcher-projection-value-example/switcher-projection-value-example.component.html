@@ -1,11 +1,9 @@
 <prizm-switcher [formControl]="control" fullWidth type="outer">
-  <prizm-switcher-item
-    *ngFor="let item of switchers$ | async"
-    [disabled]="!!item['disabled']"
-    [value]="item.value"
-  >
-    {{ item.title }}
-  </prizm-switcher-item>
+  @for (item of switchers$ | async; track item) {
+    <prizm-switcher-item [disabled]="!!item['disabled']" [value]="item.value">
+      {{ item.title }}
+    </prizm-switcher-item>
+  }
 </prizm-switcher>
 
 <div>

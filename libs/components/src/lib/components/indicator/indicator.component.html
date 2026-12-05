@@ -5,7 +5,9 @@
   [attr.type]="type"
 >
   <span class="indicator__icon">
-    <prizm-icons *ngIf="type === 'icon'" [size]="14" [name]="iconMap?.[status] ?? ''"> </prizm-icons>
+    @if (type === 'icon') {
+      <prizm-icons [size]="14" [name]="iconMap?.[status] ?? ''"> </prizm-icons>
+    }
   </span>
   <!--  <span class="indicator__icon prizm-icon {{iconMap?.[status]}}" *ngIf="type === 'icon'"></span>-->
 </div>

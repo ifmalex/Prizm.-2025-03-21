@@ -26,36 +26,35 @@ import { PrizmFocusVisibleService } from '../../directives/focus-visible/focus-v
 import { PrizmHoveredService } from '../../services';
 import { PolymorphContent } from '../../directives/polymorph/types/content';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
-import { NgIf, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { PrizmLoaderComponent } from '../loader';
 import { PrizmWrapperComponent } from '../../directives/wrapper/wrapper.component';
 import { PolymorphOutletDirective } from '../../directives/polymorph/directives/outlet';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 
 @Component({
-    // eslint-disable-next-line @angular-eslint/component-selector
-    selector: 'button[prizmButton], button[prizmIconButton], a[prizmButton], a[prizmIconButton]',
-    styleUrls: ['./button.component.less'],
-    templateUrl: './button.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        NgIf,
-        NgTemplateOutlet,
-        PrizmWrapperComponent,
-        PolymorphOutletDirective,
-        PrizmLoaderComponent,
-        PrizmCallFuncPipe,
-        PrizmToTypePipe,
-        PrizmIconsFullComponent,
-    ],
-    providers: [
-        PrizmDestroyService,
-        {
-            provide: PRIZM_FOCUSABLE_ITEM_ACCESSOR,
-            useExisting: forwardRef(() => PrizmButtonComponent),
-        },
-        PrizmFocusVisibleService,
-    ]
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'button[prizmButton], button[prizmIconButton], a[prizmButton], a[prizmIconButton]',
+  styleUrls: ['./button.component.less'],
+  templateUrl: './button.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    NgTemplateOutlet,
+    PrizmWrapperComponent,
+    PolymorphOutletDirective,
+    PrizmLoaderComponent,
+    PrizmCallFuncPipe,
+    PrizmToTypePipe,
+    PrizmIconsFullComponent,
+  ],
+  providers: [
+    PrizmDestroyService,
+    {
+      provide: PRIZM_FOCUSABLE_ITEM_ACCESSOR,
+      useExisting: forwardRef(() => PrizmButtonComponent),
+    },
+    PrizmFocusVisibleService,
+  ],
 })
 export class PrizmButtonComponent extends AbstractPrizmInteractive implements PrizmFocusableElementAccessor {
   @Input()

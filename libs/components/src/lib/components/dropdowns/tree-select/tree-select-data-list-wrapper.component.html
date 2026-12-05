@@ -1,4 +1,4 @@
-<ng-container *ngIf="treeSelectSearchDirective.searchable">
+@if (treeSelectSearchDirective.searchable) {
   <div class="list-search-item">
     <prizm-input-layout
       [label]="treeSelectSearchLabelDirective.value$ | async"
@@ -16,18 +16,19 @@
     </prizm-input-layout>
   </div>
 
-  <div class="empty-list" *ngIf="emptyLeast$ | async">
-    <ng-container *polymorphOutlet="treeSelectEmptyTextDirective.value$ | async as content">
-      {{ content }}
-    </ng-container>
-  </div>
-</ng-container>
+  @if (emptyLeast$ | async) {
+    <div class="empty-list">
+      <ng-container *polymorphOutlet="treeSelectEmptyTextDirective.value$ | async as content">
+        {{ content }}
+      </ng-container>
+    </div>
+  }
+}
 
 <div class="block-with-data-list" [hidden]="emptyLeast$ | async">
-  <ng-container
-    *ngIf="projectedDataListDirective?.template"
-    [ngTemplateOutlet]="projectedDataListDirective!.template!"
-  ></ng-container>
+  @if (projectedDataListDirective?.template) {
+    <ng-container [ngTemplateOutlet]="projectedDataListDirective!.template!"></ng-container>
+  }
 
   <ng-container #viewContainerRef></ng-container>
 </div>

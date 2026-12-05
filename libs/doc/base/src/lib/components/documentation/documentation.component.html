@@ -1,191 +1,217 @@
-<h1 class="t-heading" *ngIf="heading">{{ heading }}</h1>
+@if (heading) {
+  <h1 class="t-heading">{{ heading }}</h1>
+}
 <ng-content></ng-content>
 <table class="t-table">
   <tr class="t-row t-row_header">
-    <th class="t-th t-cell t-cell_prop t-name" [ngSwitch]="success$ | async">
-      <span
-        class="indicator"
-        *ngSwitchCase="true"
-        prizmHint="We have found all necessarily inputs and outputs."
-      >
-        <prizm-indicator type="icon" status="success"></prizm-indicator>
-      </span>
-      <span
-        class="indicator"
-        *ngSwitchCase="false"
-        prizmHint="We have not found all necessarily inputs and outputs. Please add this!"
-      >
-        <prizm-indicator type="icon" status="danger"></prizm-indicator>
-      </span>
+    <th class="t-th t-cell t-cell_prop t-name">
+      @let prizmSwitchValue1 = success$ | async;
+
+      @if (prizmSwitchValue1 === true) {
+        <span class="indicator" prizmHint="We have found all necessarily inputs and outputs.">
+          <prizm-indicator type="icon" status="success"></prizm-indicator>
+        </span>
+      }
+      @if (prizmSwitchValue1 === false) {
+        <span
+          class="indicator"
+          prizmHint="We have not found all necessarily inputs and outputs. Please add this!"
+        >
+          <prizm-indicator type="icon" status="danger"></prizm-indicator>
+        </span>
+      }
       {{ texts[2] }}
     </th>
     <th class="t-th">{{ type }}</th>
-    <th class="t-th t-cell t-cell_value" *ngIf="showValues && !isAPI">{{ texts[3] }}</th>
+    @if (showValues && !isAPI) {
+      <th class="t-th t-cell t-cell_value">{{ texts[3] }}</th>
+    }
   </tr>
-  <tr
-    class="t-row"
-    *ngFor="
-      let propertyConnector of propertiesConnectors
-        | prizmCallFunc: updateOnChanges : propertiesInnerConnectors
-        | async;
-      let idx = index
-    "
-    [class.t-deprecated]="propertyConnector.documentationPropertyDeprecated"
-  >
-    <td class="t-cell">
-      <div class="t-property" automation-id="tui-documentation__property-name">
-        {{ stripOptional(propertyConnector.attrName) }}
-        <tui-badge *ngIf="isOptional(propertyConnector.attrName)" size="m">Optional</tui-badge>
-      </div>
-      <span class="t-deprecated-label" *ngIf="propertyConnector.documentationPropertyDeprecated">
-        deprecated
-      </span>
-      <ng-container [ngTemplateOutlet]="propertyConnector.template"></ng-container>
-    </td>
-    <td class="t-cell">
-      <span class="type" *prizmLet="getType(propertyConnector) as type">
-        {{ type }}
-        <tui-tooltip
-          *ngIf="showContentTooltip(type)"
-          [describeId]="propertyConnector.attrName"
-          [content]="content"
-        >
-          <ng-template #content>
-            {{ texts[4] }}
-            <a tuiLink tuiTheme="dark" target="_blank" href="/tools/polymorph">
-              <b>PolymorphModule</b>
-            </a>
-          </ng-template>
-        </tui-tooltip>
-      </span>
-    </td>
-    <td class="t-cell" *ngIf="showValues">
-      <ng-container *ngIf="propertyConnector.shouldShowValues; else elseEmitter">
-        <tui-select
-          *ngIf="propertyConnector.hasItems; else noItems"
-          [tuiTextfieldCleaner]="showCleaner(propertyConnector.documentationPropertyType)"
-          [tuiTextfieldLabelOutside]="true"
-          [nativeId]="propertyConnector.attrName"
-          [valueContent]="selectContent"
-          [ngModel]="propertyConnector.documentationPropertyValue"
-          (ngModelChange)="propertyConnector.onValueChange($event)"
-          tuiTextfieldSize="m"
-          tuiDropdownLimitWidth="min"
-        >
-          <code class="t-exception">null</code>
-          <tui-data-list-wrapper
-            *tuiDataList
-            [items]="propertyConnector.documentationPropertyValues"
-            [itemContent]="selectContent"
-          ></tui-data-list-wrapper>
-        </tui-select>
-        <ng-template #selectContent let-data>
-          <code>{{ data | prizmCallFunc: inspectAny }}</code>
-        </ng-template>
-
-        <ng-template #noItems>
-          <ng-container [ngSwitch]="propertyConnector.documentationPropertyType">
-            <input
-              tuiSwitch
-              type="checkbox"
-              *ngSwitchCase="'boolean'"
-              [id]="propertyConnector.attrName"
-              [showIcons]="true"
-              [ngModel]="propertyConnector.documentationPropertyValue"
-              (ngModelChange)="propertyConnector.onValueChange($event)"
-              size="m"
-            />
-
-            <tui-primitive-textfield
-              *ngSwitchCase="'string'"
-              [nativeId]="propertyConnector.attrName"
-              [tuiTextfieldLabelOutside]="true"
-              [tuiTextfieldCleaner]="true"
-              [value]="propertyConnector.documentationPropertyValue ?? ''"
-              (valueChange)="propertyConnector.onValueChange($event)"
-              tuiTextfieldSize="m"
-            ></tui-primitive-textfield>
-
-            <!--            TODO !ng16 add feature to change defined templates/components/numbers when polymorh does not value-->
-            <!--         ngIf trigger move to prizmLet or code for avoid unnecessary invokes   -->
-            <tui-primitive-textfield
-              *ngIf="showPolymorph(propertyConnector)"
-              [nativeId]="propertyConnector.attrName"
-              [tuiTextfieldLabelOutside]="true"
-              [tuiTextfieldCleaner]="true"
-              [value]="propertyConnector.documentationPropertyValue ?? ''"
-              (valueChange)="propertyConnector.onValueChange($event)"
-              tuiTextfieldSize="m"
-            ></tui-primitive-textfield>
-
-            <div *ngSwitchCase="'color'" tuiGroup>
-              <tui-primitive-textfield
-                [attr.id]="propertyConnector.attrName"
+  @for (
+    propertyConnector of updateOnChanges(propertiesConnectors, propertiesInnerConnectors) | async;
+    track propertyConnector;
+    let idx = $index
+  ) {
+    <tr class="t-row" [class.t-deprecated]="propertyConnector.documentationPropertyDeprecated">
+      <td class="t-cell">
+        <div class="t-property" automation-id="tui-documentation__property-name">
+          {{ stripOptional(propertyConnector.attrName) }}
+          @if (isOptional(propertyConnector.attrName)) {
+            <tui-badge size="m">Optional</tui-badge>
+          }
+        </div>
+        @if (propertyConnector.documentationPropertyDeprecated) {
+          <span class="t-deprecated-label"> deprecated </span>
+        }
+        <ng-container [ngTemplateOutlet]="propertyConnector.template"></ng-container>
+      </td>
+      <td class="t-cell">
+        <span class="type" *prizmLet="getType(propertyConnector) as type">
+          {{ type }}
+          @if (showContentTooltip(type)) {
+            <tui-tooltip [describeId]="propertyConnector.attrName" [content]="content">
+              <ng-template #content>
+                {{ texts[4] }}
+                <a tuiLink tuiTheme="dark" target="_blank" href="/tools/polymorph">
+                  <b>PolymorphModule</b>
+                </a>
+              </ng-template>
+            </tui-tooltip>
+          }
+        </span>
+      </td>
+      @if (showValues) {
+        <td class="t-cell">
+          @if (propertyConnector.shouldShowValues) {
+            @if (propertyConnector.hasItems) {
+              <tui-select
+                [tuiTextfieldCleaner]="showCleaner(propertyConnector.documentationPropertyType)"
                 [tuiTextfieldLabelOutside]="true"
-                [prizmInputOpacity]="getOpacity(propertyConnector.documentationPropertyValue)"
-                [value]="getColor(propertyConnector.documentationPropertyValue)"
-                (valueChange)="onColorChange(propertyConnector, $event)"
-                tuiTextfieldSize="m"
-              >
-                <input tuiTextfieldLegacy type="text" />
-              </tui-primitive-textfield>
-              <tui-input-number
-                decimal="never"
-                [step]="1"
-                [max]="100"
-                [ngModel]="getOpacity(propertyConnector.documentationPropertyValue)"
-                (ngModelChange)="onOpacityChange(propertyConnector, $event)"
-                tuiTextfieldSize="m"
-              >
-                Opacity
-              </tui-input-number>
-            </div>
-
-            <tui-input-number
-              decimal="never"
-              [step]="1"
-              *ngSwitchCase="'number'"
-              [nativeId]="propertyConnector.attrName"
-              [tuiTextfieldLabelOutside]="true"
-              [ngModel]="propertyConnector.documentationPropertyValue"
-              (ngModelChange)="propertyConnector.onValueChange($event)"
-              tuiTextfieldSize="m"
-            ></tui-input-number>
-
-            <ng-container *ngSwitchDefault>
-              <tui-primitive-textfield
-                *ngIf="propertyConnector.documentationPropertyMode === 'ng-content'"
                 [nativeId]="propertyConnector.attrName"
-                [tuiTextfieldLabelOutside]="true"
-                [tuiTextfieldCleaner]="true"
-                [value]="propertyConnector.documentationPropertyValue ?? ''"
-                (valueChange)="propertyConnector.onValueChange($event)"
+                [valueContent]="selectContent"
+                [ngModel]="propertyConnector.documentationPropertyValue"
+                (ngModelChange)="propertyConnector.onValueChange($event)"
                 tuiTextfieldSize="m"
-              ></tui-primitive-textfield>
-            </ng-container>
+                tuiDropdownLimitWidth="min"
+              >
+                <code class="t-exception">null</code>
+                <tui-data-list-wrapper
+                  *tuiDataList
+                  [items]="propertyConnector.documentationPropertyValues"
+                  [itemContent]="selectContent"
+                ></tui-data-list-wrapper>
+              </tui-select>
+            } @else {
+              <ng-container>
+                @let prizmSwitchValue2 = propertyConnector.documentationPropertyType;
 
-            <tui-input-number
-              *ngSwitchCase="'decimal'"
-              [nativeId]="propertyConnector.attrName"
-              [tuiTextfieldLabelOutside]="true"
-              [ngModel]="propertyConnector.documentationPropertyValue"
-              (ngModelChange)="propertyConnector.onValueChange($event)"
-              tuiTextfieldSize="m"
-            ></tui-input-number>
-          </ng-container>
-        </ng-template>
-      </ng-container>
+                @if (prizmSwitchValue2 === 'boolean') {
+                  <input
+                    tuiSwitch
+                    type="checkbox"
+                    [id]="propertyConnector.attrName"
+                    [showIcons]="true"
+                    [ngModel]="propertyConnector.documentationPropertyValue"
+                    (ngModelChange)="propertyConnector.onValueChange($event)"
+                    size="m"
+                  />
+                }
 
-      <ng-template #elseEmitter>
-        <tui-notification size="m" class="t-output" [@emitEvent]="propertyConnector.emits$ | async">
-          Emit!
-        </tui-notification>
-      </ng-template>
-    </td>
-  </tr>
+                @if (prizmSwitchValue2 === 'string') {
+                  <tui-primitive-textfield
+                    [nativeId]="propertyConnector.attrName"
+                    [tuiTextfieldLabelOutside]="true"
+                    [tuiTextfieldCleaner]="true"
+                    [value]="propertyConnector.documentationPropertyValue ?? ''"
+                    (valueChange)="propertyConnector.onValueChange($event)"
+                    tuiTextfieldSize="m"
+                  ></tui-primitive-textfield>
+                }
+
+                <!--            TODO !ng16 add feature to change defined templates/components/numbers when polymorh does not value-->
+                <!--         ngIf trigger move to prizmLet or code for avoid unnecessary invokes   -->
+                @if (showPolymorph(propertyConnector)) {
+                  <tui-primitive-textfield
+                    [nativeId]="propertyConnector.attrName"
+                    [tuiTextfieldLabelOutside]="true"
+                    [tuiTextfieldCleaner]="true"
+                    [value]="propertyConnector.documentationPropertyValue ?? ''"
+                    (valueChange)="propertyConnector.onValueChange($event)"
+                    tuiTextfieldSize="m"
+                  ></tui-primitive-textfield>
+                }
+
+                @if (prizmSwitchValue2 === 'color') {
+                  <div tuiGroup>
+                    <tui-primitive-textfield
+                      [attr.id]="propertyConnector.attrName"
+                      [tuiTextfieldLabelOutside]="true"
+                      [prizmInputOpacity]="getOpacity(propertyConnector.documentationPropertyValue)"
+                      [value]="getColor(propertyConnector.documentationPropertyValue)"
+                      (valueChange)="onColorChange(propertyConnector, $event)"
+                      tuiTextfieldSize="m"
+                    >
+                      <input tuiTextfieldLegacy type="text" />
+                    </tui-primitive-textfield>
+                    <tui-input-number
+                      decimal="never"
+                      [step]="1"
+                      [max]="100"
+                      [ngModel]="getOpacity(propertyConnector.documentationPropertyValue)"
+                      (ngModelChange)="onOpacityChange(propertyConnector, $event)"
+                      tuiTextfieldSize="m"
+                    >
+                      Opacity
+                    </tui-input-number>
+                  </div>
+                }
+
+                @if (prizmSwitchValue2 === 'number') {
+                  <tui-input-number
+                    decimal="never"
+                    [step]="1"
+                    [nativeId]="propertyConnector.attrName"
+                    [tuiTextfieldLabelOutside]="true"
+                    [ngModel]="propertyConnector.documentationPropertyValue"
+                    (ngModelChange)="propertyConnector.onValueChange($event)"
+                    tuiTextfieldSize="m"
+                  ></tui-input-number>
+                }
+
+                @if (
+                  prizmSwitchValue2 !== 'boolean' &&
+                  prizmSwitchValue2 !== 'string' &&
+                  prizmSwitchValue2 !== 'color' &&
+                  prizmSwitchValue2 !== 'number' &&
+                  prizmSwitchValue2 !== 'decimal'
+                ) {
+                  <ng-container>
+                    @if (propertyConnector.documentationPropertyMode === 'ng-content') {
+                      <tui-primitive-textfield
+                        [nativeId]="propertyConnector.attrName"
+                        [tuiTextfieldLabelOutside]="true"
+                        [tuiTextfieldCleaner]="true"
+                        [value]="propertyConnector.documentationPropertyValue ?? ''"
+                        (valueChange)="propertyConnector.onValueChange($event)"
+                        tuiTextfieldSize="m"
+                      ></tui-primitive-textfield>
+                    }
+                  </ng-container>
+                }
+
+                @if (prizmSwitchValue2 === 'decimal') {
+                  <tui-input-number
+                    [nativeId]="propertyConnector.attrName"
+                    [tuiTextfieldLabelOutside]="true"
+                    [ngModel]="propertyConnector.documentationPropertyValue"
+                    (ngModelChange)="propertyConnector.onValueChange($event)"
+                    tuiTextfieldSize="m"
+                  ></tui-input-number>
+                }
+              </ng-container>
+            }
+            <ng-template #selectContent let-data>
+              <code>{{ data | prizmCallFunc: inspectAny }}</code>
+            </ng-template>
+          } @else {
+            @let emitCount = propertyConnector.emits$ | async;
+            <tui-notification
+              size="m"
+              class="t-output"
+              [style.animation-name]="
+                emitCount ? (emitCount % 2 ? 'prizm-doc-emit-odd' : 'prizm-doc-emit-even') : 'none'
+              "
+            >
+              Emit!
+            </tui-notification>
+          }
+        </td>
+      }
+    </tr>
+  }
 </table>
 
-<ng-container *ngIf="hasTestId">
+@if (hasTestId) {
   <ng-template
     #testIdTemplate="documentationProperty"
     [(documentationPropertyValue)]="testIdPostfix"
@@ -196,8 +222,8 @@
   >
     Postfix for testId
   </ng-template>
-</ng-container>
-<ng-container *ngIf="control">
+}
+@if (control) {
   <ng-template
     [documentationPropertyValue]="control | prizmCallFunc: isTouchedFromControl$ | async"
     (documentationPropertyValueChange)="setTouched(control, $any($event))"
@@ -257,4 +283,4 @@
   >
     Add required validator
   </ng-template>
-</ng-container>
+}

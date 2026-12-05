@@ -93,3 +93,36 @@
     height: var(--prizm-scrollbar-thumb-width-large, @scroll-width-large);
   }
 }
+
+.prizm-fade-enter {
+  animation: prizm-scrollbar-in var(--prizm-animation-duration, 300ms) ease-in-out
+    var(--prizm-animation-delay, 0ms) both;
+}
+.prizm-fade-leave {
+  animation: prizm-scrollbar-out var(--prizm-animation-duration, 300ms) ease-in-out
+    var(--prizm-animation-delay, 0ms) both;
+  pointer-events: none;
+}
+@keyframes prizm-scrollbar-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes prizm-scrollbar-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prizm-fade-enter,
+  .prizm-fade-leave {
+    animation-duration: 0ms;
+    animation-delay: 0ms;
+  }
+}

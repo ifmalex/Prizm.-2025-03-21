@@ -2,7 +2,6 @@ import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from 
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsGaugeOptions, PrizmChartsGaugeOrigin } from './model';
 import { Gauge } from '@antv/g2plot';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'prizm-charts-gauge',
@@ -10,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./prizm-charts-gauge.component.less'],
   exportAs: 'prizmChartsGauge',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
+  imports: [],
 })
 export class PrizmChartsGaugeComponent<
   T extends Record<string, unknown>,

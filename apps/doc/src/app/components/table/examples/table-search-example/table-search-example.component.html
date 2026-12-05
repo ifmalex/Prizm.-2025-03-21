@@ -12,21 +12,23 @@
         <th *prizmHead="'category'" rowspan="2" prizmTh>Категория</th>
         <th *prizmHead="'count'" rowspan="2" prizmTh>Количество</th>
       </tr>
-      <tr *ngIf="control.value" prizmThGroup>
-        <th class="extra-border" [resizable]="true" prizmTh>
-          <input #input (enter)="search($event, 'name')" prizmInput placeholder="Поиск" />
-          <button
-            [interactive]="true"
-            (click)="input.value = ''; search('', 'name')"
-            prizmInputIconButton="delete-content"
-          ></button>
-          <button
-            [interactive]="true"
-            (click)="search(input.value, 'name')"
-            prizmInputIconButton="magnifying-glass"
-          ></button>
-        </th>
-      </tr>
+      @if (control.value) {
+        <tr prizmThGroup>
+          <th class="extra-border" [resizable]="true" prizmTh>
+            <input #input (enter)="search($event, 'name')" prizmInput placeholder="Поиск" />
+            <button
+              [interactive]="true"
+              (click)="input.value = ''; search('', 'name')"
+              prizmInputIconButton="delete-content"
+            ></button>
+            <button
+              [interactive]="true"
+              (click)="search(input.value, 'name')"
+              prizmInputIconButton="magnifying-glass"
+            ></button>
+          </th>
+        </tr>
+      }
     </thead>
 
     <tbody [data]="searchAllowedProducts" prizmTbody>

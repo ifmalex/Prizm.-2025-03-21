@@ -99,6 +99,8 @@
 }
 
 .t-output {
+  animation-duration: 500ms;
+  animation-timing-function: ease-in;
   text-align: left;
   opacity: 0;
 }
@@ -124,5 +126,27 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+}
+
+@keyframes prizm-doc-emit-odd {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes prizm-doc-emit-even {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-output {
+    animation-duration: 0ms;
   }
 }

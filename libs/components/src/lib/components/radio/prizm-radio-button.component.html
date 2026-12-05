@@ -17,6 +17,8 @@
     <div class="radio-button">
       <div class="radio-button__mark"></div>
     </div>
-    <span class="title" *ngIf="!!label"> {{ label }}</span>
+    @if (!!label) {
+      <span class="title"> {{ label }}</span>
+    }
   </label>
 </div>

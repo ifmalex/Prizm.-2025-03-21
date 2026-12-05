@@ -3,18 +3,18 @@ import { prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmInteractiveState } from '../../../directives/wrapper';
 import { prizmNullableSame } from '../../../util/common/nullable-same';
 import { PrizmAbstractTestId } from '../../../abstract/interactive';
-import { CommonModule } from '@angular/common';
+
 import { PrizmHoveredDirective } from '../../../directives/hovered';
 import { PrizmPressedDirective, PrizmScrollIntoViewDirective } from '../../../directives';
 import { PrizmRangeState } from '../../../@core';
 import { PrizmPrimitiveTimePickerItem } from './types/types';
 
 @Component({
-    selector: `prizm-primitive-time-picker`,
-    templateUrl: `./primitive-time-picker.component.html`,
-    styleUrls: [`./primitive-time-picker.component.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, PrizmHoveredDirective, PrizmPressedDirective, PrizmScrollIntoViewDirective]
+  selector: `prizm-primitive-time-picker`,
+  templateUrl: `./primitive-time-picker.component.html`,
+  styleUrls: [`./primitive-time-picker.component.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PrizmHoveredDirective, PrizmPressedDirective, PrizmScrollIntoViewDirective],
 })
 export class PrizmPrimitiveTimePickerComponent extends PrizmAbstractTestId {
   @Input()

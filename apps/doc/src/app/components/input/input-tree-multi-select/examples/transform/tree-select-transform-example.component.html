@@ -6,11 +6,11 @@
     [formControl]="control"
   >
     <prizm-data-list-wrapper *prizmDataList>
-      <ng-container *ngFor="let arrItem of items$ | async">
+      @for (arrItem of items$ | async; track arrItem) {
         <prizm-input-tree-multi-select-item *prizmInputTreeMultiSelectItem="arrItem; let item = item">
           {{ item.value }}
         </prizm-input-tree-multi-select-item>
-      </ng-container>
+      }
     </prizm-data-list-wrapper>
   </prizm-input-tree-multi-select>
 </prizm-input-layout>

@@ -8,7 +8,7 @@ type Tail<T extends Method> = T extends (first: any, ...rest: infer R) => any ? 
  * Этот пайп позволяет снизить кол-во вызовов функций которые вызываются из шаблона,
  * когда входящие аргументы не меняются.
  *
- * @button <ng-container *ngIf="firstArg | prizmCallFunc : someMethod">SomeValue</ng-container>
+ * @button @if (firstArg | prizmCallFunc : someMethod) { SomeValue }
  * @button <ng-container>{{firstArg | prizmCallFunc : someMethod : secondArg}}</ng-container>
  */
 @Pipe({ name: 'prizmCallFunc', standalone: true })

@@ -1,123 +1,101 @@
-<h3 class="t-title" *ngIf="heading">
-  <span *polymorpheusOutlet="heading | prizmDocExampleCapitalize as text" [textContent]="text"></span>
-  <button
-    class="t-link-icon"
-    *ngIf="id"
-    [title]="copy$ | async"
-    (click)="copyExampleLink()"
-    tuiIconButton
-    type="button"
-    size="xs"
-    iconStart="@tui.link"
-    appearance="icon"
-  ></button>
-
-  <ng-container *ngIf="hasStackblitz">
-    <prizm-dropdown-host [content]="dropdown" [isOpen]="isOpen" prizmDropdownHostWidth="auto">
+@if (heading) {
+  <h3 class="t-title">
+    <span *polymorpheusOutlet="heading | prizmDocExampleCapitalize as text" [textContent]="text"></span>
+    @if (id) {
       <button
-        [icon]="icon"
-        (click)="isOpen = !isOpen"
-        prizmIconButton
-        appearanceType="ghost"
-        appearance="secondary"
-        size="m"
+        class="t-link-icon"
+        [title]="copy$ | async"
+        (click)="copyExampleLink()"
+        tuiIconButton
+        type="button"
+        size="xs"
+        iconStart="@tui.link"
+        appearance="icon"
       ></button>
+    }
 
-      <ng-template #icon>
-        <img class="icon-stackblitz" src="assets/logos/sb.png" />
-      </ng-template>
-    </prizm-dropdown-host>
+    @if (hasStackblitz) {
+      <prizm-dropdown-host [content]="dropdown" [isOpen]="isOpen" prizmDropdownHostWidth="auto">
+        <button
+          [icon]="icon"
+          (click)="isOpen = !isOpen"
+          prizmIconButton
+          appearanceType="ghost"
+          appearance="secondary"
+          size="m"
+        ></button>
 
-    <ng-template #dropdown>
-      <prizm-data-list [prizmDropdownMinHeight]="20">
-        <div class="box">
-          <button
-            *ngIf="stackblitzVersions?.includes('1')"
-            (click)="open('1')"
-            prizmButton
-            appearanceType="outline"
-            size="s"
-          >
-            V1 (NG14)
-          </button>
-
-          <button
-            *ngIf="stackblitzVersions?.includes('2')"
-            (click)="open('2')"
-            prizmButton
-            appearanceType="outline"
-            size="s"
-          >
-            V2 (NG15)
-          </button>
-          <button
-            *ngIf="stackblitzVersions?.includes('3')"
-            (click)="open('3')"
-            prizmButton
-            appearanceType="outline"
-            size="s"
-          >
-            V3 (NG16)
-          </button>
-          <button
-            *ngIf="stackblitzVersions?.includes('4')"
-            (click)="open('4')"
-            prizmButton
-            appearanceType="outline"
-            size="s"
-          >
-            V4 (NG17)
-          </button>
-          <button
-            *ngIf="stackblitzVersions?.includes('5')"
-            (click)="open('5')"
-            prizmButton
-            appearanceType="outline"
-            size="s"
-          >
-            V5 (NG18)
-          </button>
-        </div>
-      </prizm-data-list>
-    </ng-template>
-  </ng-container>
-</h3>
-
-<h4 class="t-description" *ngIf="description">
-  <ng-container *polymorpheusOutlet="description | prizmDocExampleCapitalize as text">
-    {{ text }}
-  </ng-container>
-</h4>
-
-<ng-container class="t-example" *ngIf="processor$ | async as files">
-  <ng-container *ngIf="files | prizmDocExampleGetTabs: defaultTab as tabs">
-    <div class="tabs" *ngIf="files | prizmDocExampleGetTabs: defaultTab as tabs">
-      <prizm-switcher
-        [(selectedSwitcherIdx)]="activeItemIndex"
-        [switchers]="tabs | tuiMapper: tabsMap"
-      ></prizm-switcher>
-    </div>
-    <div class="t-example">
-      <div
-        class="t-content"
-        *ngFor="let tab of tabs; let index = index"
-        [class.t-content_animated]="!isCypress"
-        [class.t-content_visible]="activeItemIndex === index"
-      >
-        <ng-container
-          *ngIf="index === defaultTabIndex; else anotherTab"
-          [ngTemplateOutlet]="preview"
-        ></ng-container>
-        <ng-template #anotherTab>
-          <ng-container
-            [ngTemplateOutlet]="codeSection"
-            [ngTemplateOutletContext]="{ $implicit: files[tabs[activeItemIndex]] || '' }"
-          ></ng-container>
+        <ng-template #icon>
+          <img class="icon-stackblitz" src="assets/logos/sb.png" />
         </ng-template>
+      </prizm-dropdown-host>
+
+      <ng-template #dropdown>
+        <prizm-data-list [prizmDropdownMinHeight]="20">
+          <div class="box">
+            @if (stackblitzVersions?.includes('1')) {
+              <button (click)="open('1')" prizmButton appearanceType="outline" size="s">V1 (NG14)</button>
+            }
+
+            @if (stackblitzVersions?.includes('2')) {
+              <button (click)="open('2')" prizmButton appearanceType="outline" size="s">V2 (NG15)</button>
+            }
+            @if (stackblitzVersions?.includes('3')) {
+              <button (click)="open('3')" prizmButton appearanceType="outline" size="s">V3 (NG16)</button>
+            }
+            @if (stackblitzVersions?.includes('4')) {
+              <button (click)="open('4')" prizmButton appearanceType="outline" size="s">V4 (NG17)</button>
+            }
+            @if (stackblitzVersions?.includes('5')) {
+              <button (click)="open('5')" prizmButton appearanceType="outline" size="s">V5 (NG18)</button>
+            }
+          </div>
+        </prizm-data-list>
+      </ng-template>
+    }
+  </h3>
+}
+
+@if (description) {
+  <h4 class="t-description">
+    <ng-container *polymorpheusOutlet="description | prizmDocExampleCapitalize as text">
+      {{ text }}
+    </ng-container>
+  </h4>
+}
+
+@if (processor$ | async; as files) {
+  <ng-container class="t-example">
+    @if (files | prizmDocExampleGetTabs: defaultTab; as tabs) {
+      @if (files | prizmDocExampleGetTabs: defaultTab; as tabs) {
+        <div class="tabs">
+          <prizm-switcher
+            [(selectedSwitcherIdx)]="activeItemIndex"
+            [switchers]="tabs | tuiMapper: tabsMap"
+          ></prizm-switcher>
+        </div>
+      }
+      <div class="t-example">
+        @for (tab of tabs; track tab; let index = $index) {
+          <div
+            class="t-content"
+            [class.t-content_animated]="!isCypress"
+            [class.t-content_visible]="activeItemIndex === index"
+          >
+            @if (index === defaultTabIndex) {
+              <ng-container [ngTemplateOutlet]="preview"></ng-container>
+            } @else {
+              <ng-container
+                [ngTemplateOutlet]="codeSection"
+                [ngTemplateOutletContext]="{ $implicit: files[tabs[activeItemIndex]] || '' }"
+              ></ng-container>
+            }
+          </div>
+        }
       </div>
-    </div>
+    }
   </ng-container>
-</ng-container>
+}
 
 <ng-template #preview>
   <div class="t-demo" automation-id="prizm-doc-example">
@@ -127,11 +105,11 @@
 
 <ng-template #codeSection let-code>
   <section class="t-code-actions">
-    <ng-container *ngFor="let action of codeActions">
+    @for (action of codeActions; track action) {
       <ng-container *polymorpheusOutlet="action as text; context: { $implicit: code }">
         {{ text }}
       </ng-container>
-    </ng-container>
+    }
     <prizm-doc-copy [cdkCopyToClipboard]="code"></prizm-doc-copy>
   </section>
   <prizm-doc-code [code]="code"></prizm-doc-code>

@@ -3,7 +3,7 @@ import { PrizmIconsComponent, PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmLoaderComponent } from '@prizm-ui/components';
 import { of } from 'rxjs';
 import { delay, startWith } from 'rxjs/operators';
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { prizmIconsProvideLazyLoader } from '@prizm-ui/icons-loader';
 import { prizmIconsFullProvideLazyLoader } from '@prizm-ui/icons-loader/full';
 import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
@@ -25,7 +25,6 @@ import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     AsyncPipe,
-    NgIf,
     PrizmIconsComponent,
     PrizmIconsFullComponent,
     PrizmLoaderComponent,

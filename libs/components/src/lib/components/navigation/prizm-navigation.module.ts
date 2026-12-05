@@ -1,3 +1,4 @@
+import { PrizmCollapseDirective } from '../../animations/collapse.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrizmNavigationComponent } from './prizm-navigation.component';
@@ -18,6 +19,7 @@ import { ExpandedNavigationItemService } from './services/expanded-navigation.se
     PrizmNavigationItemExpandableComponent,
   ],
   imports: [
+    PrizmCollapseDirective,
     CommonModule,
     PrizmHintDirective,
     PrizmIconsFullComponent,

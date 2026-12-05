@@ -2,7 +2,6 @@ import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from 
 import { Bar } from '@antv/g2plot';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsBarItem, PrizmChartsBarOptions, PrizmChartsBarOrigin } from './model';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'prizm-charts-bar',
@@ -10,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./prizm-charts-bar.component.less'],
   exportAs: 'prizmChartsBar',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
+  imports: [],
 })
 export class PrizmChartsBarComponent<T extends Record<string, unknown>> extends PrizmChartsAbstractComponent<
   PrizmChartsBarOrigin,

@@ -8,7 +8,7 @@
       </div>
       <ng-container *polymorphOutlet="icons">
         <div class="icons" [class.divider]="hasLine">
-          <ng-container *ngFor="let icon of $any(icons); let idx = index">
+          @for (icon of $any(icons); track icon; let idx = $index) {
             <ng-container *polymorphOutlet="icon; context: { idx: idx }">
               <button
                 [icon]="$any(icon)"
@@ -19,7 +19,7 @@
                 size="s"
               ></button>
             </ng-container>
-          </ng-container>
+          }
         </div>
       </ng-container>
     </ng-container>

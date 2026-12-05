@@ -14,26 +14,29 @@
     (focus)="isAccordionFocused = true"
     (focusout)="isAccordionFocused = false"
   >
-    <ng-container *ngIf="icon">
+    @if (icon) {
       <ng-container *polymorphOutlet="icon as content; context: data">
         <!-- TODO add type string-->
         <prizm-icons class="header-icon" [name]="$any(content)" size="16"></prizm-icons>
       </ng-container>
-    </ng-container>
-    <div class="title" #elem *ngIf="_title" [prizmHintOnOverflow]="_title" [prizmHintOnOverflowEl]="elem">
-      <ng-container *polymorphOutlet="_title as content; context: data">
-        {{ content }}
-      </ng-container>
-    </div>
-    <div
-      class="accordion__tools"
-      *ngIf="accordionTools"
-      (click)="stopProp($event)"
-      (keydown.enter)="stopProp($event)"
-      (keydown.space)="stopProp($event)"
-    >
-      <ng-container *ngTemplateOutlet="accordionTools"></ng-container>
-    </div>
+    }
+    @if (_title) {
+      <div class="title" #elem [prizmHintOnOverflow]="_title" [prizmHintOnOverflowEl]="elem">
+        <ng-container *polymorphOutlet="_title as content; context: data">
+          {{ content }}
+        </ng-container>
+      </div>
+    }
+    @if (accordionTools) {
+      <div
+        class="accordion__tools"
+        (click)="stopProp($event)"
+        (keydown.enter)="stopProp($event)"
+        (keydown.space)="stopProp($event)"
+      >
+        <ng-container *ngTemplateOutlet="accordionTools"></ng-container>
+      </div>
+    }
     <div class="btn-wrapper">
       <button
         class="accordion__button"
@@ -48,7 +51,9 @@
       ></button>
     </div>
   </div>
-  <div class="accordion__content" *ngIf="accordionContent" [@expand]="isExpanded ? 'expanded' : 'init'">
-    <ng-container *ngTemplateOutlet="accordionContent"></ng-container>
-  </div>
+  @if (accordionContent) {
+    <div class="accordion__content" [prizmCollapse]="!isExpanded">
+      <ng-container *ngTemplateOutlet="accordionContent"></ng-container>
+    </div>
+  }
 </div>

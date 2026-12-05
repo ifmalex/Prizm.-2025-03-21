@@ -1,4 +1,5 @@
-import { AnimationOptions } from '@angular/animations';
+import type { PrizmAnimationOptions } from '../animations/types';
+type AnimationOptions = Omit<PrizmAnimationOptions, 'value'>;
 import { inject, InjectionToken } from '@angular/core';
 
 import { PRIZM_ANIMATIONS_DURATION } from './animations-duration';

@@ -13,7 +13,7 @@ import { PrizmHintContainerComponent } from '../hint/hint-container.component';
         </ng-container>
       </prizm-scrollbar>
 
-      <ng-container [ngSwitch]="position$ | async">
+      @switch (position$ | async) {
         <!--        <prizm-icon class="arrow-icon" *ngSwitchCase="'r'" iconClass="chevrons-menu-left"></prizm-icon>-->
         <!--        <prizm-icon class="arrow-icon" *ngSwitchCase="'rb'" iconClass="chevrons-menu-left"></prizm-icon>-->
         <!--        <prizm-icon class="arrow-icon" *ngSwitchCase="'rt'" iconClass="chevrons-menu-left"></prizm-icon>-->
@@ -26,18 +26,40 @@ import { PrizmHintContainerComponent } from '../hint/hint-container.component';
         <!--        <prizm-icon class="arrow-icon" *ngSwitchCase="'bl'" iconClass="chevrons-dropup"></prizm-icon>-->
         <!--        <prizm-icon class="arrow-icon" *ngSwitchCase="'br'" iconClass="chevrons-dropup"></prizm-icon>-->
 
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'r'" name="chevron-left"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'rb'" name="chevron-left"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'rt'" name="chevron-left"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'l'" name="chevron-right"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'lb'" name="chevron-right"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'lt'" name="chevron-right"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'tl'" name="triangle-down"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'tr'" name="triangle-down"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'b'" name="triangle-up"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'bl'" name="triangle-up"></prizm-icons-full>
-        <prizm-icons-full class="arrow-icon" *ngSwitchCase="'br'" name="triangle-up"></prizm-icons-full>
-      </ng-container>
+        @case ('r') {
+          <prizm-icons-full class="arrow-icon" name="chevron-left"></prizm-icons-full>
+        }
+        @case ('rb') {
+          <prizm-icons-full class="arrow-icon" name="chevron-left"></prizm-icons-full>
+        }
+        @case ('rt') {
+          <prizm-icons-full class="arrow-icon" name="chevron-left"></prizm-icons-full>
+        }
+        @case ('l') {
+          <prizm-icons-full class="arrow-icon" name="chevron-right"></prizm-icons-full>
+        }
+        @case ('lb') {
+          <prizm-icons-full class="arrow-icon" name="chevron-right"></prizm-icons-full>
+        }
+        @case ('lt') {
+          <prizm-icons-full class="arrow-icon" name="chevron-right"></prizm-icons-full>
+        }
+        @case ('tl') {
+          <prizm-icons-full class="arrow-icon" name="triangle-down"></prizm-icons-full>
+        }
+        @case ('tr') {
+          <prizm-icons-full class="arrow-icon" name="triangle-down"></prizm-icons-full>
+        }
+        @case ('b') {
+          <prizm-icons-full class="arrow-icon" name="triangle-up"></prizm-icons-full>
+        }
+        @case ('bl') {
+          <prizm-icons-full class="arrow-icon" name="triangle-up"></prizm-icons-full>
+        }
+        @case ('br') {
+          <prizm-icons-full class="arrow-icon" name="triangle-up"></prizm-icons-full>
+        }
+      }
     </div>
   `,
   styleUrls: ['./tooltip-container.component.less'],

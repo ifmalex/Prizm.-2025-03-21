@@ -14,7 +14,7 @@ import { PrizmWithOptionalMinMax } from '../../types/with-optional-min-max';
 import { prizmNullableSame } from '../../util/common/nullable-same';
 import { PrizmDayWithStatus, PrizmRangeState } from '../../@core';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
-import { CommonModule } from '@angular/common';
+
 import { PrizmPrimitiveCalendarComponent } from '../internal/primitive-calendar';
 import { PrizmScrollbarModule } from '../scrollbar';
 import { PrizmMapperPipe } from '../../pipes';
@@ -24,19 +24,18 @@ import { PrizmPrimitiveYearPickerComponent } from '../internal/primitive-year-pi
 import { prizmInRange } from '../../util/math/in-range';
 
 @Component({
-    selector: `prizm-calendar`,
-    templateUrl: `./calendar.component.html`,
-    styleUrls: [`./calendar.component.less`],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        CommonModule,
-        PrizmPrimitiveYearMonthPaginationComponent,
-        PrizmPrimitiveCalendarComponent,
-        PrizmPrimitiveYearPickerComponent,
-        PrizmPrimitiveMonthPickerComponent,
-        PrizmScrollbarModule,
-        PrizmMapperPipe,
-    ]
+  selector: `prizm-calendar`,
+  templateUrl: `./calendar.component.html`,
+  styleUrls: [`./calendar.component.less`],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    PrizmPrimitiveYearMonthPaginationComponent,
+    PrizmPrimitiveCalendarComponent,
+    PrizmPrimitiveYearPickerComponent,
+    PrizmPrimitiveMonthPickerComponent,
+    PrizmScrollbarModule,
+    PrizmMapperPipe,
+  ],
 })
 export class PrizmCalendarComponent
   extends PrizmAbstractTestId

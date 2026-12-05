@@ -1,8 +1,8 @@
-<ng-container *ngIf="!empty; else emptyTpl">
+@if (!empty) {
   <ng-content></ng-content>
-</ng-container>
-
-<ng-template #emptyTpl>&nbsp;</ng-template>
+} @else {
+  &nbsp;
+}
 
 <ng-container *prizmInputLayoutLeft>
   <prizm-input-carousel-auxiliary-left [carousel]="this"> </prizm-input-carousel-auxiliary-left>

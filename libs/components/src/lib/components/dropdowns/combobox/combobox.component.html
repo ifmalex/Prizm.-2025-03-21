@@ -85,7 +85,7 @@
         (blur)="focused$$.next(false)"
         prizmInput
       >
-        <ng-container *ngIf="isNotNullish(val); else placeholderTemplate">
+        @if (isNotNullish(val)) {
           <ng-container
             *polymorphOutlet="
               valueTemplate as content;
@@ -101,10 +101,9 @@
               {{ text }}
             </ng-container>
           </ng-container>
-        </ng-container>
-        <ng-template #placeholderTemplate>
+        } @else {
           <div class="placeholder">{{ userText || placeholder }}</div>
-        </ng-template>
+        }
       </div>
     </ng-template>
 
@@ -116,18 +115,19 @@
         [style.--prizm-data-list-border]="0"
         (prizmOnDestroy)="onTouch()"
       >
-        <ng-container *ngIf="items?.length; else emptyTemplate">
+        @if (items?.length) {
           <ng-container *polymorphOutlet="$safeNavigationMigration(customItemDataList?.template)">
-            <prizm-combobox-item *ngFor="let item of items" [item]="item"></prizm-combobox-item>
+            @for (item of items; track item) {
+              <prizm-combobox-item [item]="item"></prizm-combobox-item>
+            }
           </ng-container>
-        </ng-container>
-        <ng-template #emptyTemplate>
+        } @else {
           <div class="empty-template">
             <ng-container *polymorphOutlet="emptyContent as content">
               {{ content }}
             </ng-container>
           </div>
-        </ng-template>
+        }
       </prizm-data-list>
     </ng-template>
   </prizm-dropdown-host>

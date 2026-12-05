@@ -1,9 +1,11 @@
 <button (click)="show()" type="button" prizmButton>Открыть диалог</button>
 <br />
 <br />
-<div *ngIf="result">
-  {{ 'Результат: ' + result }}
-</div>
+@if (result) {
+  <div>
+    {{ 'Результат: ' + result }}
+  </div>
+}
 
 <ng-template #content>
   <div class="content">

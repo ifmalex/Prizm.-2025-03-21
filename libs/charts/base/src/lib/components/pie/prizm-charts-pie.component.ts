@@ -2,7 +2,6 @@ import { Component, ElementRef, Injector, Input, ChangeDetectionStrategy } from 
 import { Pie } from '@antv/g2plot';
 import { PrizmChartsAbstractComponent } from '../../abstract/prizm-charts-abstract';
 import { PrizmChartsPieItem, PrizmChartsPieOptions, PrizmChartsPieOrigin } from './model';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'prizm-charts-pie',
@@ -10,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./prizm-charts-pie.component.less'],
   exportAs: 'prizmChartsPie',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
+  imports: [],
 })
 export class PrizmChartsPieComponent<T extends Record<string, unknown>> extends PrizmChartsAbstractComponent<
   PrizmChartsPieOrigin,

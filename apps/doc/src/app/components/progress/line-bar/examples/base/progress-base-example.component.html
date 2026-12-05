@@ -46,16 +46,18 @@
 <div>
   <p>Label</p>
   <div>
-    <label class="label-wrapper" *ngIf="value$ | async as value" prizmProgressLabel>
-      {{ value }}%
-      <progress
-        [value]="value"
-        prizmProgressBar
-        max="100"
-        color="var(--prizm-status-warning-primary-default)"
-        size="m"
-      ></progress>
-    </label>
+    @if (value$ | async; as value) {
+      <label class="label-wrapper" prizmProgressLabel>
+        {{ value }}%
+        <progress
+          [value]="value"
+          prizmProgressBar
+          max="100"
+          color="var(--prizm-status-warning-primary-default)"
+          size="m"
+        ></progress>
+      </label>
+    }
   </div>
 </div>
 

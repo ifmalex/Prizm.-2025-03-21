@@ -1,8 +1,17 @@
-import { ChangeDetectionStrategy, Component, ElementRef, HostBinding, Inject, Input } from '@angular/core';
+import {
+  ANIMATION_MODULE_TYPE,
+  inject,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostBinding,
+  Inject,
+  Input,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 import { PRIZM_ANIMATIONS_DURATION, PRIZM_DIALOG_KIT } from '../../../tokens';
 import { PRIZM_DIALOG_CLOSE_STREAM, PRIZM_DIALOG_PROVIDERS } from '../dialog/dialog-options';
-import { PrizmAnimationOptions, prizmFadeIn, prizmSlideInTop } from '../../../animations';
+import type { PrizmAnimationOptions } from '../../../animations/types';
 import { takeUntil } from 'rxjs/operators';
 import { PrizmDestroyService, PrizmToObservablePipe } from '@prizm-ui/helpers';
 import { PrizmBaseDialogContext, PrizmDialogSize } from '../dialog';
@@ -16,22 +25,22 @@ import { PrizmScrollbarModule } from '../../scrollbar';
 import { prizmI18nInitWithKey, PrizmLanguageDialogs } from '@prizm-ui/i18n';
 
 @Component({
-    selector: 'prizm-confirm-dialog',
-    templateUrl: './confirm-dialog.component.html',
-    styleUrls: ['./confirm-dialog.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [PRIZM_DIALOG_PROVIDERS, ...prizmI18nInitWithKey(PRIZM_DIALOG_KIT, 'dialog')],
-    imports: [
-        CommonModule,
-        PolymorphModule,
-        PrizmThemeModule,
-        PrizmToObservablePipe,
-        PrizmButtonComponent,
-        PrizmFocusTrapDirective,
-        PrizmScrollbarModule,
-        PrizmHintOnOverflowDirective,
-    ],
-    animations: [prizmSlideInTop, prizmFadeIn]
+  host: { 'animate.enter': 'prizm-dialog-enter' },
+  selector: 'prizm-confirm-dialog',
+  templateUrl: './confirm-dialog.component.html',
+  styleUrls: ['./confirm-dialog.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [PRIZM_DIALOG_PROVIDERS, ...prizmI18nInitWithKey(PRIZM_DIALOG_KIT, 'dialog')],
+  imports: [
+    CommonModule,
+    PolymorphModule,
+    PrizmThemeModule,
+    PrizmToObservablePipe,
+    PrizmButtonComponent,
+    PrizmFocusTrapDirective,
+    PrizmScrollbarModule,
+    PrizmHintOnOverflowDirective,
+  ],
 })
 export class PrizmDialogConfirmComponent<DATA = unknown> extends PrizmAbstractTestId {
   @Input()
@@ -39,6 +48,19 @@ export class PrizmDialogConfirmComponent<DATA = unknown> extends PrizmAbstractTe
     PrizmConfirmDialogResultDefaultType,
     PrizmConfirmDialogOptions<DATA>
   >;
+
+  @HostBinding('style.--prizm-animation-duration')
+  protected get nativeDuration(): string {
+    return this.nativeAnimationDisabled ? '0ms' : this.duration + 'ms';
+  }
+
+  @HostBinding('attr.data-prizm-overlay-animation')
+  protected get nativeOverlayDuration(): number {
+    return this.nativeAnimationDisabled ? 0 : this.duration;
+  }
+
+  private readonly nativeAnimationDisabled =
+    inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations';
 
   @Input()
   public close!: () => void;
@@ -57,8 +79,6 @@ export class PrizmDialogConfirmComponent<DATA = unknown> extends PrizmAbstractTe
     return this.context.id as string;
   }
 
-  @HostBinding('@prizmSlideInTop')
-  @HostBinding('@prizmFadeIn')
   public get slideInTop(): PrizmAnimationOptions {
     return this.animation;
   }
@@ -86,7 +106,7 @@ export class PrizmDialogConfirmComponent<DATA = unknown> extends PrizmAbstractTe
   } as const;
 
   constructor(
-    @Inject(PRIZM_ANIMATIONS_DURATION) private readonly duration: number,
+    @Inject(PRIZM_ANIMATIONS_DURATION) protected readonly duration: number,
     @Inject(PRIZM_DIALOG_CLOSE_STREAM) readonly close$: Observable<unknown>,
     @Inject(PRIZM_DIALOG_KIT)
     public readonly dictionary$: Observable<PrizmLanguageDialogs['dialog']>,

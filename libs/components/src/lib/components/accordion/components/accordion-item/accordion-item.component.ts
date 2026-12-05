@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { PrizmAccordionContentDirective } from '../../directives/accordion-content.directive';
 import { AccordionToolsDirective } from '../../directives/accordion-tools.directive';
-import { expandAnimation } from '../../accordion.animation';
+import { PrizmCollapseDirective } from '../../../../animations/collapse.directive';
 import { Subject } from 'rxjs';
 import { PolymorphContent, PolymorphOutletDirective } from '../../../../directives/polymorph';
 import { PrizmAccordionItemData } from '../../model';
@@ -26,18 +26,19 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsChevronsDoubleDown } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-accordion-item',
-    templateUrl: './accordion-item.component.html',
-    styleUrls: ['./accordion-item.component.less'],
-    animations: [expandAnimation],
-    imports: [
-        CommonModule,
-        PolymorphOutletDirective,
-        PrizmButtonComponent,
-        PrizmIconsComponent,
-        PrizmHintOnOverflowDirective,
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'prizm-accordion-item',
+  templateUrl: './accordion-item.component.html',
+  styleUrls: ['./accordion-item.component.less'],
+
+  imports: [
+    PrizmCollapseDirective,
+    CommonModule,
+    PolymorphOutletDirective,
+    PrizmButtonComponent,
+    PrizmIconsComponent,
+    PrizmHintOnOverflowDirective,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PrizmAccordionItemComponent extends PrizmAbstractTestId implements OnDestroy {
   @Input() icon!: PolymorphContent<PrizmAccordionItemData>;

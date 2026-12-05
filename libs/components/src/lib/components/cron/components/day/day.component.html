@@ -1,6 +1,6 @@
 <div class="blocks">
-  <ng-container *ngIf="cronI18n$ | async as cronI18n">
-    <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.every)">
+  @if (cronI18n$ | async; as cronI18n) {
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.every)) {
       <label
         class="every value-block block"
         *prizmLet="cronUiState.TYPES.every as currentType"
@@ -19,7 +19,7 @@
           {{ cronI18n | prizmPluck: ['everyDay'] }}
         </div>
       </label>
-    </ng-container>
+    }
 
     <!--  <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.between)">-->
     <!--    <label-->
@@ -55,7 +55,7 @@
     <!--    </label>-->
     <!--  </ng-container>-->
 
-    <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.afterDayOfWeek)">
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.afterDayOfWeek)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.afterDayOfWeek as currentType"
@@ -89,9 +89,9 @@
           </prizm-cron-carousel>
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.afterDayOfMonth)">
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.afterDayOfMonth)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.afterDayOfMonth as currentType"
@@ -122,11 +122,9 @@
           {{ cronI18n | prizmPluck: ['dayOfMonth'] }}
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container
-      *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.specifiedDayOfWeek)"
-    >
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.specifiedDayOfWeek)) {
       <label
         class="block"
         *prizmLet="cronUiState.TYPES.specifiedDayOfWeek as currentType"
@@ -155,11 +153,9 @@
           </prizm-cron-schedule>
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container
-      *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.specifiedDayOfMonth)"
-    >
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.specifiedDayOfMonth)) {
       <label
         class="block"
         *prizmLet="cronUiState.TYPES.specifiedDayOfMonth as currentType"
@@ -184,9 +180,9 @@
           ></prizm-cron-schedule>
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.lastDayOfMonth)">
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.lastDayOfMonth)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.lastDayOfMonth as currentType"
@@ -203,11 +199,9 @@
         </div>
         <div class="content">{{ cronI18n | prizmPluck: ['last_dayOfMonth'] }}</div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container
-      *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.lastWeekDayOfMonth)"
-    >
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.lastWeekDayOfMonth)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.lastWeekDayOfMonth as currentType"
@@ -224,11 +218,9 @@
         </div>
         <div class="content">{{ cronI18n | prizmPluck: ['last_workingDayOfMonth'] }}</div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container
-      *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.lastChosenDayOfWeek)"
-    >
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.lastChosenDayOfWeek)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.lastChosenDayOfWeek as currentType"
@@ -258,11 +250,9 @@
           {{ cronI18n | prizmPluck: ['last_ofMonth'] }}
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container
-      *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.lastChosenDaysOfMonth)"
-    >
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.lastChosenDaysOfMonth)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.lastChosenDaysOfMonth as currentType"
@@ -287,13 +277,11 @@
           {{ cronI18n | prizmPluck: ['untilEndOfMonth'] }}
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container
-      *ngIf="
-        cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.nearestWeekDayToTheChosenDayOfMonth)
-      "
-    >
+    @if (
+      cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.nearestWeekDayToTheChosenDayOfMonth)
+    ) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.nearestWeekDayToTheChosenDayOfMonth as currentType"
@@ -318,11 +306,9 @@
           {{ cronI18n | prizmPluck: ['nearestToDayOfMonth'] }}
         </div>
       </label>
-    </ng-container>
+    }
 
-    <ng-container
-      *ngIf="cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.onTheChosenDayOfWeek)"
-    >
+    @if (cronUiState.canShowCronListItem(specifiedList, cronUiState.TYPES.onTheChosenDayOfWeek)) {
       <label
         class="block row"
         *prizmLet="cronUiState.TYPES.onTheChosenDayOfWeek as currentType"
@@ -356,6 +342,6 @@
           {{ cronI18n | prizmPluck: ['ofMonth'] }}
         </div>
       </label>
-    </ng-container>
-  </ng-container>
+    }
+  }
 </div>

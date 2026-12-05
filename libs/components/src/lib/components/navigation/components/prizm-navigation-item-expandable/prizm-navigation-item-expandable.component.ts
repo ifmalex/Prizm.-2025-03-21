@@ -1,6 +1,5 @@
 import { Component, ChangeDetectionStrategy, Input, inject, ViewChild, ElementRef } from '@angular/core';
 import { INavigationTree } from './../../navigation.interfaces';
-import { expandAnimation } from '../../../accordion/accordion.animation';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { ActiveNavigationItemService } from '../../services/active-navigation-item.service';
@@ -11,12 +10,12 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { ExpandedNavigationItemService } from '../../services/expanded-navigation.service';
 
 @Component({
-    selector: 'prizm-navigation-item-expandable',
-    templateUrl: './prizm-navigation-item-expandable.component.html',
-    styleUrls: ['./prizm-navigation-item-expandable.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    animations: [expandAnimation],
-    standalone: false
+  selector: 'prizm-navigation-item-expandable',
+  templateUrl: './prizm-navigation-item-expandable.component.html',
+  styleUrls: ['./prizm-navigation-item-expandable.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+
+  standalone: false,
 })
 export class PrizmNavigationItemExpandableComponent extends PrizmAbstractTestId {
   @ViewChild('container', { static: true }) container!: ElementRef;

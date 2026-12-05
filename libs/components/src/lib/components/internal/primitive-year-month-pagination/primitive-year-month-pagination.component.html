@@ -12,7 +12,9 @@
       >
         {{ $safeNavigationMigration(value?.month) | prizmMonth | async }}
 
-        <prizm-icons-full *ngIf="!oneMonth" name="triangle-down"></prizm-icons-full>
+        @if (!oneMonth) {
+          <prizm-icons-full name="triangle-down"></prizm-icons-full>
+        }
       </button>
     </div>
 
@@ -27,7 +29,9 @@
         type="button"
       >
         {{ value.formattedYear }}
-        <prizm-icons-full *ngIf="!oneYear" name="triangle-down"></prizm-icons-full>
+        @if (!oneYear) {
+          <prizm-icons-full name="triangle-down"></prizm-icons-full>
+        }
       </button>
     </div>
   </div>

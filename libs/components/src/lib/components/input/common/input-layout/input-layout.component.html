@@ -10,60 +10,65 @@
     emptyLabel: emptyLabel,
   } as $"
 >
-  <ng-template #labelTemplate>
-    <div
-      class="label-container"
-      *ngIf="label$ | async"
-      [ngClass]="[
-        control.nativeElementType ? 'label-container-' + control.nativeElementType : '',
-        'label-container-' + (outer ? 'outer' : 'inner'),
-      ]"
-      [class.label-container-focused]="$.focused"
-      [attr.data-size]="size"
-    >
-      <label
-        class="prizm-input-label
+  @if (!outer) {
+  } @else {
+    @if (label$ | async) {
+      <div
+        class="label-container"
+        [ngClass]="[
+          control.nativeElementType ? 'label-container-' + control.nativeElementType : '',
+          'label-container-' + (outer ? 'outer' : 'inner'),
+        ]"
+        [class.label-container-focused]="$.focused"
+        [attr.data-size]="size"
+      >
+        <label
+          class="prizm-input-label
     prizm-input-label-{{ outer ? 'outer' : 'inner' }}
     prizm-input-label-{{ outer ? 'outer' : 'inner' }}-{{ position }}
     {{ control.nativeElementType ? 'prizm-input-label-' + control.nativeElementType : '' }}
 "
-        [attr.data-size]="size"
-        [class.prizm-input-label-focused]="$.focused"
-        [class.prizm-input-label-empty]="$.empty"
-      >
-        <div class="label--title">
-          {{ label$ | async }}
-        </div>
-        <span class="prizm-input-label-required" *ngIf="$.required">*</span>
-      </label>
+          [attr.data-size]="size"
+          [class.prizm-input-label-focused]="$.focused"
+          [class.prizm-input-label-empty]="$.empty"
+        >
+          <div class="label--title">
+            {{ label$ | async }}
+          </div>
+          @if ($.required) {
+            <span class="prizm-input-label-required">*</span>
+          }
+        </label>
 
-      <ng-container [ngSwitch]="isPolymorphPrimitive(clearButton)">
-        <button
-          class="prizm-input-label-clear-btn clear-icon"
-          *ngSwitchCase="true"
-          [interactive]="true"
-          [disabled]="$.disabled"
-          [prizmInputIconButton]="$any(clearButton)"
-          [prizmHint]="$.inputLayout | prizmPluck: ['clear']"
-          [prizmHintDirection]="'b'"
-          [prizmHintCanShow]="!hideClearButtonHint"
-          (mousedown)="onClearClick($event)"
-        ></button>
+        @switch (isPolymorphPrimitive(clearButton)) {
+          @case (true) {
+            <button
+              class="prizm-input-label-clear-btn clear-icon"
+              [interactive]="true"
+              [disabled]="$.disabled"
+              [prizmInputIconButton]="$any(clearButton)"
+              [prizmHint]="$.inputLayout | prizmPluck: ['clear']"
+              [prizmHintDirection]="'b'"
+              [prizmHintCanShow]="!hideClearButtonHint"
+              (mousedown)="onClearClick($event)"
+            ></button>
+          }
 
-        <div class="prizm-input-label-clear-btn clear-icon" *ngSwitchDefault>
-          <ng-container
-            *polymorphOutlet="
-              clearButton;
-              context: { clear: onClearClick, showStatusButton: showStatusButton, disabled: $.disabled }
-            "
-          >
-          </ng-container>
-        </div>
-      </ng-container>
-    </div>
-  </ng-template>
-
-  <ng-container *ngIf="!outer; else labelTemplate"></ng-container>
+          @default {
+            <div class="prizm-input-label-clear-btn clear-icon">
+              <ng-container
+                *polymorphOutlet="
+                  clearButton;
+                  context: { clear: onClearClick, showStatusButton: showStatusButton, disabled: $.disabled }
+                "
+              >
+              </ng-container>
+            </div>
+          }
+        }
+      </div>
+    }
+  }
 
   <div
     class="prizm-input-form
@@ -86,78 +91,151 @@
   >
     <div class="prizm-input-form__first">
       <ng-container>
-        <ng-container *ngIf="control.layoutLeft?.templateRef as template" [ngTemplateOutlet]="template">
-        </ng-container>
+        @if (control.layoutLeft?.templateRef; as template) {
+          <ng-container [ngTemplateOutlet]="template"> </ng-container>
+        }
         <ng-content select="[prizm-input-left]"></ng-content>
       </ng-container>
 
       <div class="prizm-input-form-inner-container" (click)="innerClick($event)">
         <div class="prizm-input-form-body">
-          <ng-container *ngIf="outer; else labelTemplate"></ng-container>
+          @if (outer) {
+          } @else {
+            @if (label$ | async) {
+              <div
+                class="label-container"
+                [ngClass]="[
+                  control.nativeElementType ? 'label-container-' + control.nativeElementType : '',
+                  'label-container-' + (outer ? 'outer' : 'inner'),
+                ]"
+                [class.label-container-focused]="$.focused"
+                [attr.data-size]="size"
+              >
+                <label
+                  class="prizm-input-label
+    prizm-input-label-{{ outer ? 'outer' : 'inner' }}
+    prizm-input-label-{{ outer ? 'outer' : 'inner' }}-{{ position }}
+    {{ control.nativeElementType ? 'prizm-input-label-' + control.nativeElementType : '' }}
+"
+                  [attr.data-size]="size"
+                  [class.prizm-input-label-focused]="$.focused"
+                  [class.prizm-input-label-empty]="$.empty"
+                >
+                  <div class="label--title">
+                    {{ label$ | async }}
+                  </div>
+                  @if ($.required) {
+                    <span class="prizm-input-label-required">*</span>
+                  }
+                </label>
+
+                @switch (isPolymorphPrimitive(clearButton)) {
+                  @case (true) {
+                    <button
+                      class="prizm-input-label-clear-btn clear-icon"
+                      [interactive]="true"
+                      [disabled]="$.disabled"
+                      [prizmInputIconButton]="$any(clearButton)"
+                      [prizmHint]="$.inputLayout | prizmPluck: ['clear']"
+                      [prizmHintDirection]="'b'"
+                      [prizmHintCanShow]="!hideClearButtonHint"
+                      (mousedown)="onClearClick($event)"
+                    ></button>
+                  }
+
+                  @default {
+                    <div class="prizm-input-label-clear-btn clear-icon">
+                      <ng-container
+                        *polymorphOutlet="
+                          clearButton;
+                          context: {
+                            clear: onClearClick,
+                            showStatusButton: showStatusButton,
+                            disabled: $.disabled,
+                          }
+                        "
+                      >
+                      </ng-container>
+                    </div>
+                  }
+                }
+              </div>
+            }
+          }
 
           <ng-content></ng-content>
           <ng-container>
-            <ng-container *ngIf="control.layoutInBody?.templateRef as template" [ngTemplateOutlet]="template">
-            </ng-container>
+            @if (control.layoutInBody?.templateRef; as template) {
+              <ng-container [ngTemplateOutlet]="template"> </ng-container>
+            }
             <ng-content select="[prizm-input-in-body]"></ng-content>
           </ng-container>
         </div>
 
-        <ng-container *ngIf="showClearButton" [ngSwitch]="isPolymorphPrimitive(clearButton)">
+        @if (showClearButton) {
+          @switch (isPolymorphPrimitive(clearButton)) {
+            @case (true) {
+              <button
+                class="prizm-input-label-clear-btn prizm-input-button-default clear-icon"
+                [interactive]="true"
+                [class.alone]="!showStatusButton"
+                [class.force-clear]="forceClear"
+                [disabled]="$.disabled"
+                [prizmInputIconButton]="$any(clearButton) ?? 'delete-content'"
+                [prizmHint]="$.inputLayout | prizmPluck: ['clear']"
+                [prizmHintDirection]="'b'"
+                [prizmHintCanShow]="!hideClearButtonHint"
+                (mousedown)="onClearClick($event)"
+              ></button>
+            }
+
+            @default {
+              <div class="prizm-input-button-default clear-icon">
+                <ng-container
+                  *polymorphOutlet="
+                    clearButton;
+                    context: { clear: onClearClick, showStatusButton: showStatusButton, disabled: $.disabled }
+                  "
+                >
+                </ng-container>
+              </div>
+            }
+          }
+        }
+
+        @if (showStatusButton) {
           <button
-            class="prizm-input-label-clear-btn prizm-input-button-default clear-icon"
-            *ngSwitchCase="true"
-            [interactive]="true"
-            [class.alone]="!showStatusButton"
-            [class.force-clear]="forceClear"
-            [disabled]="$.disabled"
-            [prizmInputIconButton]="$any(clearButton) ?? 'delete-content'"
-            [prizmHint]="$.inputLayout | prizmPluck: ['clear']"
-            [prizmHintDirection]="'b'"
-            [prizmHintCanShow]="!hideClearButtonHint"
-            (mousedown)="onClearClick($event)"
+            class="prizm-input-form-status-button"
+            #statusButton
+            [prizmInputIconButton]="statusIcon"
+            [interactive]="false"
+            [prizmHint]="statusMessage"
+            [prizmHintCanShow]="!!statusMessage"
           ></button>
-
-          <div class="prizm-input-button-default clear-icon" *ngSwitchDefault>
-            <ng-container
-              *polymorphOutlet="
-                clearButton;
-                context: { clear: onClearClick, showStatusButton: showStatusButton, disabled: $.disabled }
-              "
-            >
-            </ng-container>
-          </div>
-        </ng-container>
-
-        <button
-          class="prizm-input-form-status-button"
-          #statusButton
-          *ngIf="showStatusButton"
-          [prizmInputIconButton]="statusIcon"
-          [interactive]="false"
-          [prizmHint]="statusMessage"
-          [prizmHintCanShow]="!!statusMessage"
-        ></button>
+        }
       </div>
 
       <ng-container>
-        <ng-container *ngIf="control.layoutRight?.templateRef as template" [ngTemplateOutlet]="template">
-        </ng-container>
+        @if (control.layoutRight?.templateRef; as template) {
+          <ng-container [ngTemplateOutlet]="template"> </ng-container>
+        }
         <ng-content select="[prizm-input-right]"></ng-content>
       </ng-container>
     </div>
 
     <ng-container>
-      <ng-container *ngIf="control.layoutBottom?.templateRef as template" [ngTemplateOutlet]="template">
-      </ng-container>
+      @if (control.layoutBottom?.templateRef; as template) {
+        <ng-container [ngTemplateOutlet]="template"> </ng-container>
+      }
       <ng-content select="[prizm-input-bottom]"></ng-content>
     </ng-container>
   </div>
 
   <div class="prizm-input-form-subtext prizm-input-form-subtext-{{ correctedStatus }}">
     <ng-container>
-      <ng-container *ngIf="control.layoutSubtext?.templateRef as template" [ngTemplateOutlet]="template">
-      </ng-container>
+      @if (control.layoutSubtext?.templateRef; as template) {
+        <ng-container [ngTemplateOutlet]="template"> </ng-container>
+      }
       <ng-content select="[prizm-input-subtext]"></ng-content>
     </ng-container>
   </div>

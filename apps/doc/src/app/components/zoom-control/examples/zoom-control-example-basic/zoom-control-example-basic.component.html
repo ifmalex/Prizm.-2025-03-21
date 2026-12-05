@@ -43,9 +43,9 @@
 <ng-template #dropdown>
   <prizm-data-list class="settings">
     <div class="settings-group">
-      <prizm-listing-item *ngFor="let scale of scalesList; let i = index" (click)="chooseScale(i)">
-        {{ scale }}%
-      </prizm-listing-item>
+      @for (scale of scalesList; track scale; let i = $index) {
+        <prizm-listing-item (click)="chooseScale(i)"> {{ scale }}% </prizm-listing-item>
+      }
     </div>
 
     <div class="settings-group">

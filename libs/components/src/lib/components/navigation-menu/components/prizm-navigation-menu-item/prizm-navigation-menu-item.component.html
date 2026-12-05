@@ -12,11 +12,9 @@
   (click)="interaction.emit(item)"
   (prizmHoveredChange)="isHovered = $event"
 >
-  <prizm-icons-full
-    class="prizm-navigation-menu-item__icon"
-    *ngIf="item.icon"
-    [name]="item.icon"
-  ></prizm-icons-full>
+  @if (item.icon) {
+    <prizm-icons-full class="prizm-navigation-menu-item__icon" [name]="item.icon"></prizm-icons-full>
+  }
   <p class="prizm-navigation-menu-item__text" #elem>
     {{ item.text }}
   </p>
@@ -26,33 +24,36 @@
       [ngTemplateOutletContext]="{ $implicit: item, isHovered: isHovered }"
     ></ng-container>
   </div>
-  <button
-    *ngIf="goToButtonsVisible"
-    [size]="'m'"
-    [icon]="'arrow-turn-left-up'"
-    [appearance]="'secondary'"
-    [appearanceType]="'ghost'"
-    (click)="$event.stopPropagation(); goToParentItem.emit(item)"
-    prizmIconButton
-  ></button>
-  <button
-    *ngIf="goToButtonsVisible"
-    [size]="'m'"
-    [icon]="'arrow-up-to-dotted-line'"
-    [appearance]="'secondary'"
-    [appearanceType]="'ghost'"
-    (click)="$event.stopPropagation(); goToRootItem.emit(item)"
-    prizmIconButton
-  ></button>
-  <button
-    class="expand-button"
-    *ngIf="expandButtonVisible"
-    [appearance]="'secondary'"
-    [appearanceType]="'ghost'"
-    [size]="'m'"
-    [icon]="isExpanded ? 'chevron-down' : 'chevron-right'"
-    [class.t-button_expanded]="isExpanded"
-    (click)="$event.stopPropagation(); toggleExpanded.emit(item)"
-    prizmIconButton
-  ></button>
+  @if (goToButtonsVisible) {
+    <button
+      [size]="'m'"
+      [icon]="'arrow-turn-left-up'"
+      [appearance]="'secondary'"
+      [appearanceType]="'ghost'"
+      (click)="$event.stopPropagation(); goToParentItem.emit(item)"
+      prizmIconButton
+    ></button>
+  }
+  @if (goToButtonsVisible) {
+    <button
+      [size]="'m'"
+      [icon]="'arrow-up-to-dotted-line'"
+      [appearance]="'secondary'"
+      [appearanceType]="'ghost'"
+      (click)="$event.stopPropagation(); goToRootItem.emit(item)"
+      prizmIconButton
+    ></button>
+  }
+  @if (expandButtonVisible) {
+    <button
+      class="expand-button"
+      [appearance]="'secondary'"
+      [appearanceType]="'ghost'"
+      [size]="'m'"
+      [icon]="isExpanded ? 'chevron-down' : 'chevron-right'"
+      [class.t-button_expanded]="isExpanded"
+      (click)="$event.stopPropagation(); toggleExpanded.emit(item)"
+      prizmIconButton
+    ></button>
+  }
 </div>

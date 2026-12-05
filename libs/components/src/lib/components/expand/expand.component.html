@@ -1,8 +1,15 @@
 <div class="wrapper" #wrapper>
-  <ng-container *ngIf="contentVisible">
+  @if (contentVisible) {
     <ng-content></ng-content>
-    <prizm-loader *ngIf="this.isLoading; else content" [overlay]="true" [showLoader]="loading" size="l">
-      <ng-container [ngTemplateOutlet]="content"></ng-container>
-    </prizm-loader>
-  </ng-container>
+    @if (this.isLoading) {
+      <prizm-loader [overlay]="true" [showLoader]="loading" size="l">
+        <ng-container [ngTemplateOutlet]="content"></ng-container>
+      </prizm-loader>
+    } @else {
+      <ng-template
+        [ngTemplateOutlet]="content"
+        [ngTemplateOutletContext]="{ $implicit: isLoading, ngIf: isLoading }"
+      ></ng-template>
+    }
+  }
 </div>

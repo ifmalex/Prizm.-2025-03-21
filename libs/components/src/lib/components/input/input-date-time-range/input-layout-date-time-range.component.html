@@ -187,6 +187,7 @@
   <!--    (click)="onOpen(!open)"-->
   <!--    prizmInputIconButton="date-clock"-->
   <!--  ></button>-->
-  <ng-container *ngFor="let button of rightButtons$ | async" [ngTemplateOutlet]="button.template">
-  </ng-container>
+  @for (button of rightButtons$ | async; track button) {
+    <ng-container [ngTemplateOutlet]="button.template"> </ng-container>
+  }
 </ng-container>

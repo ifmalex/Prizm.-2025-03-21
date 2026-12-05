@@ -15,7 +15,7 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { PrizmButtonComponent } from '../../../button';
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmCallFuncPipe, PrizmDestroyService, PrizmDisabledDirective } from '@prizm-ui/helpers';
 import { PrizmLifecycleDirective } from '../../../../directives';
@@ -53,7 +53,6 @@ import { PrizmTreeMultiSelectModeDirective } from '../mode';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     PrizmButtonComponent,
-    NgIf,
     PrizmIconsFullComponent,
     PrizmCallFuncPipe,
     AsyncPipe,
