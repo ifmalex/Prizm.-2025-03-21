@@ -34,14 +34,16 @@ npm; используйте локальные инструменты проек
 содержит Angular 18.1.3, Nx 19.5.6, TypeScript 5.5.4 и Volta Node 18.19.0. Это исходное состояние,
 а не обещание совместимости или постоянное ограничение для будущих миграций.
 
-После этапа 2 окружение новой линии закреплено в Volta: Node 22.22.3 и npm 11.19.0. Angular остаётся
-18.1.3 до отдельного этапа major-переходов. Для AST-тестов VM modules включаются только в их target;
+После этапа 3 новая линия использует Angular/CDK 22.3.2, CLI 22.3.0, Nx 24.1.1, TypeScript 6.0.3,
+Jest 30.5.2 и jest-preset-angular 17.0.3. В Volta закреплены Node 22.22.3 и npm 11.19.0.
+Последовательные контрольные точки и ограничения описаны в `docs/angular-migration/stage-3-upgrade.md`.
+Для AST-тестов VM modules включаются только в их target;
 не добавляйте `--experimental-vm-modules` глобально для Angular/Jest.
 
 Команды выполняются из корня репозитория:
 
 ```sh
-npm ci
+npm ci --strict-peer-deps
 npx playwright install chromium
 npm start
 npx nx build components --configuration=production
@@ -52,6 +54,9 @@ npx nx lint components
 npx nx lint doc
 npx nx run-many --target=build --all
 npx nx run-many --target=test --all --runInBand --skip-nx-cache
+npx nx run-many --target=lint --all --skip-nx-cache
+npx nx ts-check doc-pw-e2e --skip-nx-cache
+npx nx ts-check doc-e2e --skip-nx-cache
 npm run doc:e2e:pw
 ```
 
@@ -63,9 +68,13 @@ npm run doc:e2e:pw
   рабочая ветка форка — `main`. Не считайте результат с неверной базой полной проверкой.
 - Браузерный target использует установленный Playwright через `nx:run-commands`, собирает документацию
   и проверяет production build на локальном сервере. Chromium устанавливается отдельной командой выше.
-- У десяти проектов пока нет unit-тестов, а часть старых тестов отключена. `passWithNoTests` отражает
+- У девяти проектов пока нет unit-тестов, а часть старых тестов отключена. `passWithNoTests` отражает
   отсутствие тестов и не считается покрытием; новые пропуски не добавляйте для получения зелёного запуска.
 - Не запускайте цели `deploy` и публикацию npm как часть локальных проверок.
+- Nx 24 использует inferred tasks для Jest, ESLint и Cypress. Не возвращайте удалённые executors.
+  ESLint настроен через `eslint.config.mjs`; TypeScript использует bundler resolution без baseUrl.
+  Не включайте isolatedModules ради зелёного Jest: проверка типов сохранена и проверена отрицательным контролем.
+  Документация сохраняет ZoneJS и явный Eager вместо смены поведения на стандартный OnPush Angular 22.
 
 ## Совместимость и код
 
