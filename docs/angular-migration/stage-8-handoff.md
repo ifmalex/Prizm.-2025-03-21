@@ -51,7 +51,7 @@ Deploy и отправка PR в upstream для передачи этапа 8 �
 | @prizm-ui/nx-plugin, nx-mv                | Настоящий установленный Nx CLI, version generator и nx-mv с formatter         |
 
 14 npm-пакетов собираются и устанавливаются как tarball. Дополнительные build targets —
-приложение документации и внутренняя doc-библиотека. Минимальный consumer проверен с новым
+приложение документации и local (локальные инструменты). Doc-base компилируется внутри приложения. Минимальный consumer проверен с новым
 application builder; документация сохраняет custom Webpack builder и ZoneJS.
 
 ## Проверки и подтверждение

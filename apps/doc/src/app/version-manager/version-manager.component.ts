@@ -32,25 +32,16 @@ export class VersionManagerComponent {
     @Inject(Router) private readonly router: Router
   ) {
     this.initByVersion();
-    this.initIfItIsNotLocal();
   }
 
   private initByVersion(): void {
     this.initialVersion = this.versions.find(i => i.version === PRIZM_CURRENT_VERSION) ?? null;
   }
 
-  private initIfItIsNotLocal(): void {
-    if (this.locationRef.hostname !== 'localhost') {
-      this.initialVersion =
-        this.versions.find(version =>
-          [version.link(), ...version.otherLinks].find(
-            i => this.locationRef.hostname === i.hostname || version.cb?.(this.locationRef.hostname, version)
-          )
-        ) ?? null;
-    }
-  }
-
   public getVersionHref(version: PrizmVersionMeta): string {
+    if (version.version === PRIZM_CURRENT_VERSION) {
+      return `${this.locationRef.origin}${this.router.url}${this.locationRef.search}`;
+    }
     if (version.baseHref) {
       return `${this.locationRef.origin}/${version.baseHref}${this.router.url}${this.locationRef.search}`;
     } else {
