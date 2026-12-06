@@ -5,15 +5,15 @@
 База: принятый main fe1b1077 + опубликованный аудит bdf27907.
 Текущая стабильная Angular проверена по npm registry: 22.3.2; версия проекта ей соответствует.
 
-| Шаг | Статус |
-| --- | --- |
-| R1: команды, development identity, состав build targets | Исправлены реальные targets и Angular 22 development identity; команды проверяются полным CI |
-| R2: корректный export примеров Angular 22 | Старый Angular 18 recipe отключён для новых исходников; предложен локальный consumer, standalone metadata разбирается AST |
-| R3: служебные уведомления без старого trigger/action | Реализовано; 16 API-mock tests и actionlint passed |
-| R4: skips, TypeScript, a11y и lint | 17 skips восстановлены; AST factory исправлен; шесть a11y и три core ESLint rules включены после исправлений |
-| R5: application builder и raw-source loading | Application builder/dev-server/extract-i18n, типизированные raw modules, рабочий watch и stats/analyze; прямые Webpack зависимости удалены |
-| R6: metadata/DnD/animations/toolchain | Source registry и публичный reflectComponentType, правильные владельцы outputs, публичные DnD связи/предикаты и DOM events; legacy API сохранён |
-| R7: матрица/SSR/release preparation и полный прогон | Три браузера, два CSR bootstrap и SSR/hydration; CI Ubuntu/Windows/macOS; итоговый прогон выполняется |
+| Шаг                                                     | Статус                                                                                                                                                |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1: команды, development identity, состав build targets | Исправлены реальные targets и Angular 22 development identity; команды проверяются полным CI                                                          |
+| R2: корректный export примеров Angular 22               | Старый Angular 18 recipe отключён для новых исходников; предложен локальный consumer, standalone metadata разбирается AST                             |
+| R3: служебные уведомления без старого trigger/action    | Реализовано; 16 API-mock tests и actionlint passed                                                                                                    |
+| R4: skips, TypeScript, a11y и lint                      | 17 skips восстановлены; AST factory исправлен; шесть a11y и три core ESLint rules включены после исправлений                                          |
+| R5: application builder и raw-source loading            | Application builder/dev-server/extract-i18n, типизированные raw modules, рабочий watch и stats/analyze; прямые Webpack зависимости удалены            |
+| R6: metadata/DnD/animations/toolchain                   | Source registry и публичный reflectComponentType, правильные владельцы outputs, публичные DnD связи/предикаты и DOM events; legacy API сохранён       |
+| R7: матрица/SSR/release preparation и полный прогон     | Локальные проверки завершены: три браузера, два CSR bootstrap и SSR/hydration; результаты Ubuntu/Windows/macOS публикуются в checks окончательного PR |
 
 Публикация npm не заменяет проверку локальных release artifacts. Публичный API не удаляется молча;
 изменения источников и совместимости сопровождаются проверками поведения.
@@ -44,21 +44,55 @@
 
 ## Итоговая проверка
 
-Полный прогон и hosted CI ещё выполняются. Адресные успешные проверки не заменяют результат финального состояния.
-Воспроизводимые команды: `npm ci --strict-peer-deps`, `npm run ci:verify`, `npm run ci:browser`,
-`npm run ci:consumer`, `npm run build:stats`, `npm run analyze`.
-Браузеры: `npx playwright install chromium firefox webkit`.
-Consumer создаётся заново вне checkout, устанавливает 14 архивов, проверяет CSR/SSR, затем настоящий ng add,
-чистую установку, повторные сборки и browser tests. Integrity сверяется с manifest, без source aliases/symlinks.
+Локальная контрольная точка от 6 декабря 2026 года: [JSON](checkpoints/remediation.json).
+
+| Проверка                     | Результат                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Чистая установка             | `npm ci --strict-peer-deps`; 2190 packages, без legacy peers/force                                                       |
+| Общий `ci:verify`            | 16 build targets, audit 14 пакетов, 18 test targets, 19 lint targets, browser e2e typecheck                              |
+| Unit / native tests          | 414 Jest, 16 issue-status, 5 generator/npm, 6 schematics; без skips                                                      |
+| Документация, 3 браузера     | 528 сценариев в полном прогоне; retries=0                                                                                |
+| Независимый tarball consumer | 21 шаг, 14 архивов, 2 Vitest; 87 browser checks до ng add и 96 после, все успешны                                        |
+| SSR / hydration              | Три браузера: initial server HTML, отсутствие серверных ошибок, сохранение input DOM и рабочие CVA; без DOM shims        |
+| Builder / developer tools    | build:stats, analyze и extract-i18n успешны; реальное изменение/восстановление исходников в raw и metadata watch успешно |
+| Аудит шаблонов/API           | 682 HTML + 54 inline; нет активных legacy bindings/imports/animations и обращений к private Angular API                  |
+| Размер документации          | Initial 5.50 MB при прежнем maximumError 6 MB; budgets не увеличивались                                                  |
+
+Ссылки/текст quick start и удаление upstream Firebase конфигурации включены в проверенное состояние.
+Новая конфигурация содержит 176 логических сценариев документации × 3 браузера = 528 executions.
+
+`ci:consumer` создаёт новое приложение вне checkout, устанавливает 14 архивов, проверяет CSR/SSR,
+затем настоящий ng add для standalone/NgModule, чистую установку, повторные сборки и browser tests.
+Integrity сверяется с manifest, без source aliases/symlinks. Type checking и budgets сохранены.
 Нельзя пересобирать каталог работающего browser server или изменять его node_modules во время проверки.
+
+Hosted CI проверяется отдельно на окончательном head PR: [workflow Angular 22 checks](https://github.com/ifmalex/Prizm.-2025-03-21/actions/workflows/angular22.yml).
+Его матрица — Ubuntu, Windows и macOS, каждый с Chromium, Firefox и WebKit, `ci:verify`, `ci:browser`
+и свежим `ci:consumer`. Фактические результаты и ссылка на run фиксируются в описании PR;
+этот файл хранит локальную контрольную точку и не подменяет hosted evidence.
+
+Дополнительно исправлены отменяемая загрузка подсветки при навигации WebKit и формат module namespace
+загрузчиков. Настоящий HighlightLoader проверен unit-тестом с TypeScript/HTML/LESS; браузеры проверяют
+подсветку исходников и Markdown, навигацию и перезагрузки. Публичный CDK anchor сохраняет source grid gap при вложенном переносе и удаляется после drop.
+Sort predicate следует отдельным коллекциям условий/групп ExpressionModel и удерживает вложенные
+области на месте; unit test проверяет контракт. В browser test обе области DnD прокручиваются в видимую часть окна перед переносом: иначе
+WebKit получал координату за нижней границей viewport. Перенос/возврат проверяется в трёх браузерах
+и 10 последовательными повторами WebKit; сценарий не использует изменение модели напрямую.
+Пути source registry корректно учитывают
+slash-separated filenames TypeScript на Windows и не принимают соседний каталог за локальный.
+
+Из активной линии удалены upstream Firebase project/targets и doc:deploy. Старые release PR templates
+Angular 14–18 заменены шаблоном Angular 22 для текущего форка; инструкции и legacy config остаются в истории.
+Hosting форка и npm release не требуются для проверки совместимости и здесь не выполнялись.
 
 ## Сохранённые контракты
 
 20 публичных deprecated animation exports и Taiga UI 4 сохраняют зависимость от `@angular/animations`.
-Они совместимы с выбранной линией; удаление API и новый major Taiga не вводились молча.
+Они совместимы с выбранной линией. Удаление публичных exports и переход на новый major Taiga
+оформляются отдельным несовместимым обновлением.
 Узкий OXC override остаётся: strict install и WASI parser проверены, совместимый upstream patch не подтверждён.
 WASI parser не означает, что весь native toolchain может работать без своих native bindings.
-Прежние CommonJS/lint/CSS/bundle warnings и пустые test targets видимы; полная WCAG-сертификация,
+Прежние CommonJS/lint/CSS/bundle/npm deprecation warnings и пустые test targets видимы; полная WCAG-сертификация,
 ручной screen reader review и все сочетания компонентов не заявляются.
 
 Локальный номер 5.8.0 не является новым npm release. Новая версия/internal peers/dist-tag выбираются отдельно.

@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-06",
+  "repository": "ifmalex/Prizm.-2025-03-21",
+  "baseMain": "fe1b10773b7a94f2017bda8dca749c30383536aa",
+  "angular": "22.3.2",
+  "node": "22.22.3",
+  "npm": "11.19.0",
+  "localResult": "success",
+  "jestPassed": 414,
+  "nativeTests": {
+    "issueStatus": 16,
+    "generatorsAndNpm": 5,
+    "schematics": 6
+  },
+  "buildTargets": 16,
+  "packagedLibraries": 14,
+  "testTargets": 18,
+  "lintTargets": 19,
+  "documentationBrowserChecks": {
+    "browsers": ["chromium", "firefox", "webkit"],
+    "configuredCases": 528,
+    "fullRunPassed": 528,
+    "subsequentGuideLinkCasesPassed": 0,
+    "retries": 0
+  },
+  "consumer": {
+    "result": "success",
+    "steps": 21,
+    "browserChecksBeforeNgAdd": 87,
+    "browserChecksAfterNgAdd": 96,
+    "vitestPassed": 2,
+    "modes": ["standalone-zoneless", "ngmodule-zonejs", "ssr-hydration"],
+    "packages": [
+      {
+        "name": "@prizm-ui/addon-query-builder",
+        "version": "5.8.0",
+        "integrity": "sha512-5WK6VpsnF8NSVF5v+YLJ6gptk/x3N4mYjFLXzlYQQdHqQJpcWT4geUIDeE8iCY2OMn36Yggpvvk6lBZ3/QYdmg==",
+        "shasum": "263fcadddceb6a707a6d57fd1f3defdcc40d17bd"
+      },
+      {
+        "name": "@prizm-ui/ast",
+        "version": "5.8.0",
+        "integrity": "sha512-b8Z1C4U00Aqt75jCwJ5ehYXLrSsLvYfowoPiTyHydYG8cLzmFd8BsV+QlTqMCVgRGwz8JZnguYQM9xn3GPMG+A==",
+        "shasum": "aed2c9d8fda036ef7fb46b1e23782e12177f7af6"
+      },
+      {
+        "name": "@prizm-ui/charts",
+        "version": "5.8.0",
+        "integrity": "sha512-dLOdWd4Br7smRr6h9ka+FUuSSV14dWs4xTY27iwaRKG9GRMtGL1wueHs4vDBYZnOanFlg3NOwYJlY8cmTku2LA==",
+        "shasum": "367cb55fb8ad412bd5c7b3da2908504f919d0b32"
+      },
+      {
+        "name": "@prizm-ui/components",
+        "version": "5.8.0",
+        "integrity": "sha512-rfJZ8GEEADeMvMJT7jZ6/geCNT/AjXJ7xADKv5YK68i54CfX3OJ8LYmrpAQ5NsYz3LCGPBDysVtjmGwrnyC1Ag==",
+        "shasum": "cdfcf5e4ba35747c0c46f289f9d73d5b5c435645"
+      },
+      {
+        "name": "@prizm-ui/core",
+        "version": "5.8.0",
+        "integrity": "sha512-8UblctDY2f3gqBFF+MmVFe+tU9IL0y0bDgGZCYASu9qgazpbSvgxFlT8cYfl2JIYVPWNUfdgzbMei2BWXydOWA==",
+        "shasum": "467982ec515d1720282fe8b481955bebfe3398a8"
+      },
+      {
+        "name": "@prizm-ui/helpers",
+        "version": "5.8.0",
+        "integrity": "sha512-xt+enj2RhZdVv0fxpRRCrFlMQFo4obJm1uyPiDEtvu+khyrOdgo/ji/J4gNpPkRSDOjVf8OZBVBycOLlN6HVzw==",
+        "shasum": "9e235aa898855bb1011680ffa7105684e09612cd"
+      },
+      {
+        "name": "@prizm-ui/i18n",
+        "version": "5.8.0",
+        "integrity": "sha512-jp+v9iBlbUblPiLp4IRt3MDuk4hw6txuAiA/xi7r+Fpmrn+NrGhm2t26Tfv/swFsb9vvnbVZscaVVhCi9vKG0g==",
+        "shasum": "04d1faa1a4a48861260a0322b0e469b136754950"
+      },
+      {
+        "name": "@prizm-ui/icons",
+        "version": "5.8.0",
+        "integrity": "sha512-VRtcS3oxBFq2Mv/GFAMsDbKalkHz8iv+4gNfI8LFMSSOv2If63OV+1h98u6phMnwfQPvgt2NOW4BotkSF4a7cw==",
+        "shasum": "e767da6131e5df5c249df5dfe58a7ea2c020a062"
+      },
+      {
+        "name": "@prizm-ui/flag-icons",
+        "version": "5.8.0",
+        "integrity": "sha512-CU7gF1NJwwWgLmxn1Bat7xyNNcTn8i5xX+h4U6FXz2QcoHT0WXOjAGKLRR84ThyFXotGeCbbBivsbfl+bKRKrQ==",
+        "shasum": "123abedcf994f03b776ae8c15c97bc0074d07699"
+      },
+      {
+        "name": "@prizm-ui/icons-loader",
+        "version": "5.8.0",
+        "integrity": "sha512-7arixuSV2kGc16Tp8NUkJrXWWkpWrYHsjboXde86cpZcBgrR9e28yp2+5AeFOad4N/A6bRZkED7xzcZtSYXjbQ==",
+        "shasum": "00531055e5d67490a9bff31611a003dedb9fd8d9"
+      },
+      {
+        "name": "@prizm-ui/nx-mv",
+        "version": "5.8.0",
+        "integrity": "sha512-7Dx52ZbP2OPwUWuqVZHglbeFLGzrXtuGXJNIG7GRco1sw+xFB3lbYQzJaXMdvPMUqFq55fNLzHGml31DhKmUTg==",
+        "shasum": "01ea7af4c5d4fc9ab9a1127645cf3ac63660e8a4"
+      },
+      {
+        "name": "@prizm-ui/nx-plugin",
+        "version": "5.8.0",
+        "integrity": "sha512-rdo2YQb/h8hbT9iYib9B8EqQt4bEo6tH8/6LCG8X/+okgjQtUi3gz6Zxs8L7q4KkGpdU+Vh2Ycev74Cv8BIfBw==",
+        "shasum": "ae7151fdd20cc7677a6260741db61fa3ac46647e"
+      },
+      {
+        "name": "@prizm-ui/install",
+        "version": "5.8.0",
+        "integrity": "sha512-2ssgliilhcDkM7MUPvuQBKVeiEtnYxnEqrlmFlCTnQh/kklMIcoIOG9L3JAhp4k4oFkBqLwFSjAGzVVltL0ifw==",
+        "shasum": "35270e75f6d8c352cb87632cff3eddf4012a4e39"
+      },
+      {
+        "name": "@prizm-ui/theme",
+        "version": "5.8.0",
+        "integrity": "sha512-d47wlQ+dM2W7b2Pp6DWI+2GTM/36G0HWUWLTApciZ6eN96+hEIBxWdWJeVFAQkzbNOucz07/Rt9HNU+lPWpR3A==",
+        "shasum": "3017dd39f5bdb43654b2656ab7bdf7fae9287827"
+      }
+    ]
+  },
+  "hosted": {
+    "matrix": ["ubuntu-latest", "windows-latest", "macos-latest"],
+    "resultSource": "GitHub checks on the final pull-request head; local success does not imply hosted success"
+  },
+  "npmPublished": false,
+  "deployRun": false,
+  "retained": [
+    "20 deprecated public animation exports",
+    "compatible Taiga UI 4",
+    "scoped OXC WASI binding override",
+    "existing non-failing lint/CommonJS/CSS/npm deprecation warnings"
+  ],
+  "checks": [
+    {
+      "name": "final-clean-install-v2",
+      "command": ["npm", "ci", "--strict-peer-deps", "--no-audit", "--no-fund"],
+      "exitCode": 0,
+      "seconds": 26.16,
+      "logSha256": "de53bb3ad3e4626917f1832d15f4e882f2d63f5a09e69a35133aea08af98cd19"
+    },
+    {
+      "name": "final-verify-v5",
+      "command": ["npm", "run", "ci:verify"],
+      "exitCode": 0,
+      "seconds": 126.84,
+      "logSha256": "eb8369eeac15d985925b363fe8c7e48e51124ab68a6c5054e2f5816e20748bfb"
+    },
+    {
+      "name": "final-stats-v6",
+      "command": ["npm", "run", "build:stats"],
+      "exitCode": 0,
+      "seconds": 27.96,
+      "logSha256": "85ab7962e0ea65e577f1c16eed55f10e248d9fdc058ae9fd508fa6767751d03b"
+    },
+    {
+      "name": "final-analyze-v6",
+      "command": ["npm", "run", "analyze"],
+      "exitCode": 0,
+      "seconds": 0.21,
+      "logSha256": "491e0f1338767131c7467d604376757266a8dee045a11f245f18a6f37b28f835"
+    },
+    {
+      "name": "final-browser-v4",
+      "command": ["npm", "run", "ci:browser"],
+      "exitCode": 0,
+      "seconds": 332.99,
+      "logSha256": "3461bece2adfdba135ca06f43c9045b03d49e8007f946f6a3ae23f7c0b693de1"
+    },
+    {
+      "name": "final-followup-browser-v4",
+      "command": [
+        "npm",
+        "run",
+        "ci:browser",
+        "--",
+        "--grep",
+        "query-builder moves|current setup and local examples|example source loads|Setup loads|table and navigation examples render|saved themes update"
+      ],
+      "exitCode": 0,
+      "seconds": 26.36,
+      "logSha256": "11bfdabedb4a67dc78afe4d97f2e76ed833f3a35ddaf3dea920f6c8ca5dca094"
+    },
+    {
+      "name": "final-webkit-drag-stress-v4",
+      "command": [
+        "npm",
+        "run",
+        "ci:browser",
+        "--",
+        "--project=webkit",
+        "--grep",
+        "query-builder moves",
+        "--repeat-each=10"
+      ],
+      "exitCode": 0,
+      "seconds": 23.01,
+      "logSha256": "372b715558f779917fa1ccd198bf5acc0aba7cef32ed41bce69e18c04b857612"
+    },
+    {
+      "name": "final-consumer-v2",
+      "command": ["npm", "run", "ci:consumer"],
+      "exitCode": 0,
+      "seconds": 186.42,
+      "logSha256": "8b426ee11adc76df8a03c7a89bef76f5ccb207b745287f2f5ffe6ee25b4d1c80"
+    },
+    {
+      "name": "final-extract-i18n",
+      "command": [
+        "node",
+        "node_modules/nx/dist/bin/nx.js",
+        "run",
+        "doc:extract-i18n",
+        "--output-path=$LOCAL_EVIDENCE/i18n",
+        "--out-file=messages.xlf",
+        "--skip-nx-cache"
+      ],
+      "exitCode": 0,
+      "seconds": 22.74,
+      "logSha256": "a081d3d09979a5d47f3860189b144c26cf7c7cf99e01f774051e87c4a08a959d"
+    },
+    {
+      "name": "r5-watch-v4",
+      "command": ["node", "$LOCAL_EVIDENCE/watch-test.cjs"],
+      "exitCode": 0,
+      "seconds": 1.7,
+      "logSha256": "007d37c4350671da45a3053c7f27c35497f1d4113014810400133b50c83a133c"
+    },
+    {
+      "name": "r6-metadata-watch",
+      "command": ["node", "$LOCAL_EVIDENCE/metadata-watch-test.cjs"],
+      "exitCode": 0,
+      "seconds": 5.81,
+      "logSha256": "1260db4cc68a3c2153d9be779de73ffa7604eb00dea19a35e858ade5a46a23e4"
+    },
+    {
+      "name": "r6-wasi-parser",
+      "command": ["node", "$LOCAL_EVIDENCE/parser-check.cjs"],
+      "exitCode": 0,
+      "seconds": 0.09,
+      "logSha256": "b0cb39dc75224695d3d495d273f431010f4ed1543c9e28996e700c6236e9303b"
+    }
+  ],
+  "validatedSource": {
+    "localCommit": "2309f752afa43fdd10731e40567b3b35fa8d1f8c",
+    "remoteCommit": "1a6279023dc0e17392fd16dadfa49f8ea44e2369",
+    "tree": "067a6de2d7253526266eb2b8c22705851e5d688c"
+  }
+}
