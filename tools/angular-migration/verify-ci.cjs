@@ -6,6 +6,7 @@ const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 if (process.versions.node !== pkg.volta.node) throw new Error(`Use Node ${pkg.volta.node}`);
 const nx = ['node_modules/nx/dist/bin/nx.js'];
 const checks = [
+  ['--test', '.github/scripts/issue-status.test.cjs'],
   ['tools/angular-migration/audit-templates.cjs'],
   [
     ...nx,
