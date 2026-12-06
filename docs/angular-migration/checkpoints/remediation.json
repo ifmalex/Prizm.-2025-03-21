@@ -243,5 +243,59 @@
     "localCommit": "2309f752afa43fdd10731e40567b3b35fa8d1f8c",
     "remoteCommit": "1a6279023dc0e17392fd16dadfa49f8ea44e2369",
     "tree": "067a6de2d7253526266eb2b8c22705851e5d688c"
+  },
+  "cloudFollowup": {
+    "previousHead": "63300cc7c013a35afb63cb8d595df6dbc24f52e1",
+    "previousPrRun": 47614147456,
+    "failure": "macOS/WebKit test observed transient leave attributes after the overlay was already removed; 527/528 browser cases passed",
+    "testFix": "Capture real aria-hidden/inert/connected state with MutationObserver inside browser and verify Animation.finished precedes DOM removal",
+    "productCodeChanged": false,
+    "retries": 0,
+    "perTestTimeoutChanged": false,
+    "ciJobTimeoutMinutes": 60,
+    "localRepeatedCasesPassed": 30,
+    "checks": [
+      {
+        "command": [
+          "node",
+          "node_modules/nx/dist/bin/nx.js",
+          "ts-check",
+          "doc-pw-e2e",
+          "--skip-nx-cache",
+          "--outputStyle=stream-without-prefixes"
+        ],
+        "result": "success",
+        "seconds": 1.92,
+        "logSha256": "1b2eb13bcf518e4539a49fb9c7867946a6f4bfc60f96853924e58528b979df5b"
+      },
+      {
+        "command": [
+          "npm",
+          "run",
+          "ci:browser",
+          "--",
+          "--grep",
+          "native dialog leave finishes",
+          "--repeat-each=10"
+        ],
+        "result": "success",
+        "seconds": 76.66,
+        "logSha256": "81f98cc80437d7265877d2c9b10599854a890276a1dcd986fe1063e6b6ffc3ad"
+      },
+      {
+        "command": [
+          "node",
+          "node_modules/nx/dist/bin/nx.js",
+          "lint",
+          "doc-pw-e2e",
+          "--skip-nx-cache",
+          "--outputStyle=stream-without-prefixes"
+        ],
+        "result": "success",
+        "seconds": 2.11,
+        "logSha256": "3d8d63b6e74624886a57d74a28ddb83d14c403a09e0e119dc1160e7b037f4ac9"
+      }
+    ],
+    "finalHostedResultSource": "Final-head PR checks and PR description"
   }
 }

@@ -126,11 +126,60 @@ test('native dialog leave finishes before DOM removal and restores focus', async
   const dialog = page.locator('prizm-dialog');
   await expect(dialog).toHaveClass(/prizm-dialog-enter/);
   await dialog.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)));
-  await page.keyboard.press('Escape');
   const overlay = page.locator('prizm-overlay');
-  await expect(overlay).toHaveAttribute('aria-hidden', 'true');
-  await expect(overlay).toHaveJSProperty('inert', true);
+  // Capture the transient leave state inside the browser: a slow runner can receive
+  // the Escape result after the animation and DOM removal have already completed.
+  await overlay.evaluate(element => {
+    const root = element as HTMLElement;
+    const document = root.ownerDocument;
+    let total = 0;
+    let finished = 0;
+    let cancelled = false;
+    const leaving = new MutationObserver(() => {
+      if (root.getAttribute('aria-hidden') !== 'true') return;
+      const animations = root.getAnimations({ subtree: true });
+      total = animations.length;
+      for (const animation of animations) {
+        void animation.finished.then(
+          () => {
+            finished++;
+          },
+          () => {
+            cancelled = true;
+          }
+        );
+      }
+      document.documentElement.setAttribute(
+        'data-prizm-overlay-leave',
+        JSON.stringify({
+          hidden: root.getAttribute('aria-hidden'),
+          inert: root.inert,
+          connected: root.isConnected,
+          animations: total,
+        })
+      );
+      leaving.disconnect();
+    });
+    const removal = new MutationObserver(() => {
+      if (root.isConnected) return;
+      document.documentElement.setAttribute(
+        'data-prizm-overlay-finished-before-removal',
+        String(total > 0 && finished === total && !cancelled)
+      );
+      leaving.disconnect();
+      removal.disconnect();
+    });
+    leaving.observe(root, { attributes: true, attributeFilter: ['aria-hidden'] });
+    removal.observe(document.body, { childList: true, subtree: true });
+  });
+  await page.keyboard.press('Escape');
   await expect(overlay).toHaveCount(0);
+  const document = page.locator('html');
+  await expect(document).toHaveAttribute('data-prizm-overlay-leave');
+  const leaving = JSON.parse((await document.getAttribute('data-prizm-overlay-leave'))!);
+  expect(leaving).toMatchObject({ hidden: 'true', inert: true, connected: true });
+  expect(leaving.animations).toBeGreaterThan(0);
+  await expect(document).toHaveAttribute('data-prizm-overlay-finished-before-removal', 'true');
   await expect(trigger).toBeFocused();
 });
 
