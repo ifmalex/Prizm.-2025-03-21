@@ -1,3 +1,4 @@
+import './query-builder-basic-example.component.doc-metadata.generated';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { PrizmInputSelectModule, PrizmInputTextModule } from '@prizm-ui/components';

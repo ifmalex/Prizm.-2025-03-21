@@ -39,10 +39,10 @@ export class ProgressCircleBarComponent {
   ];
   trackColor: string | null = this.trackColorVariants[0];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleCircle: TuiDocExample = {
-    TypeScript: import('./examples/circle/progress-circle-example.component.ts?raw'),
-    HTML: import('./examples/circle/progress-circle-example.component.html?raw'),
+    TypeScript: import("./examples/circle/progress-circle-example.component.ts.raw.generated"),
+    HTML: import("./examples/circle/progress-circle-example.component.html.raw.generated"),
   };
 }

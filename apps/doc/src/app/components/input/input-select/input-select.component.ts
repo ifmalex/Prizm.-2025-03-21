@@ -111,69 +111,69 @@ export class InputSelectComponent {
     return this.control.value;
   }
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/select-base-example.component.ts?raw'),
-    HTML: import('./examples/base/select-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/select-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/select-base-example.component.html.raw.generated"),
   };
   readonly exampleVirtualScroll: TuiDocExample = {
-    TypeScript: import('./examples/virtual-scroll/select-virtual-scroll-example.component.ts?raw'),
-    HTML: import('./examples/virtual-scroll/select-virtual-scroll-example.component.html?raw'),
+    TypeScript: import("./examples/virtual-scroll/select-virtual-scroll-example.component.ts.raw.generated"),
+    HTML: import("./examples/virtual-scroll/select-virtual-scroll-example.component.html.raw.generated"),
   };
   readonly exampleAsync: TuiDocExample = {
-    TypeScript: import('./examples/async/select-async-example.component.ts?raw'),
-    HTML: import('./examples/async/select-async-example.component.html?raw'),
+    TypeScript: import("./examples/async/select-async-example.component.ts.raw.generated"),
+    HTML: import("./examples/async/select-async-example.component.html.raw.generated"),
   };
   readonly exampleStringify: TuiDocExample = {
-    TypeScript: import('./examples/stringify/select-stringify-example.component.ts?raw'),
-    HTML: import('./examples/stringify/select-stringify-example.component.html?raw'),
+    TypeScript: import("./examples/stringify/select-stringify-example.component.ts.raw.generated"),
+    HTML: import("./examples/stringify/select-stringify-example.component.html.raw.generated"),
   };
   readonly exampleStringifyObservable: TuiDocExample = {
     TypeScript: import(
-      './examples/stringify-observable/select-stringify-observable-example.component.ts?raw'
+      "./examples/stringify-observable/select-stringify-observable-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/stringify-observable/select-stringify-observable-example.component.html?raw'),
+    HTML: import("./examples/stringify-observable/select-stringify-observable-example.component.html.raw.generated"),
   };
   readonly exampleFullWidth: TuiDocExample = {
-    TypeScript: import('./examples/full-width/select-full-width-example.component.ts?raw'),
-    HTML: import('./examples/full-width/select-full-width-example.component.html?raw'),
+    TypeScript: import("./examples/full-width/select-full-width-example.component.ts.raw.generated"),
+    HTML: import("./examples/full-width/select-full-width-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTemplate: TuiDocExample = {
-    TypeScript: import('./examples/with-template/select-with-template-example.component.ts?raw'),
-    HTML: import('./examples/with-template/select-with-template-example.component.html?raw'),
+    TypeScript: import("./examples/with-template/select-with-template-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-template/select-with-template-example.component.html.raw.generated"),
   };
 
   readonly exampleWithObject: TuiDocExample = {
-    TypeScript: import('./examples/with-object/select-with-object-example.component.ts?raw'),
-    HTML: import('./examples/with-object/select-with-object-example.component.html?raw'),
+    TypeScript: import("./examples/with-object/select-with-object-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-object/select-with-object-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTransformer: TuiDocExample = {
-    TypeScript: import('./examples/with-transformer/select-with-transformer-example.component.ts?raw'),
-    HTML: import('./examples/with-transformer/select-with-transformer-example.component.html?raw'),
+    TypeScript: import("./examples/with-transformer/select-with-transformer-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-transformer/select-with-transformer-example.component.html.raw.generated"),
   };
 
   readonly exampleWithSearch: TuiDocExample = {
-    TypeScript: import('./examples/with-search/select-with-search-example.component.ts?raw'),
-    HTML: import('./examples/with-search/select-with-search-example.component.html?raw'),
+    TypeScript: import("./examples/with-search/select-with-search-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-search/select-with-search-example.component.html.raw.generated"),
   };
 
   readonly exampleValidators: TuiDocExample = {
-    TypeScript: import('./examples/validators/select-validators-example.component.ts?raw'),
-    HTML: import('./examples/validators/select-validators-example.component.html?raw'),
+    TypeScript: import("./examples/validators/select-validators-example.component.ts.raw.generated"),
+    HTML: import("./examples/validators/select-validators-example.component.html.raw.generated"),
   };
   readonly exampleWithBackendSearch: TuiDocExample = {
-    TypeScript: import('./examples/with-backend-search/select-with-backend-search-example.component.ts?raw'),
-    HTML: import('./examples/with-backend-search/select-with-backend-search-example.component.html?raw'),
+    TypeScript: import("./examples/with-backend-search/select-with-backend-search-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-backend-search/select-with-backend-search-example.component.html.raw.generated"),
   };
   readonly exampleWithListItemTemplate: TuiDocExample = {
     TypeScript: import(
-      './examples/with-list-item-template/select-with-list-item-template-example.component.ts?raw'
+      "./examples/with-list-item-template/select-with-list-item-template-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/with-list-item-template/select-with-list-item-template-example.component.html?raw'
+      "./examples/with-list-item-template/select-with-list-item-template-example.component.html.raw.generated"
     ),
   };
 

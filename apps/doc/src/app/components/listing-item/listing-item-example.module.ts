@@ -1,3 +1,5 @@
+import './listing-item-example.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { prizmDocGenerateRoutes, PrizmAddonDocModule } from '@prizm-ui/doc';
@@ -29,7 +31,7 @@ import { FormsModule } from '@angular/forms';
     PrizmDropdownHostComponent,
     PrizmChipsModule,
     RouterModule.forChild(prizmDocGenerateRoutes(PrizmListingItemExampleComponent)),
-    FormsModule,
+    FormsModule, PrizmActionLabelDirective
   ],
   declarations: [
     PrizmListingItemExampleComponent,

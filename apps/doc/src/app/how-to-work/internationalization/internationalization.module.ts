@@ -1,3 +1,4 @@
+import './internationalization.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PrizmButtonComponent, PrizmFileUploadComponent, PrizmToastModule } from '@prizm-ui/components';

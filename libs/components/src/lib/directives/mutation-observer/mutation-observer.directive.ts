@@ -22,16 +22,23 @@ export class PrizmMutationObserveDirective implements OnInit {
   @Output()
   readonly prizmMutationObserver: EventEmitter<MutationRecord[]> = new EventEmitter();
 
-  readonly observer: MutationObserver;
+  private readonly observer_: MutationObserver | null;
+  public get observer(): MutationObserver {
+    if (!this.observer_) throw new Error('Mutation observation is available only in the browser.');
+    return this.observer_;
+  }
 
   constructor(
     @Inject(ElementRef) private readonly el: ElementRef<HTMLElement>,
     @Inject(PrizmDestroyService) private readonly destroy$: PrizmDestroyService,
     @Inject(PRIZM_MUTATION_OBSERVER_OPTIONS) protected readonly options: PrizmMutationObserveOptions
   ) {
-    this.observer = new MutationObserver((records: MutationRecord[]) => {
-      this.prizmMutationObserver.emit(records);
-    });
+    this.observer_ =
+      typeof MutationObserver === 'undefined'
+        ? null
+        : new MutationObserver((records: MutationRecord[]) => {
+            this.prizmMutationObserver.emit(records);
+          });
   }
 
   public ngOnInit(): void {
@@ -39,6 +46,7 @@ export class PrizmMutationObserveDirective implements OnInit {
   }
 
   private startObserve(): void {
+    if (!this.observer_) return;
     this.observer.observe(
       this.prizmMutationObserverHost ?? this.el.nativeElement,
       this.prizmMutationObserverConfig

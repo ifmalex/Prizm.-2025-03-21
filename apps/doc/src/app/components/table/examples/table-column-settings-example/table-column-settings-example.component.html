@@ -153,6 +153,7 @@
 <ng-template #iconBtnTemplate>
   <prizm-dropdown-host [(isOpen)]="showColumnSettings" [content]="dropdown" prizmDropdownHostWidth="auto">
     <button
+      prizmActionLabel="settings"
       [icon]="'gear-8-edge'"
       (click)="toggleColumnSettings()"
       prizmIconButton

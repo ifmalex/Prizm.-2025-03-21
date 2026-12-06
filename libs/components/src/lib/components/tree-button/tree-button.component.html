@@ -3,14 +3,40 @@
   <span [class.hide]="!visibilityIcon">
     @switch (open) {
       @case (true) {
-        <span (click)="!manualChange && changeOpenState(false)">
+        <span
+          role="button"
+          [attr.tabindex]="!manualChange ? 0 : -1"
+          [attr.aria-disabled]="!!manualChange"
+          (keydown.enter)="
+            $event.target === $event.currentTarget && !manualChange && $any($event.currentTarget).click()
+          "
+          (keydown.space)="
+            $event.target === $event.currentTarget && $event.preventDefault();
+            $event.target === $event.currentTarget && !manualChange && $any($event.currentTarget).click()
+          "
+          [attr.aria-label]="open ? 'Collapse' : 'Expand'"
+          (click)="!manualChange && changeOpenState(false)"
+        >
           <ng-container *polymorphOutlet="iconOpen as icon; context: { size: this.size }">
             <prizm-icons-full [name]="$any(icon)" [size]="size"></prizm-icons-full>
           </ng-container>
         </span>
       }
       @default {
-        <span (click)="!manualChange && changeOpenState(true)">
+        <span
+          role="button"
+          [attr.tabindex]="!manualChange ? 0 : -1"
+          [attr.aria-disabled]="!!manualChange"
+          (keydown.enter)="
+            $event.target === $event.currentTarget && !manualChange && $any($event.currentTarget).click()
+          "
+          (keydown.space)="
+            $event.target === $event.currentTarget && $event.preventDefault();
+            $event.target === $event.currentTarget && !manualChange && $any($event.currentTarget).click()
+          "
+          [attr.aria-label]="open ? 'Collapse' : 'Expand'"
+          (click)="!manualChange && changeOpenState(true)"
+        >
           <ng-container *polymorphOutlet="iconClose as icon; context: { size: this.size }">
             <prizm-icons-full [name]="$any(icon)" [size]="size"></prizm-icons-full>
           </ng-container>

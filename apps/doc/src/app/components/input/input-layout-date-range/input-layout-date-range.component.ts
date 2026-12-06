@@ -62,25 +62,25 @@ export class InputLayoutDateRangeComponent {
   public min = this.minMaxVariants[0];
   public max = this.minMaxVariants[3];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/input-layout-date-range-base-example.component.ts?raw'),
-    HTML: import('./examples/base/input-layout-date-range-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/input-layout-date-range-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/input-layout-date-range-base-example.component.html.raw.generated"),
   };
 
   readonly exampleDisabled: TuiDocExample = {
-    TypeScript: import('./examples/disabled/input-layout-date-range-disabled-example.component.ts?raw'),
-    HTML: import('./examples/disabled/input-layout-date-range-disabled-example.component.html?raw'),
+    TypeScript: import("./examples/disabled/input-layout-date-range-disabled-example.component.ts.raw.generated"),
+    HTML: import("./examples/disabled/input-layout-date-range-disabled-example.component.html.raw.generated"),
   };
 
   readonly exampleListDate: TuiDocExample = {
-    TypeScript: import('./examples/list/input-layout-date-range-list-example.component.ts?raw'),
-    HTML: import('./examples/list/input-layout-date-range-list-example.component.html?raw'),
+    TypeScript: import("./examples/list/input-layout-date-range-list-example.component.ts.raw.generated"),
+    HTML: import("./examples/list/input-layout-date-range-list-example.component.html.raw.generated"),
   };
 
   readonly exampleNativeDate: TuiDocExample = {
-    TypeScript: import('./examples/native-date/input-layout-native-date-range-base-example.component.ts?raw'),
-    HTML: import('./examples/native-date/input-layout-native-date-range-base-example.component.html?raw'),
+    TypeScript: import("./examples/native-date/input-layout-native-date-range-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/native-date/input-layout-native-date-range-base-example.component.html.raw.generated"),
   };
 }

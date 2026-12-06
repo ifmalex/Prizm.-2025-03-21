@@ -8,13 +8,13 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
     standalone: false
 })
 export class AstHtmlComponent {
-  readonly exampleModule: RawLoaderContent = import('./examples/import-component.md?raw');
+  readonly exampleModule: RawLoaderContent = import("./examples/import-component.md.raw.generated");
   readonly baseExample: TuiDocExample = {
-    TypeScript: import('./examples/base/base.component?raw'),
-    HTML: import('./examples/base/base.component.html?raw'),
+    TypeScript: import("./examples/base/base.component.raw.generated"),
+    HTML: import("./examples/base/base.component.html.raw.generated"),
   };
   readonly stringifyExample: TuiDocExample = {
-    TypeScript: import('./examples/stringify/stringify.component?raw'),
-    HTML: import('./examples/stringify/stringify.component.html?raw'),
+    TypeScript: import("./examples/stringify/stringify.component.raw.generated"),
+    HTML: import("./examples/stringify/stringify.component.html.raw.generated"),
   };
 }

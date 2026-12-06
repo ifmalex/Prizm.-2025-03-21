@@ -17,16 +17,16 @@ export class InputDateMultiRelativeComponent implements OnInit {
 
   public testIdPostfix!: string;
   public currentIdx = 0;
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/input-date-multi-base-example.component.ts?raw'),
-    HTML: import('./examples/base/input-date-multi-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/input-date-multi-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/input-date-multi-base-example.component.html.raw.generated"),
   };
 
   readonly exampleFour: TuiDocExample = {
-    TypeScript: import('./examples/four/input-date-multi-four-example.component.ts?raw'),
-    HTML: import('./examples/four/input-date-multi-four-example.component.html?raw'),
+    TypeScript: import("./examples/four/input-date-multi-four-example.component.ts.raw.generated"),
+    HTML: import("./examples/four/input-date-multi-four-example.component.html.raw.generated"),
   };
 
   public readonly timeControl = new UntypedFormControl([new PrizmDay(2017, 2, 15), new PrizmTime(12, 30)]);

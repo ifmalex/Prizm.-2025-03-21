@@ -1,3 +1,4 @@
+import './input-number-disabled-example.component.doc-metadata.generated';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormControl, Validators } from '@angular/forms';
 import { PrizmButtonComponent, PrizmInputNumberModule } from '@prizm-ui/components';

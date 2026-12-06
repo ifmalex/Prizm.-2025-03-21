@@ -6,6 +6,7 @@
 >
   @if (children.length) {
     <button
+      prizmActionLabel="toggle"
       [icon]="iconTemplate"
       [class.opened]="opened"
       (click)="onToggle($event)"

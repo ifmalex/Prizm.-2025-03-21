@@ -263,11 +263,11 @@ export class ScatterComponent {
   public colorField = 'Result';
   public colorVariants = ['', '#664d4d', ['red', 'blue', 'green'], ['#650000', '#7dbbb0', '#a37c18']];
   public color = this.colorVariants[0];
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleOutline: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-scatter-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-scatter-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-scatter-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-scatter-example.component.html.raw.generated"),
   };
 
   constructor(public readonly prizmTheme: PrizmThemeService) {}

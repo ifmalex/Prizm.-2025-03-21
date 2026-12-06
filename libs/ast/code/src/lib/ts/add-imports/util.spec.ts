@@ -1,5 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
 import * as ts from 'typescript';
 import { prizmAstAddImportIfNeeded } from './util';
 
@@ -36,7 +34,7 @@ function foo() {
   });
 
   // TODO disable after active strict mode > fix type errors
-  xit('should add the import correctly if source import already exist', () => {
+  it('should add the import correctly if source import already exist', () => {
     const transformer: ts.TransformerFactory<ts.SourceFile> = context => sourceFile => {
       const transformedSourceFile = prizmAstAddImportIfNeeded(context, sourceFile, ['B'], './A', './A');
 
@@ -50,7 +48,7 @@ function foo() {
     const transformedCode = printer.printNode(ts.EmitHint.Unspecified, result.transformed[0], sourceFile);
 
     expect(transformedCode.trim()).toContain('new import');
-    expect(transformedCode.trim()).toContain("B } from './A';");
+    expect(transformedCode.trim()).toMatch(/B\s*} from '\.\/A';/);
   });
 
   it('should add the import correctly with targetNameImports', () => {

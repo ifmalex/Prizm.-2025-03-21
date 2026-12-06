@@ -1,3 +1,5 @@
+import './panel-example.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PanelExampleComponent } from './panel-example.component';
@@ -39,7 +41,7 @@ import { FormsModule } from '@angular/forms';
     FormsModule,
     PrizmToggleComponent,
     PrizmBreadcrumbsModule,
-    PrizmTabsModule,
+    PrizmTabsModule, PrizmActionLabelDirective
   ],
 })
 export class PanelExampleModule {}

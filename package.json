@@ -14,7 +14,6 @@
     "doc:e2e:pw": "nx e2e doc-pw-e2e",
     "format:staged": "pretty-quick --staged",
     "ng": "nx",
-    "cypress:open": "cypress open",
     "start": "nx run doc:serve",
     "build": "nx run-many --target=build --all",
     "build:all": "nx run-many -t build --all",
@@ -22,7 +21,7 @@
     "build:doc": "nx build doc --configuration=production",
     "build:stats": "nx build doc --configuration=production --stats-json",
     "analize": "npm run analyze",
-    "lint:libs": "nx run-many --target=lint --all --exclude=doc,doc-pw-e2e,doc-e2e,plugin-e2e",
+    "lint:libs": "nx run-many --target=lint --all --exclude=doc,doc-pw-e2e",
     "lint:sdk": "npm run lint:libs",
     "lint:doc": "nx lint doc",
     "test:doc": "nx test doc",
@@ -33,8 +32,8 @@
     "test:icons": "nx test icons",
     "lint:flag-icons": "nx lint flag-icons",
     "test:flag-icons": "nx test flag-icons",
-    "doc:e2e": "nx e2e doc-e2e",
-    "doc:e2e:watch": "nx e2e doc-e2e --watch",
+    "doc:e2e": "npm run doc:e2e:pw",
+    "doc:e2e:watch": "playwright test --config apps/doc-pw-e2e/playwright.config.ts --ui",
     "check-next-doc": "npm run ci:verify && npm run ci:browser",
     "lint": "nx run-many --target=lint --all",
     "test": "nx run-many --target=test --all --parallel=1 --runInBand",
@@ -44,11 +43,10 @@
     "ci:browser": "playwright test --config apps/doc-pw-e2e/playwright.config.ts",
     "audit:packages": "node tools/angular-migration/audit-packages.cjs",
     "ci:consumer": "node tools/angular-migration/consumer/verify.cjs",
-    "analyze": "webpack-bundle-analyzer dist/apps/doc/stats.json"
+    "analyze": "node tools/angular-migration/analyze-doc.cjs"
   },
   "private": true,
   "dependencies": {
-    "@angular-builders/custom-webpack": "22.0.1",
     "@angular-extensions/svg-icons-builder": "^3.0.0",
     "@angular/animations": "22.3.2",
     "@angular/cdk": "22.3.2",
@@ -90,10 +88,10 @@
     "tslib": "^2.3.0",
     "uninstall": "0.0.0",
     "uuid": "^8.3.2",
-    "zone.js": "0.15.1"
+    "zone.js": "0.15.1",
+    "@angular/build": "22.3.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "22.3.0",
     "@angular-devkit/core": "22.3.0",
     "@angular-devkit/schematics": "22.3.0",
     "@angular-eslint/eslint-plugin": "22.8.0",
@@ -108,7 +106,6 @@
     "@commitlint/prompt-cli": "^19.2.2",
     "@eslint/eslintrc": "^3.3.0",
     "@eslint/js": "10.0.1",
-    "@nx/cypress": "24.1.1",
     "@nx/devkit": "24.1.1",
     "@nx/eslint": "24.1.1",
     "@nx/eslint-plugin": "24.1.1",
@@ -145,14 +142,12 @@
     "@yarnpkg/parsers": "~3.0.0-rc.27",
     "angular-eslint": "^22.0.0",
     "autoprefixer": "^10.4.0",
-    "cypress": "16.0.0",
     "ejs": "^3.1.10",
     "es5-ext": "0.10.53",
     "es6-set": "0.1.5",
     "eslint": "10.9.1",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-angular": "^4.1.0",
-    "eslint-plugin-cypress": "3.6.0",
     "fantasticon": "^2.0.0",
     "husky": "^7.0.0",
     "icon-font-buildr": "^1.3.4",
@@ -173,7 +168,6 @@
     "postcss-url": "10.1.3",
     "prettier": "^3.4.2",
     "pretty-quick": "^4.0.0",
-    "raw-loader": "^4.0.2",
     "svg-to-ts": "^8.9.0",
     "svgtofont": "^4.1.1",
     "tar-stream": "~2.2.0",
@@ -181,9 +175,7 @@
     "ts-node": "10.9.1",
     "tslib": "^2.3.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.58.0",
-    "webpack-bundle-analyzer": "^4.10.1",
-    "webpack-merge": "5.10.0"
+    "typescript-eslint": "^8.58.0"
   },
   "volta": {
     "node": "22.22.3",
@@ -195,5 +187,13 @@
       "@emnapi/runtime": "2.0.0-beta.3"
     }
   },
-  "packageManager": "npm@11.19.0"
+  "packageManager": "npm@11.19.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ifmalex/Prizm.-2025-03-21.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ifmalex/Prizm.-2025-03-21/issues"
+  },
+  "homepage": "https://github.com/ifmalex/Prizm.-2025-03-21#readme"
 }

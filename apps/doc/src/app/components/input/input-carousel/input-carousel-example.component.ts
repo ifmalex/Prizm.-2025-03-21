@@ -49,35 +49,35 @@ export class PrizmInputCarouselExampleComponent {
   lightMode = false;
 
   public readonly zyfraCarouselBasicExample: TuiDocExample = {
-    TypeScript: import('./examples/carousel-basic-example/carousel-basic-example.component.ts?raw'),
-    HTML: import('./examples/carousel-basic-example/carousel-basic-example.component.html?raw'),
+    TypeScript: import("./examples/carousel-basic-example/carousel-basic-example.component.ts.raw.generated"),
+    HTML: import("./examples/carousel-basic-example/carousel-basic-example.component.html.raw.generated"),
   };
 
   public readonly zyfraCarouselLightExample: TuiDocExample = {
-    TypeScript: import('./examples/carousel-light-example/carousel-light-example.component.ts?raw'),
-    HTML: import('./examples/carousel-light-example/carousel-light-example.component.html?raw'),
+    TypeScript: import("./examples/carousel-light-example/carousel-light-example.component.ts.raw.generated"),
+    HTML: import("./examples/carousel-light-example/carousel-light-example.component.html.raw.generated"),
   };
 
   public readonly zyfraCarouselArrayofObjectsExample: TuiDocExample = {
     TypeScript: import(
-      './examples/carousel-array-of-objects-example/carousel-array-of-objects-example.component.ts?raw'
+      "./examples/carousel-array-of-objects-example/carousel-array-of-objects-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/carousel-array-of-objects-example/carousel-array-of-objects-example.component.html?raw'
+      "./examples/carousel-array-of-objects-example/carousel-array-of-objects-example.component.html.raw.generated"
     ),
   };
 
   public readonly zyfraCarouselYearMonthExample: TuiDocExample = {
-    TypeScript: import('./examples/carousel-year-month-example/carousel-year-month-example.component.ts?raw'),
-    HTML: import('./examples/carousel-year-month-example/carousel-year-month-example.component.html?raw'),
-    PIPE: import('./examples/carousel-year-month-example/month.pipe.ts?raw'),
+    TypeScript: import("./examples/carousel-year-month-example/carousel-year-month-example.component.ts.raw.generated"),
+    HTML: import("./examples/carousel-year-month-example/carousel-year-month-example.component.html.raw.generated"),
+    PIPE: import("./examples/carousel-year-month-example/month.pipe.ts.raw.generated"),
   };
 
   public readonly carouselAsInputExample: TuiDocExample = {
-    Module: import('./examples/input-as-carousel/input-as-carousel.module.ts?raw'),
-    Component: import('./examples/input-as-carousel/input-as-carousel.component.ts?raw'),
-    HTML: import('./examples/input-as-carousel/input-as-carousel.component.html?raw'),
+    Module: import("./examples/input-as-carousel/input-as-carousel.module.ts.raw.generated"),
+    Component: import("./examples/input-as-carousel/input-as-carousel.component.ts.raw.generated"),
+    HTML: import("./examples/input-as-carousel/input-as-carousel.component.html.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

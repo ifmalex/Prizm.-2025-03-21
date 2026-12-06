@@ -1,3 +1,4 @@
+import './example.module.doc-metadata.generated';
 import { PolymorpheusTemplate, PolymorpheusOutlet } from '@taiga-ui/polymorpheus';
 import { TuiButton } from '@taiga-ui/core';
 import { TuiTabs } from '@taiga-ui/kit';

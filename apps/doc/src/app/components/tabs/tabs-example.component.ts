@@ -1,3 +1,4 @@
+import './tabs-example.component.doc-metadata.generated';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 import {
@@ -97,45 +98,45 @@ export class TabsExampleComponent {
   ];
 
   public readonly tabsExampleBasic: TuiDocExample = {
-    TypeScript: import('./examples/tabs-example-basic/tabs-example-basic.component?raw'),
-    HTML: import('./examples/tabs-example-basic/tabs-example-basic.component.html?raw'),
+    TypeScript: import("./examples/tabs-example-basic/tabs-example-basic.component.raw.generated"),
+    HTML: import("./examples/tabs-example-basic/tabs-example-basic.component.html.raw.generated"),
   };
   public readonly tabsExampleComponent: TuiDocExample = {
-    TypeScript: import('./examples/tabs-example-component/tabs-example-component.component?raw'),
-    HTML: import('./examples/tabs-example-component/tabs-example-component.component.html?raw'),
+    TypeScript: import("./examples/tabs-example-component/tabs-example-component.component.raw.generated"),
+    HTML: import("./examples/tabs-example-component/tabs-example-component.component.html.raw.generated"),
   };
   public readonly tabsLinedExample: TuiDocExample = {
-    TypeScript: import('./examples/tabs-example-lined/tabs-example-lined.component?raw'),
-    HTML: import('./examples/tabs-example-lined/tabs-example-lined.component.html?raw'),
+    TypeScript: import("./examples/tabs-example-lined/tabs-example-lined.component.raw.generated"),
+    HTML: import("./examples/tabs-example-lined/tabs-example-lined.component.html.raw.generated"),
   };
 
   public readonly tabsContainedExample: TuiDocExample = {
-    TypeScript: import('./examples/tabs-example-contained/tabs-example-contained.component?raw'),
-    HTML: import('./examples/tabs-example-contained/tabs-example-contained.component.html?raw'),
+    TypeScript: import("./examples/tabs-example-contained/tabs-example-contained.component.raw.generated"),
+    HTML: import("./examples/tabs-example-contained/tabs-example-contained.component.html.raw.generated"),
   };
 
   public readonly tabsIconExample: TuiDocExample = {
-    TypeScript: import('./examples/tabs-example-icon/tabs-example-icon.component?raw'),
-    HTML: import('./examples/tabs-example-icon/tabs-example-icon.component.html?raw'),
+    TypeScript: import("./examples/tabs-example-icon/tabs-example-icon.component.raw.generated"),
+    HTML: import("./examples/tabs-example-icon/tabs-example-icon.component.html.raw.generated"),
   };
 
   public readonly tabsWithCounterExample: TuiDocExample = {
-    TypeScript: import('./examples/tabs-example-counter/tabs-example-counter.component?raw'),
-    HTML: import('./examples/tabs-example-counter/tabs-example-counter.component.html?raw'),
+    TypeScript: import("./examples/tabs-example-counter/tabs-example-counter.component.raw.generated"),
+    HTML: import("./examples/tabs-example-counter/tabs-example-counter.component.html.raw.generated"),
   };
 
   public readonly tabsClosableExample: TuiDocExample = {
-    TypeScript: import('./examples/tabs-example-closable/tabs-example-closable.component?raw'),
-    HTML: import('./examples/tabs-example-closable/tabs-example-closable.component.html?raw'),
+    TypeScript: import("./examples/tabs-example-closable/tabs-example-closable.component.raw.generated"),
+    HTML: import("./examples/tabs-example-closable/tabs-example-closable.component.html.raw.generated"),
   };
 
   public readonly panelWithTabsExample: TuiDocExample = {
-    TypeScript: import('./examples/tabs-example-in-panel/tabs-example-in-panel.component?raw'),
-    HTML: import('./examples/tabs-example-in-panel/tabs-example-in-panel.component.html?raw'),
-    LESS: import('./examples/tabs-example-in-panel/tabs-example-in-panel.component.less?raw'),
+    TypeScript: import("./examples/tabs-example-in-panel/tabs-example-in-panel.component.raw.generated"),
+    HTML: import("./examples/tabs-example-in-panel/tabs-example-in-panel.component.html.raw.generated"),
+    LESS: import("./examples/tabs-example-in-panel/tabs-example-in-panel.component.less.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
   public removeTab(): void {
     this.removed = true;
   }

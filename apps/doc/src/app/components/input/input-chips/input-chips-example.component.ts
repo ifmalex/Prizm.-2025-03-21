@@ -1,3 +1,4 @@
+import './input-chips-example.component.doc-metadata.generated';
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import {
@@ -57,21 +58,21 @@ export class InputChipsExampleComponent {
   @ViewChild(PrizmChipsComponent, { static: false }) chipsComponent!: PrizmChipsComponent;
 
   public readonly prizmInputChipsExample: TuiDocExample = {
-    TypeScript: import('./examples/input-chips-basic-example/input-chips-basic-example.component.ts?raw'),
-    HTML: import('./examples/input-chips-basic-example/input-chips-basic-example.component.html?raw'),
+    TypeScript: import("./examples/input-chips-basic-example/input-chips-basic-example.component.ts.raw.generated"),
+    HTML: import("./examples/input-chips-basic-example/input-chips-basic-example.component.html.raw.generated"),
   };
 
   public readonly prizmInputChipsOuterExample: TuiDocExample = {
-    TypeScript: import('./examples/input-chips-outer-example/input-chips-outer-example.component.ts?raw'),
-    HTML: import('./examples/input-chips-outer-example/input-chips-outer-example.component.html?raw'),
+    TypeScript: import("./examples/input-chips-outer-example/input-chips-outer-example.component.ts.raw.generated"),
+    HTML: import("./examples/input-chips-outer-example/input-chips-outer-example.component.html.raw.generated"),
   };
 
   public readonly prizmInputChipsItemExample: TuiDocExample = {
-    TypeScript: import('./examples/input-chips-item-example/input-chips-item-example.component.ts?raw'),
-    HTML: import('./examples/input-chips-item-example/input-chips-item-example.component.html?raw'),
+    TypeScript: import("./examples/input-chips-item-example/input-chips-item-example.component.ts.raw.generated"),
+    HTML: import("./examples/input-chips-item-example/input-chips-item-example.component.html.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public onEnter(value: string): void {
     console.log('enter');

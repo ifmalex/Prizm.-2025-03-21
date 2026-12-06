@@ -15,11 +15,11 @@ export class CalendarComponent {
   public showAdjacent = true;
   public rangeState: PrizmRangeState = PrizmRangeState.Single;
   public readonly control = new UntypedFormControl(new PrizmDay(2017, 0, 15));
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/calendar-base-example.component.ts?raw'),
-    HTML: import('./examples/base/calendar-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/calendar-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/calendar-base-example.component.html.raw.generated"),
   };
 
   public onDayClick(day: PrizmDay): void {

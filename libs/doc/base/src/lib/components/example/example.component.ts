@@ -73,7 +73,10 @@ export class PrizmDocExampleComponent {
 
   readonly loading$ = new Subject<boolean>();
 
+  public get onlineDemoAvailable(): boolean { return this.docDemoService.onlineAvailable; }
+
   public get hasStackblitz(): boolean {
+    if (!this.onlineDemoAvailable) return false;
     if (!this.stackblitzVersions?.length) return false;
     const keys = Object.keys(this.content ?? {}).filter(
       key =>
@@ -151,6 +154,7 @@ export class PrizmDocExampleComponent {
   }
 
   public async open(version: PrizmDocDemoMainVersion): Promise<void> {
+    if (!this.onlineDemoAvailable) return;
     const title = `${[this.pageService.info.header, this.heading].filter(Boolean).join(' ')}`;
     const TypeScript = this.content?.TypeScript as any;
     const HTML = this.content?.HTML as any;

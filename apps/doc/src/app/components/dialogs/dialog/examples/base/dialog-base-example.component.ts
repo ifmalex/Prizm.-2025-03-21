@@ -1,3 +1,4 @@
+import './dialog-base-example.component.doc-metadata.generated';
 import { Component, DestroyRef, inject, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';

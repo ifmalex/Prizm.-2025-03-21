@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { PrizmHintDirective } from '../../../directives/hint';
@@ -28,7 +29,7 @@ import { PrizmInputIconButtonComponent } from './input-icon-button';
     PrizmInputIconButtonComponent,
     PrizmInputAllowedSymbolsDirective,
     PrizmInputCorrectorDirective,
-    PrizmPluckPipe,
+    PrizmPluckPipe, PrizmActionLabelDirective
   ],
   declarations: [
     PrizmInputLayoutRightDirective,

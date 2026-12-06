@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmInputCarousel } from './types';
 
@@ -8,6 +9,7 @@ import { PrizmInputCommonModule } from '../common';
   template: `
     @if (!carousel.lightMode && !carousel.disabled) {
       <button
+        prizmActionLabel="previous"
         [interactive]="true"
         [disabled]="!!carousel.carouselContent?.controlsState?.leftCtrlDisabled"
         (click)="carousel.left()"
@@ -16,6 +18,7 @@ import { PrizmInputCommonModule } from '../common';
     }
     @if (!carousel.disabled) {
       <button
+        prizmActionLabel="previous"
         [interactive]="true"
         [disabled]="!!carousel.carouselContent?.controlsState?.stepleftCtrlDisabled"
         (click)="carousel.stepLeft()"
@@ -33,7 +36,7 @@ import { PrizmInputCommonModule } from '../common';
     `,
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [PrizmInputCommonModule],
+  imports: [PrizmInputCommonModule, PrizmActionLabelDirective],
 })
 export class PrizmInputCarouselAuxiliaryLeftComponent {
   @Input() carousel!: PrizmInputCarousel;

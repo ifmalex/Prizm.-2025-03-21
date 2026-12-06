@@ -1,3 +1,5 @@
+import './zoom-control-example.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ZoomControlExampleComponent } from './zoom-control-example.component';
@@ -30,7 +32,7 @@ import { PrizmIconsFullComponent } from '@prizm-ui/icons';
     PrizmButtonComponent,
     PrizmDropdownControllerDirective,
     PrizmListingItemComponent,
-    PrizmIconsFullComponent,
+    PrizmIconsFullComponent, PrizmActionLabelDirective
   ],
 })
 export class ZoomControlExampleModule {}

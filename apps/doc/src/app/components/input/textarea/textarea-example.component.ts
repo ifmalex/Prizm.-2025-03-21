@@ -57,20 +57,20 @@ export class TextareaExampleComponent {
   public hideHintVariants: ReadonlyArray<boolean | null> = [null, false, true];
 
   public readonly textareaBasicExample: TuiDocExample = {
-    TypeScript: import('./examples/textarea-basic-example/textarea-basic-example.component.ts?raw'),
-    HTML: import('./examples/textarea-basic-example/textarea-basic-example.component.html?raw'),
+    TypeScript: import("./examples/textarea-basic-example/textarea-basic-example.component.ts.raw.generated"),
+    HTML: import("./examples/textarea-basic-example/textarea-basic-example.component.html.raw.generated"),
   };
 
   public readonly textareaAutosizeExample: TuiDocExample = {
-    TypeScript: import('./examples/textarea-autosize-example/textarea-autosize-example.component.ts?raw'),
-    Module: import('./examples/textarea-autosize-example/textarea-autosize-example.module.ts?raw'),
-    HTML: import('./examples/textarea-autosize-example/textarea-autosize-example.component.html?raw'),
+    TypeScript: import("./examples/textarea-autosize-example/textarea-autosize-example.component.ts.raw.generated"),
+    Module: import("./examples/textarea-autosize-example/textarea-autosize-example.module.ts.raw.generated"),
+    HTML: import("./examples/textarea-autosize-example/textarea-autosize-example.component.html.raw.generated"),
   };
 
   public readonly textareaResizableExample: TuiDocExample = {
-    TypeScript: import('./examples/textarea-resizable-example/textarea-resizable-example.component.ts?raw'),
-    HTML: import('./examples/textarea-resizable-example/textarea-resizable-example.component.html?raw'),
+    TypeScript: import("./examples/textarea-resizable-example/textarea-resizable-example.component.ts.raw.generated"),
+    HTML: import("./examples/textarea-resizable-example/textarea-resizable-example.component.html.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

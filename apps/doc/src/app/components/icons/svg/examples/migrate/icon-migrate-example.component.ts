@@ -1,3 +1,4 @@
+import './icon-migrate-example.component.doc-metadata.generated';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsComponent, prizmIconsProvideOldSvgNameTransformer } from '@prizm-ui/icons';
 import { PrizmIconsRegistry } from '@prizm-ui/icons/core';

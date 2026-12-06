@@ -1,3 +1,4 @@
+import './input-chips-basic-example.component.doc-metadata.generated';
 import { Component, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { PrizmChipsComponent } from '@prizm-ui/components';

@@ -1,3 +1,4 @@
+import './navigation-menu-example.module.doc-metadata.generated';
 import { prizmDocGenerateRoutes, PrizmAddonDocModule } from '@prizm-ui/doc';
 import {
   PrizmBreadcrumbsModule,

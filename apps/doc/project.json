@@ -6,26 +6,21 @@
   "prefix": "prizm",
   "tags": [],
   "targets": {
-    "deploy": {
-      "executor": "nx:run-commands",
-      "dependsOn": ["build"],
-      "options": {
-        "commands": ["firebase deploy --only hosting:main"],
-        "parallel": false
-      }
-    },
     "build": {
-      "executor": "@angular-builders/custom-webpack:browser",
-      "outputs": ["{options.outputPath}"],
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{workspaceRoot}/dist/apps/doc"
+      ],
       "defaultConfiguration": "production",
       "options": {
-        "customWebpackConfig": {
-          "path": "apps/doc/webpack.config.ts"
+        "outputPath": {
+          "base": "dist/apps/doc",
+          "browser": ""
         },
-        "outputPath": "dist/apps/doc",
         "index": "apps/doc/src/index.html",
-        "main": "apps/doc/src/main.ts",
-        "polyfills": "apps/doc/src/polyfills.ts",
+        "polyfills": [
+          "apps/doc/src/polyfills.ts"
+        ],
         "tsConfig": "apps/doc/tsconfig.app.json",
         "inlineStyleLanguage": "less",
         "assets": [
@@ -71,11 +66,11 @@
           "node_modules/prismjs/components/prism-typescript.min.js",
           "node_modules/prismjs/plugins/line-numbers/prism-line-numbers.js",
           "node_modules/clipboard/dist/clipboard.min.js"
-        ]
+        ],
+        "browser": "apps/doc/src/main.ts"
       },
       "configurations": {
         "production": {
-          "deployUrl": "/",
           "baseHref": "/",
           "budgets": [
             {
@@ -98,37 +93,84 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
-      }
+      },
+      "dependsOn": [
+        "prepare-raw"
+      ]
     },
     "serve": {
-      "executor": "@angular-builders/custom-webpack:dev-server",
-      "defaultConfiguration": "development",
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "prepare-raw"
+      ],
+      "options": {
+        "parallel": true,
+        "commands": [
+          "node tools/angular-migration/generate-doc-metadata.cjs --watch",
+          "node tools/angular-migration/generate-raw-sources.cjs --watch",
+          "nx run doc:serve-app"
+        ]
+      },
       "configurations": {
         "production": {
-          "browserTarget": "doc:build:production"
-        },
-        "development": {
-          "browserTarget": "doc:build:development"
+          "commands": [
+            "node tools/angular-migration/generate-doc-metadata.cjs --watch",
+            "node tools/angular-migration/generate-raw-sources.cjs --watch",
+            "nx run doc:serve-app:production"
+          ]
         }
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "doc:build"
-      }
+      },
+      "dependsOn": [
+        "prepare-raw"
+      ]
     },
     "lint": {
       "options": {
-        "args": ["--no-error-on-unmatched-pattern", "'apps/doc/src/**/*.ts'", "'apps/doc/src/**/*.html'"]
+        "args": [
+          "--no-error-on-unmatched-pattern",
+          "'apps/doc/src/**/*.ts'",
+          "'apps/doc/src/**/*.html'"
+        ]
       }
+    },
+    "prepare-raw": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "node tools/angular-migration/generate-doc-metadata.cjs && node tools/angular-migration/generate-raw-sources.cjs"
+      }
+    },
+    "serve-app": {
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "doc:build:production"
+        },
+        "development": {
+          "buildTarget": "doc:build:development"
+        }
+      }
+    },
+    "test": {
+      "dependsOn": [
+        {
+          "projects": [
+            "doc"
+          ],
+          "target": "prepare-raw"
+        }
+      ]
     }
   }
 }

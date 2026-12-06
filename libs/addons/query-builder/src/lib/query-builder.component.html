@@ -1,6 +1,6 @@
 @let i18n = i18n$ | async;
 
-<div class="query-builder__tree" aria-role="tree">
+<div class="query-builder__tree" role="tree">
   @for (node of data; track node) {
     <ng-container *ngTemplateOutlet="nodeTemplate; context: { $implicit: node, level: 0 }"></ng-container>
   }
@@ -19,9 +19,11 @@
     [cdkDragData]="node"
     [cdkDragDisabled]="level === 0 || disabled"
     (cdkDragStarted)="_onDragStarted($event)"
+    (cdkDragEnded)="_onDragEnded()"
     (cdkDragDropped)="_onDropped($event)"
     cdkDrag
-    aria-role="treeitem"
+    role="treeitem"
+    aria-selected="false"
     aria-expanded="true"
   >
     @if (level !== 0) {
@@ -131,7 +133,14 @@
             }
           </div>
 
-          <div [cdkDropListData]="node" [cdkDropListConnectedTo]="dropLists()" cdkDropList>
+          <div
+            [cdkDropListData]="node"
+            [cdkDropListConnectedTo]="dropLists()"
+            [cdkDropListEnterPredicate]="canEnter"
+            [cdkDropListSortPredicate]="canSort"
+            [cdkDropListHasAnchor]="true"
+            cdkDropList
+          >
             @for (childNode of node.children; track childNode) {
               <ng-container
                 *ngTemplateOutlet="nodeTemplate; context: { $implicit: childNode, level: level + 1 }"

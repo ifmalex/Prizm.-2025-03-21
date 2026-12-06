@@ -26,6 +26,7 @@
   </div>
   @if (goToButtonsVisible) {
     <button
+      prizmActionLabel="parent"
       [size]="'m'"
       [icon]="'arrow-turn-left-up'"
       [appearance]="'secondary'"
@@ -36,6 +37,7 @@
   }
   @if (goToButtonsVisible) {
     <button
+      prizmActionLabel="root"
       [size]="'m'"
       [icon]="'arrow-up-to-dotted-line'"
       [appearance]="'secondary'"
@@ -46,6 +48,7 @@
   }
   @if (expandButtonVisible) {
     <button
+      [prizmActionLabel]="isExpanded ? 'collapse' : 'expand'"
       class="expand-button"
       [appearance]="'secondary'"
       [appearanceType]="'ghost'"

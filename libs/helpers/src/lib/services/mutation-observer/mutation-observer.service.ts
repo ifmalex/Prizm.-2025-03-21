@@ -20,6 +20,7 @@ export class PrizmMutationObserverService implements OnDestroy {
     callback: MutationCallback,
     config: MutationObserverInit = { childList: true, subtree: true }
   ): this {
+    if (typeof MutationObserver === 'undefined') return this;
     if (this.observers.has(element)) {
       console.warn(`MutationObserver already exists for element.`);
       return this;

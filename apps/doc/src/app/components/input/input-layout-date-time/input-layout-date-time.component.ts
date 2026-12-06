@@ -69,55 +69,55 @@ export class InputLayoutDateTimeTimeComponent {
   public timeMode: PrizmTimeMode = `HH:MM`;
   public testIdPostfix!: string;
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/input-layout-date-time-base-example.component.ts?raw'),
-    HTML: import('./examples/base/input-layout-date-time-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/input-layout-date-time-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/input-layout-date-time-base-example.component.html.raw.generated"),
   };
   public readonly exampleBaseTransformer: TuiDocExample = {
     TypeScript: import(
-      './examples/base-transformer/input-layout-date-time-base-transformer-example.component.ts?raw'
+      "./examples/base-transformer/input-layout-date-time-base-transformer-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/base-transformer/input-layout-date-time-base-transformer-example.component.html?raw'
+      "./examples/base-transformer/input-layout-date-time-base-transformer-example.component.html.raw.generated"
     ),
   };
   public readonly exampleMinMax: TuiDocExample = {
-    TypeScript: import('./examples/min-max/input-layout-date-time-min-max-example.component.ts?raw'),
-    HTML: import('./examples/min-max/input-layout-date-time-min-max-example.component.html?raw'),
+    TypeScript: import("./examples/min-max/input-layout-date-time-min-max-example.component.ts.raw.generated"),
+    HTML: import("./examples/min-max/input-layout-date-time-min-max-example.component.html.raw.generated"),
   };
 
   public readonly exampleMinMaxTime: TuiDocExample = {
     TypeScript: import(
-      './examples/min-max-time/input-layout-date-time-min-max-time-example.component.ts?raw'
+      "./examples/min-max-time/input-layout-date-time-min-max-time-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/min-max-time/input-layout-date-time-min-max-time-example.component.html?raw'),
+    HTML: import("./examples/min-max-time/input-layout-date-time-min-max-time-example.component.html.raw.generated"),
   };
 
   public readonly exampleNative: TuiDocExample = {
-    TypeScript: import('./examples/native-date/input-layout-native-date-time-base-example.component.ts?raw'),
-    HTML: import('./examples/native-date/input-layout-native-date-time-base-example.component.html?raw'),
+    TypeScript: import("./examples/native-date/input-layout-native-date-time-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/native-date/input-layout-native-date-time-base-example.component.html.raw.generated"),
   };
 
   public readonly exampleWithSeconds: TuiDocExample = {
     TypeScript: import(
-      './examples/with-seconds/input-layout-date-time-with-seconds-example.component.ts?raw'
+      "./examples/with-seconds/input-layout-date-time-with-seconds-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/with-seconds/input-layout-date-time-with-seconds-example.component.html?raw'),
+    HTML: import("./examples/with-seconds/input-layout-date-time-with-seconds-example.component.html.raw.generated"),
   };
 
   public readonly exampleWithRequired: TuiDocExample = {
-    TypeScript: import('./examples/required/input-layout-date-time-required-example.component.ts?raw'),
-    HTML: import('./examples/required/input-layout-date-time-required-example.component.html?raw'),
+    TypeScript: import("./examples/required/input-layout-date-time-required-example.component.ts.raw.generated"),
+    HTML: import("./examples/required/input-layout-date-time-required-example.component.html.raw.generated"),
   };
 
   public readonly exampleCustomTimePicker: TuiDocExample = {
     TypeScript: import(
-      './examples/custom-time-picker/input-layout-date-time-custom-time-picker-example.component.ts?raw'
+      "./examples/custom-time-picker/input-layout-date-time-custom-time-picker-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/custom-time-picker/input-layout-date-time-custom-time-picker-example.component.html?raw'
+      "./examples/custom-time-picker/input-layout-date-time-custom-time-picker-example.component.html.raw.generated"
     ),
   };
 }

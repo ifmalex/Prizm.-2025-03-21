@@ -1,3 +1,4 @@
+import './prizm-charts-bar-example.component.doc-metadata.generated';
 import { AfterViewInit, Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmThemeService } from '@prizm-ui/theme';
 import { PrizmChartsBarComponent, PrizmChartsBarOptions } from '@prizm-ui/charts';

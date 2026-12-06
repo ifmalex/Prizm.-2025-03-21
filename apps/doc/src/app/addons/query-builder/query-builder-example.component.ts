@@ -13,24 +13,24 @@ import { DEEP_EXPRESSION, SIMPLE_EXPRESSION } from './query-builder-example.cons
 })
 export class QueryBuilderExampleComponent {
   public readonly basicExample: TuiDocExample = {
-    TypeScript: import('./examples/query-builder-basic-example/query-builder-basic-example.component?raw'),
-    HTML: import('./examples/query-builder-basic-example/query-builder-basic-example.component.html?raw'),
-    LESS: import('./examples/query-builder-basic-example/query-builder-basic-example.component.less?raw'),
+    TypeScript: import("./examples/query-builder-basic-example/query-builder-basic-example.component.raw.generated"),
+    HTML: import("./examples/query-builder-basic-example/query-builder-basic-example.component.html.raw.generated"),
+    LESS: import("./examples/query-builder-basic-example/query-builder-basic-example.component.less.raw.generated"),
   };
 
   public readonly scrollableExample: TuiDocExample = {
     TypeScript: import(
-      './examples/query-builder-scrollable-example/query-builder-scrollable-example.component?raw'
+      "./examples/query-builder-scrollable-example/query-builder-scrollable-example.component.raw.generated"
     ),
     HTML: import(
-      './examples/query-builder-scrollable-example/query-builder-scrollable-example.component.html?raw'
+      "./examples/query-builder-scrollable-example/query-builder-scrollable-example.component.html.raw.generated"
     ),
     LESS: import(
-      './examples/query-builder-scrollable-example/query-builder-scrollable-example.component.less?raw'
+      "./examples/query-builder-scrollable-example/query-builder-scrollable-example.component.less.raw.generated"
     ),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   control = new FormControl(SIMPLE_EXPRESSION);
 

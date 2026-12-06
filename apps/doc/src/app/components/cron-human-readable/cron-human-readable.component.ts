@@ -33,14 +33,14 @@ export class CronHumanReadableComponent {
     ['hour', 'day', 'month', 'year'],
     ['day', 'month', 'year'],
   ];
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/cron-base-example.component.ts?raw'),
-    HTML: import('./examples/base/cron-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/cron-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/cron-base-example.component.html.raw.generated"),
   };
   readonly exampleFunc: TuiDocExample = {
-    TypeScript: import('./examples/func/cron-func-example.component.ts?raw'),
-    HTML: import('./examples/func/cron-func-example.component.html?raw'),
+    TypeScript: import("./examples/func/cron-func-example.component.ts.raw.generated"),
+    HTML: import("./examples/func/cron-func-example.component.html.raw.generated"),
   };
 }

@@ -1,3 +1,4 @@
+import './input-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -23,7 +24,7 @@ import { InputSearchExampleComponent } from './examples/input-search-example/inp
 import { InputEmptyLabelExampleComponent } from './examples/input-empty-label-example/input-empty-label-example.component';
 import { InputCustomClearButtonExampleComponent } from './examples/input-custom-clear-button-example/input-custom-clear-button-example.component';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
-import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
+import { PrizmIfLanguageDirective, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 
 @NgModule({
   imports: [
@@ -36,7 +37,7 @@ import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
     FormsModule,
     PrizmIconsFullComponent,
     PrizmToggleComponent,
-    PrizmIfLanguageDirective,
+    PrizmIfLanguageDirective, PrizmActionLabelDirective
   ],
   declarations: [
     InputComponent,

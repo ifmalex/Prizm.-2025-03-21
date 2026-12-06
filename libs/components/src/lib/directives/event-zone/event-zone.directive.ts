@@ -54,6 +54,6 @@ export class PrizmDropdownZoneDirective implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.prizmEventZoneElement) this.dz.init(this.host, 'click', this.prizmEventZoneParent?.dz);
+    if (changes["prizmEventZoneElement"]) this.dz.init(this.host, 'click', this.prizmEventZoneParent?.dz);
   }
 }

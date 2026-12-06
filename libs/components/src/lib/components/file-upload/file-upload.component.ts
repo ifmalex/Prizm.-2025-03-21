@@ -33,7 +33,7 @@ import {
 import { PRIZM_FILEUPLOAD_OPTIONS, prizmFileUploadDefaultOptions } from './file-upload-options';
 import { PRIZM_FILE_UPLOAD } from '../../tokens';
 import { Observable } from 'rxjs';
-import { PrizmLanguageFileUpload } from '@prizm-ui/i18n';
+import { PrizmLanguageFileUpload, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { prizmI18nInitWithKey } from '../../services';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
@@ -71,7 +71,7 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
         PrizmProgressBarComponent,
         PrizmButtonComponent,
         PrizmIconsFullComponent,
-        PrizmHintDirective,
+        PrizmHintDirective, PrizmActionLabelDirective
     ],
     providers: [PrizmDestroyService, ...prizmI18nInitWithKey(PRIZM_FILE_UPLOAD, 'fileUpload')]
 })
@@ -164,7 +164,7 @@ export class PrizmFileUploadComponent
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.multiple || changes.maxFilesCount) {
+    if (changes["multiple"] || changes["maxFilesCount"]) {
       this.calculatedMaxFilesCount = this.multiple ? this._maxFilesCount : 1;
     }
 

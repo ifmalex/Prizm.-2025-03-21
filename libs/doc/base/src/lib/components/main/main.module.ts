@@ -1,3 +1,4 @@
+import './main.module.doc-metadata.generated';
 import { TuiSwitch } from '@taiga-ui/kit';
 import { provideEventPlugins } from '@taiga-ui/event-plugins';
 import { CommonModule } from '@angular/common';

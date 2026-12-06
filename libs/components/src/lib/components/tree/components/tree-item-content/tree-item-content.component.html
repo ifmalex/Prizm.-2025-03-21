@@ -1,5 +1,6 @@
 @if (isExpandable) {
   <button
+    [prizmActionLabel]="(context.$implicit.expanded$ | async) ? 'collapse' : 'expand'"
     class="z-button"
     [icon]="(context.$implicit.expanded$ | async) ? 'chevron-down' : 'chevron-right'"
     [class.t-button_expanded]="isExpanded"

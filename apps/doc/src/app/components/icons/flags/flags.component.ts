@@ -20,15 +20,15 @@ export class FlagsComponent {
   readonly sizeVariants = ['32px', 24, 16];
   public size = this.sizeVariants[0];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleSvg: TuiDocExample = {
-    TypeScript: import('./examples/base/icon-base-example.component.ts?raw'),
-    HTML: import('./examples/base/icon-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/icon-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/icon-base-example.component.html.raw.generated"),
   };
   readonly exampleFont: TuiDocExample = {
-    TypeScript: import('./examples/font/icon-font-example.component.ts?raw'),
-    HTML: import('./examples/font/icon-font-example.component.html?raw'),
+    TypeScript: import("./examples/font/icon-font-example.component.ts.raw.generated"),
+    HTML: import("./examples/font/icon-font-example.component.html.raw.generated"),
   };
 
   constructor(private readonly iconFlagsRegistry: PrizmFlagIconsRegistry) {}

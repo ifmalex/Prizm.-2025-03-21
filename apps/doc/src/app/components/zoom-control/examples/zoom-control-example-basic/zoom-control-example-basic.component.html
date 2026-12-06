@@ -2,6 +2,7 @@
   <prizm-panel header="Заголовок">
     <div class="zoom-control" instruments>
       <button
+        prizmActionLabel="decrease"
         class="zoom-control__btn"
         [disabled]="scaleIdx === scalesList.length - 1"
         (click)="scaleDecrease()"
@@ -18,6 +19,7 @@
         </button>
       </prizm-dropdown-host>
       <button
+        prizmActionLabel="increase"
         class="zoom-control__btn"
         [disabled]="scaleIdx === 0"
         (click)="scaleIncrease()"

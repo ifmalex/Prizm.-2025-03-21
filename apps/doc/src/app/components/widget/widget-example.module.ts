@@ -1,3 +1,5 @@
+import './widget-example.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrizmAddonDocModule, prizmDocGenerateRoutes } from '@prizm-ui/doc';
@@ -16,7 +18,7 @@ import { PrizmIconsComponent } from '@prizm-ui/icons';
     PrizmWidgetComponent,
     PrizmButtonComponent,
     RouterModule.forChild(prizmDocGenerateRoutes(WidgetExampleComponent)),
-    PrizmIconsComponent,
+    PrizmIconsComponent, PrizmActionLabelDirective
   ],
   declarations: [
     PrizmWidgetWithTemplatesExampleComponent,

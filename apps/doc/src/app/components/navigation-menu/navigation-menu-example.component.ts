@@ -19,50 +19,50 @@ import { MOKED_ITEMS } from './examples/navigation-menu-basic-example/navigation
 })
 export class NavigationMenuExampleComponent {
   public readonly exampleBasicNavigationMenu: TuiDocExample = {
-    TS: import('./examples/navigation-menu-basic-example/navigation-menu-basic-example.component?raw'),
-    HTML: import('./examples/navigation-menu-basic-example/navigation-menu-basic-example.component.html?raw'),
-    LESS: import('./examples/navigation-menu-basic-example/navigation-menu-basic-example.component.less?raw'),
+    TS: import("./examples/navigation-menu-basic-example/navigation-menu-basic-example.component.raw.generated"),
+    HTML: import("./examples/navigation-menu-basic-example/navigation-menu-basic-example.component.html.raw.generated"),
+    LESS: import("./examples/navigation-menu-basic-example/navigation-menu-basic-example.component.less.raw.generated"),
   };
 
   public readonly exampleChildrenHandlerNavigationMenu: TuiDocExample = {
     TS: import(
-      './examples/navigation-menu-children-handler-example/navigation-menu-children-handler-example.component.ts?raw'
+      "./examples/navigation-menu-children-handler-example/navigation-menu-children-handler-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/navigation-menu-children-handler-example/navigation-menu-children-handler-example.component.html?raw'
+      "./examples/navigation-menu-children-handler-example/navigation-menu-children-handler-example.component.html.raw.generated"
     ),
     Constants: import(
-      './examples/navigation-menu-children-handler-example/navigation-menu-children-handler-example.constants?raw'
+      "./examples/navigation-menu-children-handler-example/navigation-menu-children-handler-example.constants.raw.generated"
     ),
   };
 
   public readonly exampleChildrenOneModeMenu: TuiDocExample = {
     TS: import(
-      './examples/navigation-menu-one-mode-example/navigation-menu-one-mode-example.component.ts?raw'
+      "./examples/navigation-menu-one-mode-example/navigation-menu-one-mode-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/navigation-menu-one-mode-example/navigation-menu-one-mode-example.component.html?raw'
+      "./examples/navigation-menu-one-mode-example/navigation-menu-one-mode-example.component.html.raw.generated"
     ),
-    Constants: import('./examples/navigation-menu-one-mode-example/navigation-menu.constants?raw'),
+    Constants: import("./examples/navigation-menu-one-mode-example/navigation-menu.constants.raw.generated"),
   };
 
   public readonly exampleGroupsNavigationMenu: TuiDocExample = {
-    TS: import('./examples/navigation-menu-groups-example/navigation-menu-groups-example.component?raw'),
+    TS: import("./examples/navigation-menu-groups-example/navigation-menu-groups-example.component.raw.generated"),
     HTML: import(
-      './examples/navigation-menu-groups-example/navigation-menu-groups-example.component.html?raw'
+      "./examples/navigation-menu-groups-example/navigation-menu-groups-example.component.html.raw.generated"
     ),
     LESS: import(
-      './examples/navigation-menu-groups-example/navigation-menu-groups-example.component.less?raw'
+      "./examples/navigation-menu-groups-example/navigation-menu-groups-example.component.less.raw.generated"
     ),
     'item-groups.service.ts': import(
-      './examples/navigation-menu-groups-example/example-data/item-groups.service.ts?raw'
+      "./examples/navigation-menu-groups-example/example-data/item-groups.service.ts.raw.generated"
     ),
     'expanded-items.service.ts': import(
-      './examples/navigation-menu-groups-example/example-data/expanded-items.service.ts?raw'
+      "./examples/navigation-menu-groups-example/example-data/expanded-items.service.ts.raw.generated"
     ),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   title = 'Demo';
 

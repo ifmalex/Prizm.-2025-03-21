@@ -19,15 +19,15 @@ import { TuiAlertService } from '@taiga-ui/core';
   standalone: false,
 })
 export class ExampleCalendarMonthComponent {
-  readonly exampleModule = import(`./examples/import/import-module.md?raw`);
+  readonly exampleModule = import("./examples/import/import-module.md.raw.generated");
   readonly example1: Record<string, TuiRawLoaderContent> = {
-    TypeScript: import(`./examples/base/base.component.ts?raw`),
-    HTML: import(`./examples/base/base.component.html?raw`),
+    TypeScript: import("./examples/base/base.component.ts.raw.generated"),
+    HTML: import("./examples/base/base.component.html.raw.generated"),
   };
 
   readonly example2: Record<string, TuiRawLoaderContent> = {
-    TypeScript: import(`./examples/range/range.component.ts?raw`),
-    HTML: import(`./examples/range/range.component.html?raw`),
+    TypeScript: import("./examples/range/range.component.ts.raw.generated"),
+    HTML: import("./examples/range/range.component.html.raw.generated"),
   };
 
   readonly minVariants = [PRIZM_FIRST_DAY, new PrizmMonth(2019, 2), new PrizmMonth(2007, 0)];

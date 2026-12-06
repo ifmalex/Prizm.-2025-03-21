@@ -1,5 +1,12 @@
 <div class="icon">
-  <button [icon]="icon" prizmIconButton size="l" appearanceType="ghost" appearance="secondary"></button>
+  <button
+    prizmActionLabel="navigation"
+    [icon]="icon"
+    prizmIconButton
+    size="l"
+    appearanceType="ghost"
+    appearance="secondary"
+  ></button>
 
   @if (alertsCount) {
     <div class="indicator indicator_{{ status }}" [prizmHint]="alertsCount">

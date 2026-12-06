@@ -60,34 +60,34 @@ export class InputLayoutTimeTimeComponent {
   public testIdPostfix!: string;
   public outer = false;
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/input-layout-time-base-example.component.ts?raw'),
-    HTML: import('./examples/base/input-layout-time-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/input-layout-time-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/input-layout-time-base-example.component.html.raw.generated"),
   };
 
   public readonly exampleWithSeconds: TuiDocExample = {
-    TypeScript: import('./examples/with-seconds/input-layout-time-with-seconds-example.component.ts?raw'),
-    HTML: import('./examples/with-seconds/input-layout-time-with-seconds-example.component.html?raw'),
+    TypeScript: import("./examples/with-seconds/input-layout-time-with-seconds-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-seconds/input-layout-time-with-seconds-example.component.html.raw.generated"),
   };
 
   public readonly exampleWithMicroSeconds: TuiDocExample = {
-    TypeScript: import('./examples/with-ms/input-layout-time-with-ms-example.component.ts?raw'),
-    HTML: import('./examples/with-ms/input-layout-time-with-ms-example.component.html?raw'),
+    TypeScript: import("./examples/with-ms/input-layout-time-with-ms-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-ms/input-layout-time-with-ms-example.component.html.raw.generated"),
   };
 
   public readonly exampleWithPreset: TuiDocExample = {
-    TypeScript: import('./examples/with-preset/input-layout-time-with-preset-example.component.ts?raw'),
-    HTML: import('./examples/with-preset/input-layout-time-with-preset-example.component.html?raw'),
+    TypeScript: import("./examples/with-preset/input-layout-time-with-preset-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-preset/input-layout-time-with-preset-example.component.html.raw.generated"),
   };
 
   public readonly exampleCustomTimePicker: TuiDocExample = {
     TypeScript: import(
-      './examples/custom-time-picker/input-layout-time-custom-time-picker-example.component.ts?raw'
+      "./examples/custom-time-picker/input-layout-time-custom-time-picker-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/custom-time-picker/input-layout-time-custom-time-picker-example.component.html?raw'
+      "./examples/custom-time-picker/input-layout-time-custom-time-picker-example.component.html.raw.generated"
     ),
   };
 }

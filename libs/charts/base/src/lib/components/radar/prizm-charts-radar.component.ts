@@ -68,7 +68,7 @@ export class PrizmChartsRadarComponent<
     private readonly injector: Injector
   ) {
     super(injector);
-    this.init();
+    this.initializeInBrowser(injector, () => this.init());
   }
 
   // ngOnInit(): void {

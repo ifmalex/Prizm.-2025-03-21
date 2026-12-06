@@ -1,3 +1,4 @@
+import './query-builder-scrollable-example.component.doc-metadata.generated';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import {

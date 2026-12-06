@@ -37,10 +37,10 @@ export class InputLayoutMonthRangeRangeComponent {
   public size: PrizmInputSize = 'm';
   public outer = false;
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/input-layout-month-range-base-example.component.ts?raw'),
-    HTML: import('./examples/base/input-layout-month-range-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/input-layout-month-range-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/input-layout-month-range-base-example.component.html.raw.generated"),
   };
 }

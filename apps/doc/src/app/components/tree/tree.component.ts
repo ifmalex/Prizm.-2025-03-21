@@ -24,63 +24,63 @@ export class TreeComponent {
   public treeController = true;
   public treeItemHeight = '32px';
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/tree-base-example.component.ts?raw'),
-    HTML: import('./examples/base/tree-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/tree-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/tree-base-example.component.html.raw.generated"),
   };
   public readonly exampleActiveItem: TuiDocExample = {
-    TypeScript: import('./examples/active-color/tree-active-color-example.component.ts?raw'),
-    HTML: import('./examples/active-color/tree-active-color-example.component.html?raw'),
+    TypeScript: import("./examples/active-color/tree-active-color-example.component.ts.raw.generated"),
+    HTML: import("./examples/active-color/tree-active-color-example.component.html.raw.generated"),
   };
 
   public readonly exampleArray: TuiDocExample = {
-    TypeScript: import('./examples/array/tree-array-example.component.ts?raw'),
-    HTML: import('./examples/array/tree-array-example.component.html?raw'),
+    TypeScript: import("./examples/array/tree-array-example.component.ts.raw.generated"),
+    HTML: import("./examples/array/tree-array-example.component.html.raw.generated"),
   };
 
   public readonly exampleTemplate: TuiDocExample = {
-    TypeScript: import('./examples/template/tree-template-example.component.ts?raw'),
-    HTML: import('./examples/template/tree-template-example.component.html?raw'),
+    TypeScript: import("./examples/template/tree-template-example.component.ts.raw.generated"),
+    HTML: import("./examples/template/tree-template-example.component.html.raw.generated"),
   };
 
   public readonly exampleTemplateCheckbox: TuiDocExample = {
-    TypeScript: import('./examples/template-checkbox/tree-template-example.component.ts?raw'),
-    HTML: import('./examples/template-checkbox/tree-template-example.component.html?raw'),
-    Module: import('./examples/template-checkbox/tree-template-example.module?raw'),
+    TypeScript: import("./examples/template-checkbox/tree-template-example.component.ts.raw.generated"),
+    HTML: import("./examples/template-checkbox/tree-template-example.component.html.raw.generated"),
+    Module: import("./examples/template-checkbox/tree-template-example.module.raw.generated"),
   };
   public readonly exampleLazy: TuiDocExample = {
-    TypeScript: import('./examples/lazy/tree-template-lazy-example.component?raw'),
-    HTML: import('./examples/lazy/tree-template-lazy-example.component.html?raw'),
-    Module: import('./examples/lazy/tree-template-lazy-example.module?raw'),
-    Service: import('./examples/lazy/tree-template-lazy-example.service?raw'),
-    Model: import('./examples/lazy/tree-template-lazy.model?raw'),
+    TypeScript: import("./examples/lazy/tree-template-lazy-example.component.raw.generated"),
+    HTML: import("./examples/lazy/tree-template-lazy-example.component.html.raw.generated"),
+    Module: import("./examples/lazy/tree-template-lazy-example.module.raw.generated"),
+    Service: import("./examples/lazy/tree-template-lazy-example.service.raw.generated"),
+    Model: import("./examples/lazy/tree-template-lazy.model.raw.generated"),
   };
 
   public readonly exampleAccessByIdFunction: TuiDocExample = {
-    TypeScript: import('./examples/function-access/function-access-example.component?raw'),
-    HTML: import('./examples/function-access/function-access-example.component.html?raw'),
+    TypeScript: import("./examples/function-access/function-access-example.component.raw.generated"),
+    HTML: import("./examples/function-access/function-access-example.component.html.raw.generated"),
   };
 
   public readonly exampleComponent: TuiDocExample = {
-    TypeScript: import('./examples/component/tree-component-example.component.ts?raw'),
-    HTML: import('./examples/component/tree-component-example.component.html?raw'),
-    'folder.ts': import('./examples/component/folder.component.ts?raw'),
-    'folder.less': import('./examples/component/folder.component.less?raw'),
+    TypeScript: import("./examples/component/tree-component-example.component.ts.raw.generated"),
+    HTML: import("./examples/component/tree-component-example.component.html.raw.generated"),
+    'folder.ts': import("./examples/component/folder.component.ts.raw.generated"),
+    'folder.less': import("./examples/component/folder.component.less.raw.generated"),
   };
 
   public readonly examplePaddingIndent: TuiDocExample = {
-    TypeScript: import('./examples/padding-indent/tree-padding-indent-example.component.ts?raw'),
-    HTML: import('./examples/padding-indent/tree-padding-indent-example.component.html?raw'),
-    'component.less': import('./examples/padding-indent/tree-padding-indent-example.component.less?raw'),
-    'folder.ts': import('./examples/component/folder.component.ts?raw'),
-    'folder.less': import('./examples/component/folder.component.less?raw'),
+    TypeScript: import("./examples/padding-indent/tree-padding-indent-example.component.ts.raw.generated"),
+    HTML: import("./examples/padding-indent/tree-padding-indent-example.component.html.raw.generated"),
+    'component.less': import("./examples/padding-indent/tree-padding-indent-example.component.less.raw.generated"),
+    'folder.ts': import("./examples/component/folder.component.ts.raw.generated"),
+    'folder.less': import("./examples/component/folder.component.less.raw.generated"),
   };
 
   public readonly exampleInModal: TuiDocExample = {
-    TypeScript: import('./examples/in-modal/tree-in-modal-example.component.ts?raw'),
-    HTML: import('./examples/in-modal/tree-in-modal-example.component.html?raw'),
+    TypeScript: import("./examples/in-modal/tree-in-modal-example.component.ts.raw.generated"),
+    HTML: import("./examples/in-modal/tree-in-modal-example.component.html.raw.generated"),
   };
   readonly handler: PrizmHandler<TreeNode, readonly TreeNode[]> = item => item.children || PRIZM_EMPTY_ARRAY;
 }

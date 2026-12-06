@@ -54,3 +54,7 @@ Thumbs.db
 .github/instructions/nx.instructions.md
 
 .claude/worktrees
+# Typed raw-source modules prepared for the documentation builder
+*.raw.generated.ts
+
+*.doc-metadata.generated.ts

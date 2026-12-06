@@ -1,3 +1,4 @@
+import './logo.module.doc-metadata.generated';
 import { TuiLink } from '@taiga-ui/core';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';

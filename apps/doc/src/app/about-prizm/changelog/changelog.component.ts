@@ -12,5 +12,5 @@ import { prizmRawLoad } from '@prizm-ui/doc';
     standalone: false
 })
 export class ChangelogComponent {
-  readonly changelog = of(import(`./CHANGELOG.md?raw`)).pipe(switchMap(prizmRawLoad));
+  readonly changelog = of(import("./CHANGELOG.md.raw.generated")).pipe(switchMap(prizmRawLoad));
 }

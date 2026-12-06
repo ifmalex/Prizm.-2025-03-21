@@ -51,9 +51,9 @@ const eslintConfig = [
         ...config.rules,
         '@typescript-eslint/explicit-function-return-type': 'off',
         // Preserve the checked Angular 21 rule set; these are new preset defaults.
-        'no-constant-binary-expression': 'off',
-        'no-useless-assignment': 'off',
-        'preserve-caught-error': 'off',
+        'no-constant-binary-expression': 'error',
+        'no-useless-assignment': 'error',
+        'preserve-caught-error': 'error',
         'no-unused-vars': 'off',
         'no-duplicate-imports': 'error',
         '@typescript-eslint/member-ordering': ['warn'],
@@ -94,7 +94,7 @@ const eslintConfig = [
     })),
   ...nx.configs['flat/javascript'],
   {
-    ignores: ['/.nx'],
+    ignores: ['**/*.doc-metadata.generated.ts', '/.nx', '**/*.raw.generated.ts'],
   },
 ];
 

@@ -1,3 +1,4 @@
+import { PRIZM_REPOSITORY_URL } from '../repository';
 import {
   AfterViewInit,
   Component,
@@ -43,6 +44,7 @@ prizmAssert.enabled = [PRIZM_LOG_LEVEL.error, PRIZM_LOG_LEVEL.log, PRIZM_LOG_LEV
   standalone: false,
 })
 export class AppComponent implements AfterViewInit {
+  public readonly repositoryUrl = PRIZM_REPOSITORY_URL;
   public title = 'doc';
   public element!: HTMLElement;
   @ViewChild('docRef') docEl!: { night: boolean; onMode: (isNight: boolean) => void };

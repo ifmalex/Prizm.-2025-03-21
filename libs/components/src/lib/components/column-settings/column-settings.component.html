@@ -38,7 +38,17 @@
   <div class="section">
     <div class="section-header">
       <div class="title prizm-font-title-h4">{{ translations | prizmPluck: ['mainColumns'] }}</div>
-      <div class="show-all" (click)="showAll()">
+      <div
+        role="button"
+        tabindex="0"
+        (keydown.enter)="$event.target === $event.currentTarget && $any($event.currentTarget).click()"
+        (keydown.space)="
+          $event.target === $event.currentTarget && $event.preventDefault();
+          $event.target === $event.currentTarget && $any($event.currentTarget).click()
+        "
+        class="show-all"
+        (click)="showAll()"
+      >
         {{ translations | prizmPluck: ['showAllBtn'] }}
       </div>
     </div>

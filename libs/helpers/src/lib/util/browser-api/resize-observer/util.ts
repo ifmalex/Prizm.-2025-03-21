@@ -2,6 +2,10 @@ import { Observable } from 'rxjs';
 
 export function prizmCreateResizeObservable(element: HTMLElement): Observable<ResizeObserverEntry[]> {
   return new Observable<ResizeObserverEntry[]>(observer => {
+    if (typeof ResizeObserver === 'undefined') {
+      observer.complete();
+      return;
+    }
     // Создаем новый ResizeObserver
     const resizeObserver = new ResizeObserver(entries => {
       // Передаем изменения в observable

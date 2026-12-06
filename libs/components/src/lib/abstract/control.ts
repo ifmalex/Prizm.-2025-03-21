@@ -189,7 +189,7 @@ export abstract class AbstractPrizmControl<T>
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.val) {
+    if (changes["val"]) {
       this.updateValue(this.val);
     }
   }

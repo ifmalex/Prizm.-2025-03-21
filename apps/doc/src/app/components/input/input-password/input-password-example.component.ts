@@ -46,10 +46,10 @@ export class InputPasswordExampleComponent {
 
   public readonly zyfraInputPasswordBasicExample: TuiDocExample = {
     TypeScript: import(
-      './examples/input-password-basic-example/input-password-basic-example.component.ts?raw'
+      "./examples/input-password-basic-example/input-password-basic-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/input-password-basic-example/input-password-basic-example.component.html?raw'),
+    HTML: import("./examples/input-password-basic-example/input-password-basic-example.component.html.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

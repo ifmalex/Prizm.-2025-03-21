@@ -1,0 +1,11 @@
+import { mergeApplicationConfig } from '@angular/core';
+import { bootstrapApplication, provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { App } from './app/app';
+import { appConfig } from './app/app.config';
+
+bootstrapApplication(
+  App,
+  mergeApplicationConfig(appConfig, {
+    providers: [provideClientHydration(withEventReplay())],
+  })
+).catch(console.error);

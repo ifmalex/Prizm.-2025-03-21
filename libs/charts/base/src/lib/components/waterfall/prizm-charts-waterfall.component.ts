@@ -58,7 +58,7 @@ export class PrizmChartsWaterfallComponent<
     private readonly injector: Injector
   ) {
     super(injector);
-    this.init();
+    this.initializeInBrowser(injector, () => this.init());
   }
   private init(): void {
     this.origin_ = new Waterfall(this.elRef.nativeElement, {

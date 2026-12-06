@@ -1,3 +1,4 @@
+import './for-developers.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PrizmAccordionModule } from '@prizm-ui/components';

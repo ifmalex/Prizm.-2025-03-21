@@ -63,7 +63,7 @@ import { prizmIconsCalendarRange, prizmIconsClock } from '@prizm-ui/icons/full/s
 import { PRIZM_INPUT_DATE_TIME_RANGE_PROVIDERS } from './input-date-range-time.providers';
 import { transformDateIfNeeded } from '../../../@core/date-time/date-transform-util';
 import { PrizmTimeConstraintsPipe } from '../../../pipes/time-constraints/time-constraints.pipe';
-import { PrizmLanguageInputLayoutDateTimeRange } from '@prizm-ui/i18n';
+import { PrizmLanguageInputLayoutDateTimeRange, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 
 @Component({
   selector: `prizm-input-layout-date-time-range`,
@@ -99,7 +99,7 @@ import { PrizmLanguageInputLayoutDateTimeRange } from '@prizm-ui/i18n';
     PrizmCalendarRangeComponent,
     FormsModule,
     PrizmTimeConstraintsPipe,
-    PrizmPluckPipe,
+    PrizmPluckPipe, PrizmActionLabelDirective
   ],
 })
 export class PrizmInputLayoutDateTimeRangeComponent

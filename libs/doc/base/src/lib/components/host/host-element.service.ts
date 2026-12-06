@@ -1,10 +1,10 @@
-import { ElementRef, Injectable, OnDestroy, OutputEmitterRef, Type } from '@angular/core';
+import { ElementRef, Injectable, OnDestroy, Injector, Type } from '@angular/core';
 import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 import { PrizmDocumentationPropertyType } from '../../types/pages';
 import { debounceTime, takeUntil, tap } from 'rxjs/operators';
 import { PrizmPageService } from '../page/page.service';
 import { PrizmDocHostElementListenerService } from './host-element-listener.service';
-import { outputToObservable } from '@angular/core/rxjs-interop';
+import { prizmGetDocDirectiveMetadata, PrizmDocBinding } from './directive-metadata';
 
 export type PrizmDocHosSet = {
   type: string;
@@ -16,6 +16,8 @@ export class PrizmDocHostElementService implements OnDestroy {
   private readonly hostElementMap = new Map<string, ElementRef>();
   private readonly hostElementMap$$ = new BehaviorSubject(this.hostElementMap);
   private readonly subscription = new Subscription();
+  private outputSubscriptions = new Subscription();
+  private readonly hostInjectors = new Map<string, Injector>();
 
   public outputs: Map<string, { propName: string; templateName: string }[]> = new Map();
   public inputs: Map<string, { propName: string; templateName: string }[]> = new Map();
@@ -40,6 +42,8 @@ export class PrizmDocHostElementService implements OnDestroy {
       .pipe(
         takeUntil(this.destroyListener$),
         tap(map => {
+          this.outputSubscriptions.unsubscribe();
+          this.outputSubscriptions = new Subscription();
           const entries = [...map.entries()];
           entries.forEach(([hostKey, el]) => {
             this.updateComponentInfo(hostKey, el);
@@ -50,114 +54,14 @@ export class PrizmDocHostElementService implements OnDestroy {
       .subscribe();
   }
 
-  /**
-   * Retrieves the input and output properties of an Angular component or directive.
-   *
-   * @template T - The type of the component class.
-   * @param {Type<T>} componentClass - The class of the Angular component or directive.
-   * @returns {object} An object containing input and output properties, their keys and values,
-   *                   the original metadata, and the component's selector.
-   * @throws {Error} If the provided class is not an Angular component or directive.
-   */
   private getListComponentInputsOutputs<T>(componentClass: Type<T>) {
-    const inputKeys = new Set<string>();
-    const inputValues = new Set<string>();
-    const outputKeys = new Set<string>();
-    const outputValues = new Set<string>();
-    let selector: string | null = null;
-
-    // Retrieve component metadata
-    const componentMetadata = (componentClass as any)['ɵcmp'] || (componentClass as any)['ɵdir'];
-    if (!componentMetadata) {
-      throw new Error('The provided class is not an Angular component or directive.');
-    }
-
-    // Extract the component's selector
-    selector = componentMetadata.selectors?.[0]?.[0] as string;
-
-    const hasHostDirectives = !!componentMetadata.hostDirectives?.length;
-    // Process collected properties and fill the sets
-    this.processProperties(inputKeys, inputValues, componentMetadata.inputs, !hasHostDirectives);
-    this.processProperties(outputKeys, outputValues, componentMetadata.outputs, !hasHostDirectives);
-
-    if (hasHostDirectives) {
-      this.processProperties(
-        inputKeys,
-        inputValues,
-        this.collectProperties(componentMetadata.hostDirectives, 'inputs')
-      );
-      this.processProperties(
-        outputKeys,
-        outputValues,
-        this.collectProperties(componentMetadata.hostDirectives, 'outputs')
-      );
-    }
-
-    // Return the collected information
+    const metadata = prizmGetDocDirectiveMetadata(componentClass);
     return {
-      inputs: [...inputValues],
-      inputProperties: [...inputKeys],
-      outputs: [...outputValues],
-      outputProperties: [...outputKeys],
-      origin: {
-        inputs: componentMetadata.inputs,
-        outputs: componentMetadata.outputs,
-      },
-      selector,
+      inputs: metadata?.inputs.map(binding => binding.templateName) ?? [],
+      outputs: metadata?.outputs.map(binding => binding.templateName) ?? [],
+      outputBindings: metadata?.outputs ?? [],
+      selector: metadata?.selector ?? componentClass.name,
     };
-  }
-
-  /**
-   * Processes the properties and fills the provided sets with keys and values.
-   *
-   * @param {Set<string>} keysSet - The set to store the property keys.
-   * @param {Set<string>} valuesSet - The set to store the property values.
-   * @param {{ [key: string]: string }} properties - The properties to process.
-   */
-  private processProperties(
-    keysSet: Set<string>,
-    valuesSet: Set<string>,
-    properties: { [key: string]: string },
-    skipByKey = false
-  ) {
-    for (const key in properties) {
-      if (key in properties) {
-        if (skipByKey) {
-          // if extended components > filter parent input and outputs
-          if (keysSet.has(properties[key])) continue;
-          valuesSet.add(key);
-          keysSet.add(properties[key]);
-        } else {
-          keysSet.add(key);
-          valuesSet.add(properties[key]);
-        }
-      }
-    }
-  }
-
-  /**
-   * Collects properties of a specific type (inputs or outputs) from the given directives.
-   *
-   * @param {any[]} directives - The array of host directives.
-   * @param {'inputs' | 'outputs'} propertyType - The type of properties to collect ('inputs' or 'outputs').
-   * @returns {{ [key: string]: string }} An object containing the collected properties.
-   */
-  private collectProperties(
-    directives: any[],
-    propertyType: 'inputs' | 'outputs'
-  ): { [key: string]: string } {
-    const properties: { [key: string]: string } = {};
-
-    if (directives) {
-      for (const directive of directives) {
-        const directiveProperties = directive[propertyType];
-        if (directiveProperties) {
-          Object.assign(properties, directiveProperties);
-        }
-      }
-    }
-
-    return properties;
   }
 
   private updateComponentInfo(listenerElementKey: string, el: ElementRef): void {
@@ -185,10 +89,21 @@ export class PrizmDocHostElementService implements OnDestroy {
 
     const notSpecifiedKeys = metaComponentData.outputs.map(i => i).filter(key => !currentOutputMap.has(key));
     currentOutputMap.forEach(({ key, type }) => {
-      this.addOutputListener(listenerElementKey, el, type, metaComponentData.origin.outputs[key]);
+      this.addOutputListener(
+        listenerElementKey,
+        el,
+        type,
+        metaComponentData.outputBindings.find(b => b.templateName === key)
+      );
     });
     notSpecifiedKeys.forEach(key => {
-      this.addOutputListener(listenerElementKey, el, 'unknown', metaComponentData.origin.outputs[key], true);
+      this.addOutputListener(
+        listenerElementKey,
+        el,
+        'unknown',
+        metaComponentData.outputBindings.find(b => b.templateName === key),
+        true
+      );
     });
   }
 
@@ -209,33 +124,23 @@ export class PrizmDocHostElementService implements OnDestroy {
     listenerElementKey: string,
     el: ElementRef<any>,
     type: string,
-    eventRealKey: string,
+    binding: PrizmDocBinding | undefined,
     hasNotListener = false
   ): void {
-    if (eventRealKey == null) return;
-    if (!el.nativeElement?.[eventRealKey]) {
-      console.error(`Prizm component output <${eventRealKey}> does not exists`, {
-        name: eventRealKey,
-        type,
-        hasNotListener,
-        el: el.nativeElement,
-      });
+    if (!binding) return;
+    const owner = binding.owner
+      ? this.hostInjectors.get(listenerElementKey)?.get(binding.owner, null, { self: true })
+      : el.nativeElement;
+    const emitter = owner?.[binding.propName];
+    if (!emitter || typeof emitter.subscribe !== 'function') {
+      console.error(`Prizm component output <${binding.templateName}> has no subscribable owner`);
       return;
     }
-
-    const emmiter =
-      el.nativeElement?.[eventRealKey] instanceof OutputEmitterRef
-        ? outputToObservable(el.nativeElement?.[eventRealKey])
-        : el.nativeElement?.[eventRealKey];
-
-    emmiter
-      ?.pipe?.(
-        takeUntil(this.destroyListener$),
-        tap(data => {
-          this.emit(listenerElementKey, data, type, eventRealKey, hasNotListener);
-        })
-      )
-      .subscribe();
+    this.outputSubscriptions.add(
+      emitter.subscribe((data: unknown) => {
+        this.emit(listenerElementKey, data, type, binding.templateName, hasNotListener);
+      })
+    );
   }
 
   private emitInfoAboutCheckResult(): void {
@@ -283,8 +188,12 @@ export class PrizmDocHostElementService implements OnDestroy {
     });
   }
 
-  public setHostElement(key: string, hostElement: ElementRef): void {
-    this.hostElementMap.set(key, new ElementRef<any>(hostElement));
+  public setHostElement(key: string, hostElement: unknown, injector?: Injector): void {
+    if (injector) this.hostInjectors.set(key, injector);
+    this.hostElementMap.set(
+      key,
+      hostElement instanceof ElementRef ? hostElement : new ElementRef(hostElement)
+    );
     this.hostElementMap$$.next(this.hostElementMap);
   }
 
@@ -303,6 +212,8 @@ export class PrizmDocHostElementService implements OnDestroy {
     this.hostElementMap$$.complete();
     this.hostElementMap$$.unsubscribe();
     this.subscription.unsubscribe();
+    this.outputSubscriptions.unsubscribe();
+    this.hostInjectors.clear();
     this.destroyListener$.next();
     this.destroyListener$.complete();
   }

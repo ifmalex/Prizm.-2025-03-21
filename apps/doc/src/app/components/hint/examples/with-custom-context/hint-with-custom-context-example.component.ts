@@ -1,3 +1,4 @@
+import './hint-with-custom-context-example.component.doc-metadata.generated';
 import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmButtonComponent, PrizmHintDirective } from '@prizm-ui/components';
 

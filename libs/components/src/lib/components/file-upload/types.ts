@@ -27,6 +27,8 @@ export type PrizmFileUploadOptions = {
 export type PrizmFilesMap = Map<string, IPrizmFileMap>;
 
 export type PrizmFileItemAction = {
+  /** Accessible name of the custom file action. Defaults to its event name. */
+  ariaLabel?: string;
   event: string;
   icon: PrizmIconsEnum;
   disabled?: boolean;

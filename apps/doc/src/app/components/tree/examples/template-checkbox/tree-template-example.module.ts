@@ -1,3 +1,4 @@
+import './tree-template-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrizmCheckboxComponent, PrizmMapperPipe, PrizmTreeModule } from '@prizm-ui/components';

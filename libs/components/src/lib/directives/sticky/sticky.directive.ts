@@ -16,9 +16,9 @@ import { PrizmStickyRelativeService } from './sticky-relative.service';
 import { animationFrameScheduler, of, Subject } from 'rxjs';
 
 @Directive({
-    selector: '[prizmStickyLeft], [prizmStickyRight], [prizmStickyTop], [prizmStickyBottom]',
-    providers: [PrizmDestroyService],
-    standalone: false
+  selector: '[prizmStickyLeft], [prizmStickyRight], [prizmStickyTop], [prizmStickyBottom]',
+  providers: [PrizmDestroyService],
+  standalone: false,
 })
 export class PrizmStickyDirective implements OnChanges, OnDestroy, OnInit {
   @HostBinding('class.prizm-sticky-left')
@@ -134,7 +134,6 @@ export class PrizmStickyDirective implements OnChanges, OnDestroy, OnInit {
         tap(() => {
           const parentRect = parent?.getBoundingClientRect();
           const elRect = this.elRef.nativeElement.getBoundingClientRect();
-          let styleRight = 0;
 
           this.setStylesIfExist();
 
@@ -144,16 +143,14 @@ export class PrizmStickyDirective implements OnChanges, OnDestroy, OnInit {
             this.changedSides.left = true;
           } else this.changedSides.left = true;
           if (this.prizmStickyRight) {
-            styleRight = parseInt(this.elRef.nativeElement.style.right || '0');
+            const styleRight = parseInt(this.elRef.nativeElement.style.right || '0');
             const parentRect = parent?.getBoundingClientRect();
             const elRect = this.elRef.nativeElement.getBoundingClientRect();
 
             let right = elRect.right;
-            let scrollOffset = 0;
-            let diff = 0;
             if (parent) {
-              scrollOffset = parent.scrollWidth - parent.clientWidth - parent.scrollLeft;
-              diff = Math.abs(elRect.right - parentRect.right - scrollOffset - styleRight);
+              const scrollOffset = parent.scrollWidth - parent.clientWidth - parent.scrollLeft;
+              const diff = Math.abs(elRect.right - parentRect.right - scrollOffset - styleRight);
               right = Math.floor(diff);
             }
             this.renderer.setStyle(this.elRef.nativeElement, 'right', prizmToPx(right));

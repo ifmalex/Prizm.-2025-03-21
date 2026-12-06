@@ -35,35 +35,35 @@ export class CronComponent {
     ['hour', 'day', 'month', 'year'],
     ['day', 'month', 'year'],
   ];
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/cron-base-example.component.ts?raw'),
-    HTML: import('./examples/base/cron-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/cron-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/cron-base-example.component.html.raw.generated"),
   };
 
   readonly exampleSpecifiedTabs: TuiDocExample = {
-    TypeScript: import('./examples/specified-tabs/cron-specified-tabs-example.component.ts?raw'),
-    HTML: import('./examples/specified-tabs/cron-specified-tabs-example.component.html?raw'),
+    TypeScript: import("./examples/specified-tabs/cron-specified-tabs-example.component.ts.raw.generated"),
+    HTML: import("./examples/specified-tabs/cron-specified-tabs-example.component.html.raw.generated"),
   };
   readonly exampleFullwidthCron: TuiDocExample = {
-    TypeScript: import('./examples/fullwidth/cron-fullwidth-example.component.ts?raw'),
-    HTML: import('./examples/fullwidth/cron-fullwidth-example.component.html?raw'),
+    TypeScript: import("./examples/fullwidth/cron-fullwidth-example.component.ts.raw.generated"),
+    HTML: import("./examples/fullwidth/cron-fullwidth-example.component.html.raw.generated"),
   };
   readonly exampleFilteredListCron: TuiDocExample = {
-    TypeScript: import('./examples/filtered-list/cron-filtered-list-example.component.ts?raw'),
-    HTML: import('./examples/filtered-list/cron-filtered-list-example.component.html?raw'),
+    TypeScript: import("./examples/filtered-list/cron-filtered-list-example.component.ts.raw.generated"),
+    HTML: import("./examples/filtered-list/cron-filtered-list-example.component.html.raw.generated"),
   };
   readonly exampleReset: TuiDocExample = {
-    TypeScript: import('./examples/reset/cron-reset-example.component.ts?raw'),
-    HTML: import('./examples/reset/cron-reset-example.component.html?raw'),
+    TypeScript: import("./examples/reset/cron-reset-example.component.ts.raw.generated"),
+    HTML: import("./examples/reset/cron-reset-example.component.html.raw.generated"),
   };
   readonly nativeDate: TuiDocExample = {
-    TypeScript: import('./examples/native-date/cron-native-date-example.component.ts?raw'),
-    HTML: import('./examples/native-date/cron-native-date-example.component.html?raw'),
+    TypeScript: import("./examples/native-date/cron-native-date-example.component.ts.raw.generated"),
+    HTML: import("./examples/native-date/cron-native-date-example.component.html.raw.generated"),
   };
   readonly exampleI18n: TuiDocExample = {
-    TypeScript: import('./examples/i18n/cron-i18n-example.component.ts?raw'),
-    HTML: import('./examples/i18n/cron-i18n-example.component.html?raw'),
+    TypeScript: import("./examples/i18n/cron-i18n-example.component.ts.raw.generated"),
+    HTML: import("./examples/i18n/cron-i18n-example.component.html.raw.generated"),
   };
 }

@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { Component, ChangeDetectionStrategy, Input, TemplateRef, inject } from '@angular/core';
 import { PrizmNavigationMenuSearchConfig, PrizmNavigationMenuToolbarConfig } from '../../interfaces';
 import { PrizmNavigationMenuToolbarService } from '../../services/prizm-navigation-menu-toolbar.service';
@@ -20,7 +21,7 @@ import {
     templateUrl: './prizm-navigation-menu-toolbar.component.html',
     styleUrls: ['./prizm-navigation-menu-toolbar.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, PrizmButtonComponent, PrizmNavigationMenuSearchComponent, PrizmLetDirective]
+    imports: [CommonModule, PrizmButtonComponent, PrizmNavigationMenuSearchComponent, PrizmLetDirective, PrizmActionLabelDirective]
 })
 export class PrizmNavigationMenuToolbarComponent extends PrizmAbstractTestId {
   @Input() toolbarExtraTemplate!: TemplateRef<unknown>;

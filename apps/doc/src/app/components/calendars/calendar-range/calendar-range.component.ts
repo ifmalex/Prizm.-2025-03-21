@@ -12,14 +12,14 @@ import { FormControl } from '@angular/forms';
 })
 export class CalendarRangeComponent {
   public value = new PrizmDayRange(new PrizmDay(2022, 1, 7), new PrizmDay(2022, 3, 14));
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/calendar-range-base-example.component.ts?raw'),
-    HTML: import('./examples/base/calendar-range-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/calendar-range-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/calendar-range-base-example.component.html.raw.generated"),
   };
   readonly exampleList: TuiDocExample = {
-    TypeScript: import('./examples/list/calendar-range-list-example.component.ts?raw'),
-    HTML: import('./examples/list/calendar-range-list-example.component.html?raw'),
+    TypeScript: import("./examples/list/calendar-range-list-example.component.ts.raw.generated"),
+    HTML: import("./examples/list/calendar-range-list-example.component.html.raw.generated"),
   };
 }

@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -22,7 +23,7 @@ import { PrizmInputTextComponent } from '../../../input';
     styleUrls: ['./prizm-navigation-menu-search.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [PrizmDestroyService],
-    imports: [PrizmButtonComponent, ReactiveFormsModule, PrizmInputCommonModule, PrizmInputTextComponent]
+    imports: [PrizmButtonComponent, ReactiveFormsModule, PrizmInputCommonModule, PrizmInputTextComponent, PrizmActionLabelDirective]
 })
 export class PrizmNavigationMenuSearchComponent extends PrizmAbstractTestId implements AfterViewInit {
   @ViewChild('searchInput', {

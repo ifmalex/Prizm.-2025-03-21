@@ -303,7 +303,6 @@ export class PrizmSplitterComponent extends PrizmAbstractTestId implements After
         );
         areaRealSizes.area.setCurrentSize(areaRealSizes.realSize);
         sum = this.splitterService.mathOperation(sum, offsetInPercent, '+');
-        offsetInPercent = 0;
 
         if (areaRealSizes.realSize === areaRealSizes.realMinSize) {
           areaRealSizes.area.areaMinSize.emit();

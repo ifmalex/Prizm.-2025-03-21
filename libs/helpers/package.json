@@ -20,5 +20,14 @@
   "dependencies": {
     "tslib": "^2.3.0",
     "uuid": "^8.3.2"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ifmalex/Prizm.-2025-03-21.git",
+    "directory": "libs/helpers"
+  },
+  "bugs": {
+    "url": "https://github.com/ifmalex/Prizm.-2025-03-21/issues"
+  },
+  "homepage": "https://github.com/ifmalex/Prizm.-2025-03-21#readme"
 }
