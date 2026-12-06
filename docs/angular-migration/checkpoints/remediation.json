@@ -252,7 +252,7 @@
     "productCodeChanged": false,
     "retries": 0,
     "perTestTimeoutChanged": false,
-    "ciJobTimeoutMinutes": 60,
+    "ciJobTimeoutMinutes": 90,
     "localRepeatedCasesPassed": 30,
     "checks": [
       {
@@ -296,6 +296,7 @@
         "logSha256": "3d8d63b6e74624886a57d74a28ddb83d14c403a09e0e119dc1160e7b037f4ac9"
       }
     ],
-    "finalHostedResultSource": "Final-head PR checks and PR description"
+    "finalHostedResultSource": "Final-head PR checks and PR description",
+    "timeoutReason": "Cold Windows consumer npm install exceeded five minutes before cancellation; full job includes two strict installs, six production builds and 183 consumer browser checks"
   }
 }
