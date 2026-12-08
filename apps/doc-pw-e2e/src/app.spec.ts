@@ -122,10 +122,42 @@ test('native dialog leave finishes before DOM removal and restores focus', async
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/components/dialogs/dialog');
   const trigger = page.locator('prizm-dialog-service-example').getByRole('button', { name: 'Show Dialog' });
+  // Observe enter before clicking: the class can disappear before the runner's
+  // click response arrives, just as leave can finish before Escape returns.
+  await page.evaluate(() => {
+    const owner = window.document;
+    const entering = new MutationObserver(() => {
+      const dialog = owner.querySelector<HTMLElement>('prizm-dialog.prizm-dialog-enter');
+      if (!dialog) return;
+      const style = getComputedStyle(dialog);
+      owner.documentElement.setAttribute(
+        'data-prizm-dialog-enter',
+        JSON.stringify({
+          className: dialog.className,
+          connected: dialog.isConnected,
+          animation: style.animationName,
+          duration: style.animationDuration,
+        })
+      );
+      entering.disconnect();
+    });
+    entering.observe(owner.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  });
   await trigger.click();
   const dialog = page.locator('prizm-dialog');
-  await expect(dialog).toHaveClass(/prizm-dialog-enter/);
+  await expect(dialog).toBeVisible();
   await dialog.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)));
+  await expect(dialog).not.toHaveClass(/prizm-dialog-enter/);
+  const entered = JSON.parse((await page.locator('html').getAttribute('data-prizm-dialog-enter'))!);
+  expect(entered.className).toMatch(/prizm-dialog-enter/);
+  expect(entered.connected).toBe(true);
+  expect(entered.animation).not.toBe('none');
+  expect(parseFloat(entered.duration)).toBeGreaterThan(0);
   const overlay = page.locator('prizm-overlay');
   // Capture the transient leave state inside the browser: a slow runner can receive
   // the Escape result after the animation and DOM removal have already completed.

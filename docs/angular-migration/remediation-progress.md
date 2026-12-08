@@ -104,6 +104,20 @@ Hosting форка и npm release не требуются для проверк�
 к ним добавляются шесть сборок и 183 browser checks. Увеличен общий запас job, а не таймаут тестов.
 Полная облачная матрица повторяется на новом окончательном head; результат фиксируется в PR.
 
+## Уточнение enter-наблюдения — 8 декабря 2026
+
+На head `97b5df7f` [push-прогон](https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/47617967106)
+прошёл полностью на Ubuntu, Windows и macOS, включая независимые consumers.
+В [PR-прогоне](https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/47617973461)
+Ubuntu и Windows также прошли полностью; macOS завершил 527/528 browser cases.
+Оставшийся сбой — чтение кратковременного enter-класса после ответа click, когда класс уже снят.
+
+Теперь MutationObserver устанавливается до click и сохраняет настоящий enter-класс, подключение DOM,
+имя CSS-анимации и её ненулевую длительность. Снимок читается после завершения анимации и снятия класса;
+проверки leave, Animation.finished перед удалением и возврата фокуса сохранены.
+Product code, retries и per-test timeouts не менялись. Production build, typecheck и lint успешны;
+30/30 повторов в Chromium/Firefox/WebKit прошли. Итоговый hosted run нового head фиксируется в PR.
+
 ## Сохранённые контракты
 
 20 публичных deprecated animation exports и Taiga UI 4 сохраняют зависимость от `@angular/animations`.

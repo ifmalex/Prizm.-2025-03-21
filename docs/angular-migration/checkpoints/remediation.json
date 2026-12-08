@@ -298,5 +298,62 @@
     ],
     "finalHostedResultSource": "Final-head PR checks and PR description",
     "timeoutReason": "Cold Windows consumer npm install exceeded five minutes before cancellation; full job includes two strict installs, six production builds and 183 consumer browser checks"
+  },
+  "cloudEnterFollowup": {
+    "date": "2026-12-08",
+    "previousHead": "97b5df7f1794b56ae7aed52332c17fdb21b0baa0",
+    "previousPushRun": 47617967106,
+    "previousPushResult": "success on Ubuntu, Windows and macOS, including installed tarball consumers",
+    "previousPrRun": 47617973461,
+    "previousPrResult": "Ubuntu and Windows success; macOS 527/528 browser cases passed, transient enter class was already removed before runner observed it",
+    "testFix": "Arm browser MutationObserver before click, persist actual enter class/connected/CSS animation/duration; read after animation and class removal",
+    "productCodeChanged": false,
+    "retries": 0,
+    "perTestTimeoutChanged": false,
+    "localRepeatedCasesPassed": 30,
+    "checks": [
+      {
+        "command": ["nx", "ts-check", "doc-pw-e2e", "--skip-nx-cache"],
+        "result": "success",
+        "logSha256": "a630db08a683371a3c0d451f29b94a4bf0301c9692be166507a4e88be2fedb33"
+      },
+      {
+        "command": ["nx", "lint", "doc-pw-e2e", "--skip-nx-cache"],
+        "result": "success",
+        "logSha256": "b1f97cc94f4a855fed5e68a122304ca0809f810b262e1a5b3e87a3931fdeafcc"
+      },
+      {
+        "command": ["npm", "run", "build:doc"],
+        "result": "success",
+        "logSha256": "c501016a3f5285f41c92c306bb3cd419caae38142cef5bf82b59055de00db8d7"
+      },
+      {
+        "command": [
+          "npm",
+          "run",
+          "ci:browser",
+          "--",
+          "--grep",
+          "native dialog leave finishes",
+          "--repeat-each=10"
+        ],
+        "result": "success",
+        "logSha256": "76eabd4f3284c6284fcd9dc50653a244df564893f036b3bdddc6decd4f55274d"
+      },
+      {
+        "command": [
+          "npm",
+          "run",
+          "ci:browser",
+          "--",
+          "--grep",
+          "reduced motion disables native dialog animations|dialog closes with Escape"
+        ],
+        "result": "success",
+        "logSha256": "7b8538b50858a62822037ce72db69cff6a3735f4ce4ba0884e2538b10e629bb9"
+      }
+    ],
+    "finalHostedResultSource": "Final-head PR checks and PR description",
+    "localRelatedCasesPassed": 6
   }
 }
