@@ -59,8 +59,6 @@ export function setWidthHeight(
   return value;
 }
 
-export const BODY_ELEMENT = document.querySelector('body');
-
 class EventBusClass {
   private _e: Subject<PrizmOverlayEvent> = new Subject();
   public send(from: string, name: PrizmOverlayEventName, data: any = null): void {

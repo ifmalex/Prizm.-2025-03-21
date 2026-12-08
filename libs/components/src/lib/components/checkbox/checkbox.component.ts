@@ -95,7 +95,7 @@ export class PrizmCheckboxComponent
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.host) this.initListener();
+    if (changes["host"]) this.initListener();
   }
 
   ngOnDestroy(): void {

@@ -40,37 +40,37 @@ export class DialogExampleComponent {
   public footer: PolymorphContent<PrizmBaseDialogContext<any, PrizmDialogOptions<any, any>>> | null = null;
   public dismissible = true;
 
-  public readonly exampleModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly exampleModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public readonly exampleBasic: TuiDocExample = {
-    TypeScript: import('./examples/base/dialog-base-example.component.ts?raw'),
-    HTML: import('./examples/base/dialog-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/dialog-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/dialog-base-example.component.html.raw.generated"),
   };
 
   public readonly exampleCustomService: TuiDocExample = {
-    TypeScript: import('./examples/custom-service/dialog-custom-service-example.component.ts?raw'),
-    HTML: import('./examples/custom-service/dialog-custom-service-example.component.html?raw'),
-    Service: import('./examples/custom-service/my-custom-service.ts?raw'),
+    TypeScript: import("./examples/custom-service/dialog-custom-service-example.component.ts.raw.generated"),
+    HTML: import("./examples/custom-service/dialog-custom-service-example.component.html.raw.generated"),
+    Service: import("./examples/custom-service/my-custom-service.ts.raw.generated"),
   };
 
   public readonly exampleWightOuterHeader: TuiDocExample = {
-    TypeScript: import('./examples/outher-header/dialog-outher-header-example.component.ts?raw'),
-    HTML: import('./examples/outher-header/dialog-outher-header-example.component.html?raw'),
+    TypeScript: import("./examples/outher-header/dialog-outher-header-example.component.ts.raw.generated"),
+    HTML: import("./examples/outher-header/dialog-outher-header-example.component.html.raw.generated"),
   };
 
   public readonly exampleWithButtons: TuiDocExample = {
-    TypeScript: import('./examples/with-buttons/dialog-with-buttons-example.component.ts?raw'),
-    HTML: import('./examples/with-buttons/dialog-with-buttons-example.component.html?raw'),
+    TypeScript: import("./examples/with-buttons/dialog-with-buttons-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-buttons/dialog-with-buttons-example.component.html.raw.generated"),
   };
 
   public readonly exampleWithParent: TuiDocExample = {
-    TypeScript: import('./examples/with-parent/dialog-with-parent-example.component.ts?raw'),
-    HTML: import('./examples/with-parent/dialog-with-parent-example.component.html?raw'),
+    TypeScript: import("./examples/with-parent/dialog-with-parent-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-parent/dialog-with-parent-example.component.html.raw.generated"),
   };
 
   public readonly exampleResulthandling: TuiDocExample = {
-    TypeScript: import('./examples/result/dialog-result-handling-example.component.ts?raw'),
-    HTML: import('./examples/result/dialog-result-handling-example.component.html?raw'),
+    TypeScript: import("./examples/result/dialog-result-handling-example.component.ts.raw.generated"),
+    HTML: import("./examples/result/dialog-result-handling-example.component.html.raw.generated"),
   };
 
   private readonly destroyRef = inject(DestroyRef);

@@ -87,11 +87,13 @@ export class PrizmBreadcrumbsComponent<Breadcrumb extends IBreadcrumb>
   }
 
   public ngOnInit(): void {
+    if (typeof ResizeObserver === 'undefined') return;
     this.resizeObserver = new ResizeObserver(() => this.mutationDetector$.next());
     this.resizeObserver.observe(this.containerRef.nativeElement);
   }
 
   public ngAfterViewInit(): void {
+    if (typeof ResizeObserver === 'undefined') return;
     const $mutation = this.mutationDetector$.pipe(
       debounceTime(200),
       observeOn(animationFrameScheduler),
@@ -119,7 +121,7 @@ export class PrizmBreadcrumbsComponent<Breadcrumb extends IBreadcrumb>
   }
 
   public ngOnDestroy(): void {
-    this.resizeObserver.disconnect();
+    this.resizeObserver?.disconnect();
     this.mutationDetector$.complete();
   }
 

@@ -28,7 +28,7 @@ export class PrizmSwitcherItemsDirective implements AfterViewInit {
             const projectableNodes: Node[][] = [];
 
             if (item.title) {
-              projectableNodes.push([document.createTextNode(item.title.toString())]);
+              projectableNodes.push([this.renderer2.createText(item.title.toString())]);
             }
 
             const cmp = viewRef.createComponent(PrizmSwitcherItemComponent, {

@@ -52,7 +52,7 @@ export class PrizmScrollControlsComponent extends PrizmAbstractTestId {
 
   @HostBinding('style.--prizm-animation-duration')
   protected get nativeDuration(): string {
-    return this.nativeAnimationsDisabled ? '0ms' : (this.options.params?.duration ?? 300) + 'ms';
+    return this.nativeAnimationsDisabled ? '0ms' : (this.options.params?.["duration"] ?? 300) + 'ms';
   }
 
   @HostBinding('style.--prizm-animation-delay')

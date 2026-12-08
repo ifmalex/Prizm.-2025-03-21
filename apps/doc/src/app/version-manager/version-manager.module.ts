@@ -1,3 +1,4 @@
+import './version-manager.module.doc-metadata.generated';
 import { TuiTextfieldControllerModule, TuiSelectModule } from '@taiga-ui/legacy';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';

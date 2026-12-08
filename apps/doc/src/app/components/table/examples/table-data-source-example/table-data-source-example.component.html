@@ -14,6 +14,7 @@
         <th class="extra-border" [resizable]="true" prizmTh>
           <input #input (enter)="search($event, 'name')" prizmInput placeholder="Поиск" />
           <button
+            prizmActionLabel="search"
             [interactive]="true"
             (click)="search(input.value, 'name')"
             prizmInputIconButton="magnifying-glass"

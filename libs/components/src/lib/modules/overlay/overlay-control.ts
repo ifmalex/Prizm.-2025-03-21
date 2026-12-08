@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ApplicationRef,
   ComponentRef,
@@ -30,8 +31,7 @@ import {
 } from './models';
 import { PrizmOverlayAbstractPosition } from './position/position';
 import { PrizmOverlayComponent } from './overlay.component';
-import { BODY_ELEMENT, EventBus, getContent } from './utils';
-import { WINDOW } from '@ng-web-apis/common';
+import { EventBus, getContent } from './utils';
 import { raceEmit } from '@prizm-ui/helpers';
 
 @Injectable()
@@ -54,7 +54,10 @@ export class PrizmOverlayControl {
   private readonly appRef: ApplicationRef = inject(ApplicationRef);
   private readonly environmentInjector = inject(EnvironmentInjector);
   private readonly injector = inject(Injector);
-  private readonly window = inject(WINDOW);
+  private readonly document = inject(DOCUMENT);
+  private get window(): Window {
+    return this.document.defaultView as Window;
+  }
 
   constructor() {
     this.updateTextContent.pipe(takeUntil(this.destroy$$)).subscribe(content => {
@@ -97,7 +100,7 @@ export class PrizmOverlayControl {
   }
 
   public onEscClick(): Observable<any> {
-    return fromEvent<KeyboardEvent>(BODY_ELEMENT as any, 'keydown').pipe(
+    return fromEvent<KeyboardEvent>(this.document.body, 'keydown').pipe(
       skipWhile(() => !this.config.closeOnEsc),
       filter(
         (e: KeyboardEvent) =>
@@ -118,7 +121,7 @@ export class PrizmOverlayControl {
       // first init for block closing
       startWith(null as any)
     );
-    const outsideClick = fromEvent<MouseEvent>(document.body as any, 'click');
+    const outsideClick = fromEvent<MouseEvent>(this.document.body, 'click');
 
     return raceEmit<[MouseEvent, boolean]>(
       100,
@@ -213,7 +216,7 @@ export class PrizmOverlayControl {
     this.hostView = this.compRef.hostView;
     this.appRef.attachView(this.hostView);
     this.viewEl = (this.hostView as any).rootNodes[0];
-    (parentContainer ?? (BODY_ELEMENT as HTMLElement)).appendChild(this.viewEl as any);
+    (parentContainer ?? this.document.body).appendChild(this.viewEl as any);
   }
 
   private detach(): void {

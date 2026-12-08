@@ -1,3 +1,4 @@
+import './input-layout-date-time.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrizmAddonDocModule, prizmDocGenerateRoutes } from '@prizm-ui/doc';

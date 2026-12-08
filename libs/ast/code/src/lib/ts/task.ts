@@ -34,7 +34,7 @@ export class PrizmAstCodeTaskProcessor {
    */
   public processTasks(code: string): typeof code {
     return this.tasks.reduce((base, task) => {
-      return (base = this.processTasksByTask(base, task));
+      return this.processTasksByTask(base, task);
     }, code);
   }
 

@@ -1,3 +1,4 @@
+import { PRIZM_REPOSITORY_URL } from '../repository';
 import { TUI_SANITIZER } from '@taiga-ui/legacy';
 import { LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { inject } from '@angular/core';
@@ -11,13 +12,12 @@ import {
   PrizmDocPage,
   PrizmDocPageGroup,
   PrizmDocPages,
-  PrizmDocSourceCodePathOptions,
 } from '@prizm-ui/doc';
-import {
-  TUI_IS_CYPRESS,
-} from '@taiga-ui/cdk';
+import { TUI_IS_CYPRESS } from '@taiga-ui/cdk';
 import { TUI_ANIMATIONS_SPEED } from '@taiga-ui/core';
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
+import { HIGHLIGHT_OPTIONS_VALUE } from './highlight-options';
+export { HIGHLIGHT_OPTIONS_VALUE } from './highlight-options';
 import { Observable, of } from 'rxjs';
 import { NgDompurifySanitizer } from '@taiga-ui/dompurify';
 import { pages, pagesEnglish, PrizmOrderedDocPage } from './pages';
@@ -28,16 +28,6 @@ import { distinctUntilChanged, map, switchMap } from 'rxjs/operators';
 
 export const DEFAULT_TABS = [`Examples`, `Live demo`, `Setup`, `How to use`];
 const TITLE_PREFIX = 'Prizm UI: ';
-
-export const HIGHLIGHT_OPTIONS_VALUE = {
-  coreLibraryLoader: async (): Promise<unknown> => import('highlight.js/lib/core'),
-  lineNumbersLoader: async (): Promise<unknown> => import('ngx-highlightjs/line-numbers'), // Optional, only if you want the line numbers
-  languages: {
-    typescript: async (): Promise<unknown> => import('highlight.js/lib/languages/typescript'),
-    less: async (): Promise<unknown> => import('highlight.js/lib/languages/less'),
-    xml: async (): Promise<unknown> => import('highlight.js/lib/languages/xml'),
-  },
-};
 
 export const APP_PROVIDERS = [
   Title,
@@ -51,22 +41,7 @@ export const APP_PROVIDERS = [
   },
   {
     provide: PRIZM_DOC_SOURCE_CODE,
-    useValue: (context: PrizmDocSourceCodePathOptions): null | string => {
-      const link = 'https://github.com/zyfra/Prizm';
-      // TODO add right path to every component
-      return link;
-      // if (!context.package) {
-      //   return null;
-      // }
-      //
-      // if (context.type) {
-      //   return `${link}/${context.package.toLowerCase()}/${context.type.toLowerCase()}/${(
-      //     context.header[0].toLowerCase() + context.header.slice(1)
-      //   ).replace(/[A-Z]/g, m => `-${m.toLowerCase()}`)}`;
-      // }
-      //
-      // return `${link}/${context.path}`;
-    },
+    useValue: (): string => PRIZM_REPOSITORY_URL,
   },
   {
     provide: LocationStrategy,

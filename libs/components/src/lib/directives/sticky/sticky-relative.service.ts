@@ -8,20 +8,23 @@ export class PrizmStickyRelativeService implements OnDestroy {
   element!: HTMLElement;
   private readonly changesChildren$$ = new Subject<void>();
 
-  private resizeObserver = new ResizeObserver(() => {
-    this.changesChildren$$.next();
-  });
+  private resizeObserver =
+    typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(() => {
+          this.changesChildren$$.next();
+        });
   public readonly changesChildren$ = this.changesChildren$$.pipe(shareReplay(1));
 
   public add(item: PrizmStickyDirective) {
-    this.resizeObserver.observe(item.elRef.nativeElement);
+    this.resizeObserver?.observe(item.elRef.nativeElement);
   }
 
   public delete(item: PrizmStickyDirective) {
-    this.resizeObserver.unobserve(item.elRef.nativeElement);
+    this.resizeObserver?.unobserve(item.elRef.nativeElement);
   }
 
   ngOnDestroy(): void {
-    this.resizeObserver.disconnect();
+    this.resizeObserver?.disconnect();
   }
 }

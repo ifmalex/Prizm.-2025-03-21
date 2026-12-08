@@ -60,6 +60,7 @@ export class OverflowService implements OnDestroy {
     if (!host) return;
     this.host = host;
 
+    if (typeof MutationObserver === 'undefined') return;
     this.observer = new MutationObserver(() => this.mutation$$.next());
     this.observer.observe(host, { childList: true, subtree: true });
     let block = false;

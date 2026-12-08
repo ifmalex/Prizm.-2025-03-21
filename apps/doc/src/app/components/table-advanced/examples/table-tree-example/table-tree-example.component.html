@@ -74,6 +74,7 @@
               </prizm-tree-button>
               @if (item.code === '1_1_2' && item.name === '* Name 1_1_2') {
                 <button
+                  prizmActionLabel="remove"
                   (click)="updateProduct(false)"
                   appearance="danger"
                   size="s"
@@ -85,6 +86,7 @@
               <span>{{ item.name }}</span>
               @if (item.code === '1_1_2' && item.name === 'Name 1_1_2') {
                 <button
+                  prizmActionLabel="add"
                   (click)="updateProduct(true)"
                   appearance="secondary"
                   size="s"

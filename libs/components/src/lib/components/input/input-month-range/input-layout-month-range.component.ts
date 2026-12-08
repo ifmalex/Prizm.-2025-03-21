@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -63,7 +64,7 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
         PrizmPreventDefaultDirective,
         PrizmMapperPipe,
         PrizmInputTextModule,
-        FormsModule,
+        FormsModule, PrizmActionLabelDirective
     ]
 })
 export class PrizmInputLayoutMonthRangeComponent extends PrizmInputNgControl<PrizmMonthRange | null> {

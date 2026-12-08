@@ -11,6 +11,7 @@ import {
   Output,
   ChangeDetectionStrategy,
 } from '@angular/core';
+import { prizmRegisterDocDirectiveMetadata } from './directive-metadata';
 import { prizmGetListDirectiveInputsOutputs } from './get-directive-info';
 
 // Test components and directives
@@ -60,6 +61,22 @@ class AliasedDirective {
   @Input('externalInput') internalInput!: string;
   @Output('externalOutput') internalOutput = new EventEmitter<void>();
 }
+
+prizmRegisterDocDirectiveMetadata(TestDirective, {
+  selector: '[appTestDirective]',
+  inputs: [{ propName: 'directiveInput', templateName: 'directiveInput' }],
+  outputs: [{ propName: 'directiveOutput', templateName: 'directiveOutput' }],
+});
+prizmRegisterDocDirectiveMetadata(AliasedDirective, {
+  selector: '[appAliasedDirective]',
+  inputs: [{ propName: 'internalInput', templateName: 'externalInput' }],
+  outputs: [{ propName: 'internalOutput', templateName: 'externalOutput' }],
+});
+prizmRegisterDocDirectiveMetadata(NoInputOutputDirective, {
+  selector: '[appNoInputOutputDirective]',
+  inputs: [],
+  outputs: [],
+});
 
 // Test cases
 describe('prizmGetListDirectiveInputsOutputs', () => {

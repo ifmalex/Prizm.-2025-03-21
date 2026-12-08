@@ -58,25 +58,25 @@ export class InputLayoutDateComponent {
   public hideClearButtonHint: boolean | null = null;
   public hideHintVariants: ReadonlyArray<boolean | null> = [null, false, true];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/input-layout-date-base-example.component.ts?raw'),
-    HTML: import('./examples/base/input-layout-date-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/input-layout-date-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/input-layout-date-base-example.component.html.raw.generated"),
   };
 
   readonly exampleNative: TuiDocExample = {
-    TypeScript: import('./examples/native-date/input-native-date-base-example.component.ts?raw'),
-    HTML: import('./examples/native-date/input-native-date-base-example.component.html?raw'),
+    TypeScript: import("./examples/native-date/input-native-date-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/native-date/input-native-date-base-example.component.html.raw.generated"),
   };
 
   readonly exampleDateProvider: TuiDocExample = {
-    TypeScript: import('./examples/date-provider/input-date-provider-example.component.ts?raw'),
-    HTML: import('./examples/date-provider/input-date-provider-example.component.html?raw'),
+    TypeScript: import("./examples/date-provider/input-date-provider-example.component.ts.raw.generated"),
+    HTML: import("./examples/date-provider/input-date-provider-example.component.html.raw.generated"),
   };
 
   readonly exampleDouble: TuiDocExample = {
-    TypeScript: import('./examples/range-separate/input-layout-date-range-separate-example.component.ts?raw'),
-    HTML: import('./examples/range-separate/input-layout-date-range-separate-example.component.html?raw'),
+    TypeScript: import("./examples/range-separate/input-layout-date-range-separate-example.component.ts.raw.generated"),
+    HTML: import("./examples/range-separate/input-layout-date-range-separate-example.component.html.raw.generated"),
   };
 }

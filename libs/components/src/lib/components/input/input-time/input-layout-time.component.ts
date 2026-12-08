@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -73,7 +74,7 @@ import { prizmIconsClock } from '@prizm-ui/icons/full/source';
         FormsModule,
         PrizmValueAccessorDirective,
         PrizmListingItemComponent,
-        PolymorphOutletDirective,
+        PolymorphOutletDirective, PrizmActionLabelDirective
     ]
 })
 export class PrizmInputLayoutTimeComponent extends PrizmInputNgControl<PrizmTime | null> {

@@ -1,3 +1,4 @@
+import './icons-lazy-example.component.doc-metadata.generated';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsComponent, PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmLoaderComponent } from '@prizm-ui/components';

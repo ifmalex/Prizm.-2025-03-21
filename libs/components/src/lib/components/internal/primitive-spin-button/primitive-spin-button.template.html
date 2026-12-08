@@ -1,47 +1,50 @@
 @if (spinTexts$ | async; as texts) {
-<div
-  class="z-wrapper"
-  #wrapper
-  prizmPreventDefault="mousedown"
-  [prizmFocusable]="computedFocusable"
-  (prizmFocusedChange)="onFocused($event)"
-  (prizmFocusVisibleChange)="onFocusVisible($event)"
-  (keydown.arrowLeft)="onLeftClick()"
-  (keydown.arrowRight)="onRightClick()"
->
-  <button
-    class="z-arrow"
-    prizmIconButton
-    type="button"
-    size="l"
-    [appearanceType]="mode"
-    automation-id="prizm-primitive-spin-button__left"
-    icon="angle-left"
-    appearance="secondary"
-    [class.z-arrow_hidden]="leftComputedDisabled"
-    [prizmHint]="texts[0]"
-    [prizmHintDirection]="'b'"
-    [focusable]="false"
-    (click)="onLeftClick()"
-  ></button>
-  <span class="z-content">
-    <ng-content></ng-content>
-  </span>
-  <button
-    class="z-arrow"
-    prizmIconButton
-    type="button"
-    size="l"
-    appearance="secondary"
-    automation-id="prizm-primitive-spin-button__right"
-    icon="angle-right"
-    [appearanceType]="mode"
-    [class.z-arrow_hidden]="rightComputedDisabled"
-    [prizmHint]="texts[1]"
-    [prizmHintDirection]="'b'"
-    [focusable]="false"
-    (click)="onRightClick()"
-  ></button>
-  <!--  [appearanceType]='mode'-->
-</div>
+  <div
+    [attr.tabindex]="computedFocusable ? 0 : -1"
+    class="z-wrapper"
+    #wrapper
+    prizmPreventDefault="mousedown"
+    [prizmFocusable]="computedFocusable"
+    (prizmFocusedChange)="onFocused($event)"
+    (prizmFocusVisibleChange)="onFocusVisible($event)"
+    (keydown.arrowLeft)="onLeftClick()"
+    (keydown.arrowRight)="onRightClick()"
+  >
+    <button
+      prizmActionLabel="decrease"
+      class="z-arrow"
+      prizmIconButton
+      type="button"
+      size="l"
+      [appearanceType]="mode"
+      automation-id="prizm-primitive-spin-button__left"
+      icon="angle-left"
+      appearance="secondary"
+      [class.z-arrow_hidden]="leftComputedDisabled"
+      [prizmHint]="texts[0]"
+      [prizmHintDirection]="'b'"
+      [focusable]="false"
+      (click)="onLeftClick()"
+    ></button>
+    <span class="z-content">
+      <ng-content></ng-content>
+    </span>
+    <button
+      prizmActionLabel="increase"
+      class="z-arrow"
+      prizmIconButton
+      type="button"
+      size="l"
+      appearance="secondary"
+      automation-id="prizm-primitive-spin-button__right"
+      icon="angle-right"
+      [appearanceType]="mode"
+      [class.z-arrow_hidden]="rightComputedDisabled"
+      [prizmHint]="texts[1]"
+      [prizmHintDirection]="'b'"
+      [focusable]="false"
+      (click)="onRightClick()"
+    ></button>
+    <!--  [appearanceType]='mode'-->
+  </div>
 }

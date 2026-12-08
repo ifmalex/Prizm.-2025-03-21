@@ -15,6 +15,8 @@ export class PrizmAddToStoreDirective implements OnDestroy, AfterViewInit {
   private previousIndex?: number;
 
   ngAfterViewInit(): void {
+    // Register the initial SSR view too; render callbacks only run in the browser.
+    this.updateIndexIfChange();
     afterEveryRender(
       () => {
         this.updateIndexIfChange();

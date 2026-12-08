@@ -78,25 +78,25 @@ export class TooltipExampleComponent {
 
   public prizmTooltip: PolymorphContent = this.prizmTooltipVariants[0];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/tooltip-base-example.component.ts?raw'),
-    HTML: import('./examples/base/tooltip-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/tooltip-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/tooltip-base-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTemplate: TuiDocExample = {
-    TypeScript: import('./examples/with-template/tooltip-with-template-example.component.ts?raw'),
-    HTML: import('./examples/with-template/tooltip-with-template-example.component.html?raw'),
+    TypeScript: import("./examples/with-template/tooltip-with-template-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-template/tooltip-with-template-example.component.html.raw.generated"),
   };
 
   readonly exampleWithContext: TuiDocExample = {
-    TypeScript: import('./examples/with-custom-context/tooltip-with-custom-context-example.component.ts?raw'),
-    HTML: import('./examples/with-custom-context/tooltip-with-custom-context-example.component.html?raw'),
+    TypeScript: import("./examples/with-custom-context/tooltip-with-custom-context-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-custom-context/tooltip-with-custom-context-example.component.html.raw.generated"),
   };
 
   readonly exampleWithComponent: TuiDocExample = {
-    TypeScript: import('./examples/with-component/tooltip-with-component-example.component.ts?raw'),
-    HTML: import('./examples/with-component/tooltip-with-component-example.component.html?raw'),
+    TypeScript: import("./examples/with-component/tooltip-with-component-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-component/tooltip-with-component-example.component.html.raw.generated"),
   };
 }

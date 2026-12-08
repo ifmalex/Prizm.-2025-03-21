@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -86,7 +87,7 @@ import { PrizmSwitcherControlDirective } from '../../directives';
             ],
         },
     ],
-    imports: [CommonModule, PrizmButtonComponent, ObserversModule, PrizmHasValueDirective]
+    imports: [CommonModule, PrizmButtonComponent, ObserversModule, PrizmHasValueDirective, PrizmActionLabelDirective]
 })
 export class PrizmSwitcherItemComponent<T = unknown> extends PrizmAbstractTestId {
   @HostBinding('attr.switcher-type')

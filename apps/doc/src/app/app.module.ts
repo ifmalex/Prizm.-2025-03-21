@@ -1,3 +1,4 @@
+import './app.module.doc-metadata.generated';
 import { TuiTextfieldControllerModule, TuiSelectModule } from '@taiga-ui/legacy';
 import { LOCALE_ID, NgModule, SecurityContext } from '@angular/core';
 import { PrizmAddonDocModule, PrizmDocMainModule } from '@prizm-ui/doc';

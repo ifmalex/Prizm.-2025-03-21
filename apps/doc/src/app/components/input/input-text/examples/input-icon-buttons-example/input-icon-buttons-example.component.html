@@ -4,7 +4,12 @@
   <input prizmInput />
 
   <ng-container prizm-input-right>
-    <button [disabled]="disabled" (click)="handleButtonClick()" prizmInputIconButton="circle-plus"></button>
+    <button
+      prizmActionLabel="add"
+      [disabled]="disabled"
+      (click)="handleButtonClick()"
+      prizmInputIconButton="circle-plus"
+    ></button>
   </ng-container>
 </prizm-input-layout>
 
@@ -13,6 +18,7 @@
 <prizm-input-layout label="Заголовок">
   <ng-container prizm-input-left>
     <button
+      prizmActionLabel="retry"
       [disabled]="disabled"
       (click)="handleButtonClick()"
       prizmInputIconButton="arrow-rotate-right"
@@ -27,17 +33,28 @@
 <prizm-input-layout label="Заголовок">
   <ng-container prizm-input-left>
     <button
+      prizmActionLabel="retry"
       [disabled]="disabled"
       (click)="handleButtonClick()"
       prizmInputIconButton="arrow-rotate-right"
     ></button>
-    <button [disabled]="disabled" (click)="handleButtonClick()" prizmInputIconButton="label"></button>
+    <button
+      prizmActionLabel="select"
+      [disabled]="disabled"
+      (click)="handleButtonClick()"
+      prizmInputIconButton="label"
+    ></button>
   </ng-container>
 
   <input prizmInput />
 
   <ng-container prizm-input-right>
-    <button [disabled]="disabled" (click)="handleButtonClick()" prizmInputIconButton="circle-plus"></button>
+    <button
+      prizmActionLabel="add"
+      [disabled]="disabled"
+      (click)="handleButtonClick()"
+      prizmInputIconButton="circle-plus"
+    ></button>
   </ng-container>
 </prizm-input-layout>
 
@@ -46,6 +63,7 @@
 <prizm-input-layout label="Заголовок" status="warning">
   <ng-container prizm-input-left>
     <button
+      prizmActionLabel="retry"
       [disabled]="disabled"
       (click)="handleButtonClick()"
       prizmInputIconButton="arrow-rotate-right"
@@ -57,7 +75,12 @@
   <ng-template prizmInputStatusText>Warning text</ng-template>
 
   <ng-container prizm-input-right>
-    <button [disabled]="disabled" (click)="handleButtonClick()" prizmInputIconButton="circle-plus"></button>
+    <button
+      prizmActionLabel="add"
+      [disabled]="disabled"
+      (click)="handleButtonClick()"
+      prizmInputIconButton="circle-plus"
+    ></button>
   </ng-container>
 </prizm-input-layout>
 

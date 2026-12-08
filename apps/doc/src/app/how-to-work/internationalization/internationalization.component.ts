@@ -9,12 +9,12 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
   standalone: false,
 })
 export class InternationalizationComponent {
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
   public readonly updateDictionaryModule: RawLoaderContent = import(
-    './examples/update-dictionary-module.md?raw'
+    "./examples/update-dictionary-module.md.raw.generated"
   );
   readonly languageSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/language-switcher/language-switcher-example.component.ts?raw'),
-    HTML: import('./examples/language-switcher/language-switcher-example.component.html?raw'),
+    TypeScript: import("./examples/language-switcher/language-switcher-example.component.ts.raw.generated"),
+    HTML: import("./examples/language-switcher/language-switcher-example.component.html.raw.generated"),
   };
 }

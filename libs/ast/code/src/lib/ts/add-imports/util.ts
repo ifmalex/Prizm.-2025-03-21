@@ -75,23 +75,16 @@ export function prizmAstAddImportIfNeeded(
             }
             return specifier;
           });
+          const importClause = node.importClause
+            ? context.factory.updateImportClause(
+                node.importClause,
+                node.importClause.isTypeOnly,
+                node.importClause.name,
+                context.factory.createNamedImports(importSpecifiers)
+              )
+            : context.factory.createImportClause(false, undefined, context.factory.createNamedImports(importSpecifiers));
           const updatedImportDeclaration = context.factory.updateImportDeclaration(
-            node,
-            undefined,
-            undefined,
-            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-            // @ts-ignore
-            context.factory.updateImportClause(
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-ignore
-              node.importClause,
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-ignore
-              node.importClause.isTypeOnly,
-              undefined,
-              context.factory.createNamedImports(importSpecifiers)
-            ),
-            node.moduleSpecifier
+            node, node.modifiers, importClause, node.moduleSpecifier, node.attributes
           );
 
           sourceFile = context.factory.updateSourceFile(

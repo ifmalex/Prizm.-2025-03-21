@@ -1,0 +1,22 @@
+import { mergeApplicationConfig } from '@angular/core';
+import {
+  bootstrapApplication,
+  BootstrapContext,
+  provideClientHydration,
+  withEventReplay,
+} from '@angular/platform-browser';
+import { provideServerRendering, RenderMode, withRoutes } from '@angular/ssr';
+import { App } from './app/app';
+import { appConfig } from './app/app.config';
+
+export default (context: BootstrapContext) =>
+  bootstrapApplication(
+    App,
+    mergeApplicationConfig(appConfig, {
+      providers: [
+        provideClientHydration(withEventReplay()),
+        provideServerRendering(withRoutes([{ path: '**', renderMode: RenderMode.Server }])),
+      ],
+    }),
+    context
+  );

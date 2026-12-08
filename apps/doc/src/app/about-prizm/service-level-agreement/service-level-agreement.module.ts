@@ -1,3 +1,4 @@
+import './service-level-agreement.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PrizmAccordionModule, PrizmTableModule } from '@prizm-ui/components';

@@ -68,12 +68,14 @@
 </prizm-dropdown-host>
 <ng-container *prizmInputLayoutRight>
   <button
+    prizmActionLabel="calendar"
     [interactive]="true"
     [disabled]="disabled"
     (click)="openDateDropdown(!open)"
     prizmInputIconButton="calendar-blank"
   ></button>
   <button
+    prizmActionLabel="time"
     [disabled]="disabled"
     [interactive]="true"
     (click)="openTimeDropdown(!openTimeTemplate)"

@@ -22,7 +22,17 @@
     <div class="content">
       <div class="icons" [class.colored]="colored">
         @for (name of filteredIcons$ | async; track name) {
-          <div class="icon-def" (click)="copy(name)">
+          <div
+            role="button"
+            tabindex="0"
+            (keydown.enter)="$event.target === $event.currentTarget && $any($event.currentTarget).click()"
+            (keydown.space)="
+              $event.target === $event.currentTarget && $event.preventDefault();
+              $event.target === $event.currentTarget && $any($event.currentTarget).click()
+            "
+            class="icon-def"
+            (click)="copy(name)"
+          >
             <ng-container>
               <div class="both-size">
                 <prizm-icons [size]="24" [name]="name" prizmHint="SVG: Base Size"></prizm-icons>

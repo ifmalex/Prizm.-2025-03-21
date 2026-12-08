@@ -24,15 +24,15 @@ export class CardComponent {
     PrizmShadowTypeEnum.bigRight,
   ];
   shadow: PrizmShadowType = PrizmShadowTypeEnum.miniBottom;
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/card-base-example.component.ts?raw'),
-    HTML: import('./examples/base/card-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/card-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/card-base-example.component.html.raw.generated"),
   };
 
   readonly exampleProvider: TuiDocExample = {
-    TypeScript: import('./examples/shadow-provider/card-shadow-provider-example.component.ts?raw'),
-    HTML: import('./examples/shadow-provider/card-shadow-provider-example.component.html?raw'),
+    TypeScript: import("./examples/shadow-provider/card-shadow-provider-example.component.ts.raw.generated"),
+    HTML: import("./examples/shadow-provider/card-shadow-provider-example.component.html.raw.generated"),
   };
 }

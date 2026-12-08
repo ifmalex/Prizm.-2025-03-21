@@ -1,0 +1,17 @@
+{
+  "stage": 8,
+  "accepted": true,
+  "pr": 3,
+  "head": "dd01413c65eaabb8a62a22470c36b400c35cc981",
+  "mergeSha": "fe1b10773b7a94f2017bda8dca749c30383536aa",
+  "tree": "b9eea212f3ff5af1ebc155c11ea573a3936fdf80",
+  "merged": true,
+  "workflowRun": {
+    "id": 47535540921,
+    "conclusion": "success",
+    "status": "completed",
+    "url": "https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/47535540921"
+  },
+  "npmPublished": false,
+  "deployRun": false
+}

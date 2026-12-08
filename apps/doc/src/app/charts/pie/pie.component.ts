@@ -43,11 +43,11 @@ export class PieComponent {
   sizeVariants: ReadonlyArray<PrizmSize> = ['s', 'm', 'xm', 'l', 'xl'];
   size: PrizmSize = this.sizeVariants[0];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleOutline: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-pie-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-pie-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-pie-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-pie-example.component.html.raw.generated"),
   };
   constructor(public readonly prizmTheme: PrizmThemeService) {}
 }

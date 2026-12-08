@@ -1,6 +1,6 @@
 import { Inject, Injectable, Optional } from '@angular/core';
-import { LOCAL_STORAGE } from '@ng-web-apis/common';
-import { BehaviorSubject, Observable, of, switchMap, tap } from 'rxjs';
+import { WA_LOCAL_STORAGE } from '@ng-web-apis/common';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { PrizmLanguage, PrizmLanguageLoader, PrizmLanguageName, PrizmLanguageStorage } from '../interfaces';
 import { PRIZM_LANGUAGE_STORAGE_KEY } from '../tokens';
 import { PRIZM_LANGUAGE_LOADER } from '../tokens/language-loader';
@@ -9,6 +9,17 @@ import { PRIZM_DEFAULT_LANGUAGE } from '../tools';
 import { prizmAsyncLoadLanguage } from './utils';
 import { map } from 'rxjs/operators';
 
+function readStoredLanguage(
+  storage: PrizmLanguageStorage | null | undefined,
+  key: string
+): PrizmLanguageName | null {
+  try {
+    return storage?.getItem(key) ?? null;
+  } catch {
+    return null;
+  }
+}
+
 @Injectable({ providedIn: `root` })
 export class PrizmLanguageSwitcher extends BehaviorSubject<Observable<PrizmLanguage>> {
   constructor(
@@ -16,17 +27,19 @@ export class PrizmLanguageSwitcher extends BehaviorSubject<Observable<PrizmLangu
     private readonly fallback: PrizmLanguage,
     @Inject(PRIZM_LANGUAGE_STORAGE_KEY)
     private readonly key: string,
-    @Inject(LOCAL_STORAGE)
-    private readonly storage: PrizmLanguageStorage,
+    @Inject(WA_LOCAL_STORAGE)
+    private readonly storage: PrizmLanguageStorage | null | undefined,
     @Optional()
     @Inject(PRIZM_LANGUAGE_LOADER)
     private readonly loader: PrizmLanguageLoader | null
   ) {
-    super(prizmAsyncLoadLanguage(storage.getItem(key), loader, fallback));
+    super(prizmAsyncLoadLanguage(readStoredLanguage(storage, key), loader, fallback));
   }
 
+  private currentLanguage: PrizmLanguageName | null = null;
+
   public get language(): PrizmLanguageName {
-    return this.storage.getItem(this.key) || this.fallback.name;
+    return this.currentLanguage || readStoredLanguage(this.storage, this.key) || this.fallback.name;
   }
 
   public get language$(): Observable<PrizmLanguageName> {
@@ -34,12 +47,22 @@ export class PrizmLanguageSwitcher extends BehaviorSubject<Observable<PrizmLangu
   }
 
   public setLanguage(language: PrizmLanguageName): void {
-    this.storage.setItem(this.key, language);
+    this.currentLanguage = language;
+    try {
+      this.storage?.setItem(this.key, language);
+    } catch {
+      /* Continue without persistent storage. */
+    }
     this.next(prizmAsyncLoadLanguage(language, this.loader, this.fallback));
   }
 
   public clear(): void {
-    this.storage.removeItem(this.key);
+    this.currentLanguage = this.fallback.name;
+    try {
+      this.storage?.removeItem(this.key);
+    } catch {
+      /* The in-memory language is still reset. */
+    }
 
     this.next(of(this.fallback));
   }

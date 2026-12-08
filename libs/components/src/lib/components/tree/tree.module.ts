@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { PrizmTreeComponent } from './components/tree/tree.component';
@@ -13,7 +14,7 @@ import { PrizmButtonComponent } from '../button';
 import { PolymorphModule } from '../../directives';
 
 @NgModule({
-  imports: [CommonModule, PolymorphModule, PrizmExpandModule, PrizmLetDirective, PrizmButtonComponent],
+  imports: [CommonModule, PolymorphModule, PrizmExpandModule, PrizmLetDirective, PrizmButtonComponent, PrizmActionLabelDirective],
   declarations: [
     PrizmTreeComponent,
     PrizmTreeItemComponent,

@@ -1,3 +1,4 @@
+import './outline-buttons-example.component.doc-metadata.generated';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/components';
 

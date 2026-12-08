@@ -3,14 +3,12 @@ import {
   CdkDragDrop,
   CdkDragStart,
   CdkDropList,
-  DragDrop,
   DragDropModule,
   moveItemInArray,
   transferArrayItem,
 } from '@angular/cdk/drag-drop';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import {
-  afterNextRender,
   booleanAttribute,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -21,9 +19,9 @@ import {
   effect,
   Host,
   inject,
-  Injector,
   Input,
   OnInit,
+  NgZone,
   viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -42,11 +40,10 @@ import {
 } from '@angular/forms';
 import { PRIZM_EMPTY_FUNCTION } from '@prizm-ui/core';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
-import { map } from 'rxjs';
+import { fromEvent, map, Subscription } from 'rxjs';
 
 import { PrizmConditionDefDirective } from './condition-def.directive';
 import { ConditionModel, ConditionNodeForm, ExpressionModel, ExpressionNodeForm } from './model';
-import { PrizmQueryBuilderDragDrop } from './services/drag-drop';
 
 import { prizmIconsGripDotsVertical } from '@prizm-ui/icons/full/source/grip-dots-vertical';
 import { prizmIconsPlusTriangleDown } from '@prizm-ui/icons/full/source/plus-triangle-down';
@@ -79,42 +76,41 @@ interface ConditionNode {
 type Node = ExpressionNode | ConditionNode;
 
 @Component({
-    selector: 'prizm-query-builder',
-    templateUrl: './query-builder.component.html',
-    styleUrls: ['./query-builder.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [
-        {
-            provide: NG_VALIDATORS,
-            useExisting: PrizmQueryBuilderComponent,
-            multi: true,
-        },
-        {
-            provide: NG_VALUE_ACCESSOR,
-            useExisting: PrizmQueryBuilderComponent,
-            multi: true,
-        },
-        { provide: DragDrop, useExisting: PrizmQueryBuilderDragDrop },
-    ],
-    imports: [
-        CommonModule,
-        ReactiveFormsModule,
-        DragDropModule,
-        PrizmDropdownHostComponent,
-        PrizmButtonComponent,
-        PrizmToggleComponent,
-        PrizmSwitcherComponent,
-        PrizmSwitcherItemComponent,
-        PrizmDataListComponent,
-        PrizmListingItemComponent,
-        PrizmScrollbarComponent,
-    ],
-    hostDirectives: [
-        {
-            directive: PrizmTestIdDirective,
-            inputs: ['testId'],
-        },
-    ]
+  selector: 'prizm-query-builder',
+  templateUrl: './query-builder.component.html',
+  styleUrls: ['./query-builder.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALIDATORS,
+      useExisting: PrizmQueryBuilderComponent,
+      multi: true,
+    },
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: PrizmQueryBuilderComponent,
+      multi: true,
+    },
+  ],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    DragDropModule,
+    PrizmDropdownHostComponent,
+    PrizmButtonComponent,
+    PrizmToggleComponent,
+    PrizmSwitcherComponent,
+    PrizmSwitcherItemComponent,
+    PrizmDataListComponent,
+    PrizmListingItemComponent,
+    PrizmScrollbarComponent,
+  ],
+  hostDirectives: [
+    {
+      directive: PrizmTestIdDirective,
+      inputs: ['testId'],
+    },
+  ],
 })
 export class PrizmQueryBuilderComponent implements OnInit, ControlValueAccessor, Validator {
   @Input() set expression(value: ExpressionModel) {
@@ -136,10 +132,16 @@ export class PrizmQueryBuilderComponent implements OnInit, ControlValueAccessor,
   protected readonly i18n$ = this.i18nQueryBuilderService.dictionary$;
   protected readonly conditionNodeTemplate = contentChild.required(PrizmConditionDefDirective);
 
-  protected readonly dropLists = computed(() => Array.from(this._dropListQuery()));
+  protected readonly dropLists = computed(() =>
+    Array.from(this._dropListQuery()).sort((a, b) => {
+      const left = a.element.nativeElement;
+      const right = b.element.nativeElement;
+      return left.contains(right) ? 1 : right.contains(left) ? -1 : 0;
+    })
+  );
 
+  private readonly dragQuery = viewChildren<CdkDrag<Node>>(CdkDrag);
   private _dropListQuery = viewChildren<CdkDropList<Node>>(CdkDropList);
-  private _dragQuery = viewChildren<CdkDrag<Node>>(CdkDrag);
 
   /** Represents hierarchical structure of the tree. */
   protected data: Node[] = [];
@@ -158,16 +160,29 @@ export class PrizmQueryBuilderComponent implements OnInit, ControlValueAccessor,
   private _formArray = new FormArray<AbstractControl<unknown>>([]);
   private _nodesParentMap = new Map<Node, Node>();
 
-  private injector = inject(Injector);
   private destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
+  private readonly zone = inject(NgZone);
+  private pointerSubscription = new Subscription();
   private cdr = inject(ChangeDetectorRef);
   private registry = inject(PrizmIconsFullRegistry);
   private readonly testIdDirective = inject(PrizmTestIdDirective, { host: true });
 
   constructor() {
     this.registry.registerIcons(prizmIconsTrash, prizmIconsGripDotsVertical, prizmIconsPlusTriangleDown);
+    effect(() => {
+      const lists = new Map(this._dropListQuery().map(list => [list.data, list]));
+      for (const drag of this.dragQuery()) {
+        const parent = this._nodesParentMap.get(drag.data);
+        const list = parent && lists.get(parent);
+        if (!list || drag.dropContainer === list) continue;
+        drag.dropContainer?.removeItem(drag);
+        drag.dropContainer = list;
+        list.addItem(drag);
+      }
+    });
     this.testIdDirective.generateMainTestId = 'ui_query-builder';
-    effect(this._assignDragToList);
+    this.destroyRef.onDestroy(() => this.pointerSubscription.unsubscribe());
   }
 
   ngOnInit(): void {
@@ -241,28 +256,76 @@ export class PrizmQueryBuilderComponent implements OnInit, ControlValueAccessor,
     this.updateModel();
   }
 
-  protected _onDragStarted(event: CdkDragStart) {
-    // Prevent scrollbar appearance for drag previews
-    const dragRef = event.source._dragRef;
-    const preview = (dragRef as any)._preview;
-    if (preview) {
-      preview.element.style.width = `${preview.element.scrollWidth}px`;
-      preview.element.style.height = `${preview.element.scrollHeight}px`;
-      preview.element.style.overflow = 'hidden';
-    }
+  private pointer: { x: number; y: number } | null = null;
+  private activeDrag: CdkDrag<Node> | null = null;
+  private dragReady = false;
 
-    // Update cached drop list rect AFTER drag being started
-    // This is needed since empty drop lists are hidden
-    afterNextRender(
-      {
-        read: () =>
-          this._dropListQuery().forEach(list => {
-            list._dropListRef['_cacheParentPositions']();
-          }),
-      },
-      { injector: this.injector }
-    );
+  protected _onDragStarted(event: CdkDragStart<Node>): void {
+    this.pointerSubscription.unsubscribe();
+    this.pointerSubscription = new Subscription();
+    const remember = (event: MouseEvent | TouchEvent): void => {
+      const pointer = 'touches' in event ? event.touches[0] : event;
+      if (pointer) this.pointer = { x: pointer.clientX, y: pointer.clientY };
+    };
+    remember(event.event);
+    // Window capture runs before CDK's document handlers, so predicates see this event's coordinates.
+    this.zone.runOutsideAngular(() => {
+      const window = this.document.defaultView;
+      if (!window) return;
+      for (const type of ['mousemove', 'touchmove']) {
+        this.pointerSubscription.add(
+          fromEvent<MouseEvent | TouchEvent>(window, type, {
+            capture: true,
+            passive: true,
+          }).subscribe(remember)
+        );
+      }
+    });
+    this.activeDrag = event.source;
+    this.dragReady = false;
+    // CDK first asks every list whether it can receive, to initialize its geometry.
+    // Apply pointer-specific nesting preference after that synchronous setup completes.
+    queueMicrotask(() => {
+      if (this.activeDrag === event.source) this.dragReady = true;
+    });
   }
+
+  protected _onDragEnded(): void {
+    this.pointerSubscription.unsubscribe();
+    this.activeDrag = null;
+    this.dragReady = false;
+  }
+
+  protected readonly canEnter = (drag: CdkDrag<Node>, target: CdkDropList<Node>): boolean => {
+    if (this.disabled) return false;
+    const valid = (list: CdkDropList<Node>): boolean => {
+      let node: Node | undefined = list.data;
+      while (node) {
+        if (node === drag.data) return false;
+        node = this._nodesParentMap.get(node);
+      }
+      return true;
+    };
+    if (!valid(target)) return false;
+    if (!this.dragReady || !this.pointer) return true;
+    const pointer = this.pointer;
+    const preferred = this.dropLists().find(list => {
+      if (!valid(list)) return false;
+      const rect = list.element.nativeElement.getBoundingClientRect();
+      return (
+        pointer.x >= rect.left && pointer.x <= rect.right && pointer.y >= rect.top && pointer.y <= rect.bottom
+      );
+    });
+    return !preferred || preferred === target;
+  };
+
+  protected readonly canSort = (index: number, drag: CdkDrag<Node>, list: CdkDropList<Node>): boolean => {
+    const sibling = list.data.children[index];
+    // The model stores conditions and expression groups in separate ordered collections.
+    // Crossing these collections only displaces nested drop targets, whose geometry
+    // CDK cached at drag start, without changing their serialized relative order.
+    return !sibling || sibling.type === drag.data.type;
+  };
 
   protected _onDropped(event: CdkDragDrop<Node>): void {
     const previous = event.previousContainer.data;
@@ -368,24 +431,6 @@ export class PrizmQueryBuilderComponent implements OnInit, ControlValueAccessor,
     this._nodesParentMap.clear();
     this.data.forEach(root => fillParentMapRecursively(root.children, root, this._nodesParentMap));
   }
-
-  private _assignDragToList = (): void => {
-    const drags = this._dragQuery();
-    const dropLists = this._dropListQuery();
-    const nodeToDropListMap = new Map<Node, CdkDropList>(dropLists.map(list => [list.data, list]));
-
-    for (const drag of drags) {
-      const parent = this._nodesParentMap.get(drag.data);
-      if (!parent) continue;
-
-      const dropList = nodeToDropListMap.get(parent);
-      if (dropList) {
-        drag.dropContainer = dropList;
-        drag._dragRef._withDropContainer(dropList._dropListRef);
-        dropList.addItem(drag);
-      }
-    }
-  };
 }
 
 function fillParentMapRecursively(children: Node[], parent: Node, map: Map<Node, Node>) {

@@ -1,3 +1,4 @@
+import './grid-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GridExampleComponent } from './grid-example.component';

@@ -12,9 +12,9 @@ import { Clipboard } from '@angular/cdk/clipboard';
   standalone: false,
 })
 export class ThemeForDesignersComponent {
-  public readonly hex: TuiRawLoaderContent = import('./../examples/hex.md?raw');
-  public readonly style: TuiRawLoaderContent = import('./../examples/style.md?raw');
-  public readonly token: TuiRawLoaderContent = import('./../examples/token.md?raw');
+  public readonly hex: TuiRawLoaderContent = import("./../examples/hex.md.raw.generated");
+  public readonly style: TuiRawLoaderContent = import("./../examples/style.md.raw.generated");
+  public readonly token: TuiRawLoaderContent = import("./../examples/token.md.raw.generated");
   public readonly libs = [
     {
       name: '🎨 Prizm. Variable Palette',

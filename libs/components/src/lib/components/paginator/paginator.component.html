@@ -51,6 +51,7 @@
       <div class="paginator paginator__finite">
         @if (!paginatorOptions.noToFirstPageBtn) {
           <button
+            prizmActionLabel="first"
             class="control control_left"
             [icon]="'chevrons-double-left'"
             [disabled]="disabled || currentPage === 1"
@@ -63,6 +64,7 @@
         }
         @if (!leftButtonLabel) {
           <button
+            prizmActionLabel="previous"
             class="control control_left"
             [icon]="'angle-left'"
             [disabled]="disabled || currentPage === 1"
@@ -142,6 +144,7 @@
 
         @if (!rightButtonLabel) {
           <button
+            prizmActionLabel="next"
             class="control control_right"
             [icon]="'angle-right'"
             [disabled]="disabled || currentPage === pagesCount"
@@ -168,6 +171,7 @@
 
         @if (!paginatorOptions.noToLastPageBtn) {
           <button
+            prizmActionLabel="last"
             class="control control_right"
             [icon]="'chevrons-double-right'"
             [disabled]="disabled || currentPage === pagesCount"

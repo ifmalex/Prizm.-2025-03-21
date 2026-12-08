@@ -45,21 +45,21 @@ export class PrizmDocCodeDemoService {
         dependencies: deps,
         tags: [`Angular`, `PRIZM UI`, `Angular components`, `UI Kit`],
         files: {
-          'tsconfig.json': (await import('./files/tsconfig.json.template?raw')).default,
-          'angular.json': (await import('./files/angular.json.template?raw')).default,
-          'src/index.html': (await import('./files/src/index.html.template?raw')).default,
-          'src/styles.less': (await import('./files/src/styles.less.template?raw')).default,
-          'src/polyfills.ts': (await import('./files/src/polyfills.ts.template?raw')).default,
-          'src/main.ts': (await import('./files/src/main.ts.template?raw')).default,
+          'tsconfig.json': (await import("./files/tsconfig.json.template.raw.generated")).default,
+          'angular.json': (await import("./files/angular.json.template.raw.generated")).default,
+          'src/index.html': (await import("./files/src/index.html.template.raw.generated")).default,
+          'src/styles.less': (await import("./files/src/styles.less.template.raw.generated")).default,
+          'src/polyfills.ts': (await import("./files/src/polyfills.ts.template.raw.generated")).default,
+          'src/main.ts': (await import("./files/src/main.ts.template.raw.generated")).default,
           'src/app/app.component.html': options.html ?? '',
           'src/app/app.component.less': options.less ?? '',
           'src/app/app.component.ts': appCompTs.toString() ?? '',
-          'src/app/app.module.ts': isStandaloneComponent(options.ts)
-            ? (await import('./files/src/app/app.module.standalone.ts.template?raw')).default
-            : (await import('./files/src/app/app.module.ts.template?raw')).default,
-          'src/app/shared.module.ts': (await import('./files/src/app/shared.module.ts.template?raw')).default,
+          'src/app/app.module.ts': isStandaloneComponent(options.ts, Number(String(deps['@angular/core']).split('.')[0]))
+            ? (await import("./files/src/app/app.module.standalone.ts.template.raw.generated")).default
+            : (await import("./files/src/app/app.module.ts.template.raw.generated")).default,
+          'src/app/shared.module.ts': (await import("./files/src/app/shared.module.ts.template.raw.generated")).default,
           'src/app/app-routing.module.ts': (
-            await import('./files/src/app/app-routing.module.ts.template?raw')
+            await import("./files/src/app/app-routing.module.ts.template.raw.generated")
           ).default,
           '.stackblitzrc': `{
             "installDependencies": true,

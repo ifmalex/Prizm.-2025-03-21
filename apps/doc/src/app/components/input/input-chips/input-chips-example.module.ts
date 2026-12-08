@@ -1,3 +1,4 @@
+import './input-chips-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';

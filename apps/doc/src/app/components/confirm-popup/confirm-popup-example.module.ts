@@ -1,3 +1,4 @@
+import './confirm-popup-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { prizmDocGenerateRoutes, PrizmAddonDocModule } from '@prizm-ui/doc';

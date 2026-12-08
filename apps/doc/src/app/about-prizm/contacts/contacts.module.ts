@@ -1,3 +1,4 @@
+import './contacts.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PrizmTableModule } from '@prizm-ui/components';

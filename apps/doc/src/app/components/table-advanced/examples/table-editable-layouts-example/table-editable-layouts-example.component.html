@@ -54,9 +54,12 @@
           </prizm-input-layout>
         </td>
         <td *prizmCell="'actions'" [status]="item.status ?? 'default'" prizmTd>
+          <!-- Bubbling guard around native keyboard-operable controls; the wrapper performs no action. -->
+          <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
           <div class="edit-buttons-container" (click)="$event.stopPropagation()">
             @if (currentEditableRow !== item) {
               <button
+                prizmActionLabel="edit"
                 (click)="onRowEditInit(item)"
                 appearance="secondary"
                 icon="pencil"
@@ -67,6 +70,7 @@
             }
             @if (currentEditableRow === item) {
               <button
+                prizmActionLabel="save"
                 (click)="onRowEditSave()"
                 appearance="secondary"
                 icon="circle-check-empty"
@@ -77,6 +81,7 @@
             }
             @if (currentEditableRow === item) {
               <button
+                prizmActionLabel="close"
                 (click)="onRowEditCancel(item)"
                 appearance="secondary"
                 icon="xmark"
@@ -86,6 +91,7 @@
               ></button>
             }
             <button
+              prizmActionLabel="delete"
               (click)="onRowDelete(item)"
               appearance="secondary"
               icon="trash-empty"

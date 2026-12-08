@@ -6,11 +6,17 @@
   [class.accordion_focused]="isAccordionFocused"
 >
   <div
+    role="button"
+    [attr.aria-expanded]="isExpanded"
+    [attr.aria-disabled]="disabled"
     class="accordion__header"
     [tabindex]="disabled ? -1 : 0"
     (click)="toggle()"
-    (keydown.enter)="toggle()"
-    (keydown.space)="toggle()"
+    (keydown.enter)="$event.target === $event.currentTarget && toggle()"
+    (keydown.space)="
+      $event.target === $event.currentTarget && $event.preventDefault();
+      $event.target === $event.currentTarget && toggle()
+    "
     (focus)="isAccordionFocused = true"
     (focusout)="isAccordionFocused = false"
   >
@@ -28,6 +34,8 @@
       </div>
     }
     @if (accordionTools) {
+      <!-- Bubbling guard around native keyboard-operable controls; the wrapper performs no action. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
       <div
         class="accordion__tools"
         (click)="stopProp($event)"
@@ -39,6 +47,7 @@
     }
     <div class="btn-wrapper">
       <button
+        [prizmActionLabel]="isExpanded ? 'collapse' : 'expand'"
         class="accordion__button"
         [class.accordion_expanded__button]="isExpanded"
         [icon]="'chevrons-double-down'"

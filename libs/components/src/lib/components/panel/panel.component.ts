@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,7 +20,7 @@ import { PrizmButtonComponent } from '../button';
   templateUrl: './panel.component.html',
   styleUrls: ['./panel.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PrizmButtonComponent],
+  imports: [PrizmButtonComponent, PrizmActionLabelDirective],
 })
 export class PrizmPanelComponent extends PrizmAbstractTestId {
   @Input() withBackButton = false;

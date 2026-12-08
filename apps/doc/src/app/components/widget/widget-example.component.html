@@ -26,6 +26,7 @@
         [header]="header"
         [title]="title"
         [icons]="icons"
+        [iconLabels]="iconLabels"
       >
         {{ content }}
       </prizm-widget>
@@ -71,6 +72,15 @@
         documentationPropertyMode="input"
       >
         Icons
+      </ng-template>
+
+      <ng-template
+        [(documentationPropertyValue)]="iconLabels"
+        documentationPropertyName="iconLabels"
+        documentationPropertyType="Readonly<Record<string, string>>"
+        documentationPropertyMode="input"
+      >
+        Accessible action names keyed by icon name.
       </ng-template>
 
       <ng-template

@@ -68,7 +68,7 @@ export class PrizmChartsAreaComponent<T extends Record<string, unknown>> extends
     private readonly injector: Injector
   ) {
     super(injector);
-    this.init();
+    this.initializeInBrowser(injector, () => this.init());
   }
 
   private init(): void {

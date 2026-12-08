@@ -43,6 +43,7 @@
             @if (item.value.url) {
               <img
                 class="file__image"
+                [alt]="item.key"
                 [src]="item.value.url | prizmSanitizer: 'bypassSecurityTrustResourceUrl'"
               />
             } @else {
@@ -71,6 +72,7 @@
           <div class="file__actions">
             @for (action of actions(item.key); track action.event) {
               <button
+                [prizmActionLabel]="{ english: action.ariaLabel || action.event }"
                 [disabled]="!!action.disabled || disabled"
                 [icon]="action.icon"
                 (click)="actionHandler(action.event, item.key)"
@@ -82,6 +84,7 @@
             }
             @if (item.value.error && options.showRetryButtons) {
               <button
+                prizmActionLabel="retry"
                 class="file__retry-btn"
                 [disabled]="disabled"
                 [icon]="'arrow-rotate-right'"
@@ -94,6 +97,7 @@
             }
 
             <button
+              prizmActionLabel="delete"
               class="file__delete-btn"
               [disabled]="disabled"
               [icon]="'trash-empty'"

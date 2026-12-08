@@ -1,3 +1,4 @@
+import './base.component.doc-metadata.generated';
 import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmConfirmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { takeUntil } from 'rxjs/operators';

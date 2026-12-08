@@ -1,3 +1,4 @@
+import './template.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { PolymorphModule } from '@prizm-ui/components';
 import { PrizmPolymorpTemplateExampleComponent } from './template.component';

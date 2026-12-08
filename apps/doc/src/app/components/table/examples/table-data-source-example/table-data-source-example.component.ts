@@ -1,3 +1,4 @@
+import './table-data-source-example.component.doc-metadata.generated';
 import { ChangeDetectionStrategy, Component, OnInit, ViewChild, inject } from '@angular/core';
 import {
   PrizmPaginatorComponent,

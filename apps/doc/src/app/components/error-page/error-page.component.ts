@@ -12,10 +12,10 @@ export class PrizmErrorPageExampleComponent {
   title = 'Доступ ограничен';
   userContent = 'Обратитесь к системному администратору или владельцу продукта для получения доступа';
 
-  setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly error404: TuiDocExample = {
-    TypeScript: import('./examples/base/base.component.ts?raw'),
-    HTML: import('./examples/base/base.component.html?raw'),
+    TypeScript: import("./examples/base/base.component.ts.raw.generated"),
+    HTML: import("./examples/base/base.component.html.raw.generated"),
   };
 }

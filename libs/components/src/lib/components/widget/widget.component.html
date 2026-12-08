@@ -11,6 +11,7 @@
           @for (icon of $any(icons); track icon; let idx = $index) {
             <ng-container *polymorphOutlet="icon; context: { idx: idx }">
               <button
+                [prizmActionLabel]="{ english: iconLabels[$any(icon)] || $any(icon) }"
                 [icon]="$any(icon)"
                 (click)="iconClick.emit(icon)"
                 prizmIconButton

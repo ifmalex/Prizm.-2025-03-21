@@ -52,20 +52,20 @@ export class ConfirmPopupExampleComponent {
 
   public prizmConfirmPopupContent: PolymorphContent = this.prizmConfirmPopupVariants[0];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/confirm-popup-base-example.component.ts?raw'),
-    HTML: import('./examples/base/confirm-popup-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/confirm-popup-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/confirm-popup-base-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTemplate: TuiDocExample = {
-    TypeScript: import('./examples/with-template/confirm-popup-with-template-example.component.ts?raw'),
-    HTML: import('./examples/with-template/confirm-popup-with-template-example.component.html?raw'),
+    TypeScript: import("./examples/with-template/confirm-popup-with-template-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-template/confirm-popup-with-template-example.component.html.raw.generated"),
   };
 
   readonly exampleWithComponent: TuiDocExample = {
-    TypeScript: import('./examples/with-component/confirm-popup-with-component-example.component.ts?raw'),
-    HTML: import('./examples/with-component/confirm-popup-with-component-example.component.html?raw'),
+    TypeScript: import("./examples/with-component/confirm-popup-with-component-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-component/confirm-popup-with-component-example.component.html.raw.generated"),
   };
 }

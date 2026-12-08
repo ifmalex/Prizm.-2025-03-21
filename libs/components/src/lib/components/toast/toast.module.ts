@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { PrizmToastContainerComponent } from './toast-container/toast-container.component';
 import { CommonModule } from '@angular/common';
@@ -24,7 +25,7 @@ import { PrizmScrollbarModule } from '../scrollbar';
     PrizmButtonComponent,
     PrizmThemeModule,
     PrizmFocusTrapDirective,
-    PrizmScrollbarModule,
+    PrizmScrollbarModule, PrizmActionLabelDirective
   ],
   declarations: [PrizmToastContainerComponent, ToastWrapperComponent, ToastComponent],
 })

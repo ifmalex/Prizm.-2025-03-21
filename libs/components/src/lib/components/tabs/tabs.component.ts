@@ -45,7 +45,7 @@ import { PrizmIconTabsPipe } from './pipes/icon-tabs.pipe';
 import { prizmIsTextOverflow$ } from '../../util';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
-import { PrizmI18nService } from '@prizm-ui/i18n';
+import { PrizmI18nService, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   prizmIconsAngleLeft,
   prizmIconsAngleRight,
@@ -54,27 +54,28 @@ import {
 } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-tabs',
-    templateUrl: './tabs.component.html',
-    styleUrls: ['./tabs.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [PrizmTabsService, PrizmDestroyService, PrizmI18nService],
-    imports: [
-        CommonModule,
-        PolymorphOutletDirective,
-        PrizmLifecycleDirective,
-        PrizmDropdownHostComponent,
-        PrizmCallFuncPipe,
-        PrizmLetDirective,
-        PrizmButtonComponent,
-        PrizmDataListComponent,
-        PrizmListingItemComponent,
-        PrizmCounterComponent,
-        PrizmIconTabsPipe,
-        PrizmHintDirective,
-        PrizmIconsFullComponent,
-        PrizmScrollIntoViewDirective,
-    ]
+  selector: 'prizm-tabs',
+  templateUrl: './tabs.component.html',
+  styleUrls: ['./tabs.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [PrizmTabsService, PrizmDestroyService, PrizmI18nService],
+  imports: [
+    CommonModule,
+    PolymorphOutletDirective,
+    PrizmLifecycleDirective,
+    PrizmDropdownHostComponent,
+    PrizmCallFuncPipe,
+    PrizmLetDirective,
+    PrizmButtonComponent,
+    PrizmDataListComponent,
+    PrizmListingItemComponent,
+    PrizmCounterComponent,
+    PrizmIconTabsPipe,
+    PrizmHintDirective,
+    PrizmIconsFullComponent,
+    PrizmScrollIntoViewDirective,
+    PrizmActionLabelDirective,
+  ],
 })
 export class PrizmTabsComponent extends PrizmAbstractTestId implements OnInit, OnDestroy {
   readonly closeText$ = inject(PrizmI18nService).extract('close');
@@ -139,6 +140,7 @@ export class PrizmTabsComponent extends PrizmAbstractTestId implements OnInit, O
   }
 
   public ngOnInit(): void {
+    if (typeof MutationObserver === 'undefined' || typeof ResizeObserver === 'undefined') return;
     this.tabsService.initObservingTabsParent(this.tabsContainer.nativeElement);
     this.mutationObserver = new MutationObserver(() => this.mutationDetector$.next());
     this.resizeObserver = new ResizeObserver(() => this.mutationDetector$.next());

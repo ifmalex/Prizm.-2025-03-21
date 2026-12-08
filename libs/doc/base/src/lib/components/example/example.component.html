@@ -14,9 +14,20 @@
       ></button>
     }
 
+    @if (!onlineDemoAvailable) {
+      <a
+        href="https://github.com/ifmalex/Prizm.-2025-03-21/blob/main/docs/angular-migration/GUIDE.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Install the local Angular 22 packages and copy this example from the source tabs"
+      >
+        Local Angular 22 example
+      </a>
+    }
     @if (hasStackblitz) {
       <prizm-dropdown-host [content]="dropdown" [isOpen]="isOpen" prizmDropdownHostWidth="auto">
         <button
+          aria-label="Open StackBlitz versions"
           [icon]="icon"
           (click)="isOpen = !isOpen"
           prizmIconButton
@@ -26,7 +37,7 @@
         ></button>
 
         <ng-template #icon>
-          <img class="icon-stackblitz" src="assets/logos/sb.png" />
+          <img alt="StackBlitz" class="icon-stackblitz" src="assets/logos/sb.png" />
         </ng-template>
       </prizm-dropdown-host>
 

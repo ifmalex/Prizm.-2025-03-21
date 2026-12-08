@@ -93,9 +93,9 @@ export class PrizmSliderComponent
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    const min = changes.min?.currentValue ?? this.min;
-    const max = changes.max?.currentValue ?? this.max;
-    const step = changes.step?.currentValue ?? this.step;
+    const min = changes["min"]?.currentValue ?? this.min;
+    const max = changes["max"]?.currentValue ?? this.max;
+    const step = changes["step"]?.currentValue ?? this.step;
 
     if (min >= max) {
       this.defaultErrorHandler();
@@ -107,11 +107,11 @@ export class PrizmSliderComponent
       throw new Error('invalid step value');
     }
 
-    if (('min' in changes && !changes.min.firstChange) || ('max' in changes && !changes.max.firstChange)) {
+    if (('min' in changes && !changes["min"].firstChange) || ('max' in changes && !changes["max"].firstChange)) {
       this.setPositionFromValue();
     }
 
-    if ('showMinMax' in changes && !changes.showMinMax.firstChange) {
+    if ('showMinMax' in changes && !changes["showMinMax"].firstChange) {
       this.setPositionFromValue();
     }
   }

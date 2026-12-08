@@ -90,23 +90,23 @@ export class InputTreeSelectComponent {
     return this.control.value;
   }
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleI18N: TuiDocExample = {
-    TypeScript: import('./examples/i18n/tree-select-i18n-example.component.ts?raw'),
-    HTML: import('./examples/i18n/tree-select-i18n-example.component.html?raw'),
+    TypeScript: import("./examples/i18n/tree-select-i18n-example.component.ts.raw.generated"),
+    HTML: import("./examples/i18n/tree-select-i18n-example.component.html.raw.generated"),
   };
   readonly exampleProjection: TuiDocExample = {
-    TypeScript: import('./examples/projection/tree-select-projection-example.component.ts?raw'),
-    HTML: import('./examples/projection/tree-select-projection-example.component.html?raw'),
+    TypeScript: import("./examples/projection/tree-select-projection-example.component.ts.raw.generated"),
+    HTML: import("./examples/projection/tree-select-projection-example.component.html.raw.generated"),
   };
   readonly exampleTransform: TuiDocExample = {
-    TypeScript: import('./examples/transform/tree-select-transform-example.component.ts?raw'),
-    HTML: import('./examples/transform/tree-select-transform-example.component.html?raw'),
+    TypeScript: import("./examples/transform/tree-select-transform-example.component.ts.raw.generated"),
+    HTML: import("./examples/transform/tree-select-transform-example.component.html.raw.generated"),
   };
   readonly exampleSearch: TuiDocExample = {
-    TypeScript: import('./examples/search/tree-select-search-example.component.ts?raw'),
-    HTML: import('./examples/search/tree-select-search-example.component.html?raw'),
+    TypeScript: import("./examples/search/tree-select-search-example.component.ts.raw.generated"),
+    HTML: import("./examples/search/tree-select-search-example.component.html.raw.generated"),
   };
   readonly items: TreeSelectItem[] = [
     'One',

@@ -1,6 +1,20 @@
 <div class="z-row" *prizmRepeatTimes="let rowIndex of rows" automation-id="prizm-primitive-year-picker__row">
   <ng-container *prizmRepeatTimes="let colIndex of ITEMS_IN_ROW">
     <div
+      role="button"
+      [attr.tabindex]="getItemState(item) !== 'disabled' ? 0 : -1"
+      [attr.aria-disabled]="!(getItemState(item) !== 'disabled')"
+      (keydown.enter)="
+        $event.target === $event.currentTarget &&
+          getItemState(item) !== 'disabled' &&
+          $any($event.currentTarget).click()
+      "
+      (keydown.space)="
+        $event.target === $event.currentTarget && $event.preventDefault();
+        $event.target === $event.currentTarget &&
+          getItemState(item) !== 'disabled' &&
+          $any($event.currentTarget).click()
+      "
       class="z-cell"
       *prizmLet="getItem(rowIndex, colIndex) as item"
       [class.z-cell_today]="itemIsToday(item)"

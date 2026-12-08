@@ -128,13 +128,13 @@ export class PrizmOverlayRelativePosition extends PrizmOverlayAbstractPosition<P
     return { pos, props: this.calc(pos, s, h) };
   }
 
-  private isOverflowed(props: { [x: string]: any }): boolean {
+  private isOverflowed(props: { top: number; left: number; width: number; height: number }): boolean {
     const { innerHeight, innerWidth } = window;
 
-    props.bottom = props.top + props.height;
-    props.right = props.left + props.width;
+    const bottom = props.top + props.height;
+    const right = props.left + props.width;
 
-    return props.bottom > innerHeight || props.top < 0 || props.left < 0 || props.right > innerWidth;
+    return bottom > innerHeight || props.top < 0 || props.left < 0 || right > innerWidth;
   }
 
   private oppositeDirection(current: PrizmOverlayOutsidePlacement): any {
@@ -150,6 +150,7 @@ export class PrizmOverlayRelativePosition extends PrizmOverlayAbstractPosition<P
   }
 
   private listenDrag(zid: string): void {
+    if (typeof MutationObserver === 'undefined') return;
     if (this.obs) this.obs.disconnect();
     this.obs = new MutationObserver(mutationsList => {
       for (const mutation of mutationsList) {

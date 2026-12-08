@@ -26,6 +26,7 @@
 
 <ng-template #buttonLeft>
   <button
+    prizmActionLabel="toggle"
     [interactive]="true"
     (prizmAfterViewInit)="setListener($event.nativeElement)"
     prizmInputIconButton="temp-chevrons-dropdown-small"

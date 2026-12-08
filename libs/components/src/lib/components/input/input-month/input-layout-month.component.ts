@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -69,7 +70,7 @@ import { prizmIconsCalendarBlank } from '@prizm-ui/icons/full/source';
         PolymorphOutletDirective,
         PrizmMaskModule,
         PrizmInputTextModule,
-        PrizmMapperPipe,
+        PrizmMapperPipe, PrizmActionLabelDirective
     ]
 })
 export class PrizmInputLayoutMonthComponent extends PrizmInputNgControl<PrizmMonth | null> {

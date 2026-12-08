@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,7 +23,7 @@ import { PrizmButtonComponent } from '../button.component';
     templateUrl: './split-button.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [PrizmDestroyService],
-    imports: [PrizmButtonComponent]
+    imports: [PrizmButtonComponent, PrizmActionLabelDirective]
 })
 export class PrizmSplitButtonComponent extends PrizmAbstractTestId {
   @Input()

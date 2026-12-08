@@ -5,6 +5,7 @@
     <span class="sort__block" [class.sort__block_active]="isCurrent">
       <span class="sorter__number" [class.hidden]="!(count > 1 && num)">{{ num }}</span>
       <button
+        prizmActionLabel="sort"
         class="sorter__icon"
         [icon]="$any(icon$ | async)"
         [appearance]="isCurrent ? 'primary' : 'secondary'"

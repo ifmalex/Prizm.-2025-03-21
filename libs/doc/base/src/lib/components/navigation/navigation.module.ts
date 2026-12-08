@@ -1,3 +1,4 @@
+import './navigation.module.doc-metadata.generated';
 import { PolymorpheusTemplate, PolymorpheusOutlet } from '@taiga-ui/polymorpheus';
 import { TuiTextfieldControllerModule, TuiInputModule } from '@taiga-ui/legacy';
 import { CommonModule } from '@angular/common';

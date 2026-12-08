@@ -1,13 +1,15 @@
-import { Directive, Input, OnInit } from '@angular/core';
+import { Directive, Input, OnInit, inject, Injector } from '@angular/core';
 import { PrizmDocHostElementService } from './host-element.service';
 
 @Directive({
-    selector: '[prizmDocHostElement]',
-    standalone: false
+  selector: '[prizmDocHostElement]',
+  standalone: false,
 })
 export class PrizmDocHostElementDirective implements OnInit {
   @Input() prizmDocHostElement: any | any[];
   @Input() prizmDocHostElementKey: string | string[] = 'index';
+
+  private readonly injector = inject(Injector);
 
   constructor(private readonly hostElementService: PrizmDocHostElementService) {}
 
@@ -23,7 +25,7 @@ export class PrizmDocHostElementDirective implements OnInit {
     for (const idx in elementsKeys) {
       const hostElement = elementsHost[idx];
       const key = elementsKeys[idx];
-      this.hostElementService.setHostElement(key, hostElement);
+      this.hostElementService.setHostElement(key, hostElement, this.injector);
     }
   }
 }

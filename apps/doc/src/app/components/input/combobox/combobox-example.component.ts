@@ -99,72 +99,72 @@ export class ComboboxExampleComponent {
   readonly valVariants: ReadonlyArray<string | null> = [...(this.itemsVariants[0] ?? []), null];
   public items: string[] | null = this.itemsVariants[0];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/combobox-base-example.component.ts?raw'),
-    HTML: import('./examples/base/combobox-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/combobox-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/combobox-base-example.component.html.raw.generated"),
   };
   readonly exampleMissingValueHandler: TuiDocExample = {
     TypeScript: import(
-      './examples/missing-value-handler/combobox-missing-value-handler-example.component.ts?raw'
+      "./examples/missing-value-handler/combobox-missing-value-handler-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/missing-value-handler/combobox-missing-value-handler-example.component.html?raw'
+      "./examples/missing-value-handler/combobox-missing-value-handler-example.component.html.raw.generated"
     ),
   };
   readonly exampleAutoCompleteMode: TuiDocExample = {
-    TypeScript: import('./examples/autocomplete-mode/combobox-autocomplete-mode-example.component.ts?raw'),
-    HTML: import('./examples/autocomplete-mode/combobox-autocomplete-mode-example.component.html?raw'),
+    TypeScript: import("./examples/autocomplete-mode/combobox-autocomplete-mode-example.component.ts.raw.generated"),
+    HTML: import("./examples/autocomplete-mode/combobox-autocomplete-mode-example.component.html.raw.generated"),
   };
   readonly exampleVirtualScroll: TuiDocExample = {
-    TypeScript: import('./examples/virtual-scroll/combobox-virtual-scroll-example.component.ts?raw'),
-    HTML: import('./examples/virtual-scroll/combobox-virtual-scroll-example.component.html?raw'),
+    TypeScript: import("./examples/virtual-scroll/combobox-virtual-scroll-example.component.ts.raw.generated"),
+    HTML: import("./examples/virtual-scroll/combobox-virtual-scroll-example.component.html.raw.generated"),
   };
   readonly exampleAsync: TuiDocExample = {
-    TypeScript: import('./examples/async/combobox-async-example.component.ts?raw'),
-    HTML: import('./examples/async/combobox-async-example.component.html?raw'),
+    TypeScript: import("./examples/async/combobox-async-example.component.ts.raw.generated"),
+    HTML: import("./examples/async/combobox-async-example.component.html.raw.generated"),
   };
   readonly exampleStringify: TuiDocExample = {
-    TypeScript: import('./examples/stringify/combobox-stringify-example.component.ts?raw'),
-    HTML: import('./examples/stringify/combobox-stringify-example.component.html?raw'),
+    TypeScript: import("./examples/stringify/combobox-stringify-example.component.ts.raw.generated"),
+    HTML: import("./examples/stringify/combobox-stringify-example.component.html.raw.generated"),
   };
   readonly exampleFullWidth: TuiDocExample = {
-    TypeScript: import('./examples/full-width/combobox-full-width-example.component.ts?raw'),
-    HTML: import('./examples/full-width/combobox-full-width-example.component.html?raw'),
+    TypeScript: import("./examples/full-width/combobox-full-width-example.component.ts.raw.generated"),
+    HTML: import("./examples/full-width/combobox-full-width-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTemplate: TuiDocExample = {
-    TypeScript: import('./examples/with-template/combobox-with-template-example.component.ts?raw'),
-    HTML: import('./examples/with-template/combobox-with-template-example.component.html?raw'),
+    TypeScript: import("./examples/with-template/combobox-with-template-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-template/combobox-with-template-example.component.html.raw.generated"),
   };
 
   readonly exampleWithObject: TuiDocExample = {
-    TypeScript: import('./examples/with-object/combobox-with-object-example.component.ts?raw'),
-    HTML: import('./examples/with-object/combobox-with-object-example.component.html?raw'),
+    TypeScript: import("./examples/with-object/combobox-with-object-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-object/combobox-with-object-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTransformer: TuiDocExample = {
-    TypeScript: import('./examples/with-transformer/combobox-with-transformer-example.component.ts?raw'),
-    HTML: import('./examples/with-transformer/combobox-with-transformer-example.component.html?raw'),
+    TypeScript: import("./examples/with-transformer/combobox-with-transformer-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-transformer/combobox-with-transformer-example.component.html.raw.generated"),
   };
 
   readonly exampleValidators: TuiDocExample = {
-    TypeScript: import('./examples/validators/combobox-validators-example.component.ts?raw'),
-    HTML: import('./examples/validators/combobox-validators-example.component.html?raw'),
+    TypeScript: import("./examples/validators/combobox-validators-example.component.ts.raw.generated"),
+    HTML: import("./examples/validators/combobox-validators-example.component.html.raw.generated"),
   };
   readonly exampleWithBackendSearch: TuiDocExample = {
     TypeScript: import(
-      './examples/with-backend-search/combobox-with-backend-search-example.component.ts?raw'
+      "./examples/with-backend-search/combobox-with-backend-search-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/with-backend-search/combobox-with-backend-search-example.component.html?raw'),
+    HTML: import("./examples/with-backend-search/combobox-with-backend-search-example.component.html.raw.generated"),
   };
   readonly exampleWithListItemTemplate: TuiDocExample = {
     TypeScript: import(
-      './examples/with-list-item-template/combobox-with-list-item-template-example.component.ts?raw'
+      "./examples/with-list-item-template/combobox-with-list-item-template-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/with-list-item-template/combobox-with-list-item-template-example.component.html?raw'
+      "./examples/with-list-item-template/combobox-with-list-item-template-example.component.html.raw.generated"
     ),
   };
 

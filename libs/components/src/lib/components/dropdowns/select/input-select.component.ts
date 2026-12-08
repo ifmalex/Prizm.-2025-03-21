@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -122,7 +123,7 @@ import { prizmIconsMagnifyingGlass, prizmIconsTriangleDown } from '@prizm-ui/ico
         PrizmToObservablePipe,
         PrizmInputSelectOptionDirective,
         PrizmIconsFullComponent,
-        PrizmFocusableDirective,
+        PrizmFocusableDirective, PrizmActionLabelDirective
     ],
     providers: [
         {

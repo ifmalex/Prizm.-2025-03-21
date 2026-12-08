@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -36,7 +37,7 @@ import {
     PrizmInputCommonModule,
     PrizmButtonComponent,
     PrizmHintDirective,
-    PrizmIconsFullComponent,
+    PrizmIconsFullComponent, PrizmActionLabelDirective
   ],
 })
 export class PrizmNavigationMenuItemComponent<T> extends PrizmAbstractTestId {

@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -46,7 +47,7 @@ export type PrizmDateItemTemplate = {
         PrizmDataListComponent,
         PolymorphOutletDirective,
         PrizmDropdownHostComponent,
-        PrizmListingItemComponent,
+        PrizmListingItemComponent, PrizmActionLabelDirective
     ]
 })
 export class PrizmInputDateMultiComponent extends PrizmAbstractTestId implements OnInit {

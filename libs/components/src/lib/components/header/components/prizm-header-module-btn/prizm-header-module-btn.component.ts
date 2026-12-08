@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { IndicatorStatus } from '../../../indicator/indicator.models';
 
@@ -11,7 +12,7 @@ import { prizmIconsBell } from '@prizm-ui/icons/full/source';
   templateUrl: './prizm-header-module-btn.component.html',
   styleUrls: ['./prizm-header-module-btn.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PrizmButtonComponent, PrizmHintDirective],
+  imports: [PrizmButtonComponent, PrizmHintDirective, PrizmActionLabelDirective],
 })
 export class PrizmHeaderModuleBtnComponent {
   @Input() public icon = 'bell';

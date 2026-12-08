@@ -44,11 +44,11 @@ export class ToggleExampleComponent {
     ['', 'temp-selection-checkbox-marked-circle-chanel', 'angle-left', 'angle-right'];
   iconOn: PolymorphContent<PrizmContextWithImplicit<PrizmSizeL | PrizmSizeM>> = this.iconVariants[0];
   iconOff: PolymorphContent<PrizmContextWithImplicit<PrizmSizeL | PrizmSizeM>> = this.iconVariants[0];
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/toggle-base-example.component.ts?raw'),
-    HTML: import('./examples/base/toggle-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/toggle-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/toggle-base-example.component.html.raw.generated"),
   };
 
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);

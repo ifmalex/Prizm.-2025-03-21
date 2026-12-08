@@ -1,3 +1,4 @@
+import './paginator-i18n-example.component.doc-metadata.generated';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PRIZM_LANGUAGE, PRIZM_RUSSIAN_LANGUAGE } from '@prizm-ui/i18n';
 import { of } from 'rxjs';

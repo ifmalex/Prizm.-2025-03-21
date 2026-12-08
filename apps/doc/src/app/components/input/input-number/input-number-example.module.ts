@@ -1,3 +1,4 @@
+import './input-number-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -11,7 +12,7 @@ import { InputNumberCounterExampleComponent } from './examples/input-number-coun
 import { InputNumberCounterFloatExampleComponent } from './examples/input-number-counter-float-example/input-number-counter-float-example.component';
 import { InputNumberInvalidExampleComponent } from './examples/input-number-invalid-example/input-number-invalid-example.component';
 import { InputNumberMinMaxExampleComponent } from './examples/input-number-min-max-example/input-number-min-max-example.component';
-import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
+import { PrizmIfLanguageDirective, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { InputNumberDisabledExampleComponent } from './examples/disabled-example/input-number-disabled-example.component';
 
 @NgModule({
@@ -23,7 +24,7 @@ import { InputNumberDisabledExampleComponent } from './examples/disabled-example
     FormsModule,
     PrizmInputNumberModule,
     InputNumberDisabledExampleComponent,
-    PrizmIfLanguageDirective,
+    PrizmIfLanguageDirective, PrizmActionLabelDirective
   ],
   declarations: [
     InputNumberInvalidExampleComponent,

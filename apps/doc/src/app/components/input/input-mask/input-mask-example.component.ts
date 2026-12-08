@@ -55,14 +55,14 @@ export class InputMaskExampleComponent {
   public required = false;
 
   public readonly zyfraInputPhoneExample: TuiDocExample = {
-    TypeScript: import('./examples/input-phone-example/input-phone-example.component.ts?raw'),
-    HTML: import('./examples/input-phone-example/input-phone-example.component.html?raw'),
+    TypeScript: import("./examples/input-phone-example/input-phone-example.component.ts.raw.generated"),
+    HTML: import("./examples/input-phone-example/input-phone-example.component.html.raw.generated"),
   };
 
   public readonly zyfraInputMaskBasicExample: TuiDocExample = {
-    TypeScript: import('./examples/input-mask-basic-example/input-mask-basic-example.component.ts?raw'),
-    HTML: import('./examples/input-mask-basic-example/input-mask-basic-example.component.html?raw'),
+    TypeScript: import("./examples/input-mask-basic-example/input-mask-basic-example.component.ts.raw.generated"),
+    HTML: import("./examples/input-mask-basic-example/input-mask-basic-example.component.html.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

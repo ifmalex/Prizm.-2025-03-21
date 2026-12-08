@@ -319,7 +319,7 @@ export class PrizmCronHRExpressionDescriptor {
 
   protected getDayOfWeekDescription() {
     const daysOfWeekNames = this.i18n.daysOfTheWeek();
-    let description: string | null = null;
+    let description: string | null;
     if (this.expressionParts[5] == '*') {
       // DOW is specified as * so we will not generate a description and defer to DOM part.
       // Otherwise, we could get a contradiction like "on day 1 of the month, every day"
@@ -389,7 +389,7 @@ export class PrizmCronHRExpressionDescriptor {
             : this.i18n.commaX0ThroughX1(beginFrom);
         },
         s => {
-          let format: string | null = null;
+          let format: string | null;
           if (s.indexOf('#') > -1) {
             const dayOfWeekOfMonthNumber: string = s.substring(s.indexOf('#') + 1);
             format = this.i18n.commaOnThe(dayOfWeekOfMonthNumber).trim() + this.i18n.spaceX0OfTheMonth();
@@ -440,7 +440,7 @@ export class PrizmCronHRExpressionDescriptor {
   }
 
   protected getDayOfMonthDescription(): string | null {
-    let description: string | null = null;
+    let description: string | null;
     const expression: string = this.expressionParts[3];
 
     switch (expression) {

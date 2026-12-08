@@ -113,26 +113,26 @@ export class PrizmSliderExampleComponent {
   }
 
   readonly basicExample: TuiDocExample = {
-    TypeScript: import('./examples/slider-basic-example/slider-basic-example.component?raw'),
-    HTML: import('./examples/slider-basic-example/slider-basic-example.component.html?raw'),
+    TypeScript: import("./examples/slider-basic-example/slider-basic-example.component.raw.generated"),
+    HTML: import("./examples/slider-basic-example/slider-basic-example.component.html.raw.generated"),
   };
 
   readonly verticalExample: TuiDocExample = {
-    TypeScript: import('./examples/slider-vertical-example/slider-vertical-example.component?raw'),
-    HTML: import('./examples/slider-vertical-example/slider-vertical-example.component.html?raw'),
+    TypeScript: import("./examples/slider-vertical-example/slider-vertical-example.component.raw.generated"),
+    HTML: import("./examples/slider-vertical-example/slider-vertical-example.component.html.raw.generated"),
   };
 
   readonly stepExample: TuiDocExample = {
-    TypeScript: import('./examples/slider-step-example/slider-step-example.component?raw'),
-    HTML: import('./examples/slider-step-example/slider-step-example.component.html?raw'),
+    TypeScript: import("./examples/slider-step-example/slider-step-example.component.raw.generated"),
+    HTML: import("./examples/slider-step-example/slider-step-example.component.html.raw.generated"),
   };
 
   readonly rangeExample: TuiDocExample = {
-    TypeScript: import('./examples/slider-range-example/slider-range-example.component?raw'),
-    HTML: import('./examples/slider-range-example/slider-range-example.component.html?raw'),
+    TypeScript: import("./examples/slider-range-example/slider-range-example.component.raw.generated"),
+    HTML: import("./examples/slider-range-example/slider-range-example.component.html.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public updateValueOfControl(value: PrizmSliderValue): void {
     this.fc.setValue(value);

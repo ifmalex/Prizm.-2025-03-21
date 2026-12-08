@@ -1,3 +1,5 @@
+import './sidebar.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrizmAddonDocModule, prizmDocGenerateRoutes } from '@prizm-ui/doc';
@@ -38,7 +40,7 @@ import { PrizmSidebarOnlyConfirmButtonExampleComponent } from './examples/only-c
     PrizmRadioButtonComponent,
     RouterModule.forChild(prizmDocGenerateRoutes(SidebarComponent)),
     PrizmInputCommonModule,
-    PrizmInputSelectModule,
+    PrizmInputSelectModule, PrizmActionLabelDirective
   ],
   declarations: [
     PrizmSidebarOnlyConfirmButtonExampleComponent,

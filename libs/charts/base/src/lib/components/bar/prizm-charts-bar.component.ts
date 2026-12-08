@@ -79,7 +79,7 @@ export class PrizmChartsBarComponent<T extends Record<string, unknown>> extends 
   ) {
     super(injector);
     this.prizmChartThemeService.initIfNecessary();
-    this.init();
+    this.initializeInBrowser(injector, () => this.init());
   }
   public init(): void {
     this.origin_ = new Bar(this.elRef.nativeElement, {

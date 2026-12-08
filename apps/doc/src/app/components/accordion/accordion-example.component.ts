@@ -22,58 +22,58 @@ export class AccordionExampleComponent {
   public prizmAccordionHeaderExpandedBorderColor = '';
 
   public readonly exampleBasicAccordion: TuiDocExample = {
-    TypeScript: import('./examples/accordion-basic-example/accordion-basic-example.component?raw'),
-    HTML: import('./examples/accordion-basic-example/accordion-basic-example.component.html?raw'),
-    LESS: import('./examples/accordion-basic-example/accordion-basic-example.component.less?raw'),
+    TypeScript: import("./examples/accordion-basic-example/accordion-basic-example.component.raw.generated"),
+    HTML: import("./examples/accordion-basic-example/accordion-basic-example.component.html.raw.generated"),
+    LESS: import("./examples/accordion-basic-example/accordion-basic-example.component.less.raw.generated"),
   };
 
   public readonly exampleWithInstrumentsAccordion: TuiDocExample = {
     TypeScript: import(
-      './examples/accordion-with-instruments-example/accordion-with-instruments-example.component?raw'
+      "./examples/accordion-with-instruments-example/accordion-with-instruments-example.component.raw.generated"
     ),
     HTML: import(
-      './examples/accordion-with-instruments-example/accordion-with-instruments-example.component.html?raw'
+      "./examples/accordion-with-instruments-example/accordion-with-instruments-example.component.html.raw.generated"
     ),
     LESS: import(
-      './examples/accordion-with-instruments-example/accordion-with-instruments-example.component.less?raw'
+      "./examples/accordion-with-instruments-example/accordion-with-instruments-example.component.less.raw.generated"
     ),
   };
 
   public readonly exampleOneExpandedAccordion: TuiDocExample = {
     TypeScript: import(
-      './examples/accordion-single-expand-example/accordion-single-expand-example.component?raw'
+      "./examples/accordion-single-expand-example/accordion-single-expand-example.component.raw.generated"
     ),
     HTML: import(
-      './examples/accordion-single-expand-example/accordion-single-expand-example.component.html?raw'
+      "./examples/accordion-single-expand-example/accordion-single-expand-example.component.html.raw.generated"
     ),
     LESS: import(
-      './examples/accordion-single-expand-example/accordion-single-expand-example.component.less?raw'
+      "./examples/accordion-single-expand-example/accordion-single-expand-example.component.less.raw.generated"
     ),
   };
 
   public readonly exampleMultipleExpandedAccordion: TuiDocExample = {
     TypeScript: import(
-      './examples/accordion-multiple-expand-example/accordion-multiple-expand-example.component?raw'
+      "./examples/accordion-multiple-expand-example/accordion-multiple-expand-example.component.raw.generated"
     ),
     HTML: import(
-      './examples/accordion-multiple-expand-example/accordion-multiple-expand-example.component.html?raw'
+      "./examples/accordion-multiple-expand-example/accordion-multiple-expand-example.component.html.raw.generated"
     ),
     LESS: import(
-      './examples/accordion-multiple-expand-example/accordion-multiple-expand-example.component.less?raw'
+      "./examples/accordion-multiple-expand-example/accordion-multiple-expand-example.component.less.raw.generated"
     ),
   };
 
   public readonly accordionNested: TuiDocExample = {
-    TypeScript: import('./examples/nested/nested.component?raw'),
-    HTML: import('./examples/nested/nested.component.html?raw'),
+    TypeScript: import("./examples/nested/nested.component.raw.generated"),
+    HTML: import("./examples/nested/nested.component.html.raw.generated"),
   };
 
   public readonly customTitle: TuiDocExample = {
-    TypeScript: import('./examples/custom-title/custom-title.component?raw'),
-    HTML: import('./examples/custom-title/custom-title.component.html?raw'),
-    LESS: import('./examples/custom-title/custom-title.component.less?raw'),
-    MODULE: import('./examples/custom-title/custom-title.module?raw'),
+    TypeScript: import("./examples/custom-title/custom-title.component.raw.generated"),
+    HTML: import("./examples/custom-title/custom-title.component.html.raw.generated"),
+    LESS: import("./examples/custom-title/custom-title.component.less.raw.generated"),
+    MODULE: import("./examples/custom-title/custom-title.module.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }
