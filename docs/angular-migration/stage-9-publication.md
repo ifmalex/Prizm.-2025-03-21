@@ -31,6 +31,12 @@ GitHub connector не предоставляет операцию изменен
 [configure-pages](https://github.com/actions/configure-pages/blob/45bfe0192ca1faeb007ade9deae92b16b8254a0d/action.yml)
 требует отдельный token с admin/Pages permissions для enablement; обычный GITHUB_TOKEN
 не включает ранее выключенный сайт. Workflow не обходит это требование и не запрашивает PAT.
+Пользователь решил включить Pages позже. При выключенном сайте build проверяет artifact,
+записывает явное deferred-сообщение в summary, а deploy job пропускается. API ошибки при проверке
+metadata считаются ошибками, не маскируются как выключенный hosting.
+После включения Pages можно повторить build job вместе с зависимым deploy через
+[GitHub job rerun API](https://docs.github.com/en/rest/actions/workflow-runs#re-run-a-job-from-a-workflow-run)
+или Run workflow на main. Это не требует нового product commit.
 Текущее размещение считается завершённым только после успешного deploy и проверки публичного URL.
 
 ## Release archives
@@ -67,7 +73,7 @@ ng add, CSR/SSR сборки, hydration и browser сценариев без sou
 
 Новые native regression tests проверяют static route preparation и release gates, включая
 отрицательные сценарии. TypeScript и ESLint для hosting smoke проходят. Production Pages build
-подготовлен. Локально прошли 16 native tests и 21 browser test в Chromium/Firefox/WebKit:
+подготовлен. Локально прошли 19 native tests и 21 browser test в Chromium/Firefox/WebKit:
 каждый браузер проверяет HTTP 200 всех 125 маршрутов и шесть сценариев загрузки/reload/assets.
 Финальные hosted результаты и ссылки фиксируются в PR после завершения.
 Hosted CI и реальный deploy не объявляются успешными по одному локальному build.

@@ -14,6 +14,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
     env:
       HUSKY: '0'
       NX_DAEMON: 'false'
@@ -31,15 +33,21 @@ jobs:
       - run: npm install --global npm@11.19.0
       - run: npm ci --strict-peer-deps --no-audit --no-fund
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
-      - run: node --test tools/pages/prepare.test.cjs
+      - run: node --test tools/pages/*.test.cjs
       - run: npm run build:pages
       - run: npm run test:pages
+      - name: Check hosting availability
+        id: pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node tools/pages/status.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request'
         with:
           path: dist/apps/doc
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.pages_enabled == 'true'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

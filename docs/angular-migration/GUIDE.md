@@ -332,7 +332,9 @@ Browser smoke проверяет прямую загрузку, reload, стил
 на static server без SPA fallback в Chromium, Firefox и WebKit.
 Счётчик аналитики upstream в документации форка не используется.
 
-PR запускает только сборку и проверки сайта. После merge в main отдельный deploy job использует
+PR запускает только сборку и проверки сайта. Пока Pages выключен, main явно откладывает deploy
+и записывает причину в summary. После включения повторите build job с зависимым deploy либо
+запустите workflow вручную на main. Отдельный deploy job использует
 `github-pages` environment и минимальные pages/OIDC permissions. Процесс не публикует npm.
 Статус первого размещения и подготовки release archives — [этап 9](stage-9-publication.md).
 Шаблон release PR обновлён для Angular 22 и текущего форка; инструкции nx-mv v14–18 архивированы.
