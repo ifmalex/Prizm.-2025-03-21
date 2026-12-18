@@ -1,3 +1,4 @@
+import './base.component.doc-metadata.generated';
 import {
   Component,
   DestroyRef,

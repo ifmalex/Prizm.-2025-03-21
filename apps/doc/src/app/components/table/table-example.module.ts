@@ -1,3 +1,5 @@
+import './table-example.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TableExampleComponent } from './table-example.component';
@@ -86,7 +88,7 @@ import { PrizmIconsFullComponent } from '@prizm-ui/icons';
     PrizmColumnSettingsComponent,
     PrizmIconsFullComponent,
     PrizmInputLayoutInsertedDirective,
-    PrizmInputLayoutDateComponent,
+    PrizmInputLayoutDateComponent, PrizmActionLabelDirective
   ],
 })
 export class TableExampleModule {}

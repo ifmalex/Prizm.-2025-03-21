@@ -1,3 +1,5 @@
+import './switcher-example.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SwitcherExampleComponent } from './switcher-example.component';
@@ -56,7 +58,7 @@ import { PrizmOverflowHostDirective, PrizmOverflowItemDirective } from '@prizm-u
     PrizmOverflowItemDirective,
     PrizmDropdownHostComponent,
     PrizmDataListComponent,
-    PrizmListingItemComponent,
+    PrizmListingItemComponent, PrizmActionLabelDirective
   ],
 })
 export class SwitcherExampleModule {}

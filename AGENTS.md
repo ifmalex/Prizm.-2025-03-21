@@ -1,5 +1,34 @@
 # Правила работы с Prizm
 
+## После устранения несовместимостей Angular 22
+
+- Документация использует `@angular/build:application` и `@angular/build:dev-server`.
+  `doc:prepare-raw` готовит типизированные raw modules и source metadata перед build/test.
+  `npm start` также следит за изменениями исходников и метаданных. Webpack loaders больше не нужны.
+- Добавляя SDK imports в документацию, выполните
+  `node tools/angular-migration/generate-doc-metadata.cjs --wire`, затем проверьте добавленные imports.
+  `.raw.generated.ts` и `.doc-metadata.generated.ts` не коммитятся; документационные imports
+  автоматически исключаются из копируемых исходников примеров.
+- Для внешних директив live API явно регистрируйте inputs/outputs через
+  `prizmRegisterDocDirectiveMetadata`; компоненты имеют публичный `reflectComponentType` fallback.
+  Не возвращайте чтение `ɵcmp`/`ɵdir` или private поля CDK.
+- При изменениях DnD проверяйте сортировку, вложенный перенос, возврат из дочерней группы и запрет циклов.
+  Связь drag/list устанавливается публичными `dropContainer`, `removeItem` и `addItem`.
+  Публичный `cdkDropListHasAnchor` сохраняет source grid gap при вложенном переносе; проверяйте cleanup.
+  Sort predicate следует отдельным коллекциям условий/групп модели; не сдвигайте дочернюю область
+  родительской сортировкой. В browser test прокручивайте обе области в viewport до mouse down.
+- Icon controls получают явное доступное имя: `prizmActionLabel`, `aria-label` или видимый текст.
+  Для пользовательских действий используйте `iconLabels`/`ariaLabel`, переводы — `PRIZM_ACTION_LABELS`.
+- Cypress и старый plugin-e2e архивированы в legacy-ветке. Toast id/placement проверяется Playwright,
+  существующие генераторы — unit/native tests и установкой tarballs в независимый consumer.
+- SSR consumer имеет отдельные entry points и tsconfig с типами Node; клиент включает hydration/event replay.
+  Не подставляйте global DOM shims ради успешного SSR. Браузерные observers и storage должны иметь
+  корректный серверный путь. Проверяйте сохранение DOM-элементов и живые CVA после hydration.
+- Проверочный workflow остаётся read-only, не публикует npm и не выполняет Deploy.
+  Upstream Firebase project/targets и doc:deploy удалены; hosting форка настраивается отдельно.
+  Уведомления запускаются отдельно через `workflow_run` и используют только скрипт default branch.
+  Версия npm-релиза, internal peers и dist-tag по-прежнему требуют отдельного release-решения.
+
 Эти инструкции действуют во всём репозитории. Перед изменениями прочитайте
 [CONTRIBUTING.md](CONTRIBUTING.md), [CODESTYLE.md](CODESTYLE.md), конфигурацию затронутого проекта и
 инструкции `AGENTS.md` в его каталогах, если они есть. Прямые указания пользователя определяют объём задачи.
@@ -24,7 +53,7 @@
 - `libs/charts/base`, `libs/addons/query-builder` — графики и дополнительные компоненты.
 - `apps/doc`, `libs/doc/base` — приложение документации, примеры и интерактивное описание API.
 - `libs/plugin`, `libs/schematics`, `libs/ast`, `libs/nxmv`, `tools` — установщик, генераторы и инструменты.
-- `apps/doc-pw-e2e`, `apps/doc-e2e`, `apps/plugin-e2e` — браузерные и интеграционные проверки.
+- `apps/doc-pw-e2e` и `tools/angular-migration/consumer` — браузерные и интеграционные проверки.
 - `nxmv.json`, файлы и каталоги `.ng*`, `.github/workflows` — варианты сборки и автоматизация.
 
 ## Окружение и команды
@@ -44,7 +73,7 @@ Jest 30.5.2 и jest-preset-angular 17.0.3. В Volta закреплены Node 22
 
 ```sh
 npm ci --strict-peer-deps
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm start
 npx nx build components --configuration=production
 npx nx build doc --configuration=production
@@ -56,7 +85,6 @@ npx nx run-many --target=build --all
 npx nx run-many --target=test --all --runInBand --skip-nx-cache
 npx nx run-many --target=lint --all --skip-nx-cache
 npx nx ts-check doc-pw-e2e --skip-nx-cache
-npx nx ts-check doc-e2e --skip-nx-cache
 npm run doc:e2e:pw
 node tools/angular-migration/audit-templates.cjs
 npm run audit:packages
@@ -72,11 +100,11 @@ npm run ci:consumer
 - Для `nx affected` используйте актуальную базу: в новой линии Nx defaultBase — main.
   Проверочный CI выполняет все targets и не зависит от ошибочно выбранной affected-базы.
 - Браузерный target использует установленный Playwright через `nx:run-commands`, собирает документацию
-  и проверяет production build на локальном сервере. Chromium устанавливается отдельной командой выше.
-- У восьми проектов пока нет unit-тестов, а часть старых тестов отключена. `passWithNoTests` отражает
+  и проверяет production build на локальном сервере. Chromium, Firefox и WebKit устанавливаются отдельной командой выше.
+- Некоторые проекты пока не имеют unit-тестов; прежние 17 skips восстановлены. `passWithNoTests` отражает
   отсутствие тестов и не считается покрытием; новые пропуски не добавляйте для получения зелёного запуска.
 - Не запускайте цели `deploy` и публикацию npm как часть локальных проверок.
-- Nx 24 использует inferred tasks для Jest, ESLint и Cypress. Не возвращайте удалённые executors.
+- Nx 24 использует inferred tasks для Jest и ESLint. Не возвращайте удалённые executors.
   ESLint настроен через `eslint.config.mjs`; TypeScript использует bundler resolution без baseUrl.
   Не включайте isolatedModules ради зелёного Jest: проверка типов сохранена и проверена отрицательным контролем.
   Документация сохраняет ZoneJS и явный Eager вместо смены поведения на стандартный OnPush Angular 22.

@@ -1,3 +1,4 @@
+import { PRIZM_REPOSITORY_URL } from '../../repository';
 import { WA_LOCAL_STORAGE } from '@ng-web-apis/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, Inject } from '@angular/core';
 import { debounceTime, filter, map } from 'rxjs/operators';
@@ -21,6 +22,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   standalone: false,
 })
 export class LogoComponent {
+  public readonly repositoryUrl = PRIZM_REPOSITORY_URL;
   readonly isNight$ = this.themeSwitcher.change$.pipe(
     filter(i => i.el === this.themeSwitcher.rootElement),
     map(i => i.theme === 'dark'),

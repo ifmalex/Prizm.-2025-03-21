@@ -19,20 +19,20 @@ export class CheckboxExampleComponent {
   public size: TCheckboxSize = this.sizeVariants[0];
 
   readonly exampleBasicCheckbox: TuiDocExample = {
-    TypeScript: import('./examples/checkbox-basic-example/checkbox-basic-example.component?raw'),
-    HTML: import('./examples/checkbox-basic-example/checkbox-basic-example.component.html?raw'),
+    TypeScript: import("./examples/checkbox-basic-example/checkbox-basic-example.component.raw.generated"),
+    HTML: import("./examples/checkbox-basic-example/checkbox-basic-example.component.html.raw.generated"),
   };
 
   readonly checkboxGroup: TuiDocExample = {
-    TypeScript: import('./examples/checkbox-group-example/checkbox-group-example.component?raw'),
-    HTML: import('./examples/checkbox-group-example/checkbox-group-example.component.html?raw'),
+    TypeScript: import("./examples/checkbox-group-example/checkbox-group-example.component.raw.generated"),
+    HTML: import("./examples/checkbox-group-example/checkbox-group-example.component.html.raw.generated"),
   };
 
   readonly exampleReactiveFormCheckbox: TuiDocExample = {
-    TypeScript: import('./examples/checkbox-form-example/checkbox-form-example.component?raw'),
-    HTML: import('./examples/checkbox-form-example/checkbox-form-example.component.html?raw'),
-    LESS: import('./examples/checkbox-form-example/checkbox-form-example.component.less?raw'),
+    TypeScript: import("./examples/checkbox-form-example/checkbox-form-example.component.raw.generated"),
+    HTML: import("./examples/checkbox-form-example/checkbox-form-example.component.html.raw.generated"),
+    LESS: import("./examples/checkbox-form-example/checkbox-form-example.component.less.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

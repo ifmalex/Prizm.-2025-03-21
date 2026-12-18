@@ -3,11 +3,13 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const repo = path.resolve(__dirname, '../../..');
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const { npmCommand } = require('../npm-command.cjs');
+const npm = 'npm';
 const stateFile = path.join(repo, 'dist/consumer-state.json');
 const phase = process.argv.find(arg => arg.startsWith('--phase='))?.split('=')[1] || 'all';
 const checks = [];
 function run(command, args, cwd, extra = {}) {
+  if (command === npm) [command, args] = npmCommand(args);
   console.log(`\nConsumer check: ${command} ${args.join(' ')}`);
   const start = Date.now();
   const result = spawnSync(command, args, {
@@ -99,6 +101,7 @@ try {
   run(process.execPath, ['tooling-smoke.cjs'], consumer);
   build('zoneless');
   build('zone');
+  build('ssr');
   run(process.execPath, [...ng, 'test', '--watch=false'], consumer);
   browser();
   // The manual setup has already been tested. Verify that ng add supplies the styles itself.
@@ -149,6 +152,7 @@ try {
   run(process.execPath, ['tooling-smoke.cjs', '--after-ng-add'], consumer);
   build('zoneless');
   build('zone');
+  build('ssr');
   run(
     process.execPath,
     [path.join(__dirname, 'audit.cjs'), consumer, path.join(state.packages, 'manifest.json')],

@@ -12,11 +12,11 @@ import { PrizmThemeService } from '@prizm-ui/theme';
 export class RadialBarComponent {
   public width = 400;
   public height = 300;
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleOutline: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-radial-bar-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-radial-bar-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-radial-bar-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-radial-bar-example.component.html.raw.generated"),
   };
 
   public data: PrizmChartsRadialBarItem[] = [

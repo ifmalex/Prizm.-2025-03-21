@@ -16,13 +16,13 @@ import { prizmIconsMusic } from '@prizm-ui/icons/base/source';
 })
 export class NavigationExampleComponent {
   public readonly exampleNavigationBasic: Record<string, TuiRawLoaderContent> = {
-    TypeScript: import('./examples/navigation-basic-example/navigation-basic-example.component?raw'),
-    Module: import('./examples/navigation-basic-example/navigation-basic-example.module?raw'),
-    HTML: import('./examples/navigation-basic-example/navigation-basic-example.component.html?raw'),
-    LESS: import('./examples/navigation-basic-example/navigation-basic-example.component.less?raw'),
+    TypeScript: import("./examples/navigation-basic-example/navigation-basic-example.component.raw.generated"),
+    Module: import("./examples/navigation-basic-example/navigation-basic-example.module.raw.generated"),
+    HTML: import("./examples/navigation-basic-example/navigation-basic-example.component.html.raw.generated"),
+    LESS: import("./examples/navigation-basic-example/navigation-basic-example.component.less.raw.generated"),
   };
 
-  public readonly setupModule: TuiRawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: TuiRawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public navigationTree: INavigationTree[] = NAVIGATION_EXAMPLE;
   activeElement = NAVIGATION_EXAMPLE[1];

@@ -36,7 +36,7 @@ import { PrizmCronPeriod, PrizmCronTabItem, PrizmCronTabSpecifiedList } from './
 import { PrizmCronUiDayState } from './cron-ui-day.state';
 import { prizmDefaultProp } from '@prizm-ui/core';
 import { asapScheduler, BehaviorSubject, combineLatest, concat, Observable, Subject, timer } from 'rxjs';
-import { PRIZM_LANGUAGE, PrizmLanguage, PrizmLanguageCron } from '@prizm-ui/i18n';
+import { PRIZM_LANGUAGE, PrizmLanguage, PrizmLanguageCron, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { prizmCronHRToString } from '../cron-human-readable/human-readable/crons-i18n';
 import { PRIZM_CALENDAR_MONTHS, PRIZM_CRON, PRIZM_MONTHS } from '../../tokens';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
@@ -74,7 +74,7 @@ import { AsyncPipe } from '@angular/common';
         PrizmCronHumanReadablePipe,
         PrizmCronInnerModule,
         PrizmCronMonthPipe,
-        PrizmCronWeekPipe,
+        PrizmCronWeekPipe, PrizmActionLabelDirective
     ]
 })
 export class PrizmCronComponent extends PrizmAbstractTestId implements OnInit, AfterViewInit {

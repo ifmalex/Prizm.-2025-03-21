@@ -74,7 +74,7 @@ export class PrizmChartsScatterComponent<
   ) {
     super(injector);
     this.prizmChartThemeService.initIfNecessary();
-    this.init();
+    this.initializeInBrowser(injector, () => this.init());
   }
 
   private init(): void {

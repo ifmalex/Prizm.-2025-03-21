@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -43,7 +44,7 @@ import { PrizmButtonComponent } from '../../button';
         PrizmFocusableDirective,
         PrizmPreventDefaultDirective,
         PrizmButtonComponent,
-        PrizmHintDirective,
+        PrizmHintDirective, PrizmActionLabelDirective
     ]
 })
 export class PrizmPrimitiveSpinButtonComponent extends AbstractPrizmInteractive {

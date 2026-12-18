@@ -77,29 +77,29 @@ export class HintExampleComponent {
 
   public prizmHint: PolymorphContent = this.prizmHintVariants[0];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBasic: TuiDocExample = {
-    TypeScript: import('./examples/base/hint-base-example.component.ts?raw'),
-    HTML: import('./examples/base/hint-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/hint-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/hint-base-example.component.html.raw.generated"),
   };
 
   readonly exampleChangeTheme: TuiDocExample = {
-    TypeScript: import('./examples/change-theme/hint-change-theme-example.component.ts?raw'),
-    HTML: import('./examples/change-theme/hint-change-theme-example.component.html?raw'),
+    TypeScript: import("./examples/change-theme/hint-change-theme-example.component.ts.raw.generated"),
+    HTML: import("./examples/change-theme/hint-change-theme-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTemplate: TuiDocExample = {
-    TypeScript: import('./examples/with-template/hint-with-template-example.component.ts?raw'),
-    HTML: import('./examples/with-template/hint-with-template-example.component.html?raw'),
+    TypeScript: import("./examples/with-template/hint-with-template-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-template/hint-with-template-example.component.html.raw.generated"),
   };
   readonly exampleWithContext: TuiDocExample = {
-    TypeScript: import('./examples/with-custom-context/hint-with-custom-context-example.component.ts?raw'),
-    HTML: import('./examples/with-custom-context/hint-with-custom-context-example.component.html?raw'),
+    TypeScript: import("./examples/with-custom-context/hint-with-custom-context-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-custom-context/hint-with-custom-context-example.component.html.raw.generated"),
   };
 
   readonly exampleWithComponent: TuiDocExample = {
-    TypeScript: import('./examples/with-component/hint-with-component-example.component.ts?raw'),
-    HTML: import('./examples/with-component/hint-with-component-example.component.html?raw'),
+    TypeScript: import("./examples/with-component/hint-with-component-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-component/hint-with-component-example.component.html.raw.generated"),
   };
 }

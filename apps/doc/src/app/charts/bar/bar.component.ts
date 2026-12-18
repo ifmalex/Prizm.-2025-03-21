@@ -45,19 +45,19 @@ export class BarComponent {
   ];
   public yField = 'type';
   public xField = 'sales';
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleOutline: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-bar-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-bar-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-bar-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-bar-example.component.html.raw.generated"),
   };
   readonly exampleStacked: TuiDocExample = {
-    TypeScript: import('./examples/stacked/prizm-charts-stacked-bar-example.component.ts?raw'),
-    HTML: import('./examples/stacked/prizm-charts-stacked-bar-example.component.html?raw'),
+    TypeScript: import("./examples/stacked/prizm-charts-stacked-bar-example.component.ts.raw.generated"),
+    HTML: import("./examples/stacked/prizm-charts-stacked-bar-example.component.html.raw.generated"),
   };
   readonly exampleGroup: TuiDocExample = {
-    TypeScript: import('./examples/group/prizm-charts-group-bar-example.component.ts?raw'),
-    HTML: import('./examples/group/prizm-charts-group-bar-example.component.html?raw'),
+    TypeScript: import("./examples/group/prizm-charts-group-bar-example.component.ts.raw.generated"),
+    HTML: import("./examples/group/prizm-charts-group-bar-example.component.html.raw.generated"),
   };
   height = 300;
   width: number | null = null;

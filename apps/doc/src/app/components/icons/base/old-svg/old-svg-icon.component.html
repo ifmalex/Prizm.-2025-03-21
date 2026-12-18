@@ -11,7 +11,17 @@
   <h4 class="title">Иконки - {{ existIcons.length }}</h4>
   <div class="icons" [class.show-only-hide]="showOnlyHide">
     @for (obj of existIcons; track obj) {
-      <div class="icon-def" (click)="copy(obj.new)">
+      <div
+        role="button"
+        tabindex="0"
+        (keydown.enter)="$event.target === $event.currentTarget && $any($event.currentTarget).click()"
+        (keydown.space)="
+          $event.target === $event.currentTarget && $event.preventDefault();
+          $event.target === $event.currentTarget && $any($event.currentTarget).click()
+        "
+        class="icon-def"
+        (click)="copy(obj.new)"
+      >
         <prizm-icons [size]="24" [name]="obj.old"></prizm-icons>
         <div class="name">{{ obj.old }}</div>
       </div>

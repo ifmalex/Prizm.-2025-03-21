@@ -1,3 +1,4 @@
+import './textarea-autosize-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';

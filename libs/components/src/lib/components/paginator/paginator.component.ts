@@ -21,7 +21,7 @@ import {
 } from './interfaces/prizm-paginator.interface';
 import { PolymorphContent, PolymorphOutletDirective } from '../../directives';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
-import { PrizmLanguagePaginator } from '@prizm-ui/i18n';
+import { PrizmLanguagePaginator, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { PRIZM_PAGINATOR } from '../../tokens';
 import { prizmI18nInitWithKey } from '../../services';
 import { CommonModule } from '@angular/common';
@@ -53,7 +53,7 @@ import { prizmDefaultProp } from '@prizm-ui/core';
         ReactiveFormsModule,
         FormsModule,
         PrizmButtonComponent,
-        PrizmPluckPipe,
+        PrizmPluckPipe, PrizmActionLabelDirective
     ]
 })
 export class PrizmPaginatorComponent extends PrizmAbstractTestId implements OnInit {

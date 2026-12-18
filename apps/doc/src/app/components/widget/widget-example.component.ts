@@ -6,11 +6,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsUserCircle, prizmIconsUsersKey } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-widget-example',
-    templateUrl: './widget-example.component.html',
-    styleUrls: ['./widget-example.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'prizm-widget-example',
+  templateUrl: './widget-example.component.html',
+  styleUrls: ['./widget-example.component.less'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class WidgetExampleComponent {
   public header = 'Содержимое виджета';
@@ -21,23 +21,27 @@ export class WidgetExampleComponent {
     '',
     ['users-key'],
   ];
+  public iconLabels: Readonly<Record<string, string>> = {
+    'user-circle': 'Open user profile',
+    'users-key': 'Manage access',
+  };
   public content = 'Содержимое виджета';
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md.raw.generated');
 
   public readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/widget-base-example.component.ts?raw'),
-    HTML: import('./examples/base/widget-base-example.component.html?raw'),
+    TypeScript: import('./examples/base/widget-base-example.component.ts.raw.generated'),
+    HTML: import('./examples/base/widget-base-example.component.html.raw.generated'),
   };
 
   public readonly exampleWithButtons: TuiDocExample = {
-    TypeScript: import('./examples/with-buttons/widget-with-buttons-example.component.ts?raw'),
-    HTML: import('./examples/with-buttons/widget-with-buttons-example.component.html?raw'),
+    TypeScript: import('./examples/with-buttons/widget-with-buttons-example.component.ts.raw.generated'),
+    HTML: import('./examples/with-buttons/widget-with-buttons-example.component.html.raw.generated'),
   };
 
   public readonly exampleWithTemplates: TuiDocExample = {
-    TypeScript: import('./examples/with-templates/widget-with-templates-example.component.ts?raw'),
-    HTML: import('./examples/with-templates/widget-with-templates-example.component.html?raw'),
+    TypeScript: import('./examples/with-templates/widget-with-templates-example.component.ts.raw.generated'),
+    HTML: import('./examples/with-templates/widget-with-templates-example.component.html.raw.generated'),
   };
 
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);

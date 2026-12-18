@@ -46,35 +46,35 @@ export class ButtonComponent {
   minWidth = 'unset';
   showLoader = false;
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleOutline: TuiDocExample = {
-    TypeScript: import('./examples/outline/outline-buttons-example.component.ts?raw'),
-    HTML: import('./examples/outline/outline-buttons-example.component.html?raw'),
+    TypeScript: import("./examples/outline/outline-buttons-example.component.ts.raw.generated"),
+    HTML: import("./examples/outline/outline-buttons-example.component.html.raw.generated"),
   };
 
   readonly exampleFilled: TuiDocExample = {
-    TypeScript: import('./examples/filled/filled-buttons-example.component.ts?raw'),
-    HTML: import('./examples/filled/filled-buttons-example.component.html?raw'),
+    TypeScript: import("./examples/filled/filled-buttons-example.component.ts.raw.generated"),
+    HTML: import("./examples/filled/filled-buttons-example.component.html.raw.generated"),
   };
 
   readonly exampleGhost: TuiDocExample = {
-    TypeScript: import('./examples/ghost/ghost-buttons-example.component.ts?raw'),
-    HTML: import('./examples/ghost/ghost-buttons-example.component.html?raw'),
+    TypeScript: import("./examples/ghost/ghost-buttons-example.component.ts.raw.generated"),
+    HTML: import("./examples/ghost/ghost-buttons-example.component.html.raw.generated"),
   };
 
   readonly exampleIcons: TuiDocExample = {
-    TypeScript: import('./examples/icons/icons-buttons-example.component.ts?raw'),
-    HTML: import('./examples/icons/icons-buttons-example.component.html?raw'),
+    TypeScript: import("./examples/icons/icons-buttons-example.component.ts.raw.generated"),
+    HTML: import("./examples/icons/icons-buttons-example.component.html.raw.generated"),
   };
 
   readonly exampleCounter: TuiDocExample = {
-    TypeScript: import('./examples/counter/button-with-counter-example.component.ts?raw'),
-    HTML: import('./examples/counter/button-with-counter-example.component.html?raw'),
+    TypeScript: import("./examples/counter/button-with-counter-example.component.ts.raw.generated"),
+    HTML: import("./examples/counter/button-with-counter-example.component.html.raw.generated"),
   };
 
   readonly exampleOverflow: TuiDocExample = {
-    TypeScript: import('./examples/overflow/button-text-overflow-example.component.ts?raw'),
-    HTML: import('./examples/overflow/button-text-overflow-example.component.html?raw'),
+    TypeScript: import("./examples/overflow/button-text-overflow-example.component.ts.raw.generated"),
+    HTML: import("./examples/overflow/button-text-overflow-example.component.html.raw.generated"),
   };
 }

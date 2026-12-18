@@ -65,16 +65,16 @@
   <div class="block">
     <div>
       @if (value$ | async; as value) {
-        <label prizmProgressLabel>
+        <span prizmProgressLabel>
           <span class="percent">{{ value }}%</span>
 
           <prizm-progress-circle [max]="max" [value]="value" size="xl"></prizm-progress-circle>
-        </label>
+        </span>
       }
     </div>
     <div>
       @if (value$ | async; as value) {
-        <label prizmProgressLabel>
+        <span prizmProgressLabel>
           <span class="percent">{{ value }}%</span>
           <prizm-progress-circle
             [max]="max"
@@ -82,7 +82,7 @@
             [value]="value"
             size="l"
           ></prizm-progress-circle>
-        </label>
+        </span>
       }
     </div>
   </div>

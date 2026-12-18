@@ -19,6 +19,7 @@
   <prizm-dropdown-host [(isOpen)]="openList" [content]="dropdown">
     @if ((overflowHost.hiddenElements$ | async)?.length) {
       <button
+        prizmActionLabel="more"
         class="show-more-btn"
         [icon]="'ellipsis-v'"
         (click)="toggle()"

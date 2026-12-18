@@ -13,7 +13,15 @@
         (ngModelChange)="onMode($event)"
       />
     </label>
-    <a class="app-link" tuiLink tuiTheme="light" href="https://github.com/zyfra/Prizm" target="_blank">
+    <a
+      class="app-link"
+      tuiLink
+      tuiTheme="light"
+      [href]="repositoryUrl"
+      aria-label="GitHub repository"
+      rel="noopener noreferrer"
+      target="_blank"
+    >
       <img class="app-github" src="assets/images/git.svg" alt="" />
     </a>
   </ng-container>

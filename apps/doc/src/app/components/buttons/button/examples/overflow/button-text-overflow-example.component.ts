@@ -1,3 +1,4 @@
+import './button-text-overflow-example.component.doc-metadata.generated';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmButtonComponent, PrizmHintOnOverflowDirective } from '@prizm-ui/components';
 

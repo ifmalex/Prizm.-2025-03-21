@@ -30,7 +30,7 @@ import { PrizmScrollbarComponent } from '../../scrollbar';
 import { PrizmOverlayComponent } from '../../../modules/overlay/overlay.component';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsXmark } from '@prizm-ui/icons/full/source';
-import { prizmI18nInitWithKey, PrizmLanguageDialogs } from '@prizm-ui/i18n';
+import { prizmI18nInitWithKey, PrizmLanguageDialogs, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 
 @Component({
   host: { 'animate.enter': 'prizm-dialog-enter' },
@@ -49,7 +49,7 @@ import { prizmI18nInitWithKey, PrizmLanguageDialogs } from '@prizm-ui/i18n';
     PrizmButtonComponent,
     PrizmFocusTrapDirective,
     PrizmScrollbarComponent,
-    PrizmHintOnOverflowDirective,
+    PrizmHintOnOverflowDirective, PrizmActionLabelDirective
   ],
 })
 export class PrizmSidebarComponent<DATA = unknown> extends PrizmAbstractTestId {

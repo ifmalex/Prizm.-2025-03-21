@@ -8,6 +8,8 @@ const test = base.extend<{ applicationErrors: void }>({
         if (message.type() === 'error') errors.push(message.text());
       });
       page.on('response', response => {
+        const serverErrors = response.headers()['x-prizm-ssr-errors'];
+        if (serverErrors && serverErrors !== '0') errors.push(`SSR errors: ${serverErrors} ${response.url()}`);
         if (response.status() >= 400 && new URL(response.url()).hostname === '127.0.0.1')
           errors.push(`${response.status()} ${response.url()}`);
       });

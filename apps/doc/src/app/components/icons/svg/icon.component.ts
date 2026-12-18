@@ -106,19 +106,19 @@ export class IconComponent implements OnInit {
     },
   ];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleFont: TuiDocExample = {
-    TypeScript: import('./examples/base/icon-base-example.component.ts?raw'),
-    HTML: import('./examples/base/icon-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/icon-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/icon-base-example.component.html.raw.generated"),
   };
   readonly exampleSvg: TuiDocExample = {
-    TypeScript: import('./examples/svg/icon-svg-example.component.ts?raw'),
-    HTML: import('./examples/svg/icon-svg-example.component.html?raw'),
+    TypeScript: import("./examples/svg/icon-svg-example.component.ts.raw.generated"),
+    HTML: import("./examples/svg/icon-svg-example.component.html.raw.generated"),
   };
   readonly exampleMigration: TuiDocExample = {
-    TypeScript: import('./examples/migrate/icon-migrate-example.component.ts?raw'),
-    HTML: import('./examples/migrate/icon-migrate-example.component.html?raw'),
+    TypeScript: import("./examples/migrate/icon-migrate-example.component.ts.raw.generated"),
+    HTML: import("./examples/migrate/icon-migrate-example.component.html.raw.generated"),
   };
 
   constructor(

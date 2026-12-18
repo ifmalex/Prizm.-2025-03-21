@@ -16,5 +16,14 @@
   },
   "engines": {
     "node": ">=22.22.3"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ifmalex/Prizm.-2025-03-21.git",
+    "directory": "libs/ast"
+  },
+  "bugs": {
+    "url": "https://github.com/ifmalex/Prizm.-2025-03-21/issues"
+  },
+  "homepage": "https://github.com/ifmalex/Prizm.-2025-03-21#readme"
 }

@@ -24,11 +24,17 @@
     [disabled]="_counterOptions.disabled"
     [maxValue]="_counterOptions.maxValue"
   ></prizm-counter>
-  @if (closable && !disabled) {
-    <div class="page__cancel" [prizmHint]="closeText$ | async" (click)="onClose($event)">
-      <ng-container *polymorphOutlet="closeIcon; context: $any({ idx: idx$ | async, tab: this })">
-        <prizm-icons-full class="icon" [name]="$any(closeIcon)" [size]="16"></prizm-icons-full>
-      </ng-container>
-    </div>
-  }
 </button>
+@if (closable && !disabled) {
+  <button
+    type="button"
+    class="page__cancel"
+    [attr.aria-label]="closeText$ | async"
+    [prizmHint]="closeText$ | async"
+    (click)="onClose($event)"
+  >
+    <ng-container *polymorphOutlet="closeIcon; context: $any({ idx: idx$ | async, tab: this })">
+      <prizm-icons-full class="icon" [name]="$any(closeIcon)" [size]="16"></prizm-icons-full>
+    </ng-container>
+  </button>
+}

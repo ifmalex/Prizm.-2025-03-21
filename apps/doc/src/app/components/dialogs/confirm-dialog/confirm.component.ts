@@ -100,31 +100,31 @@ export class ConfirmComponent implements AfterViewInit {
 
   readonly items = ['One', 'Two', 'Three'];
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/base.component.ts?raw'),
-    HTML: import('./examples/base/base.component.html?raw'),
+    TypeScript: import("./examples/base/base.component.ts.raw.generated"),
+    HTML: import("./examples/base/base.component.html.raw.generated"),
   };
   public readonly exampleCustomButton: TuiDocExample = {
-    TypeScript: import('./examples/custom-button/custom-button.component.ts?raw'),
-    HTML: import('./examples/custom-button/custom-button.component.html?raw'),
+    TypeScript: import("./examples/custom-button/custom-button.component.ts.raw.generated"),
+    HTML: import("./examples/custom-button/custom-button.component.html.raw.generated"),
   };
 
   public readonly exampleHorizontal: TuiDocExample = {
-    TypeScript: import('./examples/horizontal/horizontal.component.ts?raw'),
-    HTML: import('./examples/horizontal/horizontal.component.html?raw'),
+    TypeScript: import("./examples/horizontal/horizontal.component.ts.raw.generated"),
+    HTML: import("./examples/horizontal/horizontal.component.html.raw.generated"),
   };
 
   public readonly exampleFooterTemplate: TuiDocExample = {
-    TypeScript: import('./examples/footer-template/footer-template.component.ts?raw'),
-    HTML: import('./examples/footer-template/footer-template.component.html?raw'),
+    TypeScript: import("./examples/footer-template/footer-template.component.ts.raw.generated"),
+    HTML: import("./examples/footer-template/footer-template.component.html.raw.generated"),
   };
 
   public readonly exampleFull: TuiDocExample = {
-    TypeScript: import('./examples/full/full.component.ts?raw'),
-    HTML: import('./examples/full/full.component.html?raw'),
-    MODULE: import('./examples/full/full.module?raw'),
+    TypeScript: import("./examples/full/full.component.ts.raw.generated"),
+    HTML: import("./examples/full/full.component.html.raw.generated"),
+    MODULE: import("./examples/full/full.module.raw.generated"),
   };
 
   private readonly destroyRef = inject(DestroyRef);

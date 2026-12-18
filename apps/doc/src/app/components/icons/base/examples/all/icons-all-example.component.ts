@@ -1,3 +1,4 @@
+import './icons-all-example.component.doc-metadata.generated';
 import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsComponent, PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmIconsFullRegistry, PrizmIconsRegistry } from '@prizm-ui/icons/core';

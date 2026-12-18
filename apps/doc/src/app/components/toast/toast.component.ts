@@ -17,41 +17,41 @@ import { prizmPure } from '@prizm-ui/core';
     standalone: false
 })
 export class ToastComponent {
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleMessageInfo: TuiDocExample = {
-    TypeScript: import('./examples/message-info-example/message-info-example.component.ts?raw'),
-    HTML: import('./examples/message-info-example/message-info-example.component.html?raw'),
+    TypeScript: import("./examples/message-info-example/message-info-example.component.ts.raw.generated"),
+    HTML: import("./examples/message-info-example/message-info-example.component.html.raw.generated"),
   };
 
   readonly exampleMessageWarning: TuiDocExample = {
-    TypeScript: import('./examples/message-warning-example/message-warning-example.component.ts?raw'),
-    HTML: import('./examples/message-warning-example/message-warning-example.component.html?raw'),
+    TypeScript: import("./examples/message-warning-example/message-warning-example.component.ts.raw.generated"),
+    HTML: import("./examples/message-warning-example/message-warning-example.component.html.raw.generated"),
   };
 
   readonly exampleMessageDanger: TuiDocExample = {
-    TypeScript: import('./examples/message-danger-example/message-danger-example.component.ts?raw'),
-    HTML: import('./examples/message-danger-example/message-danger-example.component.html?raw'),
+    TypeScript: import("./examples/message-danger-example/message-danger-example.component.ts.raw.generated"),
+    HTML: import("./examples/message-danger-example/message-danger-example.component.html.raw.generated"),
   };
 
   readonly exampleMessageSuccess: TuiDocExample = {
-    TypeScript: import('./examples/message-success-example/message-success-example.component.ts?raw'),
-    HTML: import('./examples/message-success-example/message-success-example.component.html?raw'),
+    TypeScript: import("./examples/message-success-example/message-success-example.component.ts.raw.generated"),
+    HTML: import("./examples/message-success-example/message-success-example.component.html.raw.generated"),
   };
 
   readonly exampleMessageSecondary: TuiDocExample = {
-    TypeScript: import('./examples/message-secondary-example/message-secondary-example.component.ts?raw'),
-    HTML: import('./examples/message-secondary-example/message-secondary-example.component.html?raw'),
+    TypeScript: import("./examples/message-secondary-example/message-secondary-example.component.ts.raw.generated"),
+    HTML: import("./examples/message-secondary-example/message-secondary-example.component.html.raw.generated"),
   };
 
   readonly exampleToast: TuiDocExample = {
-    TypeScript: import('./examples/toast-example/toast-example.component.ts?raw'),
-    HTML: import('./examples/toast-example/toast-example.component.html?raw'),
+    TypeScript: import("./examples/toast-example/toast-example.component.ts.raw.generated"),
+    HTML: import("./examples/toast-example/toast-example.component.html.raw.generated"),
   };
 
   readonly exampleInnerHtml: TuiDocExample = {
-    TypeScript: import('./examples/inner-html/toast-inner-html-example.component.ts?raw'),
-    HTML: import('./examples/inner-html/toast-inner-html-example.component.html?raw'),
+    TypeScript: import("./examples/inner-html/toast-inner-html-example.component.ts.raw.generated"),
+    HTML: import("./examples/inner-html/toast-inner-html-example.component.html.raw.generated"),
   };
 
   readonly appearanceVariants: ReadonlyArray<PrizmToastAppearance> = [

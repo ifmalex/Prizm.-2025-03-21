@@ -52,16 +52,16 @@ export class SplitButtonComponent {
   content = 'Button Name';
   showLoader = false;
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleSplit: TuiDocExample = {
-    TypeScript: import('./examples/split/split-buttons-example.component.ts?raw'),
-    HTML: import('./examples/split/split-buttons-example.component.html?raw'),
+    TypeScript: import("./examples/split/split-buttons-example.component.ts.raw.generated"),
+    HTML: import("./examples/split/split-buttons-example.component.html.raw.generated"),
   };
 
   readonly exampleWithDropdown: TuiDocExample = {
-    TypeScript: import('./examples/with-dropdown/split-buttons-with-dropdown-example.component?raw'),
-    HTML: import('./examples/with-dropdown/split-buttons-with-dropdown-example.component.html?raw'),
-    Module: import('./examples/with-dropdown/split-buttons-with-dropdown-example.module?raw'),
+    TypeScript: import("./examples/with-dropdown/split-buttons-with-dropdown-example.component.raw.generated"),
+    HTML: import("./examples/with-dropdown/split-buttons-with-dropdown-example.component.html.raw.generated"),
+    Module: import("./examples/with-dropdown/split-buttons-with-dropdown-example.module.raw.generated"),
   };
 }

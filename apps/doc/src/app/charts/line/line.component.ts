@@ -448,21 +448,21 @@ export class LineComponent {
     },
   ];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-line-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-line-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-line-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-line-example.component.html.raw.generated"),
   };
 
   readonly exampleSmooth: TuiDocExample = {
-    TypeScript: import('./examples/smooth/prizm-charts-line-smooth-example.component.ts?raw'),
-    HTML: import('./examples/smooth/prizm-charts-line-smooth-example.component.html?raw'),
+    TypeScript: import("./examples/smooth/prizm-charts-line-smooth-example.component.ts.raw.generated"),
+    HTML: import("./examples/smooth/prizm-charts-line-smooth-example.component.html.raw.generated"),
   };
 
   readonly exampleSeries: TuiDocExample = {
-    TypeScript: import('./examples/series/prizm-charts-line-series-example.component.ts?raw'),
-    HTML: import('./examples/series/prizm-charts-line-series-example.component.html?raw'),
+    TypeScript: import("./examples/series/prizm-charts-line-series-example.component.ts.raw.generated"),
+    HTML: import("./examples/series/prizm-charts-line-series-example.component.html.raw.generated"),
   };
 
   constructor(public readonly prizmTheme: PrizmThemeService) {}

@@ -18,15 +18,15 @@ export class CounterExampleComponent {
 
   public statusVariants: PrizmCounterStatus[] = ['info', 'secondary', 'success', 'warning', 'danger'];
   public positionVariants: PrizmCounterPosition[] = ['tr', 'tl', 'br', 'bl'];
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/counter-base-example.component.ts?raw'),
-    HTML: import('./examples/base/counter-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/counter-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/counter-base-example.component.html.raw.generated"),
   };
 
   readonly exampleDirective: TuiDocExample = {
-    TypeScript: import('./examples/directive/counter-directive-example.component.ts?raw'),
-    HTML: import('./examples/directive/counter-directive-example.component.html?raw'),
+    TypeScript: import("./examples/directive/counter-directive-example.component.ts.raw.generated"),
+    HTML: import("./examples/directive/counter-directive-example.component.html.raw.generated"),
   };
 }

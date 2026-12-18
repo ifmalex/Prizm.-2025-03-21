@@ -12,6 +12,8 @@ const pkg = read('package.json');
 pkg.overrides = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).overrides;
 for (const key of Object.keys(pkg.dependencies))
   if (key.startsWith('@angular/')) pkg.dependencies[key] = '22.3.2';
+pkg.dependencies['@angular/platform-server'] = '22.3.2';
+pkg.dependencies['@angular/ssr'] = '22.3.0';
 pkg.dependencies['@angular/cdk'] = '22.3.2';
 pkg.dependencies['@angular/animations'] = '22.3.2';
 pkg.dependencies['zone.js'] = '0.15.1';
@@ -21,6 +23,7 @@ Object.assign(pkg.devDependencies, {
   '@angular/build': '22.3.0',
   '@angular/compiler-cli': '22.3.2',
   typescript: '6.0.3',
+  '@types/node': '22.20.7',
   '@nx/devkit': '24.1.1',
   nx: '24.1.1',
 });
@@ -47,6 +50,17 @@ ts.compilerOptions.strict = true;
 ts.compilerOptions.skipLibCheck = false;
 ts.angularCompilerOptions.strictTemplates = true;
 write('tsconfig.json', ts);
+const appTs = require('typescript').parseConfigFileTextToJson(
+  'tsconfig.app.json',
+  fs.readFileSync(path.join(consumer, 'tsconfig.app.json'), 'utf8')
+).config;
+appTs.exclude = [...(appTs.exclude || []), 'src/main.server.ts', 'src/main.ssr.ts', 'src/server.ts'];
+write('tsconfig.app.json', appTs);
+write('tsconfig.ssr.json', {
+  extends: './tsconfig.app.json',
+  compilerOptions: { types: ['node'] },
+  exclude: ['src/**/*.spec.ts'],
+});
 const angular = read('angular.json');
 angular.cli.cache = { enabled: false };
 const build = angular.projects['prizm-consumer'].architect.build;
@@ -56,6 +70,16 @@ build.configurations.zone = {
   browser: 'src/main.zone.ts',
   index: { input: 'src/index.zone.html', output: 'index.html' },
   outputPath: 'dist/zone',
+};
+build.configurations.ssr = {
+  ...build.configurations.production,
+  browser: 'src/main.ssr.ts',
+  tsConfig: 'tsconfig.ssr.json',
+  server: 'src/main.server.ts',
+  ssr: { entry: 'src/server.ts' },
+  outputMode: 'server',
+  outputPath: 'dist/ssr',
+  security: { allowedHosts: ['127.0.0.1', 'localhost'] },
 };
 write('angular.json', angular);
 fs.writeFileSync(

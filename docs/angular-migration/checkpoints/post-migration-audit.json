@@ -1,0 +1,159 @@
+{
+  "reviewedRevision": "fe1b10773b7a94f2017bda8dca749c30383536aa",
+  "tree": "b9eea212f3ff5af1ebc155c11ea573a3936fdf80",
+  "stage8Accepted": true,
+  "mergedPR": 3,
+  "reviewedReports": [
+    {
+      "path": "docs/angular-migration/stage-1-baseline.md",
+      "sha256": "e28b9d190bf8d0b9b9b30913886ab3ebd3085a95dc7451cb0795d3555e05cb9d"
+    },
+    {
+      "path": "docs/angular-migration/stage-2-readiness.md",
+      "sha256": "3e4b63446f43e3f256da98b3e05277ad2563e873fdf0a2482586542d00a519dd"
+    },
+    {
+      "path": "docs/angular-migration/stage-3-upgrade.md",
+      "sha256": "49a9eaabb586a33533dae15534e631e0e7cd8ed43b154876009bfd6a5852c2d3"
+    },
+    {
+      "path": "docs/angular-migration/stage-4-modernization.md",
+      "sha256": "fe79b5a4e880efcadd6ed6fc3ab97e382113743a84db47c347956b17437df973"
+    },
+    {
+      "path": "docs/angular-migration/stage-5-validation.md",
+      "sha256": "f83732926189855863c50ea62b4b0e5aa3a4499a84b8a44542601c28c55fef8a"
+    },
+    {
+      "path": "docs/angular-migration/stage-6-tooling-ci.md",
+      "sha256": "8269f0541d59b22f2e46def7f410cca64ca443f88371348da0963f8f5e854844"
+    },
+    {
+      "path": "docs/angular-migration/stage-7-consumers.md",
+      "sha256": "5d5e8ae32df3ca6ee029d9f68a188a298199e78fdb0d41c815075ad257513267"
+    },
+    {
+      "path": "docs/angular-migration/stage-8-handoff.md",
+      "sha256": "89d996038477b8929428675a36b9af9afac3eb5d736ebf6fb05ed3b49f89286c"
+    }
+  ],
+  "scriptChecks": [
+    {
+      "script": "lint:next",
+      "exitCode": 1,
+      "error": " NX   Cannot find project 'next'"
+    },
+    {
+      "script": "build:stats",
+      "exitCode": 1,
+      "error": " NX   Cannot find project 'next'"
+    },
+    {
+      "script": "lint:sdk",
+      "exitCode": 1,
+      "error": " NX   Cannot find project 'sdk'"
+    }
+  ],
+  "stackblitzTypecheck": {
+    "result": "confirmed incompatibility",
+    "diagnostics": [
+      {
+        "code": 2339,
+        "message": "Property 'Eager' does not exist on type 'typeof ChangeDetectionStrategy'."
+      }
+    ]
+  },
+  "buildTargetNames": [
+    "query-builder",
+    "icons-loader",
+    "charts-base",
+    "flag-icons",
+    "components",
+    "icons",
+    "schematics",
+    "helpers",
+    "plugin",
+    "theme",
+    "core",
+    "i18n",
+    "nxmv",
+    "ast",
+    "doc",
+    "local"
+  ],
+  "accessibilityDiagnostic": {
+    "exitCode": 1,
+    "templates": 656,
+    "findings": 253,
+    "rules": {
+      "@angular-eslint/template/elements-content": 167,
+      "@angular-eslint/template/click-events-have-key-events": 22,
+      "@angular-eslint/template/interactive-supports-focus": 24,
+      "@angular-eslint/template/label-has-associated-control": 35,
+      "@angular-eslint/template/alt-text": 5
+    },
+    "filesWithFindings": 96,
+    "examples": [
+      {
+        "file": "apps/doc/src/app/components/buttons/icon-button/examples/icons/icons-buttons-example.component.html",
+        "line": 6,
+        "rule": "@angular-eslint/template/elements-content",
+        "message": "<button> should have content"
+      },
+      {
+        "file": "apps/doc/src/app/components/buttons/icon-button/examples/icons/icons-buttons-example.component.html",
+        "line": 7,
+        "rule": "@angular-eslint/template/elements-content",
+        "message": "<button> should have content"
+      },
+      {
+        "file": "apps/doc/src/app/components/buttons/icon-button/examples/icons/icons-buttons-example.component.html",
+        "line": 14,
+        "rule": "@angular-eslint/template/elements-content",
+        "message": "<button> should have content"
+      },
+      {
+        "file": "apps/doc/src/app/components/buttons/icon-button/examples/icons/icons-buttons-example.component.html",
+        "line": 15,
+        "rule": "@angular-eslint/template/elements-content",
+        "message": "<button> should have content"
+      },
+      {
+        "file": "apps/doc/src/app/components/buttons/icon-button/examples/icons/icons-buttons-example.component.html",
+        "line": 16,
+        "rule": "@angular-eslint/template/elements-content",
+        "message": "<button> should have content"
+      },
+      {
+        "file": "apps/doc/src/app/components/buttons/icon-button/examples/icons/icons-buttons-example.component.html",
+        "line": 17,
+        "rule": "@angular-eslint/template/elements-content",
+        "message": "<button> should have content"
+      },
+      {
+        "file": "apps/doc/src/app/components/buttons/icon-button/examples/icons/icons-buttons-example.component.html",
+        "line": 18,
+        "rule": "@angular-eslint/template/elements-content",
+        "message": "<button> should have content"
+      }
+    ]
+  },
+  "diagnosticIsNotConfirmedBugCount": true,
+  "requiredWorkflowLabelsAbsent": ["ready", "in_progress", "merged", "released"],
+  "actualRepositoryLabels": [
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  "oldActionDeclaredRuntime": "node12",
+  "functionalFixesApplied": false,
+  "actionsPolicyChanged": false,
+  "npmPublished": false,
+  "deployRun": false
+}

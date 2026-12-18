@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   Component,
   ElementRef,
@@ -53,7 +54,7 @@ import { PrizmLifecycleDirective } from '../../../../directives';
     PrizmIconsFullComponent,
     PrizmCallFuncPipe,
     AsyncPipe,
-    PrizmLifecycleDirective,
+    PrizmLifecycleDirective, PrizmActionLabelDirective
   ],
 })
 export class PrizmTreeSelectItemComponent<T> extends PrizmAbstractTestId implements OnInit {

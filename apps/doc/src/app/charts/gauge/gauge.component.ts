@@ -38,11 +38,11 @@ export class GaugeComponent {
       },
     },
   };
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleOutline: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-gauge-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-gauge-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-gauge-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-gauge-example.component.html.raw.generated"),
   };
 
   public percent = 0.55;

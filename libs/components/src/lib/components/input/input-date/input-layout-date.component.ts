@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -89,7 +90,7 @@ import { transformDateIfNeeded } from '../../../@core/date-time/date-transform-u
         FormsModule,
         PrizmDropdownHostComponent,
         PrizmValueAccessorDirective,
-        PrizmLetDirective,
+        PrizmLetDirective, PrizmActionLabelDirective
     ]
 })
 export class PrizmInputLayoutDateComponent extends PrizmInputNgControl<PrizmDay | null> {

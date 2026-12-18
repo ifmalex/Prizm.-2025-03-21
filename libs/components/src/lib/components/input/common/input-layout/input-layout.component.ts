@@ -1,5 +1,7 @@
 import {
   AfterViewInit,
+  APP_ID,
+  Injectable,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
@@ -44,25 +46,34 @@ export type PrizmInputLayoutClearButtonContext = {
   showStatusButton: boolean;
 };
 
+@Injectable({ providedIn: 'root' })
+class PrizmInputLabelIds {
+  private nextId = 0;
+  private readonly appId = inject(APP_ID);
+  public next(): string {
+    return `${this.appId}-prizm-input-${this.nextId++}`;
+  }
+}
+
 @Component({
-    selector: 'prizm-input-layout',
-    templateUrl: './input-layout.component.html',
-    styleUrls: [
-        './input-layout.component.less',
-        './input-layout-hidden-control.component.less',
-        './input-layout-textarea.component.less',
-        './input-layout-inserted.component.less',
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    host: {
-        class: 'prizm-input-layout',
-    },
-    providers: [
-        PrizmDestroyService,
-        PrizmI18nService,
-        ...prizmI18nInitWithKey(PRIZM_INPUT_LAYOUT, 'inputLayout'),
-    ],
-    standalone: false
+  selector: 'prizm-input-layout',
+  templateUrl: './input-layout.component.html',
+  styleUrls: [
+    './input-layout.component.less',
+    './input-layout-hidden-control.component.less',
+    './input-layout-textarea.component.less',
+    './input-layout-inserted.component.less',
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'prizm-input-layout',
+  },
+  providers: [
+    PrizmDestroyService,
+    PrizmI18nService,
+    ...prizmI18nInitWithKey(PRIZM_INPUT_LAYOUT, 'inputLayout'),
+  ],
+  standalone: false,
 })
 export class PrizmInputLayoutComponent
   extends PrizmAbstractTestId
@@ -112,6 +123,10 @@ export class PrizmInputLayoutComponent
   }
   override testId_ = 'ui_input_layout';
   protected readonly isPolymorphPrimitive = isPolymorphPrimitive;
+
+  public labelControlId = inject(PrizmInputLabelIds).next();
+  @ContentChild(PrizmInputControl, { static: true, read: ElementRef })
+  private controlElement!: ElementRef<HTMLElement>;
 
   public readonly label$ = new BehaviorSubject<string | null>(null);
   get showClearButton(): boolean {
@@ -197,6 +212,14 @@ export class PrizmInputLayoutComponent
   }
 
   ngAfterViewInit(): void {
+    const host = this.controlElement.nativeElement;
+    const input = host.matches('input,textarea,select') ? host : host.querySelector('input,textarea,select');
+    if (input) {
+      this.labelControlId = input.id || this.labelControlId;
+      this.renderer2.setAttribute(input, 'id', this.labelControlId);
+      this.cdr.detectChanges();
+    }
+
     this.actualizeStatusIcon();
 
     if (this.control.defaultLabel && Compare.isNullish(this.label)) {
@@ -228,7 +251,7 @@ export class PrizmInputLayoutComponent
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.status) {
+    if (changes['status']) {
       this.actualizeStatusIcon();
     }
     this.changes$.next();

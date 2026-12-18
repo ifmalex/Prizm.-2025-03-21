@@ -25,7 +25,7 @@ Nx 24.1.1, TypeScript 6.0.3 and Node 22.22.3/npm 11.19.0.
   remains necessary for the pinned dependency tree. No npm publish or Deploy is part of CI.
 
 The full guide, validation evidence and rollback instructions are in
-[the Angular 22 migration guide](https://github.com/ifmalex/Prizm.-2025-03-21/blob/codex/angular-upgrade-stage8/docs/angular-migration/GUIDE.md).
+[the Angular 22 migration guide](https://github.com/ifmalex/Prizm.-2025-03-21/blob/main/docs/angular-migration/GUIDE.md).
 
 ## [5.8.0](https://github.com/zyfra/Prizm)
 

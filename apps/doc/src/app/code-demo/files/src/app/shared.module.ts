@@ -1,3 +1,4 @@
+import './shared.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { PrizmIconsComponent, PrizmIconsFullComponent } from '@prizm-ui/icons';
 import {

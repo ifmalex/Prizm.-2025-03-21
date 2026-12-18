@@ -80,7 +80,7 @@ export class PrizmChartsLineComponent<T = unknown> extends PrizmChartsAbstractCo
   ) {
     super(injector);
     this.prizmChartThemeService.initIfNecessary();
-    this.init();
+    this.initializeInBrowser(injector, () => this.init());
   }
 
   public init(): void {

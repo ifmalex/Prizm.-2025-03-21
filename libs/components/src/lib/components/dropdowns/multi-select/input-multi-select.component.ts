@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -81,7 +82,7 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
         PrizmDropdownHostComponent,
         PrizmIconsFullComponent,
         PrizmFocusableDirective,
-        PrizmDropdownTriggerClickDirective,
+        PrizmDropdownTriggerClickDirective, PrizmActionLabelDirective
     ],
     providers: [
         {

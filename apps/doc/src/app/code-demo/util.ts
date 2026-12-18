@@ -1,3 +1,4 @@
+import * as ts from 'typescript';
 import { PrizmDocDemoMainVersion } from '@prizm-ui/doc';
 
 export function getPrizmDeps(version: string) {
@@ -140,8 +141,30 @@ export function getPrizmNgDeps(version: PrizmDocDemoMainVersion) {
   };
 }
 
-export function isStandaloneComponent(code: string): boolean {
-  // Этот регулярный выражение ищет строку `standalone: true` с учетом различных вариантов кавычек и пробелов
-  const regex = /@Component\(\s*\{[^@]*['"]?standalone['"]?\s*:\s*true[^@]*\}/;
-  return regex.test(code);
+// Legacy release exports pass their own framework major explicitly. Current Angular defaults to standalone.
+export function isStandaloneComponent(code: string, angularMajor = 22): boolean {
+  const source = ts.createSourceFile('example.ts', code, ts.ScriptTarget.Latest, true);
+  const componentNames = new Set(['Component']);
+  for (const statement of source.statements) {
+    if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier) && statement.moduleSpecifier.text === '@angular/core') {
+      const bindings = statement.importClause?.namedBindings;
+      if (bindings && ts.isNamedImports(bindings)) for (const item of bindings.elements) if ((item.propertyName ?? item.name).text === 'Component') componentNames.add(item.name.text);
+    }
+  }
+  for (const statement of source.statements) {
+    if (!ts.isClassDeclaration(statement)) continue;
+    for (const decorator of ts.getDecorators(statement) ?? []) {
+      const call = decorator.expression;
+      if (!ts.isCallExpression(call) || !componentNames.has(call.expression.getText(source))) continue;
+      const metadata = call.arguments[0];
+      if (!metadata || !ts.isObjectLiteralExpression(metadata)) throw new Error('Component metadata must be statically known for export');
+      const setting = metadata.properties.find(property => ts.isPropertyAssignment(property) && property.name.getText(source).replace(/['"]/g, '') === 'standalone');
+      if (!setting) return angularMajor >= 19;
+      if (!ts.isPropertyAssignment(setting)) continue;
+      if (setting.initializer.kind === ts.SyntaxKind.TrueKeyword) return true;
+      if (setting.initializer.kind === ts.SyntaxKind.FalseKeyword) return false;
+      throw new Error('Standalone metadata must be a boolean for export');
+    }
+  }
+  return false;
 }

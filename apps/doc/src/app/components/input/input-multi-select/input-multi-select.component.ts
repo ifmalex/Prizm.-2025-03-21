@@ -128,41 +128,41 @@ export class InputInputMultiSelectComponent {
     return this.control.disabled;
   }
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/multi-select-base-example.component.ts?raw'),
-    HTML: import('./examples/base/multi-select-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/multi-select-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/multi-select-base-example.component.html.raw.generated"),
   };
 
   readonly exampleAsync: TuiDocExample = {
-    TypeScript: import('./examples/async/multi-select-async-example.component.ts?raw'),
-    HTML: import('./examples/async/multi-select-async-example.component.html?raw'),
+    TypeScript: import("./examples/async/multi-select-async-example.component.ts.raw.generated"),
+    HTML: import("./examples/async/multi-select-async-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTemplate: TuiDocExample = {
-    TypeScript: import('./examples/with-template/multi-select-with-template-example.component.ts?raw'),
-    HTML: import('./examples/with-template/multi-select-with-template-example.component.html?raw'),
+    TypeScript: import("./examples/with-template/multi-select-with-template-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-template/multi-select-with-template-example.component.html.raw.generated"),
   };
 
   readonly exampleWithObject: TuiDocExample = {
-    TypeScript: import('./examples/with-object/multi-select-with-object-example.component.ts?raw'),
-    HTML: import('./examples/with-object/multi-select-with-object-example.component.html?raw'),
+    TypeScript: import("./examples/with-object/multi-select-with-object-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-object/multi-select-with-object-example.component.html.raw.generated"),
   };
 
   readonly exampleWithTransformer: TuiDocExample = {
-    TypeScript: import('./examples/with-transformer/multi-select-with-transformer-example.component.ts?raw'),
-    HTML: import('./examples/with-transformer/multi-select-with-transformer-example.component.html?raw'),
+    TypeScript: import("./examples/with-transformer/multi-select-with-transformer-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-transformer/multi-select-with-transformer-example.component.html.raw.generated"),
   };
 
   readonly exampleValidators: TuiDocExample = {
-    TypeScript: import('./examples/validators/multi-select-validators-example.component.ts?raw'),
-    HTML: import('./examples/validators/multi-select-validators-example.component.html?raw'),
+    TypeScript: import("./examples/validators/multi-select-validators-example.component.ts.raw.generated"),
+    HTML: import("./examples/validators/multi-select-validators-example.component.html.raw.generated"),
   };
 
   readonly exampleWithSearch: TuiDocExample = {
-    TypeScript: import('./examples/with-search/multi-select-with-search-example.component.ts?raw'),
-    HTML: import('./examples/with-search/multi-select-with-search-example.component.html?raw'),
+    TypeScript: import("./examples/with-search/multi-select-with-search-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-search/multi-select-with-search-example.component.html.raw.generated"),
   };
 
   public valueTemplate: PolymorphContent<PrizmContextWithImplicit<any>> = '';

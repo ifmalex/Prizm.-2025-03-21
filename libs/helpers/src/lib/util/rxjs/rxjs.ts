@@ -37,6 +37,10 @@ export function raceEmit<R = any>(time: number, ...sources: Observable<any>[]): 
  */
 export function prizmElementResized$(...elements: Element[]): Observable<ResizeObserverEntry[]> {
   return new Observable((subscriber: Subscriber<ResizeObserverEntry[]>) => {
+    if (typeof ResizeObserver === 'undefined') {
+      subscriber.complete();
+      return;
+    }
     const resizeObserver = new ResizeObserver((entries: ResizeObserverEntry[]) => subscriber.next(entries));
 
     elements.forEach(elem => resizeObserver.observe(elem));

@@ -34,13 +34,16 @@ const eslintConfig = [
     files: ['**/*.html'],
     rules: {
       '@angular-eslint/template/prefer-control-flow': 'error',
-      // Preserve Angular 21 template checks; accessibility review belongs to stage 5.
-      '@angular-eslint/template/elements-content': 'off',
-      '@angular-eslint/template/label-has-associated-control': 'off',
-      '@angular-eslint/template/click-events-have-key-events': 'off',
-      '@angular-eslint/template/interactive-supports-focus': 'off',
-      '@angular-eslint/template/alt-text': 'off',
-      '@angular-eslint/template/valid-aria': 'off',
+      // Accessibility guards are enabled after the post-migration review.
+      '@angular-eslint/template/elements-content': ['error', { allowList: ['prizmActionLabel'] }],
+      '@angular-eslint/template/label-has-associated-control': [
+        'error',
+        { controlComponents: ['prizm-radio-button', 'prizm-toggle'] },
+      ],
+      '@angular-eslint/template/click-events-have-key-events': 'error',
+      '@angular-eslint/template/interactive-supports-focus': 'error',
+      '@angular-eslint/template/alt-text': 'error',
+      '@angular-eslint/template/valid-aria': 'error',
     },
   },
 ];

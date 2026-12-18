@@ -1,3 +1,4 @@
+import './navigation-basic-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { NavigationBasicExampleComponent } from './navigation-basic-example.component';
 import { CommonModule } from '@angular/common';

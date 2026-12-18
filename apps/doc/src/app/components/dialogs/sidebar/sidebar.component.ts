@@ -78,50 +78,50 @@ export class SidebarComponent {
     PrizmBaseDialogContext<PrizmSidebarResultDefaultType, PrizmSidebarOptions<unknown>>
   > | null = null;
 
-  public readonly exampleModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly exampleModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public readonly exampleBasic: TuiDocExample = {
-    TypeScript: import('./examples/base/base.component.ts?raw'),
-    HTML: import('./examples/base/base.component.html?raw'),
+    TypeScript: import("./examples/base/base.component.ts.raw.generated"),
+    HTML: import("./examples/base/base.component.html.raw.generated"),
   };
   public readonly exampleOnlyConfirmButton: TuiDocExample = {
-    TypeScript: import('./examples/only-confirm-button/only-confirm-button.component.ts?raw'),
-    HTML: import('./examples/only-confirm-button/only-confirm-button.component.html?raw'),
+    TypeScript: import("./examples/only-confirm-button/only-confirm-button.component.ts.raw.generated"),
+    HTML: import("./examples/only-confirm-button/only-confirm-button.component.html.raw.generated"),
   };
 
   public readonly exampleCustomClose: TuiDocExample = {
-    TypeScript: import('./examples/custom-close-guard/custom-close-guard.component.ts?raw'),
-    HTML: import('./examples/custom-close-guard/custom-close-guard.component.html?raw'),
+    TypeScript: import("./examples/custom-close-guard/custom-close-guard.component.ts.raw.generated"),
+    HTML: import("./examples/custom-close-guard/custom-close-guard.component.html.raw.generated"),
   };
 
   public readonly exampleHiddenFooter: TuiDocExample = {
-    TypeScript: import('./examples/hidden-footer/hidden-footer.component.ts?raw'),
-    HTML: import('./examples/hidden-footer/hidden-footer.component.html?raw'),
+    TypeScript: import("./examples/hidden-footer/hidden-footer.component.ts.raw.generated"),
+    HTML: import("./examples/hidden-footer/hidden-footer.component.html.raw.generated"),
   };
 
   public readonly exampleTopBottom: TuiDocExample = {
-    TypeScript: import('./examples/top-bottom/top-bottom.component.ts?raw'),
-    HTML: import('./examples/top-bottom/top-bottom.component.html?raw'),
+    TypeScript: import("./examples/top-bottom/top-bottom.component.ts.raw.generated"),
+    HTML: import("./examples/top-bottom/top-bottom.component.html.raw.generated"),
   };
 
   public readonly exampleCustomHeader: TuiDocExample = {
-    TypeScript: import('./examples/custom-header-template/custom-header-template.component.ts?raw'),
-    HTML: import('./examples/custom-header-template/custom-header-template.component.html?raw'),
+    TypeScript: import("./examples/custom-header-template/custom-header-template.component.ts.raw.generated"),
+    HTML: import("./examples/custom-header-template/custom-header-template.component.html.raw.generated"),
   };
 
   public readonly exampleCustomButton: TuiDocExample = {
-    TypeScript: import('./examples/custom-button/custom-button-template.component.ts?raw'),
-    HTML: import('./examples/custom-button/custom-button-template.component.html?raw'),
+    TypeScript: import("./examples/custom-button/custom-button-template.component.ts.raw.generated"),
+    HTML: import("./examples/custom-button/custom-button-template.component.html.raw.generated"),
   };
 
   public readonly exampleWithParent: TuiDocExample = {
-    TypeScript: import('./examples/with-parent/with-parent.component.ts?raw'),
-    HTML: import('./examples/with-parent/with-parent.component.html?raw'),
+    TypeScript: import("./examples/with-parent/with-parent.component.ts.raw.generated"),
+    HTML: import("./examples/with-parent/with-parent.component.html.raw.generated"),
   };
 
   public readonly exampleCustomWrapperStyle: TuiDocExample = {
-    TypeScript: import('./examples/custom-wrapper-style/custom-wrapper-style.component.ts?raw'),
-    HTML: import('./examples/custom-wrapper-style/custom-wrapper-style.component.html?raw'),
+    TypeScript: import("./examples/custom-wrapper-style/custom-wrapper-style.component.ts.raw.generated"),
+    HTML: import("./examples/custom-wrapper-style/custom-wrapper-style.component.html.raw.generated"),
   };
 
   private readonly destroyRef = inject(DestroyRef);

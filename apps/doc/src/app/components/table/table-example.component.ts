@@ -51,96 +51,96 @@ export class TableExampleComponent {
   public layoutVariants: ('stack' | 'scroll')[] = ['scroll', 'stack'];
 
   public readonly exampleBasicTable: TuiDocExample = {
-    TypeScript: import('./examples/table-basic-example/table-basic-example.component?raw'),
-    HTML: import('./examples/table-basic-example/table-basic-example.component.html?raw'),
-    LESS: import('./examples/table-basic-example/table-basic-example.component.less?raw'),
+    TypeScript: import("./examples/table-basic-example/table-basic-example.component.raw.generated"),
+    HTML: import("./examples/table-basic-example/table-basic-example.component.html.raw.generated"),
+    LESS: import("./examples/table-basic-example/table-basic-example.component.less.raw.generated"),
   };
 
   public readonly exampleEmptyTable: TuiDocExample = {
-    TypeScript: import('./examples/table-empty-example/table-empty-example.component?raw'),
-    HTML: import('./examples/table-empty-example/table-empty-example.component.html?raw'),
-    LESS: import('./examples/table-empty-example/table-empty-example.component.less?raw'),
+    TypeScript: import("./examples/table-empty-example/table-empty-example.component.raw.generated"),
+    HTML: import("./examples/table-empty-example/table-empty-example.component.html.raw.generated"),
+    LESS: import("./examples/table-empty-example/table-empty-example.component.less.raw.generated"),
   };
 
   public readonly exampleLoadingTable: TuiDocExample = {
-    TypeScript: import('./examples/table-loading-example/table-loading-example.component?raw'),
-    HTML: import('./examples/table-loading-example/table-loading-example.component.html?raw'),
-    LESS: import('./examples/table-loading-example/table-loading-example.component.less?raw'),
+    TypeScript: import("./examples/table-loading-example/table-loading-example.component.raw.generated"),
+    HTML: import("./examples/table-loading-example/table-loading-example.component.html.raw.generated"),
+    LESS: import("./examples/table-loading-example/table-loading-example.component.less.raw.generated"),
   };
 
   public exampleBorderStyleTable: TuiDocExample = {
-    TypeScript: import('./examples/table-border-style-example/table-border-style-example.component?raw'),
-    HTML: import('./examples/table-border-style-example/table-border-style-example.component.html?raw'),
-    LESS: import('./examples/table-border-style-example/table-border-style-example.component.less?raw'),
+    TypeScript: import("./examples/table-border-style-example/table-border-style-example.component.raw.generated"),
+    HTML: import("./examples/table-border-style-example/table-border-style-example.component.html.raw.generated"),
+    LESS: import("./examples/table-border-style-example/table-border-style-example.component.less.raw.generated"),
   };
 
   public readonly exampleEditableColTable: TuiDocExample = {
-    TypeScript: import('./examples/table-editable-col-example/table-editable-col-example.component?raw'),
-    HTML: import('./examples/table-editable-col-example/table-editable-col-example.component.html?raw'),
-    LESS: import('./examples/table-editable-col-example/table-editable-col-example.component.less?raw'),
+    TypeScript: import("./examples/table-editable-col-example/table-editable-col-example.component.raw.generated"),
+    HTML: import("./examples/table-editable-col-example/table-editable-col-example.component.html.raw.generated"),
+    LESS: import("./examples/table-editable-col-example/table-editable-col-example.component.less.raw.generated"),
   };
 
   public readonly exampleEditableRowTable: TuiDocExample = {
-    TypeScript: import('./examples/table-editable-row-example/table-editable-row-example.component?raw'),
-    HTML: import('./examples/table-editable-row-example/table-editable-row-example.component.html?raw'),
-    LESS: import('./examples/table-editable-row-example/table-editable-row-example.component.less?raw'),
+    TypeScript: import("./examples/table-editable-row-example/table-editable-row-example.component.raw.generated"),
+    HTML: import("./examples/table-editable-row-example/table-editable-row-example.component.html.raw.generated"),
+    LESS: import("./examples/table-editable-row-example/table-editable-row-example.component.less.raw.generated"),
   };
 
   public exampleRowGroupTable: TuiDocExample = {
-    TypeScript: import('./examples/table-row-group-example/table-row-group-example.component?raw'),
-    HTML: import('./examples/table-row-group-example/table-row-group-example.component.html?raw'),
-    LESS: import('./examples/table-row-group-example/table-row-group-example.component.less?raw'),
+    TypeScript: import("./examples/table-row-group-example/table-row-group-example.component.raw.generated"),
+    HTML: import("./examples/table-row-group-example/table-row-group-example.component.html.raw.generated"),
+    LESS: import("./examples/table-row-group-example/table-row-group-example.component.less.raw.generated"),
   };
 
   public readonly exampleSelectableTable: TuiDocExample = {
-    TypeScript: import('./examples/table-selectable-example/table-selectable-example.component?raw'),
-    HTML: import('./examples/table-selectable-example/table-selectable-example.component.html?raw'),
-    LESS: import('./examples/table-selectable-example/table-selectable-example.component.less?raw'),
+    TypeScript: import("./examples/table-selectable-example/table-selectable-example.component.raw.generated"),
+    HTML: import("./examples/table-selectable-example/table-selectable-example.component.html.raw.generated"),
+    LESS: import("./examples/table-selectable-example/table-selectable-example.component.less.raw.generated"),
   };
 
   public readonly exampleSelectableMetaTable: TuiDocExample = {
-    TypeScript: import('./examples/table-selectable-meta/table-selectable-meta-example.component?raw'),
-    HTML: import('./examples/table-selectable-meta/table-selectable-meta-example.component.html?raw'),
-    LESS: import('./examples/table-selectable-meta/table-selectable-meta-example.component.less?raw'),
+    TypeScript: import("./examples/table-selectable-meta/table-selectable-meta-example.component.raw.generated"),
+    HTML: import("./examples/table-selectable-meta/table-selectable-meta-example.component.html.raw.generated"),
+    LESS: import("./examples/table-selectable-meta/table-selectable-meta-example.component.less.raw.generated"),
   };
 
   public readonly exampleStatusTable: TuiDocExample = {
-    TypeScript: import('./examples/table-status-example/table-status-example.component?raw'),
-    HTML: import('./examples/table-status-example/table-status-example.component.html?raw'),
-    LESS: import('./examples/table-status-example/table-status-example.component.less?raw'),
+    TypeScript: import("./examples/table-status-example/table-status-example.component.raw.generated"),
+    HTML: import("./examples/table-status-example/table-status-example.component.html.raw.generated"),
+    LESS: import("./examples/table-status-example/table-status-example.component.less.raw.generated"),
   };
 
   public exampleFilterTable: TuiDocExample = {
-    TypeScript: import('./examples/table-filter-example/table-filter-example.component?raw'),
-    HTML: import('./examples/table-filter-example/table-filter-example.component.html?raw'),
-    LESS: import('./examples/table-filter-example/table-filter-example.component.less?raw'),
+    TypeScript: import("./examples/table-filter-example/table-filter-example.component.raw.generated"),
+    HTML: import("./examples/table-filter-example/table-filter-example.component.html.raw.generated"),
+    LESS: import("./examples/table-filter-example/table-filter-example.component.less.raw.generated"),
   };
 
   public exampleSearchTable: TuiDocExample = {
-    TypeScript: import('./examples/table-search-example/table-search-example.component?raw'),
-    HTML: import('./examples/table-search-example/table-search-example.component.html?raw'),
-    LESS: import('./examples/table-search-example/table-search-example.component.less?raw'),
+    TypeScript: import("./examples/table-search-example/table-search-example.component.raw.generated"),
+    HTML: import("./examples/table-search-example/table-search-example.component.html.raw.generated"),
+    LESS: import("./examples/table-search-example/table-search-example.component.less.raw.generated"),
   };
 
   public exampleSortTable: TuiDocExample = {
-    TypeScript: import('./examples/table-sort-example/table-sort-example.component?raw'),
-    HTML: import('./examples/table-sort-example/table-sort-example.component.html?raw'),
-    LESS: import('./examples/table-sort-example/table-sort-example.component.less?raw'),
+    TypeScript: import("./examples/table-sort-example/table-sort-example.component.raw.generated"),
+    HTML: import("./examples/table-sort-example/table-sort-example.component.html.raw.generated"),
+    LESS: import("./examples/table-sort-example/table-sort-example.component.less.raw.generated"),
   };
 
   public exampleDataSourceTable: TuiDocExample = {
-    TypeScript: import('./examples/table-data-source-example/table-data-source-example.component?raw'),
-    HTML: import('./examples/table-data-source-example/table-data-source-example.component.html?raw'),
-    LESS: import('./examples/table-data-source-example/table-data-source-example.component.less?raw'),
+    TypeScript: import("./examples/table-data-source-example/table-data-source-example.component.raw.generated"),
+    HTML: import("./examples/table-data-source-example/table-data-source-example.component.html.raw.generated"),
+    LESS: import("./examples/table-data-source-example/table-data-source-example.component.less.raw.generated"),
   };
 
   public exampleColumnSettingsTable: TuiDocExample = {
     TypeScript: import(
-      './examples/table-column-settings-example/table-column-settings-example.component?raw'
+      "./examples/table-column-settings-example/table-column-settings-example.component.raw.generated"
     ),
-    HTML: import('./examples/table-column-settings-example/table-column-settings-example.component.html?raw'),
-    LESS: import('./examples/table-column-settings-example/table-column-settings-example.component.less?raw'),
+    HTML: import("./examples/table-column-settings-example/table-column-settings-example.component.html.raw.generated"),
+    LESS: import("./examples/table-column-settings-example/table-column-settings-example.component.less.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

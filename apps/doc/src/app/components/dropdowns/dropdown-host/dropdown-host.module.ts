@@ -1,3 +1,5 @@
+import './dropdown-host.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrizmAddonDocModule, prizmDocGenerateRoutes } from '@prizm-ui/doc';
@@ -46,7 +48,7 @@ import { PrizmDropdownHostExampleNestedComponent } from './examples/nested/templ
     PrizmButtonComponent,
     PrizmIconsFullComponent,
     PrizmChipsModule,
-    PrizmDropdownTriggerClickDirective,
+    PrizmDropdownTriggerClickDirective, PrizmActionLabelDirective
   ],
   declarations: [
     PrizmDropdownHostExampleNestedComponent,

@@ -9,11 +9,11 @@ installing that version from npm does not install this branch. See the
 [Angular 22 migration guide](docs/angular-migration/GUIDE.md) for local tarball installation,
 standalone/zoneless and NgModule/ZoneJS bootstrap, styles, deprecated API and rollback.
 The [migration plan](ANGULAR_MIGRATION_PLAN.md) and [handoff report](docs/angular-migration/stage-8-handoff.md)
-record the completed work, checks and review gate.
+record the completed stages. See the [compatibility fixes and verification](docs/angular-migration/remediation-progress.md) for subsequent corrections and current checks.
 
 ```sh
 npm ci --strict-peer-deps --no-audit --no-fund
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run ci:verify
 npm run ci:browser
 npm run ci:consumer
@@ -21,17 +21,20 @@ npm run ci:consumer
 
 These commands build and verify this checkout without npm publishing or Deploy.
 `ci:consumer` installs 14 local archives into a temporary Angular 22 application and tests
-manual setup, ng add, generators and both change-detection modes. It uses the documented
-scoped WASM build dependency override. Run `npm start` for the documentation app.
+manual setup, ng add, generators, both change-detection modes and SSR/hydration. It uses the documented
+scoped WASM build dependency override. Run `npm start` for the application-builder documentation app.
+The verification workflow runs on Ubuntu, Windows and macOS; see the
+[remediation report](docs/angular-migration/remediation-progress.md) for completed checks and remaining release decisions.
 
 <div id="header" align="center">
   <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExand3eG8wMmVidjNrZmNoeWpwcDJlcmlkNW5hMTN4YTlpODc0bjc2aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9tUN2jZS0mQkdR0AEl/giphy.gif" width="256"/>
 </div>
 
 - About: [prizm.zyfra.com](http://prizm.zyfra.com/)
-- Documentation&Descriptions: [prizm.site](http://prizm.site/) & [GitBook](https://prizmds.gitbook.io/documentation)
+- Upstream documentation for previously published versions: [prizm.site](http://prizm.site/) & [GitBook](https://prizmds.gitbook.io/documentation)
 - Figma: [Community](https://www.figma.com/community/file/1156311020501452261/prizm-omponent-base-5-0)
-- Git: [github.com/zyfra/Prizm](https://github.com/zyfra/Prizm)
+- Current Angular 22 fork: [ifmalex/Prizm.-2025-03-21](https://github.com/ifmalex/Prizm.-2025-03-21)
+- Original project: [zyfra/Prizm](https://github.com/zyfra/Prizm)
 
 ## Community
 
@@ -145,13 +148,11 @@ The old component icon fonts remain deprecated at
 - [svg-icons-builder](https://github.com/angular-extensions/svg-icons-builder)
 - [jest](https://github.com/facebook/jest)
 - [lodash](https://github.com/lodash/lodash)
-- [cypress](https://github.com/cypress-io/cypress)
 - [playwright](https://github.com/microsoft/playwright)
 - [highlight](https://github.com/highlightjs/highlight.js/)
 - [highlightjs-line-numbers](https://github.com/wcoder/highlightjs-line-numbers.js/)
 - [postcss](https://github.com/postcss/postcss)
 - [prettier](https://github.com/prettier/prettier)
-- [webpack](https://github.com/webpack/webpack)
 - [pretty-quick](https://github.com/azz/pretty-quick)
 - [eslint](https://github.com/eslint/eslint)
 - [svg-to-ts](https://github.com/kreuzerk/svg-to-ts)

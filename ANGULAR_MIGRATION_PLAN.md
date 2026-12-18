@@ -18,7 +18,10 @@
 Этап 7 выполнен в `codex/angular-upgrade-stage7`: [пакеты у потребителя](docs/angular-migration/stage-7-consumers.md).
 Этап 7 принят переходом к этапу 8. Этап 8 подготовлен в `codex/angular-upgrade-stage8`:
 [руководство](docs/angular-migration/GUIDE.md), [итог](docs/angular-migration/stage-8-handoff.md).
-Итоговый PR объединяет этапы 7–8; слияние в main ожидает отдельной проверки пользователя.
+Этап 8 проверен и принят пользователем; [PR №3](https://github.com/ifmalex/Prizm.-2025-03-21/pull/3)
+с этапами 7–8 слит в main (`fe1b1077`). Все восемь этапов завершены.
+Оставшийся долг разобран в [аудите](docs/angular-migration/post-migration-audit.md);
+[новый план](docs/angular-migration/compatibility-plan.md) подготовлен без запуска функциональных исправлений.
 Каждый следующий этап начинается после проверки результата предыдущего этапа пользователем.
 
 ## Исходное состояние и цель
@@ -208,7 +211,7 @@ assets, неработающие сценарии на заявленном ок
 2 consumer unit-теста и 38 browser executions. Общие проверки и 163 сценария документации также прошли.
 Известный scoped override WASM build dependency сохранён и описан в отчёте.
 Этап 7 принят переходом к этапу 8; его [hosted CI](docs/angular-migration/checkpoints/stage-7-hosted-ci.json) успешен.
-Он входит в итоговый PR вместе с этапом 8, main пока не изменён.
+Он включён в main вместе с принятым этапом 8 через PR №3 (`fe1b1077`).
 
 ### Этап 8 Подготовить руководство и итоговый отчёт
 
@@ -225,7 +228,7 @@ assets, неработающие сценарии на заявленном ок
 [передача этапа 8](docs/angular-migration/stage-8-handoff.md),
 [проверки](docs/angular-migration/checkpoints/stage-8.json).
 Ветка итогового PR — `codex/angular-upgrade-stage8`, база — main форка.
-Пакеты не опубликованы; review и слияние выполняются отдельно после проверки пользователя.
+Результат принят пользователем, PR №3 слит в main (`fe1b1077`). Пакеты не опубликованы.
 
 ## Критерии готовности
 

@@ -37,32 +37,32 @@ export class PaginatorExampleComponent {
   public direction = this.paginatorDirectionVariants[0];
 
   public readonly exampleBasicPaginator: TuiDocExample = {
-    TypeScript: import('./examples/paginator-basic-example/paginator-basic-example.component?raw'),
-    HTML: import('./examples/paginator-basic-example/paginator-basic-example.component.html?raw'),
+    TypeScript: import("./examples/paginator-basic-example/paginator-basic-example.component.raw.generated"),
+    HTML: import("./examples/paginator-basic-example/paginator-basic-example.component.html.raw.generated"),
   };
 
   public readonly exampleBasicLeftPaginator: TuiDocExample = {
-    TypeScript: import('./examples/paginator-basic-left-example/paginator-basic-left-example.component?raw'),
-    HTML: import('./examples/paginator-basic-left-example/paginator-basic-left-example.component.html?raw'),
+    TypeScript: import("./examples/paginator-basic-left-example/paginator-basic-left-example.component.raw.generated"),
+    HTML: import("./examples/paginator-basic-left-example/paginator-basic-left-example.component.html.raw.generated"),
   };
 
   public readonly exampleLabelsPaginator: TuiDocExample = {
     TypeScript: import(
-      './examples/paginator-with-labels-example/paginator-with-labels-example.component?raw'
+      "./examples/paginator-with-labels-example/paginator-with-labels-example.component.raw.generated"
     ),
-    HTML: import('./examples/paginator-with-labels-example/paginator-with-labels-example.component.html?raw'),
+    HTML: import("./examples/paginator-with-labels-example/paginator-with-labels-example.component.html.raw.generated"),
   };
 
   public readonly exampleInfinitePaginator: TuiDocExample = {
-    TypeScript: import('./examples/paginator-infinite-example/paginator-infinite-example.component?raw'),
-    HTML: import('./examples/paginator-infinite-example/paginator-infinite-example.component.html?raw'),
+    TypeScript: import("./examples/paginator-infinite-example/paginator-infinite-example.component.raw.generated"),
+    HTML: import("./examples/paginator-infinite-example/paginator-infinite-example.component.html.raw.generated"),
   };
   public readonly exampleI18nPaginator: TuiDocExample = {
-    TypeScript: import('./examples/i18n/paginator-i18n-example.component?raw'),
-    HTML: import('./examples/i18n/paginator-i18n-example.component.html?raw'),
+    TypeScript: import("./examples/i18n/paginator-i18n-example.component.raw.generated"),
+    HTML: import("./examples/i18n/paginator-i18n-example.component.html.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   public changeRowValue(): void {
     this.rowsCountOptions = Array.from(new Set([this.rows, ...this.rowsCountOptionsBase]));

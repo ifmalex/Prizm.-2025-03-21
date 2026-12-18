@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { PrizmCellDirective } from './directives/cell.directive';
@@ -36,7 +37,7 @@ import { PrizmButtonComponent } from '../button';
     PrizmMapperPipe,
     PolymorphModule,
     PrizmIconsComponent,
-    PrizmButtonComponent,
+    PrizmButtonComponent, PrizmActionLabelDirective
   ],
   declarations: [
     PrizmTableTreeLoadingDirective,

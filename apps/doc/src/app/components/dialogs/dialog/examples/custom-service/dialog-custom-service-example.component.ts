@@ -1,3 +1,4 @@
+import './dialog-custom-service-example.component.doc-metadata.generated';
 import { Component, DestroyRef, inject, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmButtonComponent, PrizmDialogService, PrizmOverlayInsidePlacement } from '@prizm-ui/components';
 import { MyDialogService } from './my-custom-service';

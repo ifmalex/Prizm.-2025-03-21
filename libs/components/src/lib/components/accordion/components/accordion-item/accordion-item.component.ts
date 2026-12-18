@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -36,7 +37,7 @@ import { prizmIconsChevronsDoubleDown } from '@prizm-ui/icons/full/source';
     PolymorphOutletDirective,
     PrizmButtonComponent,
     PrizmIconsComponent,
-    PrizmHintOnOverflowDirective,
+    PrizmHintOnOverflowDirective, PrizmActionLabelDirective
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

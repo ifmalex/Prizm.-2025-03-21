@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -56,7 +57,7 @@ import { PrizmScrollbarComponent } from '../../../scrollbar';
         PrizmNavigationMenuGroupComponent,
         PrizmNavigationMenuToolbarComponent,
         PrizmHintDirective,
-        PrizmScrollbarComponent,
+        PrizmScrollbarComponent, PrizmActionLabelDirective
     ],
     providers: [PrizmNavigationMenuService, PrizmNavigationMenuToolbarService, PrizmDestroyService]
 })

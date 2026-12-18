@@ -1,1 +1,2 @@
-export const PRIZM_CURRENT_VERSION = '5.8.0';
+// Development identity is separate from the last published Prizm release.
+export const PRIZM_CURRENT_VERSION = 'angular22-development';

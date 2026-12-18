@@ -1,3 +1,4 @@
+import './full.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrizmButtonComponent, PrizmDialogConfirmComponent } from '@prizm-ui/components';

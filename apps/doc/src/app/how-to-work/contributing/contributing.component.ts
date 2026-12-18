@@ -10,8 +10,8 @@ import { RawLoaderContent } from '@prizm-ui/doc';
     standalone: false
 })
 export class ContributingComponent {
-  public readonly structure: RawLoaderContent = import('./examples/structure.md?raw');
-  public readonly naming: RawLoaderContent = import('./examples/naming.md?raw');
-  public readonly pureException: RawLoaderContent = import('./examples/pure-exception.md?raw');
+  public readonly structure: RawLoaderContent = import("./examples/structure.md.raw.generated");
+  public readonly naming: RawLoaderContent = import("./examples/naming.md.raw.generated");
+  public readonly pureException: RawLoaderContent = import("./examples/pure-exception.md.raw.generated");
   public readonly importing = `import {...} from "@prizm-ui/,,,"`;
 }

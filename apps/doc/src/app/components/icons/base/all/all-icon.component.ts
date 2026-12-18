@@ -1,3 +1,4 @@
+import './all-icon.component.doc-metadata.generated';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
   PrizmHintDirective,

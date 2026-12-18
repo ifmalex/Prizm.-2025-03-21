@@ -1,12 +1,14 @@
+import { PRIZM_REPOSITORY_URL } from '../repository';
+
 // This file can be replaced during build by using the `fileReplacements` array.
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
   production: false,
-  storybookBaseUrl: 'http://doc.prizm.zyfra.com',
-  landingBaseUrl: 'http://prizm.zyfra.com',
-  githubBaseUrl: 'https://github.com/zyfra/Prizm',
+  storybookBaseUrl: '',
+  landingBaseUrl: '/',
+  githubBaseUrl: PRIZM_REPOSITORY_URL,
 };
 
 /*

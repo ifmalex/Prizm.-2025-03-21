@@ -1,3 +1,5 @@
+import './side-menu-example.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SideMenuExampleComponent } from './side-menu-example.component';
@@ -22,7 +24,7 @@ import { PrizmIconsFullComponent } from '@prizm-ui/icons';
     PrizmInputTextModule,
     PrizmButtonComponent,
     PrizmListingItemComponent,
-    PrizmIconsFullComponent,
+    PrizmIconsFullComponent, PrizmActionLabelDirective
   ],
 })
 export class SideMenuExampleModule {}

@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const { npmCommand } = require('../npm-command.cjs');
 const repo = path.resolve(__dirname, '../../..');
 const destination = path.resolve(process.argv[2] || path.join(repo, 'dist/consumer-packages'));
 fs.mkdirSync(destination, { recursive: true });
@@ -14,8 +15,7 @@ for (const file of walk(path.join(repo, 'dist/libs')).filter(f => path.basename(
   const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (!pkg.name?.startsWith('@prizm-ui/')) continue;
   const result = spawnSync(
-    process.platform === 'win32' ? 'npm.cmd' : 'npm',
-    ['pack', '--json', '--ignore-scripts', '--pack-destination', destination],
+    ...npmCommand(['pack', '--json', '--ignore-scripts', '--pack-destination', destination]),
     { cwd: path.dirname(file), encoding: 'utf8' }
   );
   if (result.status !== 0) throw Error(result.stderr || result.stdout);

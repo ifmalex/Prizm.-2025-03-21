@@ -129,23 +129,23 @@ export class ColumnComponent {
   public yField = 'order_amt';
   public groupField = 'sex';
   public seriesField = 'product_sub_type';
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
   public height = 300;
   public options = {
     isGroup: true,
     isStack: true,
   };
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-column-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-column-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-column-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-column-example.component.html.raw.generated"),
   };
   readonly exampleColumnGroup: TuiDocExample = {
-    TypeScript: import('./examples/group/prizm-charts-column-group-example.component.ts?raw'),
-    HTML: import('./examples/group/prizm-charts-column-group-example.component.html?raw'),
+    TypeScript: import("./examples/group/prizm-charts-column-group-example.component.ts.raw.generated"),
+    HTML: import("./examples/group/prizm-charts-column-group-example.component.html.raw.generated"),
   };
   readonly exampleColumnStack: TuiDocExample = {
-    TypeScript: import('./examples/stack/prizm-charts-column-stack-example.component.ts?raw'),
-    HTML: import('./examples/stack/prizm-charts-column-stack-example.component.html?raw'),
+    TypeScript: import("./examples/stack/prizm-charts-column-stack-example.component.ts.raw.generated"),
+    HTML: import("./examples/stack/prizm-charts-column-stack-example.component.html.raw.generated"),
   };
 
   constructor(public readonly prizmTheme: PrizmThemeService) {}

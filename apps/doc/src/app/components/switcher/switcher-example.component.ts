@@ -36,73 +36,73 @@ export class SwitcherExampleComponent {
   public fullWidth = false;
 
   public readonly exampleBasicSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-basic-example/switcher-basic-example.component?raw'),
-    HTML: import('./examples/switcher-basic-example/switcher-basic-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-basic-example/switcher-basic-example.component.raw.generated"),
+    HTML: import("./examples/switcher-basic-example/switcher-basic-example.component.html.raw.generated"),
   };
   public readonly exampleBasicWithIdSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-basic-value-example/switcher-basic-value-example.component?raw'),
-    HTML: import('./examples/switcher-basic-value-example/switcher-basic-value-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-basic-value-example/switcher-basic-value-example.component.raw.generated"),
+    HTML: import("./examples/switcher-basic-value-example/switcher-basic-value-example.component.html.raw.generated"),
   };
 
   public readonly exampleProjectionSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-projection-example/switcher-projection-example.component?raw'),
-    HTML: import('./examples/switcher-projection-example/switcher-projection-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-projection-example/switcher-projection-example.component.raw.generated"),
+    HTML: import("./examples/switcher-projection-example/switcher-projection-example.component.html.raw.generated"),
   };
   public readonly exampleProjectionValueSwitcher: TuiDocExample = {
     TypeScript: import(
-      './examples/switcher-projection-value-example/switcher-projection-value-example.component?raw'
+      "./examples/switcher-projection-value-example/switcher-projection-value-example.component.raw.generated"
     ),
     HTML: import(
-      './examples/switcher-projection-value-example/switcher-projection-value-example.component.html?raw'
+      "./examples/switcher-projection-value-example/switcher-projection-value-example.component.html.raw.generated"
     ),
   };
 
   public readonly exampleAsyncSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-async-example/switcher-async-example.component?raw'),
-    HTML: import('./examples/switcher-async-example/switcher-async-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-async-example/switcher-async-example.component.raw.generated"),
+    HTML: import("./examples/switcher-async-example/switcher-async-example.component.html.raw.generated"),
   };
 
   public readonly exampleInnerLSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-inner-l-example/switcher-inner-l-example.component?raw'),
-    HTML: import('./examples/switcher-inner-l-example/switcher-inner-l-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-inner-l-example/switcher-inner-l-example.component.raw.generated"),
+    HTML: import("./examples/switcher-inner-l-example/switcher-inner-l-example.component.html.raw.generated"),
   };
 
   public readonly exampleInnerMSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-inner-m-example/switcher-inner-m-example.component?raw'),
-    HTML: import('./examples/switcher-inner-m-example/switcher-inner-m-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-inner-m-example/switcher-inner-m-example.component.raw.generated"),
+    HTML: import("./examples/switcher-inner-m-example/switcher-inner-m-example.component.html.raw.generated"),
   };
 
   public readonly exampleOuterLSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-outer-l-example/switcher-outer-l-example.component?raw'),
-    HTML: import('./examples/switcher-outer-l-example/switcher-outer-l-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-outer-l-example/switcher-outer-l-example.component.raw.generated"),
+    HTML: import("./examples/switcher-outer-l-example/switcher-outer-l-example.component.html.raw.generated"),
   };
 
   public readonly exampleOuterMSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-outer-m-example/switcher-outer-m-example.component?raw'),
-    HTML: import('./examples/switcher-outer-m-example/switcher-outer-m-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-outer-m-example/switcher-outer-m-example.component.raw.generated"),
+    HTML: import("./examples/switcher-outer-m-example/switcher-outer-m-example.component.html.raw.generated"),
   };
 
   public readonly exampleOuterSSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-outer-s-example/switcher-outer-s-example.component?raw'),
-    HTML: import('./examples/switcher-outer-s-example/switcher-outer-s-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-outer-s-example/switcher-outer-s-example.component.raw.generated"),
+    HTML: import("./examples/switcher-outer-s-example/switcher-outer-s-example.component.html.raw.generated"),
   };
 
   public readonly exampleWithIconSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-with-icon-example/switcher-with-icon-example.component?raw'),
-    HTML: import('./examples/switcher-with-icon-example/switcher-with-icon-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-with-icon-example/switcher-with-icon-example.component.raw.generated"),
+    HTML: import("./examples/switcher-with-icon-example/switcher-with-icon-example.component.html.raw.generated"),
   };
 
   public readonly exampleOnlyIconSwitcher: TuiDocExample = {
-    TypeScript: import('./examples/switcher-only-icon-example/switcher-only-icon-example.component?raw'),
-    HTML: import('./examples/switcher-only-icon-example/switcher-only-icon-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-only-icon-example/switcher-only-icon-example.component.raw.generated"),
+    HTML: import("./examples/switcher-only-icon-example/switcher-only-icon-example.component.html.raw.generated"),
   };
 
   public readonly exampleOverflow: TuiDocExample = {
-    TypeScript: import('./examples/switcher-overflow-example/switcher-overflow-example.component?raw'),
-    HTML: import('./examples/switcher-overflow-example/switcher-overflow-example.component.html?raw'),
+    TypeScript: import("./examples/switcher-overflow-example/switcher-overflow-example.component.raw.generated"),
+    HTML: import("./examples/switcher-overflow-example/switcher-overflow-example.component.html.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   private readonly iconsFullRegistry = inject(PrizmIconsFullRegistry);
 

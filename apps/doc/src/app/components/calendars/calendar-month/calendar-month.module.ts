@@ -1,3 +1,4 @@
+import './calendar-month.module.doc-metadata.generated';
 import { TuiLink } from '@taiga-ui/core';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';

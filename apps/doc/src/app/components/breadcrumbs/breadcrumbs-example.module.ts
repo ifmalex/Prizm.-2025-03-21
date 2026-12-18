@@ -1,3 +1,4 @@
+import './breadcrumbs-example.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BreadcrumbsExampleComponent } from './breadcrumbs-example.component';

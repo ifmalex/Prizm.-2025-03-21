@@ -1,3 +1,5 @@
+import './table-advenced-example.module.doc-metadata.generated';
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TableAdvancedExampleComponent } from './table-advanced-example.component';
@@ -73,7 +75,7 @@ import { TableEditableLayoutsExampleComponent } from './examples/table-editable-
     PrizmColumnSettingsComponent,
     PrizmIconsFullComponent,
     PrizmInputLayoutInsertedDirective,
-    PrizmInputLayoutDateComponent,
+    PrizmInputLayoutDateComponent, PrizmActionLabelDirective
   ],
 })
 export class TableAdvancedExampleModule {}

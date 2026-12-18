@@ -42,12 +42,12 @@ export class TreemapComponent {
     ['#b07e9f', '#7dbbb0', '#a37c18', '#e7bee6', '#396878', '#6699cc', '#fc9e7b'],
   ];
   public color = this.colorVariants[0];
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
   public width: number | null = null;
   public height = 300;
   readonly exampleOutline: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-treemap-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-treemap-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-treemap-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-treemap-example.component.html.raw.generated"),
   };
 
   constructor(public readonly prizmTheme: PrizmThemeService) {}

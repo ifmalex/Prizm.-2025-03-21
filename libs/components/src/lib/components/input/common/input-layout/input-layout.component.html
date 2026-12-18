@@ -23,6 +23,7 @@
         [attr.data-size]="size"
       >
         <label
+          [for]="labelControlId"
           class="prizm-input-label
     prizm-input-label-{{ outer ? 'outer' : 'inner' }}
     prizm-input-label-{{ outer ? 'outer' : 'inner' }}-{{ position }}
@@ -43,6 +44,7 @@
         @switch (isPolymorphPrimitive(clearButton)) {
           @case (true) {
             <button
+              prizmActionLabel="clear"
               class="prizm-input-label-clear-btn clear-icon"
               [interactive]="true"
               [disabled]="$.disabled"
@@ -50,7 +52,8 @@
               [prizmHint]="$.inputLayout | prizmPluck: ['clear']"
               [prizmHintDirection]="'b'"
               [prizmHintCanShow]="!hideClearButtonHint"
-              (mousedown)="onClearClick($event)"
+              (mousedown)="$event.preventDefault()"
+              (click)="onClearClick($event)"
             ></button>
           }
 
@@ -97,6 +100,8 @@
         <ng-content select="[prizm-input-left]"></ng-content>
       </ng-container>
 
+      <!-- Pointer delegation to the focusable projected input; keyboard events are handled by that input. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
       <div class="prizm-input-form-inner-container" (click)="innerClick($event)">
         <div class="prizm-input-form-body">
           @if (outer) {
@@ -112,6 +117,7 @@
                 [attr.data-size]="size"
               >
                 <label
+                  [for]="labelControlId"
                   class="prizm-input-label
     prizm-input-label-{{ outer ? 'outer' : 'inner' }}
     prizm-input-label-{{ outer ? 'outer' : 'inner' }}-{{ position }}
@@ -132,6 +138,7 @@
                 @switch (isPolymorphPrimitive(clearButton)) {
                   @case (true) {
                     <button
+                      prizmActionLabel="clear"
                       class="prizm-input-label-clear-btn clear-icon"
                       [interactive]="true"
                       [disabled]="$.disabled"
@@ -139,7 +146,8 @@
                       [prizmHint]="$.inputLayout | prizmPluck: ['clear']"
                       [prizmHintDirection]="'b'"
                       [prizmHintCanShow]="!hideClearButtonHint"
-                      (mousedown)="onClearClick($event)"
+                      (mousedown)="$event.preventDefault()"
+                      (click)="onClearClick($event)"
                     ></button>
                   }
 
@@ -176,6 +184,7 @@
           @switch (isPolymorphPrimitive(clearButton)) {
             @case (true) {
               <button
+                prizmActionLabel="clear"
                 class="prizm-input-label-clear-btn prizm-input-button-default clear-icon"
                 [interactive]="true"
                 [class.alone]="!showStatusButton"
@@ -185,7 +194,8 @@
                 [prizmHint]="$.inputLayout | prizmPluck: ['clear']"
                 [prizmHintDirection]="'b'"
                 [prizmHintCanShow]="!hideClearButtonHint"
-                (mousedown)="onClearClick($event)"
+                (mousedown)="$event.preventDefault()"
+                (click)="onClearClick($event)"
               ></button>
             }
 
@@ -205,6 +215,7 @@
 
         @if (showStatusButton) {
           <button
+            prizmActionLabel="status"
             class="prizm-input-form-status-button"
             #statusButton
             [prizmInputIconButton]="statusIcon"

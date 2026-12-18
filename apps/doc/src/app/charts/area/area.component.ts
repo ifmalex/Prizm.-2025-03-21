@@ -244,11 +244,11 @@ export class AreaComponent {
     },
   ];
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleOutline: TuiDocExample = {
-    TypeScript: import('./examples/base/prizm-charts-area-example.component.ts?raw'),
-    HTML: import('./examples/base/prizm-charts-area-example.component.html?raw'),
+    TypeScript: import("./examples/base/prizm-charts-area-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/prizm-charts-area-example.component.html.raw.generated"),
   };
 
   constructor(public readonly prizmTheme: PrizmThemeService) {}

@@ -49,10 +49,10 @@ export class TreeButtonComponent {
   content = 'Button Name';
   showLoader = false;
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleTree: TuiDocExample = {
-    TypeScript: import('./examples/tree/tree-button-example.component.ts?raw'),
-    HTML: import('./examples/tree/tree-button-example.component.html?raw'),
+    TypeScript: import("./examples/tree/tree-button-example.component.ts.raw.generated"),
+    HTML: import("./examples/tree/tree-button-example.component.html.raw.generated"),
   };
 }

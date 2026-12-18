@@ -6,6 +6,12 @@ const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 if (process.versions.node !== pkg.volta.node) throw new Error(`Use Node ${pkg.volta.node}`);
 const nx = ['node_modules/nx/dist/bin/nx.js'];
 const checks = [
+  ['--test', '.github/scripts/issue-status.test.cjs'],
+  [
+    '--test',
+    'tools/angular-migration/doc-generators.test.cjs',
+    'tools/angular-migration/npm-command.test.cjs',
+  ],
   ['tools/angular-migration/audit-templates.cjs'],
   [
     ...nx,
@@ -37,7 +43,6 @@ const checks = [
     '--outputStyle=stream-without-prefixes',
   ],
   [...nx, 'ts-check', 'doc-pw-e2e', '--skip-nx-cache', '--outputStyle=stream-without-prefixes'],
-  [...nx, 'ts-check', 'doc-e2e', '--skip-nx-cache', '--outputStyle=stream-without-prefixes'],
 ];
 for (const args of checks) {
   console.log(`\nChecking: node ${args.join(' ')}`);

@@ -6,11 +6,11 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsPlay, prizmIconsReplay, prizmIconsPause } from '@prizm-ui/icons/full/source';
 
 @Component({
-    selector: 'prizm-file-upload-custom-actions',
-    templateUrl: './file-upload-custom-actions.component.html',
-    styleUrl: './file-upload-custom-actions.component.less',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'prizm-file-upload-custom-actions',
+  templateUrl: './file-upload-custom-actions.component.html',
+  styleUrl: './file-upload-custom-actions.component.less',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class PrizmFileUploadCustomActionsComponent {
   actions = signal<PrizmFilesProgress>({});
@@ -31,18 +31,18 @@ export class PrizmFileUploadCustomActionsComponent {
     this.actions.set({
       '1.jpeg': {
         actions: [
-          { event: 'event1.1', icon: PrizmIconsEnum.PLAY },
-          { event: 'event1.2', icon: PrizmIconsEnum.PAUSE },
-          { event: 'event1.3', icon: PrizmIconsEnum.REPLAY },
+          { event: 'event1.1', ariaLabel: 'Play file', icon: PrizmIconsEnum.PLAY },
+          { event: 'event1.2', ariaLabel: 'Pause file', icon: PrizmIconsEnum.PAUSE },
+          { event: 'event1.3', ariaLabel: 'Replay file', icon: PrizmIconsEnum.REPLAY },
         ],
       },
       '2.jpeg': {
-        actions: [{ event: 'event2', icon: PrizmIconsEnum.PAUSE }],
+        actions: [{ event: 'event2', ariaLabel: 'Pause file', icon: PrizmIconsEnum.PAUSE }],
       },
       '3.jpeg': {
         actions: [
-          { event: 'event3', icon: PrizmIconsEnum.REPLAY, disabled: true },
-          { event: 'event3', icon: PrizmIconsEnum.REPLAY },
+          { event: 'event3', ariaLabel: 'Replay file', icon: PrizmIconsEnum.REPLAY, disabled: true },
+          { event: 'event3', ariaLabel: 'Replay file', icon: PrizmIconsEnum.REPLAY },
         ],
       },
     });

@@ -1,4 +1,13 @@
-import { Component, HostBinding, Injector, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import {
+  afterNextRender,
+  AfterRenderRef,
+  Component,
+  HostBinding,
+  Injector,
+  Input,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { PrizmAbstractTestId, prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmChartsThemeService } from '../service/charts-theme.service';
 import { PrizmChartTheme } from '../theme/types';
@@ -56,6 +65,9 @@ export abstract class PrizmChartsAbstractComponent<
     return this.options.height as number;
   }
 
+  private pendingOptions: Partial<OPTIONS> = {};
+  private initialization?: AfterRenderRef;
+
   public abstract readonly name: string;
 
   @Input()
@@ -63,7 +75,7 @@ export abstract class PrizmChartsAbstractComponent<
     this.updateOptions(value);
   }
   get options(): Partial<OPTIONS> {
-    return this.origin?.options as Partial<OPTIONS>;
+    return (this.origin?.options as Partial<OPTIONS> | undefined) ?? this.pendingOptions;
   }
   @Input()
   @prizmDefaultProp()
@@ -86,10 +98,25 @@ export abstract class PrizmChartsAbstractComponent<
     this.prizmChartThemeService = injector.get(PrizmChartsThemeService);
     this.prizmChartThemeService.initIfNecessary();
   }
+  protected initializeInBrowser(injector: Injector, initialize: () => void): void {
+    this.initialization = afterNextRender(
+      () => {
+        this.initialization = undefined;
+        initialize();
+        if (Object.keys(this.pendingOptions).length) this.origin?.update(this.pendingOptions);
+        this.pendingOptions = {};
+      },
+      { injector }
+    );
+  }
+
   public updateOptions(options: Partial<OPTIONS>): void {
-    this.origin?.update(options);
+    if (this.origin) this.origin.update(options);
+    else this.pendingOptions = { ...this.pendingOptions, ...options };
   }
   public destroy(): void {
+    this.initialization?.destroy();
+    this.initialization = undefined;
     this.origin?.destroy();
   }
   public render(): void {

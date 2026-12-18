@@ -122,15 +122,96 @@ test('native dialog leave finishes before DOM removal and restores focus', async
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/components/dialogs/dialog');
   const trigger = page.locator('prizm-dialog-service-example').getByRole('button', { name: 'Show Dialog' });
+  // Observe enter before clicking: the class can disappear before the runner's
+  // click response arrives, just as leave can finish before Escape returns.
+  await page.evaluate(() => {
+    const owner = window.document;
+    const entering = new MutationObserver(() => {
+      const dialog = owner.querySelector<HTMLElement>('prizm-dialog.prizm-dialog-enter');
+      if (!dialog) return;
+      const style = getComputedStyle(dialog);
+      owner.documentElement.setAttribute(
+        'data-prizm-dialog-enter',
+        JSON.stringify({
+          className: dialog.className,
+          connected: dialog.isConnected,
+          animation: style.animationName,
+          duration: style.animationDuration,
+        })
+      );
+      entering.disconnect();
+    });
+    entering.observe(owner.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  });
   await trigger.click();
   const dialog = page.locator('prizm-dialog');
-  await expect(dialog).toHaveClass(/prizm-dialog-enter/);
+  await expect(dialog).toBeVisible();
   await dialog.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)));
-  await page.keyboard.press('Escape');
+  await expect(dialog).not.toHaveClass(/prizm-dialog-enter/);
+  const entered = JSON.parse((await page.locator('html').getAttribute('data-prizm-dialog-enter'))!);
+  expect(entered.className).toMatch(/prizm-dialog-enter/);
+  expect(entered.connected).toBe(true);
+  expect(entered.animation).not.toBe('none');
+  expect(parseFloat(entered.duration)).toBeGreaterThan(0);
   const overlay = page.locator('prizm-overlay');
-  await expect(overlay).toHaveAttribute('aria-hidden', 'true');
-  await expect(overlay).toHaveJSProperty('inert', true);
+  // Capture the transient leave state inside the browser: a slow runner can receive
+  // the Escape result after the animation and DOM removal have already completed.
+  await overlay.evaluate(element => {
+    const root = element as HTMLElement;
+    const document = root.ownerDocument;
+    let total = 0;
+    let finished = 0;
+    let cancelled = false;
+    const leaving = new MutationObserver(() => {
+      if (root.getAttribute('aria-hidden') !== 'true') return;
+      const animations = root.getAnimations({ subtree: true });
+      total = animations.length;
+      for (const animation of animations) {
+        void animation.finished.then(
+          () => {
+            finished++;
+          },
+          () => {
+            cancelled = true;
+          }
+        );
+      }
+      document.documentElement.setAttribute(
+        'data-prizm-overlay-leave',
+        JSON.stringify({
+          hidden: root.getAttribute('aria-hidden'),
+          inert: root.inert,
+          connected: root.isConnected,
+          animations: total,
+        })
+      );
+      leaving.disconnect();
+    });
+    const removal = new MutationObserver(() => {
+      if (root.isConnected) return;
+      document.documentElement.setAttribute(
+        'data-prizm-overlay-finished-before-removal',
+        String(total > 0 && finished === total && !cancelled)
+      );
+      leaving.disconnect();
+      removal.disconnect();
+    });
+    leaving.observe(root, { attributes: true, attributeFilter: ['aria-hidden'] });
+    removal.observe(document.body, { childList: true, subtree: true });
+  });
+  await page.keyboard.press('Escape');
   await expect(overlay).toHaveCount(0);
+  const document = page.locator('html');
+  await expect(document).toHaveAttribute('data-prizm-overlay-leave');
+  const leaving = JSON.parse((await document.getAttribute('data-prizm-overlay-leave'))!);
+  expect(leaving).toMatchObject({ hidden: 'true', inert: true, connected: true });
+  expect(leaving.animations).toBeGreaterThan(0);
+  await expect(document).toHaveAttribute('data-prizm-overlay-finished-before-removal', 'true');
   await expect(trigger).toBeFocused();
 });
 

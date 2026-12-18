@@ -1,9 +1,10 @@
+import { firstValueFrom } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
 import { PrizmOverlayControl } from '../../../modules/overlay';
 import { PrizmSidebarComponent, PrizmSidebarResultDefaultType, PrizmSidebarService } from './index';
 import { first, take } from 'rxjs/operators';
 
-xdescribe('PrizmSidebar', () => {
+describe('PrizmSidebar', () => {
   let service: PrizmSidebarService;
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -13,33 +14,34 @@ xdescribe('PrizmSidebar', () => {
   });
 
   it('create and close', async () => {
-    let c: PrizmOverlayControl;
+    let c!: PrizmOverlayControl;
     const result = service.open('Hello', {}, ({ control, dialog }) => {
       c = control;
       dialog.completeWith(true);
     });
 
-    const r = await result.toPromise();
+    const r = await firstValueFrom(result);
 
     expect(r).toBeTruthy();
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
     expect(c.isOpen).toBeFalsy();
   });
 
-  it('pass data and not close', async () => {
-    let c: PrizmOverlayControl;
-    const result = service.open(null as any, {}, async ({ control, dialog }) => {
-      c = control;
-      dialog.$implicit.next(true);
-      const r = await result.pipe(first()).toPromise();
-      expect(r).toBeTruthy();
-      expect(c.isOpen).toBeTruthy();
+  it('emits data without closing until the subscriber unsubscribes', () => {
+    let control!: PrizmOverlayControl;
+    const received: unknown[] = [];
+    const result = service.open(null, {}, data => {
+      control = data.control;
+      data.dialog.$implicit.next(true);
     });
+    const subscription = result.subscribe(value => received.push(value));
+    expect(received).toEqual([true]);
+    expect(control.isOpen).toBe(true);
+    subscription.unsubscribe();
+    expect(control.isOpen).toBe(false);
   });
 
   it('pass description and close', async () => {
-    let c: PrizmOverlayControl;
+    let c!: PrizmOverlayControl;
     const h = 'Our Description';
     const result = service.open(
       'Hello',
@@ -52,36 +54,37 @@ xdescribe('PrizmSidebar', () => {
       }
     );
 
-    const r = await result.pipe(take(1)).toPromise();
+    const r = await firstValueFrom(result.pipe(take(1)));
 
     expect(r).toBe(h);
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
     expect(c.isOpen).toBeFalsy();
   });
 
   it('pass confirm and close', async () => {
-    let c: PrizmOverlayControl;
+    let c!: PrizmOverlayControl;
     const content = PrizmSidebarResultDefaultType.confirm;
     const result = service.open(content, {}, ({ control, dialog }) => {
       c = control;
       dialog.completeWith(PrizmSidebarResultDefaultType.confirm);
     });
 
-    const r = await result.pipe(take(1)).toPromise();
+    const r = await firstValueFrom(result.pipe(take(1)));
 
     expect(r).toBe(content);
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
     expect(c.isOpen).toBeFalsy();
   });
 
-  it('close after unsubscribe', async () => {
-    const content = 'Our content';
-    const result = service.open(content, {}, ({ control }) => {
-      const s = result.subscribe();
-      s.unsubscribe();
-      expect(control.isOpen).toBeFalsy();
+  it('closes and releases the overlay after unsubscribe', () => {
+    let control!: PrizmOverlayControl;
+    let destroyed = false;
+    const result = service.open('Our content', {}, data => {
+      control = data.control;
+      data.destroy$.subscribe(() => { destroyed = true; });
     });
+    const subscription = result.subscribe();
+    expect(control.isOpen).toBe(true);
+    subscription.unsubscribe();
+    expect(control.isOpen).toBe(false);
+    expect(destroyed).toBe(true);
   });
 });

@@ -1,3 +1,4 @@
+import './injector.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { PolymorphModule } from '@prizm-ui/components';
 import { PrizmPolymorphInjectorExampleComponent } from './injector.component';

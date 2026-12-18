@@ -22,10 +22,10 @@ export class ShadowComponent {
   ];
   value: PrizmShadowType = PrizmShadowTypeEnum.bigRight;
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/shadow-base-example.component.ts?raw'),
-    HTML: import('./examples/base/shadow-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/shadow-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/shadow-base-example.component.html.raw.generated"),
   };
 }

@@ -10,10 +10,10 @@ import { RawLoaderContent, TuiDocExample } from '@prizm-ui/doc';
 })
 export class GridExampleComponent {
   public readonly gridBasicExample: TuiDocExample = {
-    TypeScript: import('./examples/grid-example-basic/grid-example-basic.component?raw'),
-    HTML: import('./examples/grid-example-basic/grid-example-basic.component.html?raw'),
-    LESS: import('./examples/grid-example-basic/grid-example-basic.component.less?raw'),
+    TypeScript: import("./examples/grid-example-basic/grid-example-basic.component.raw.generated"),
+    HTML: import("./examples/grid-example-basic/grid-example-basic.component.html.raw.generated"),
+    LESS: import("./examples/grid-example-basic/grid-example-basic.component.less.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

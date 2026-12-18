@@ -16,16 +16,16 @@ export class IndicatorsExampleComponent {
   public readonly statusVariants: IndicatorStatus[] = ['info', 'secondary', 'success', 'warning', 'danger'];
 
   public readonly indicatorBasicExample: TuiDocExample = {
-    TypeScript: import('./examples/indicators-basic-example/indicators-basic-example.component?raw'),
-    HTML: import('./examples/indicators-basic-example/indicators-basic-example.component.html?raw'),
-    LESS: import('./examples/indicators-basic-example/indicators-basic-example.component.less?raw'),
+    TypeScript: import("./examples/indicators-basic-example/indicators-basic-example.component.raw.generated"),
+    HTML: import("./examples/indicators-basic-example/indicators-basic-example.component.html.raw.generated"),
+    LESS: import("./examples/indicators-basic-example/indicators-basic-example.component.less.raw.generated"),
   };
 
   public readonly indicatorIconExample: TuiDocExample = {
-    TypeScript: import('./examples/indicators-with-icon-example/indicators-with-icon-example.component?raw'),
-    HTML: import('./examples/indicators-with-icon-example/indicators-with-icon-example.component.html?raw'),
-    LESS: import('./examples/indicators-with-icon-example/indicators-with-icon-example.component.less?raw'),
+    TypeScript: import("./examples/indicators-with-icon-example/indicators-with-icon-example.component.raw.generated"),
+    HTML: import("./examples/indicators-with-icon-example/indicators-with-icon-example.component.html.raw.generated"),
+    LESS: import("./examples/indicators-with-icon-example/indicators-with-icon-example.component.less.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

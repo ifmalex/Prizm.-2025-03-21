@@ -1,3 +1,4 @@
+import './documentation.module.doc-metadata.generated';
 import {
   TuiPrimitiveTextfieldModule,
   TuiTextfieldControllerModule,

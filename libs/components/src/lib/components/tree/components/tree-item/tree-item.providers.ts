@@ -16,5 +16,5 @@ export const PRIZM_TREE_ITEM_PROVIDERS: Provider[] = [
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export function treeLevelFactory(level: number): number {
-  return ++level;
+  return level + 1;
 }

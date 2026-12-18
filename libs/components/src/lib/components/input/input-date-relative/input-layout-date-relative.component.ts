@@ -13,7 +13,7 @@ import {
 import { FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { prizmDefaultProp } from '@prizm-ui/core';
 import { PrizmDestroyService, PrizmPluckPipe } from '@prizm-ui/helpers';
-import { PrizmLanguageInputLayoutDateRelative } from '@prizm-ui/i18n';
+import { PrizmLanguageInputLayoutDateRelative, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import { BehaviorSubject, Observable, Subject, takeUntil, tap } from 'rxjs';
 
 import {
@@ -84,7 +84,7 @@ const MenuItems: RelativeDateMenuItems = getDefaultRelativeDateMenuItems();
         PrizmDropdownHostComponent,
         PrizmDataListComponent,
         PrizmListingItemComponent,
-        PrizmIconsComponent,
+        PrizmIconsComponent, PrizmActionLabelDirective
     ]
 })
 export class PrizmInputLayoutDateRelativeComponent

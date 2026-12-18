@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectorRef,
   Component,
@@ -57,7 +58,7 @@ import { PrizmTreeMultiSelectModeDirective } from '../mode';
     PrizmCallFuncPipe,
     AsyncPipe,
     PrizmLifecycleDirective,
-    PrizmCheckboxComponent,
+    PrizmCheckboxComponent, PrizmActionLabelDirective
   ],
 })
 export class PrizmTreeMultiSelectItemComponent<K> extends PrizmAbstractTestId {

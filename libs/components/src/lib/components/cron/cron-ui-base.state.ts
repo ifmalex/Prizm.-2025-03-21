@@ -189,7 +189,7 @@ export abstract class PrizmCronUiBaseState<
    * */
   public updateLocalState(value: any, type: TYPE): void {
     switch (type) {
-      case this.TYPES.between:
+      case this.TYPES["between"]:
         {
           const arr = value.split('-');
           const start = arr[0] ?? '0';
@@ -204,19 +204,19 @@ export abstract class PrizmCronUiBaseState<
           } as unknown as Partial<STATE>);
         }
         break;
-      case this.TYPES.every:
+      case this.TYPES["every"]:
         this.updatePartial({
           type: PrizmCronUiBaseType.every,
         } as unknown as Partial<STATE>);
         break;
-      case this.TYPES.specified:
+      case this.TYPES["specified"]:
         this.updatePartial({
           type: PrizmCronUiBaseType.specified,
           specified: value.split(','),
         } as unknown as Partial<STATE>);
         break;
 
-      case this.TYPES.after:
+      case this.TYPES["after"]:
         {
           const arr = value.split('/');
           const on = arr[1] ?? '0';

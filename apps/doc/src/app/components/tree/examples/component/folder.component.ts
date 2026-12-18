@@ -1,3 +1,4 @@
+import './folder.component.doc-metadata.generated';
 import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmTreeItemContentComponent } from '@prizm-ui/components';
 import { CommonModule } from '@angular/common';

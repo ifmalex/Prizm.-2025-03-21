@@ -62,26 +62,26 @@ export class InputLayoutDateTimeRangeComponent {
   public timeModeVariants: ReadonlyArray<PrizmTimeMode> = ['HH:MM', 'HH:MM:SS', 'HH:MM:SS.MSS'];
   public timeMode: PrizmTimeMode = `HH:MM`;
   public focusVisibleChange = false;
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/input-layout-date-time-range-base-example.component.ts?raw'),
-    HTML: import('./examples/base/input-layout-date-time-range-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/input-layout-date-time-range-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/input-layout-date-time-range-base-example.component.html.raw.generated"),
   };
   readonly exampleFormGroup: TuiDocExample = {
     TypeScript: import(
-      './examples/form-group/input-layout-date-time-range-form-group-example.component.ts?raw'
+      "./examples/form-group/input-layout-date-time-range-form-group-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/form-group/input-layout-date-time-range-form-group-example.component.html?raw'),
+    HTML: import("./examples/form-group/input-layout-date-time-range-form-group-example.component.html.raw.generated"),
   };
 
   readonly exampleDisabled: TuiDocExample = {
-    TypeScript: import('./examples/disabled/input-layout-date-time-range-disabled-example.component.ts?raw'),
-    HTML: import('./examples/disabled/input-layout-date-time-range-disabled-example.component.html?raw'),
+    TypeScript: import("./examples/disabled/input-layout-date-time-range-disabled-example.component.ts.raw.generated"),
+    HTML: import("./examples/disabled/input-layout-date-time-range-disabled-example.component.html.raw.generated"),
   };
 
   readonly exampleNativeDate: TuiDocExample = {
-    TypeScript: import('./examples/native-date/input-native-date-time-range-base-example.component.ts?raw'),
-    HTML: import('./examples/native-date/input-native-date-time-range-base-example.component.html?raw'),
+    TypeScript: import("./examples/native-date/input-native-date-time-range-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/native-date/input-native-date-time-range-base-example.component.html.raw.generated"),
   };
 }

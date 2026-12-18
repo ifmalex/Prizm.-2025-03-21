@@ -156,7 +156,6 @@
             [style.--prizm-dropdown-host-width]="'100%'"
             [ngModelOptions]="{ standalone: true }"
             [ngModel]="$safeNavigationMigration(value?.timeRange?.to)"
-            [ngModelOptions]="{ standalone: true }"
             [strict]="timeStrict"
             [items]="
               timeItems
@@ -174,6 +173,7 @@
 
 <ng-container *prizmInputLayoutRight>
   <button
+    prizmActionLabel="calendar"
     [interactive]="true"
     [style.--prizm-input-icon-button-width]="'24px'"
     [disabled]="!!disabled"

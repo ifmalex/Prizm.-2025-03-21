@@ -247,7 +247,7 @@ export class PrizmCronHRParser {
       */
 
       if (expressionParts[i].indexOf('/') > -1 && !/^\*|-|,/.test(expressionParts[i])) {
-        let stepRangeThrough: string | null = null;
+        let stepRangeThrough: string | null;
         switch (i) {
           case 4:
             stepRangeThrough = '12';

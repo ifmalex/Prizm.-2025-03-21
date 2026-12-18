@@ -1,6 +1,7 @@
 # Переход на Prizm для Angular 22
 
-Руководство для новой линии форка `ifmalex/Prizm.-2025-03-21`, подготовлено 5 декабря 2026 года.
+Руководство для новой линии форка `ifmalex/Prizm.-2025-03-21`, обновлено 6 декабря 2026 года.
+Текущие исправления и результаты проверок: [отчёт](remediation-progress.md).
 Angular 22 пакеты этой ветки **ещё не опубликованы в npm**. Значение `5.8.0` в локальных
 package.json не обозначает новый выпущенный релиз. `ng add @prizm-ui/install` без локального
 архива устанавливает опубликованный пакет из registry и не является способом получить эту ветку.
@@ -15,8 +16,8 @@ package.json не обозначает новый выпущенный рели�
 | TypeScript          | 6.0.3                                                 |
 | Node / npm          | 22.22.3 / 11.19.0                                     |
 | RxJS / ZoneJS       | 7.8.1 / 0.15.1                                        |
-| Потребитель         | standalone/zoneless; NgModule с явным ZoneJS provider |
-| Браузерные проверки | Chromium / Playwright 1.65.2                          |
+| Потребитель         | standalone/zoneless; NgModule/ZoneJS; SSR/hydration    |
+| Браузерные проверки | Chromium, Firefox, WebKit / Playwright 1.65.2          |
 
 Peer ranges некоторых пакетов шире проверенной patch-версии; это не подтверждает тестирование
 каждой Angular 22.x. Angular 14–18 сохранён отдельно в `codex/legacy-angular14-18` на
@@ -29,7 +30,7 @@ Angular 19–21 были промежуточными контрольными �
 
 ```sh
 npm ci --strict-peer-deps --no-audit --no-fund
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run ci:verify
 npm run ci:browser
 npm run ci:consumer
@@ -42,7 +43,7 @@ npm run ci:consumer
 1. Создаёт 14 локальных tarball через `npm pack --ignore-scripts`.
 2. Создаёт CLI-приложение вне монорепозитория, устанавливает архивы через `file:` dependencies,
    без aliases и symlink на `libs`. Использует strict TypeScript/templates и skipLibCheck=false.
-3. Проверяет ручное подключение стилей, lazy routes, оба режима bootstrap, production builds,
+3. Проверяет ручное подключение стилей, lazy routes, оба режима bootstrap, SSR/hydration, production builds,
    формы и прочие компоненты, Nx CLI и AST helpers из установленного пакета.
 4. Удаляет ручные imports стилей и выполняет настоящий ng add для standalone и NgModule.
 5. Выполняет чистый npm ci, повторные сборки и browser tests. Сверяет integrity установленных
@@ -52,6 +53,11 @@ npm run ci:consumer
 `dist/consumer-state.json`. Каждый полный запуск создаёт новое приложение. Его можно открыть
 как самостоятельный Angular workspace; каталог не удаляется runner автоматически.
 Для запуска документации форка используйте `npm start` в checkout.
+
+CI задаёт эту же матрицу на Ubuntu, Windows и macOS. Фактически завершённые проверки и
+их границы перечислены в [отчёте устранения несовместимостей](remediation-progress.md).
+Во время работы consumer runner не изменяйте его `node_modules` и не пересобирайте каталог,
+который в данный момент обслуживает браузерные тесты.
 
 Для сохранения архивов в выбранном каталоге после build:
 
@@ -234,18 +240,56 @@ Angular 22 по умолчанию использует OnPush. В сущест�
   Изменения поведения native animation cleanup и table colspan описаны в этапах 4–5.
   Гарантия отсутствия любой возможной разницы поведения не заявляется.
 
+## Документация, доступность и SSR после исправлений
+
+Документация использует `@angular/build:application`. `npm run build:doc`, `build:stats`,
+`analyze`, `lint`, `lint:libs`, `test:doc` обращаются к существующим targets. Watch-режим
+обновляет текстовые исходники примеров и метаданные; `?raw`/Webpack loaders не требуются.
+Генерируемые `.raw.generated.ts` и `.doc-metadata.generated.ts` не коммитятся.
+Добавляя новые SDK imports в документацию, выполните
+`node tools/angular-migration/generate-doc-metadata.cjs --wire` и проверьте добавленные imports.
+Эта служебная регистрация исключается из копируемых исходников примеров.
+
+Live API использует публичный `reflectComponentType` и явно зарегистрированные метаданные
+директив, включая aliases/signals и владельцев forwarded host outputs. Для внешней директивы
+можно вызвать `prizmRegisterDocDirectiveMetadata` в коде документации. Чтение `ɵcmp`/`ɵdir`
+и private CDK hooks в query-builder удалено. Динамическая связь drag/list использует публичные
+`dropContainer`, `removeItem`, `addItem`, `enterPredicate`, `sortPredicate` и `cdkDropListHasAnchor`.
+
+При DnD query-builder сохраняет место элемента публичным CDK anchor, пока он переносится
+во вложенную область; после drop anchor удаляется. Условия и группы сортируются внутри
+своих отдельных коллекций `ExpressionModel`: межколлекционный порядок модель не описывает.
+Это удерживает вложенные drop regions на месте во время родительской сортировки.
+
+Для icon actions задавайте `prizmActionLabel` либо явный `aria-label`. Словари English/Russian
+можно частично переопределять через `PRIZM_ACTION_LABELS`; другие языки имеют English fallback.
+Для пользовательских действий widget используйте `iconLabels`, для file upload — `action.ariaLabel`.
+Названия должны описывать действие, например `Open settings` или `Play file`.
+Исправлены связь label с native input, клавиатурная очистка поля и отдельная кнопка закрытия вкладки.
+
+SSR consumer использует отдельные entry points и tsconfig с типами Node; клиент включает
+`provideClientHydration(withEventReplay())`. Observers не запускаются на сервере, локализация
+поддерживает отсутствие storage. Графики создаются через `afterNextRender`, поэтому `origin`
+доступен после первого браузерного рендера; входные параметры до этого сохраняются и применяются
+при создании графика. При доступе к `origin` из приложения также используйте `afterNextRender`.
+Canvas рисуется в браузере; сервер отдаёт остальное содержимое и контейнер графика без DOM shims.
+
+Старый Cypress runner и шаблонный plugin-e2e архивированы в legacy-ветке и истории Git.
+Toast id/placement перенесены в Playwright; генераторы проверяются unit/native tests и из tarballs.
+
 ## Остаточные риски и границы проверки
 
 | Остаток                                         | Статус и последствия                                                                                                                                   |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 20 публичных legacy animation triggers          | Deprecated, оставлены для совместимости; не использовать в новом коде. Удаление — отдельное несовместимое изменение.                                   |
 | @angular/animations / Taiga UI 4                | Зависимость сохраняется; native animations Prizm не устраняют её полностью.                                                                            |
-| ɵcmp/ɵdir reflection документации               | Изолированный fallback для directive/host-directive metadata; проверяется тестами, чувствителен к будущим Angular.                                     |
-| Private CDK DropListRef internals query-builder | Сохраняются; вложенный реальный DnD проверен на закреплённом CDK, изменения CDK требуют повторной проверки.                                            |
-| Webpack browser builder документации            | Работает, deprecated; потребитель проверен также новым application builder.                                                                            |
+| Метаданные документации                         | Source registry и публичный API компонентов; новые внешние директивы требуют явной регистрации.                                                         |
+| DnD query-builder                              | Публичные API CDK; сортировка, вложенный перенос, возврат и запрет циклов имеют regression coverage.                                                    |
+| Builder документации                           | Application builder; собственная привязка к Webpack удалена.                                                                                           |
 | WASM build peer override                        | Описанный выше внешний конфликт, strict install с точечным override.                                                                                   |
-| Прежние warnings и пробелы тестов               | 17 прежних Jest skips, 8 пустых test targets; CommonJS G2/CSS/bundle warnings остаются видимыми.                                                       |
-| Внешние и дополнительные окружения              | Chromium проверен; Firefox/WebKit, SSR/hydration, все сочетания компонентов, внешний StackBlitz и полный Cypress runtime не подтверждены этим набором. |
+| Warnings и границы тестов                       | 17 прежних skips восстановлены; пустые targets не объявляются покрытием. CommonJS G2/CSS/bundle warnings остаются видимыми.                            |
+| Матрица и a11y                                  | Три браузера, два CSR bootstrap и SSR consumer заданы в проверках; фактические результаты — в отчёте. Все сочетания компонентов и ручной screen reader review не заявляются. |
+| Online export                                  | Текущий код не экспортируется в старый Angular 18 recipe. До отдельного npm release используется локальный consumer Angular 22.                         |
 
 Проверки документации перехватывают только внешний скрипт Яндекс.Метрики, чтобы сеть аналитики
 не влияла на UI. Production analytics не изменена и этим набором не проверяется.
@@ -266,3 +310,11 @@ package-lock.json в отдельной ветке, выполните npm ci и
 release checks. Публикация этого checkout как уже существующего 5.8.0 недопустима.
 Текущий workflow выполняет проверки без npm publish и Deploy. Выпуск, production deploy и
 отправка PR в `zyfra/Prizm` требуют отдельного поручения; текущий итоговый PR предназначен форку.
+
+## Hosting и выпуск форка
+
+Старые Firebase project/targets относились к upstream `prizmui` и веткам Angular 14–18.
+Они удалены из активной конфигурации Angular 22 вместе с `doc:deploy`; история и legacy-ветка их сохраняют.
+Проверочный workflow собирает документацию, но не публикует её. Для отдельного hosting форка
+нужно выбрать площадку/домен и добавить её конфигурацию; Angular-совместимость этого не требует.
+Шаблон release PR обновлён для Angular 22 и текущего форка; инструкции nx-mv v14–18 архивированы.

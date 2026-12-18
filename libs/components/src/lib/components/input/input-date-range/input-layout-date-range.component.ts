@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectorRef,
   Component,
@@ -86,7 +87,7 @@ import { transformDateIfNeeded } from '../../../@core/date-time/date-transform-u
     PrizmDropdownHostComponent,
     PrizmCalendarRangeComponent,
     PrizmValueAccessorDirective,
-    FormsModule,
+    FormsModule, PrizmActionLabelDirective
   ],
 })
 export class PrizmInputLayoutDateRangeComponent extends PrizmInputNgControl<PrizmDayRange | null> {

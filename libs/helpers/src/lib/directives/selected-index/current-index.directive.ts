@@ -28,7 +28,7 @@ export class PrizmCurrentIndexDirective implements OnInit, OnDestroy {
   }
 
   get length() {
-    return this.lastIndexSubject.value;
+    return this.lengthSubject.value;
   }
 
   get isFirst() {

@@ -20,23 +20,23 @@ export class BreadcrumbsExampleComponent {
   ];
 
   public readonly breadcrumbsBasicExample: TuiDocExample = {
-    TypeScript: import('./examples/breadcrumbs-example-basic/breadcrumbs-example-basic.component?raw'),
-    HTML: import('./examples/breadcrumbs-example-basic/breadcrumbs-example-basic.component.html?raw'),
+    TypeScript: import("./examples/breadcrumbs-example-basic/breadcrumbs-example-basic.component.raw.generated"),
+    HTML: import("./examples/breadcrumbs-example-basic/breadcrumbs-example-basic.component.html.raw.generated"),
   };
 
   public readonly breadcrumbsWithIconExample: TuiDocExample = {
     TypeScript: import(
-      './examples/breadcrumbs-example-with-icon/breadcrumbs-example-with-icon.component?raw'
+      "./examples/breadcrumbs-example-with-icon/breadcrumbs-example-with-icon.component.raw.generated"
     ),
-    HTML: import('./examples/breadcrumbs-example-with-icon/breadcrumbs-example-with-icon.component.html?raw'),
+    HTML: import("./examples/breadcrumbs-example-with-icon/breadcrumbs-example-with-icon.component.html.raw.generated"),
   };
 
   public readonly breadcrumbsProjectionExample: TuiDocExample = {
     TypeScript: import(
-      './examples/breadcrumbs-projection-basic/breadcrumbs-example-projection.component?raw'
+      "./examples/breadcrumbs-projection-basic/breadcrumbs-example-projection.component.raw.generated"
     ),
-    HTML: import('./examples/breadcrumbs-projection-basic/breadcrumbs-example-projection.component.html?raw'),
+    HTML: import("./examples/breadcrumbs-projection-basic/breadcrumbs-example-projection.component.html.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

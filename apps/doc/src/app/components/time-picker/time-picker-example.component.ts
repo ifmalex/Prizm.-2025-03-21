@@ -39,14 +39,14 @@ export class PrizmTimePickerExampleComponent {
   public time = this.timeVariants[0];
 
   public readonly exampleBasicTimePicker: TuiDocExample = {
-    TypeScript: import('./examples/time-picker-basic-example/time-picker-basic-example.component?raw'),
-    HTML: import('./examples/time-picker-basic-example/time-picker-basic-example.component.html?raw'),
+    TypeScript: import("./examples/time-picker-basic-example/time-picker-basic-example.component.raw.generated"),
+    HTML: import("./examples/time-picker-basic-example/time-picker-basic-example.component.html.raw.generated"),
   };
 
   public readonly exampleMinMaxTimePicker: TuiDocExample = {
-    TypeScript: import('./examples/time-picker-min-max-example/time-picker-min-max-example.component?raw'),
-    HTML: import('./examples/time-picker-min-max-example/time-picker-min-max-example.component.html?raw'),
+    TypeScript: import("./examples/time-picker-min-max-example/time-picker-min-max-example.component.raw.generated"),
+    HTML: import("./examples/time-picker-min-max-example/time-picker-min-max-example.component.html.raw.generated"),
   };
 
-  public readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  public readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

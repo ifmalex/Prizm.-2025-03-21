@@ -185,7 +185,7 @@ for (const chart of [
   });
 }
 
-test('query-builder transfers a condition into a nested drop target', async ({ page }) => {
+test('query-builder moves a condition into and back out of a nested drop target', async ({ page }) => {
   await page.goto('/addons/query-builder');
   const example = page.locator('prizm-query-builder-basic-example');
   await example.getByRole('button', { name: 'Добавить условие или группу', exact: true }).click();
@@ -193,6 +193,8 @@ test('query-builder transfers a condition into a nested drop target', async ({ p
   const lists = example.locator('.cdk-drop-list');
   await expect(lists).toHaveCount(2);
   const handle = example.locator('[cdkdraghandle]').first();
+  // Keep the entire transfer path visible, including the initially empty nested list.
+  await lists.nth(1).scrollIntoViewIfNeeded();
   await handle.scrollIntoViewIfNeeded();
   const from = (await handle.boundingBox())!;
   await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
@@ -201,6 +203,8 @@ test('query-builder transfers a condition into a nested drop target', async ({ p
   await expect(page.locator('.cdk-drag-preview')).toBeVisible();
   const to = (await lists.nth(1).boundingBox())!;
   expect(to.height).toBeGreaterThan(0);
+  expect(to.y + to.height / 2).toBeGreaterThan(0);
+  expect(to.y + to.height / 2).toBeLessThan(page.viewportSize()!.height);
   await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 15 });
   // Sorting the parent list moves the nested group. Follow its updated drop region.
   await example
@@ -215,6 +219,23 @@ test('query-builder transfers a condition into a nested drop target', async ({ p
   await expect(lists.nth(1).locator('input')).toHaveCount(3);
   await expect(example.locator('.query-builder__condition input')).toHaveCount(6);
   await expect(page.locator('.cdk-drag-preview')).toHaveCount(0);
+  await expect(page.locator('.cdk-drag-anchor')).toHaveCount(0);
+
+  const nestedHandle = lists.nth(1).locator('[cdkdraghandle]').first();
+  await nestedHandle.scrollIntoViewIfNeeded();
+  const nested = (await nestedHandle.boundingBox())!;
+  await page.mouse.move(nested.x + nested.width / 2, nested.y + nested.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(nested.x + nested.width / 2 + 12, nested.y + nested.height / 2 + 12, { steps: 3 });
+  await expect(page.locator('.cdk-drag-preview')).toBeVisible();
+  const parent = (await lists.first().boundingBox())!;
+  await page.mouse.move(parent.x + parent.width / 2, parent.y + 8, { steps: 15 });
+  await page.mouse.up();
+  await expect(lists.nth(1).locator('input')).toHaveCount(0);
+  await expect(example.locator('.query-builder__condition input')).toHaveCount(6);
+  await expect(example.locator('.query-builder__condition input').filter({ visible: true })).toHaveCount(6);
+  await expect(page.locator('.cdk-drag-preview')).toHaveCount(0);
+  await expect(page.locator('.cdk-drag-anchor')).toHaveCount(0);
 });
 
 test('flag icons contain visible SVG geometry', async ({ page }) => {

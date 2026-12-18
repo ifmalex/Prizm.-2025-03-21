@@ -1,3 +1,4 @@
+import './icon-button.module.doc-metadata.generated';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrizmAddonDocModule, prizmDocGenerateRoutes } from '@prizm-ui/doc';
@@ -7,7 +8,7 @@ import { PrizmButtonComponent } from '@prizm-ui/components';
 import { PrizmIconsYourIconSetExampleComponent } from './examples/your-icon-set/icons-your-icon-set-example.component';
 import { PrizmIconsButtonsExampleComponent } from './examples/icons/icons-buttons-example.component';
 import { PrizmIconsComponent } from '@prizm-ui/icons';
-import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
+import { PrizmIfLanguageDirective, PrizmActionLabelDirective } from '@prizm-ui/i18n';
 
 @NgModule({
   imports: [
@@ -16,7 +17,7 @@ import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
     PrizmButtonComponent,
     RouterModule.forChild(prizmDocGenerateRoutes(IconButtonComponent)),
     PrizmIconsComponent,
-    PrizmIfLanguageDirective,
+    PrizmIfLanguageDirective, PrizmActionLabelDirective
   ],
   declarations: [
     PrizmIconsYourIconSetExampleComponent,

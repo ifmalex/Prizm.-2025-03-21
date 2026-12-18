@@ -1,6 +1,6 @@
 <div class="logo-block x-margin">
-  <a href="http://prizm.zyfra.com/" target="_blank">
-    <img src="/assets/logos/logo-dark.svg" />
+  <a routerLink="/">
+    <img alt="Prizm" src="assets/logos/logo-dark.svg" />
   </a>
 
   <div class="buttons-block">
@@ -10,13 +10,15 @@
       iconOn="social-sun"
     ></prizm-toggle>
 
-    <prizm-icons-svg
+    <button
       class="theme-tokens-updater"
-      [size]="24"
-      [name]="PrizmIconSvgEnum.SHAPE_GEOMETRY_SQUARE_CIRCLE_PLUS_TRIANGLE_FILL"
+      type="button"
+      aria-label="Configure theme tokens"
       (click)="openThemeChanger()"
     >
-    </prizm-icons-svg>
+      <prizm-icons-svg [size]="24" [name]="PrizmIconSvgEnum.SHAPE_GEOMETRY_SQUARE_CIRCLE_PLUS_TRIANGLE_FILL">
+      </prizm-icons-svg>
+    </button>
   </div>
 </div>
 <div
@@ -29,7 +31,13 @@
     <span> Industrial design system </span>
   }
 
-  <a class="icon" target="_blank" href="https://github.com/zyfra/Prizm">
+  <a
+    class="icon"
+    target="_blank"
+    [href]="repositoryUrl"
+    aria-label="GitHub repository"
+    rel="noopener noreferrer"
+  >
     <prizm-icons-svg [size]="24" [name]="githubSvgName"></prizm-icons-svg>
   </a>
 </div>

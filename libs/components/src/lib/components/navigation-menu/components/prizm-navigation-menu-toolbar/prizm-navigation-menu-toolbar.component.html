@@ -7,6 +7,7 @@
         @if (toolbarService.viewMode$ | async; as viewMode) {
           @if (toolbarConfig.hierarchyMode ?? true) {
             <button
+              prizmActionLabel="hierarchy"
               [pseudoPressed]="viewMode === 'hierarchy'"
               [size]="'m'"
               [icon]="'files-mode'"
@@ -19,6 +20,7 @@
 
           @if (toolbarConfig.rubricatorMode) {
             <button
+              prizmActionLabel="rubricator"
               [pseudoPressed]="viewMode === 'rubricator'"
               [size]="'m'"
               [icon]="'editor-alfavit'"
@@ -31,6 +33,7 @@
 
           @if (toolbarConfig.folderMode) {
             <button
+              prizmActionLabel="folder"
               [pseudoPressed]="viewMode === 'folder'"
               [size]="'m'"
               [icon]="'folder'"
@@ -43,6 +46,7 @@
 
           @if (toolbarConfig.closeAll) {
             <button
+              prizmActionLabel="collapseAll"
               [size]="'m'"
               [icon]="'chevron-down-to-double-line'"
               [appearance]="'secondary'"
@@ -54,6 +58,7 @@
 
           @if (toolbarConfig.search) {
             <button
+              prizmActionLabel="search"
               [pseudoPressed]="searchVisible"
               [size]="'m'"
               [icon]="'magnifying-glass'"

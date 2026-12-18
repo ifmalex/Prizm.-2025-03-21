@@ -47,9 +47,8 @@
             [prizmHintCanShow]="prizmHintCanShow"
             [ngModelOptions]="{ standalone: true }"
             [ngModel]="text ?? ''"
-            (blur)="onTouch()"
+            (blur)="onTouch(); focused$$.next(false)"
             (focus)="focused$$.next(true)"
-            (blur)="focused$$.next(false)"
             prizmInput
           />
         </ng-container>
@@ -108,7 +107,12 @@
               prizmInput
               prizmAutoFocus
             />
-            <button [interactive]="true" prizmInputIconButton="magnifying-glass" prizm-input-right></button>
+            <button
+              prizmActionLabel="search"
+              [interactive]="true"
+              prizmInputIconButton="magnifying-glass"
+              prizm-input-right
+            ></button>
           </prizm-input-layout>
         </div>
       }

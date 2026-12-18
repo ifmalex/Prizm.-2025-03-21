@@ -20,20 +20,20 @@ export class ExamplesRadioButtonComponent {
   public size: TRadioButtonSize = this.sizeVariants[0];
 
   readonly exampleBasicRadio: TuiDocExample = {
-    TypeScript: import('./examples/radio-button-basic-example/radio-button-basic-example.component?raw'),
-    HTML: import('./examples/radio-button-basic-example/radio-button-basic-example.component.html?raw'),
-    LESS: import('./examples/radio-button-basic-example/radio-button-basic-example.component.less?raw'),
+    TypeScript: import("./examples/radio-button-basic-example/radio-button-basic-example.component.raw.generated"),
+    HTML: import("./examples/radio-button-basic-example/radio-button-basic-example.component.html.raw.generated"),
+    LESS: import("./examples/radio-button-basic-example/radio-button-basic-example.component.less.raw.generated"),
   };
   readonly exampleSmallRadio: TuiDocExample = {
-    TypeScript: import('./examples/small-example/radio-button-small-example.component?raw'),
-    HTML: import('./examples/small-example/radio-button-small-example.component.html?raw'),
-    LESS: import('./examples/small-example/radio-button-small-example.component.less?raw'),
+    TypeScript: import("./examples/small-example/radio-button-small-example.component.raw.generated"),
+    HTML: import("./examples/small-example/radio-button-small-example.component.html.raw.generated"),
+    LESS: import("./examples/small-example/radio-button-small-example.component.less.raw.generated"),
   };
   readonly exampleBigRadio: TuiDocExample = {
-    TypeScript: import('./examples/big-example/radio-button-big-example.component?raw'),
-    HTML: import('./examples/big-example/radio-button-big-example.component.html?raw'),
-    LESS: import('./examples/big-example/radio-button-big-example.component.less?raw'),
+    TypeScript: import("./examples/big-example/radio-button-big-example.component.raw.generated"),
+    HTML: import("./examples/big-example/radio-button-big-example.component.html.raw.generated"),
+    LESS: import("./examples/big-example/radio-button-big-example.component.less.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

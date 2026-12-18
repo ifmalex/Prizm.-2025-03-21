@@ -1,3 +1,4 @@
+import './theme-token-changer.component.doc-metadata.generated';
 import { WA_LOCAL_STORAGE } from '@ng-web-apis/common';
 import { ChangeDetectionStrategy, Component, ElementRef, Inject, ViewChild } from '@angular/core';
 import {

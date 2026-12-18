@@ -48,7 +48,7 @@ export const prizmParseTag = (tag: string): PrizmAstHtmlItem | PrizmHtmlComment 
 
   // Создание нового регулярного выражения на основе prizmAttrRegular
   const reg = new RegExp(prizmAttrRegular);
-  let result = null;
+  let result: RegExpExecArray | null;
   for (;;) {
     // Проходимся по всем найденным атрибутам в теге
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment

@@ -1,0 +1,61 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+import {
+  AngularNodeAppEngine,
+  createNodeRequestHandler,
+  isMainModule,
+  writeResponseToNodeResponse,
+} from '@angular/ssr/node';
+import { createServer } from 'node:http';
+import { createReadStream, statSync } from 'node:fs';
+import { dirname, extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const browser = resolve(dirname(fileURLToPath(import.meta.url)), '../browser');
+const engine = new AngularNodeAppEngine();
+// Keep server-side errors observable to the test client, including concurrent SSR requests.
+const requestErrors = new AsyncLocalStorage<{ count: number }>();
+const originalError = console.error.bind(console);
+console.error = (...args: Parameters<typeof console.error>) => {
+  const scope = requestErrors.getStore();
+  if (scope) scope.count++;
+  originalError(...args);
+};
+const types: Record<string, string> = {
+  '.js': 'application/javascript',
+  '.css': 'text/css',
+  '.svg': 'image/svg+xml',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon',
+};
+export const reqHandler = createNodeRequestHandler((request, response) =>
+  requestErrors.run({ count: 0 }, async () => {
+    try {
+      const pathname = decodeURIComponent(new URL(request.url || '/', 'http://localhost').pathname);
+      const file = resolve(browser, '.' + pathname);
+      if (!file.startsWith(browser + sep) && file !== browser) {
+        response.writeHead(403).end();
+        return;
+      }
+      if (extname(file) && statSync(file, { throwIfNoEntry: false })?.isFile()) {
+        response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });
+        createReadStream(file).pipe(response);
+        return;
+      }
+      const rendered = await engine.handle(request);
+      if (rendered) {
+        const headers = new Headers(rendered.headers);
+        headers.set('x-prizm-ssr-errors', String(requestErrors.getStore()!.count));
+        await writeResponseToNodeResponse(
+          new Response(rendered.body, { status: rendered.status, headers }),
+          response
+        );
+      } else response.writeHead(404).end();
+    } catch (error) {
+      console.error(error);
+      response.writeHead(500).end('SSR failed');
+    }
+  })
+);
+if (isMainModule(import.meta.url))
+  createServer(reqHandler).listen(Number(process.env['PORT'] || 4324), '127.0.0.1');

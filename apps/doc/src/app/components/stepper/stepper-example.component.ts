@@ -14,19 +14,19 @@ export class PrizmStepperExampleComponent {
   stepperSize = 'auto';
 
   readonly basicExample: TuiDocExample = {
-    TypeScript: import('./examples/stepper-basic-example/stepper-basic-example.component?raw'),
-    HTML: import('./examples/stepper-basic-example/stepper-basic-example.component.html?raw'),
+    TypeScript: import("./examples/stepper-basic-example/stepper-basic-example.component.raw.generated"),
+    HTML: import("./examples/stepper-basic-example/stepper-basic-example.component.html.raw.generated"),
   };
 
   readonly verticalExample: TuiDocExample = {
-    TypeScript: import('./examples/stepper-vertical-example/stepper-vertical-example.component?raw'),
-    HTML: import('./examples/stepper-vertical-example/stepper-vertical-example.component.html?raw'),
+    TypeScript: import("./examples/stepper-vertical-example/stepper-vertical-example.component.raw.generated"),
+    HTML: import("./examples/stepper-vertical-example/stepper-vertical-example.component.html.raw.generated"),
   };
 
   readonly asyncExample: TuiDocExample = {
-    TypeScript: import('./examples/stepper-async-example/stepper-async-example.component?raw'),
-    HTML: import('./examples/stepper-async-example/stepper-async-example.component.html?raw'),
+    TypeScript: import("./examples/stepper-async-example/stepper-async-example.component.raw.generated"),
+    HTML: import("./examples/stepper-async-example/stepper-async-example.component.html.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

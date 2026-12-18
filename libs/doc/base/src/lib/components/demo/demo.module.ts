@@ -1,3 +1,4 @@
+import './demo.module.doc-metadata.generated';
 import { TuiTextfieldControllerModule, TuiTooltipModule, TuiSelectModule } from '@taiga-ui/legacy';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';

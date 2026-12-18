@@ -1,3 +1,4 @@
+import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ANIMATION_MODULE_TYPE,
   ChangeDetectionStrategy,
@@ -48,7 +49,7 @@ import { prizmIconsXmark } from '@prizm-ui/icons/full/source';
     PrizmFocusTrapDirective,
     PrizmToTypePipe,
     PrizmScrollbarModule,
-    PrizmHintOnOverflowDirective,
+    PrizmHintOnOverflowDirective, PrizmActionLabelDirective
   ],
 })
 export class PrizmDialogComponent<O = unknown, DATA = unknown> extends PrizmAbstractTestId {

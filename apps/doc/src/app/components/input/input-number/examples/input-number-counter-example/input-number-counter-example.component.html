@@ -1,5 +1,6 @@
 <prizm-input-layout [position]="'center'" label="Заголовок" size="l" status="default">
   <button
+    prizmActionLabel="decrease"
     [inputNumber]="inputNumber"
     [disabled]="requiredInputControl.disabled"
     [interactive]="!requiredInputControl.disabled"
@@ -20,6 +21,7 @@
   />
 
   <button
+    prizmActionLabel="increase"
     [inputNumber]="inputNumber"
     [disabled]="requiredInputControl.disabled"
     [interactive]="!requiredInputControl.disabled"

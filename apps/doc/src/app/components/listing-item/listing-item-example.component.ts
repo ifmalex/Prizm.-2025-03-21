@@ -36,20 +36,20 @@ export class PrizmListingItemExampleComponent {
 
   public statusVariants: PrizmCounterStatus[] = ['info', 'secondary', 'success', 'warning', 'danger'];
   public positionVariants: PrizmCounterPosition[] = ['tr', 'tl', 'br', 'bl'];
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 
   readonly exampleBase: TuiDocExample = {
-    TypeScript: import('./examples/base/listing-item-base-example.component.ts?raw'),
-    HTML: import('./examples/base/listing-item-base-example.component.html?raw'),
+    TypeScript: import("./examples/base/listing-item-base-example.component.ts.raw.generated"),
+    HTML: import("./examples/base/listing-item-base-example.component.html.raw.generated"),
   };
 
   readonly exampleWithInstruments: TuiDocExample = {
-    TypeScript: import('./examples/with-instrumnets/listing-item-with-instruments-example.component.ts?raw'),
-    HTML: import('./examples/with-instrumnets/listing-item-with-instruments-example.component.html?raw'),
+    TypeScript: import("./examples/with-instrumnets/listing-item-with-instruments-example.component.ts.raw.generated"),
+    HTML: import("./examples/with-instrumnets/listing-item-with-instruments-example.component.html.raw.generated"),
   };
 
   readonly exampleChips: TuiDocExample = {
-    TypeScript: import('./examples/chips/listing-item-chips-example.component.ts?raw'),
-    HTML: import('./examples/chips/listing-item-chips-example.component.html?raw'),
+    TypeScript: import("./examples/chips/listing-item-chips-example.component.ts.raw.generated"),
+    HTML: import("./examples/chips/listing-item-chips-example.component.html.raw.generated"),
   };
 }

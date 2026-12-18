@@ -72,41 +72,41 @@ export class InputNumberExampleComponent {
   public decimal: PrizmDecimal = 'not-zero';
 
   public readonly prizmInputNumberBasic: TuiDocExample = {
-    TypeScript: import('./examples/input-number-basic-example/input-number-basic-example.component.ts?raw'),
-    HTML: import('./examples/input-number-basic-example/input-number-basic-example.component.html?raw'),
+    TypeScript: import("./examples/input-number-basic-example/input-number-basic-example.component.ts.raw.generated"),
+    HTML: import("./examples/input-number-basic-example/input-number-basic-example.component.html.raw.generated"),
   };
   public readonly prizmInputNumberDisabled: TuiDocExample = {
-    TypeScript: import('./examples/disabled-example/input-number-disabled-example.component.ts?raw'),
-    HTML: import('./examples/disabled-example/input-number-disabled-example.component.html?raw'),
+    TypeScript: import("./examples/disabled-example/input-number-disabled-example.component.ts.raw.generated"),
+    HTML: import("./examples/disabled-example/input-number-disabled-example.component.html.raw.generated"),
   };
 
   public readonly prizmInputNumberCounter: TuiDocExample = {
     TypeScript: import(
-      './examples/input-number-counter-example/input-number-counter-example.component.ts?raw'
+      "./examples/input-number-counter-example/input-number-counter-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/input-number-counter-example/input-number-counter-example.component.html?raw'),
+    HTML: import("./examples/input-number-counter-example/input-number-counter-example.component.html.raw.generated"),
   };
   public readonly prizmInputNumberCounterFloat: TuiDocExample = {
     TypeScript: import(
-      './examples/input-number-counter-float-example/input-number-counter-float-example.component.ts?raw'
+      "./examples/input-number-counter-float-example/input-number-counter-float-example.component.ts.raw.generated"
     ),
     HTML: import(
-      './examples/input-number-counter-float-example/input-number-counter-float-example.component.html?raw'
+      "./examples/input-number-counter-float-example/input-number-counter-float-example.component.html.raw.generated"
     ),
   };
   public readonly prizmInputNumberInvalid: TuiDocExample = {
     TypeScript: import(
-      './examples/input-number-invalid-example/input-number-invalid-example.component.ts?raw'
+      "./examples/input-number-invalid-example/input-number-invalid-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/input-number-invalid-example/input-number-invalid-example.component.html?raw'),
+    HTML: import("./examples/input-number-invalid-example/input-number-invalid-example.component.html.raw.generated"),
   };
 
   public readonly prizmInputNumberMinMax: TuiDocExample = {
     TypeScript: import(
-      './examples/input-number-min-max-example/input-number-min-max-example.component.ts?raw'
+      "./examples/input-number-min-max-example/input-number-min-max-example.component.ts.raw.generated"
     ),
-    HTML: import('./examples/input-number-min-max-example/input-number-min-max-example.component.html?raw'),
+    HTML: import("./examples/input-number-min-max-example/input-number-min-max-example.component.html.raw.generated"),
   };
 
-  readonly setupModule: RawLoaderContent = import('./examples/setup-module.md?raw');
+  readonly setupModule: RawLoaderContent = import("./examples/setup-module.md.raw.generated");
 }

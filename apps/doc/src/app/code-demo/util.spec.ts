@@ -14,7 +14,7 @@ describe('isStandaloneComponent', () => {
     expect(isStandaloneComponent(code)).toBe(true);
   });
 
-  it('should return false when standalone: true is absent', () => {
+  it('uses the Angular 22 standalone default when the setting is absent', () => {
     const code = `
       @Component({
         selector: 'example-component',
@@ -23,7 +23,8 @@ describe('isStandaloneComponent', () => {
       })
       export class ExampleComponent {}
     `;
-    expect(isStandaloneComponent(code)).toBe(false);
+    expect(isStandaloneComponent(code)).toBe(true);
+    expect(isStandaloneComponent(code, 18)).toBe(false);
   });
 
   it('should handle single quotes around standalone', () => {
@@ -76,5 +77,16 @@ describe('isStandaloneComponent', () => {
       export class ExampleComponent {}
     `;
     expect(isStandaloneComponent(code)).toBe(false);
+  });
+});
+
+
+describe('modern component metadata export', () => {
+  it('handles inline control flow and aliased decorators without regex matching source text', () => {
+    const source = "import { Component as C } from '@angular/core'; @C({ template: '@if (ready) {yes}', standalone: true }) export class Example {}";
+    expect(isStandaloneComponent(source)).toBe(true);
+  });
+  it('does not silently guess computed metadata', () => {
+    expect(() => isStandaloneComponent('@Component({standalone: mode}) class Example {}')).toThrow('boolean');
   });
 });
