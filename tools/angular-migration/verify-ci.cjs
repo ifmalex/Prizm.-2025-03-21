@@ -7,6 +7,8 @@ if (process.versions.node !== pkg.volta.node) throw new Error(`Use Node ${pkg.vo
 const nx = ['node_modules/nx/dist/bin/nx.js'];
 const checks = [
   ['--test', '.github/scripts/issue-status.test.cjs'],
+  ['--test', 'tools/release/check.test.cjs', 'tools/pages/prepare.test.cjs', 'tools/pages/status.test.cjs'],
+  ['node_modules/typescript/bin/tsc', '--project', 'tools/pages/tsconfig.json', '--noEmit'],
   [
     '--test',
     'tools/angular-migration/doc-generators.test.cjs',

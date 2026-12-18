@@ -19,6 +19,10 @@ npm run ci:browser
 npm run ci:consumer
 ```
 
+For the fork's GitHub Pages build, run `npm run build:pages` followed by `npm run test:pages`.
+The separate Pages workflow checks pull requests and deploys main after Pages is enabled with
+**Source: GitHub Actions**. See [publication setup and status](docs/angular-migration/stage-9-publication.md).
+
 These commands build and verify this checkout without npm publishing or Deploy.
 `ci:consumer` installs 14 local archives into a temporary Angular 22 application and tests
 manual setup, ng add, generators, both change-detection modes and SSR/hydration. It uses the documented
@@ -40,7 +44,7 @@ The verification workflow runs on Ubuntu, Windows and macOS; see the
 
 - Your ideas are very welcome in Github issues or discussions
 
-- Join [PRIZM News](https://t.me/prizmdesign) Telegram chanel 
+- Join [PRIZM News](https://t.me/prizmdesign) Telegram chanel
 
 - Chat join [Prizm Community](https://t.me/prizmcom) Telegram group
 
@@ -159,7 +163,6 @@ The old component icon fonts remain deprecated at
 - [typescript](https://github.com/microsoft/TypeScript)
 - [commitlint](https://github.com/conventional-changelog/commitlint)
 
-
 # Contributors
 
 See our [CONTRIBUTING.md](/CONTRIBUTING.md) guide.
@@ -167,7 +170,6 @@ See our [CONTRIBUTING.md](/CONTRIBUTING.md) guide.
 <a href="https://github.com/zyfra/Prizm/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=zyfra/Prizm" />
 </a>
-
 
 # License
 

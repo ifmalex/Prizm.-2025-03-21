@@ -213,3 +213,16 @@ npm run ci:consumer
   результаты проверок. Каждый этап должен оставаться понятным для отдельного ревью.
 - Публикация пакетов, деплой и отправка изменений в upstream выполняются в пределах поручения пользователя;
   сам факт выполнения локальных проверок не является поручением на эти действия.
+
+## Подготовка выпуска и GitHub Pages
+
+- `build:pages` создаёт отдельную сборку документации с base href текущего репозитория и
+  реальными index.html для lazy routes. `test:pages` использует строгий static server без SPA fallback.
+  Не заменяйте проверку deep-link/reload обычным dev server и не возвращайте `../assets` в HTML.
+- Pages workflow отделён от read-only Angular 22 checks. PR проверяет сборку сайта без deploy;
+  deploy разрешён только main и использует environment github-pages, pages:write и OIDC.
+  Первое включение Source: GitHub Actions выполняется в Settings → Pages владельцем репозитория.
+- `release:pack` и `release:check` требуют явно выбранную новую версию во всех 14 пакетах,
+  root/lock и внутренних зависимостях. Проверяется содержимое настоящих tgz, integrity и SHA256SUMS.
+  Архивы переносятся вместе с portable manifest.json; `ci:consumer -- --manifest=PATH` проверяет
+  именно эти архивы без повторной упаковки. Публикация и scope выбираются отдельно от hosting.
