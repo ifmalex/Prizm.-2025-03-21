@@ -43,7 +43,11 @@
     "ci:browser": "playwright test --config apps/doc-pw-e2e/playwright.config.ts",
     "audit:packages": "node tools/angular-migration/audit-packages.cjs",
     "ci:consumer": "node tools/angular-migration/consumer/verify.cjs",
-    "analyze": "node tools/angular-migration/analyze-doc.cjs"
+    "analyze": "node tools/angular-migration/analyze-doc.cjs",
+    "build:pages": "node tools/pages/build.cjs",
+    "test:pages": "tsc --project tools/pages/tsconfig.json --noEmit && playwright test --config tools/pages/playwright.config.cjs",
+    "release:pack": "node tools/release/pack.cjs",
+    "release:check": "node tools/release/check.cjs"
   },
   "private": true,
   "dependencies": {
