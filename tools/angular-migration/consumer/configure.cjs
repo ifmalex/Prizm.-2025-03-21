@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const consumer = path.resolve(process.argv[2]);
-const manifest = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const manifest = require('./manifest.cjs').readManifest(process.argv[3]);
 const root = path.resolve(__dirname, '../../..');
 if (consumer.startsWith(root + path.sep)) throw Error('Consumer must be outside the monorepo');
 const read = name => JSON.parse(fs.readFileSync(path.join(consumer, name), 'utf8'));

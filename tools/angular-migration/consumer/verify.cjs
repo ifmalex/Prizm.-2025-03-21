@@ -4,9 +4,11 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const repo = path.resolve(__dirname, '../../..');
 const { npmCommand } = require('../npm-command.cjs');
+const { readManifest } = require('./manifest.cjs');
 const npm = 'npm';
 const stateFile = path.join(repo, 'dist/consumer-state.json');
 const phase = process.argv.find(arg => arg.startsWith('--phase='))?.split('=')[1] || 'all';
+const manifestArgument = process.argv.find(arg => arg.startsWith('--manifest='))?.slice('--manifest='.length);
 const checks = [];
 function run(command, args, cwd, extra = {}) {
   if (command === npm) [command, args] = npmCommand(args);
@@ -50,9 +52,22 @@ try {
   );
   if (phase === 'all' || phase === 'prepare') {
     const work = fs.mkdtempSync(path.join(os.tmpdir(), 'prizm-consumer-'));
-    const consumer = path.join(work, 'app'),
-      packages = path.join(work, 'packages');
-    run(process.execPath, [path.join(__dirname, 'pack.cjs'), packages], repo);
+    const consumer = path.join(work, 'app');
+    const manifestFile = manifestArgument
+      ? path.resolve(manifestArgument)
+      : path.join(work, 'packages/manifest.json');
+    const packages = path.dirname(manifestFile);
+    if (manifestArgument)
+      run(
+        process.execPath,
+        [
+          path.join(repo, 'tools/release/check.cjs'),
+          `--version=${JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8')).version}`,
+          `--manifest=${manifestFile}`,
+        ],
+        repo
+      );
+    else run(process.execPath, [path.join(__dirname, 'pack.cjs'), packages], repo);
     run(
       process.execPath,
       [
@@ -72,13 +87,9 @@ try {
       ],
       work
     );
-    run(
-      process.execPath,
-      [path.join(__dirname, 'configure.cjs'), consumer, path.join(packages, 'manifest.json')],
-      repo
-    );
+    run(process.execPath, [path.join(__dirname, 'configure.cjs'), consumer, manifestFile], repo);
     run(npm, ['install', '--strict-peer-deps', '--no-audit', '--no-fund'], consumer);
-    state = { root: consumer, packages, checks };
+    state = { root: consumer, packages, manifestFile, checks };
     fs.writeFileSync(stateFile, JSON.stringify(state, null, 2));
   } else state = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
   if (phase === 'prepare') process.exit(0);
@@ -126,7 +137,7 @@ try {
     ],
     consumer
   );
-  const manifest = JSON.parse(fs.readFileSync(path.join(state.packages, 'manifest.json'), 'utf8'));
+  const manifest = readManifest(state.manifestFile || path.join(state.packages, 'manifest.json'));
   const installer = manifest.find(pkg => pkg.name === '@prizm-ui/install').filename;
   run(npm, ['install', installer, '--strict-peer-deps', '--no-audit', '--no-fund'], consumer);
   const angularFile = path.join(consumer, 'angular.json');
@@ -155,7 +166,11 @@ try {
   build('ssr');
   run(
     process.execPath,
-    [path.join(__dirname, 'audit.cjs'), consumer, path.join(state.packages, 'manifest.json')],
+    [
+      path.join(__dirname, 'audit.cjs'),
+      consumer,
+      state.manifestFile || path.join(state.packages, 'manifest.json'),
+    ],
     repo
   );
   browser('ng-add');

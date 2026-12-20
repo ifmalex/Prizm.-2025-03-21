@@ -21,7 +21,9 @@
 Этап 8 проверен и принят пользователем; [PR №3](https://github.com/ifmalex/Prizm.-2025-03-21/pull/3)
 с этапами 7–8 слит в main (`fe1b1077`). Все восемь этапов завершены.
 Оставшийся долг разобран в [аудите](docs/angular-migration/post-migration-audit.md);
-[новый план](docs/angular-migration/compatibility-plan.md) подготовлен без запуска функциональных исправлений.
+[план исправлений](docs/angular-migration/compatibility-plan.md) реализован и проверен в [PR №4](https://github.com/ifmalex/Prizm.-2025-03-21/pull/4), принятом в main (`dd6219f`).
+Подготовка публикации продолжается отдельным [этапом 9](docs/angular-migration/stage-9-publication.md);
+площадка документации выбрана пользователем: GitHub Pages текущего форка.
 Каждый следующий этап начинается после проверки результата предыдущего этапа пользователем.
 
 ## Исходное состояние и цель

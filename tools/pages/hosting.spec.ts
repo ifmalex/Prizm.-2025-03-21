@@ -1,0 +1,78 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, test } from '../../apps/doc-pw-e2e/src/fixtures';
+
+const { basePath, routes } = JSON.parse(
+  readFileSync(resolve(__dirname, '../../dist/apps/doc/pages-routes.json'), 'utf8')
+) as { basePath: string; routes: string[] };
+
+test('all declared routes return HTTP 200 on static hosting without SPA fallback', async ({ request }) => {
+  expect(routes.length).toBeGreaterThan(100);
+  for (const route of routes) {
+    const response = await request.get(basePath + route.slice(1));
+    expect(response.status(), route).toBe(200);
+    expect(await response.text()).toContain(`href="${basePath}"`);
+  }
+  expect((await request.get(basePath + 'missing-static-page/')).status()).toBe(404);
+  expect((await request.get('/components/input/')).status()).toBe(404);
+});
+
+for (const route of [
+  '',
+  'components/input',
+  'components/dialogs/dialog',
+  'components/icons',
+  'guidelines/grid',
+  'how-to-work/for-developers',
+]) {
+  test(`static entry, reload and local assets work: ${route || 'home'}`, async ({ page }) => {
+    const failures: string[] = [];
+    page.on('response', response => {
+      if (response.url().startsWith('http://127.0.0.1:4320/') && response.status() >= 400)
+        failures.push(`${response.status()} ${response.url()}`);
+    });
+    const response = await page.goto(basePath + route);
+    expect(response?.status()).toBe(200);
+    const ready = async () => {
+      if (route === 'guidelines/grid') await expect(page.locator('prizm-frame18')).toBeVisible();
+      else await expect(page.getByRole('heading', { level: 1 }).first()).not.toBeEmpty();
+    };
+    await ready();
+    await expect(page.locator('prizm-doc-root')).toBeVisible();
+    expect(new URL(page.url()).pathname).toContain(basePath);
+    if (route) expect(new URL(page.url()).pathname.replace(/\/$/, '')).toBe(basePath + route);
+    expect((await page.reload())?.status()).toBe(200);
+    await ready();
+    if (route) expect(new URL(page.url()).pathname.replace(/\/$/, '')).toBe(basePath + route);
+    await page.evaluate(() => document.fonts.ready);
+    if (route === 'components/icons') {
+      for (const family of ['prizm-base-icons', 'prizm-full-icons']) {
+        const fonts = await page.evaluate(async family => {
+          const loaded = await document.fonts.load(`16px ${family}`);
+          return loaded.map(font => ({ family: font.family, status: font.status }));
+        }, family);
+        expect(fonts.length).toBeGreaterThan(0);
+        expect(fonts.every(font => font.status === 'loaded')).toBe(true);
+      }
+    }
+    if (route === 'components/input') {
+      const input = page.locator('prizm-input-basic-example').getByRole('textbox');
+      await input.fill('Pages consumer');
+      await expect(input).toHaveValue('Pages consumer');
+    }
+    if (route === 'guidelines/grid') {
+      const images = page.locator('prizm-frame18 img');
+      expect(await images.count()).toBeGreaterThan(0);
+      await expect
+        .poll(() =>
+          images.evaluateAll(nodes =>
+            nodes.every(
+              node => (node as HTMLImageElement).complete && (node as HTMLImageElement).naturalWidth > 0
+            )
+          )
+        )
+        .toBe(true);
+    }
+    expect(failures).toEqual([]);
+  });
+}

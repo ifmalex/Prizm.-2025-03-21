@@ -315,6 +315,26 @@ release checks. Публикация этого checkout как уже суще�
 
 Старые Firebase project/targets относились к upstream `prizmui` и веткам Angular 14–18.
 Они удалены из активной конфигурации Angular 22 вместе с `doc:deploy`; история и legacy-ветка их сохраняют.
-Проверочный workflow собирает документацию, но не публикует её. Для отдельного hosting форка
-нужно выбрать площадку/домен и добавить её конфигурацию; Angular-совместимость этого не требует.
+Read-only workflow Angular 22 checks не публикует документацию. Отдельный `pages.yml` готовит
+сайт текущего форка для выбранного GitHub Pages:
+`https://ifmalex.github.io/Prizm.-2025-03-21/`. Первое включение: Settings → Pages → Build and deployment →
+Source: GitHub Actions. Подключённый GitHub connector не предоставляет изменение этой настройки;
+`configure-pages` с обычным GITHUB_TOKEN не может впервые включить Pages.
+
+```sh
+npm run build:pages
+npm run test:pages
+```
+
+Сборка задаёт `/Prizm.-2025-03-21/`, создаёт реальные index.html для известных lazy routes
+и 404.html для остальных URL. Это статические входные страницы CSR, а не SSR/prerender.
+Browser smoke проверяет прямую загрузку, reload, стили/шрифты/изображения и работу input
+на static server без SPA fallback в Chromium, Firefox и WebKit.
+Счётчик аналитики upstream в документации форка не используется.
+
+PR запускает только сборку и проверки сайта. Пока Pages выключен, main явно откладывает deploy
+и записывает причину в summary. После включения повторите build job с зависимым deploy либо
+запустите workflow вручную на main. Отдельный deploy job использует
+`github-pages` environment и минимальные pages/OIDC permissions. Процесс не публикует npm.
+Статус первого размещения и подготовки release archives — [этап 9](stage-9-publication.md).
 Шаблон release PR обновлён для Angular 22 и текущего форка; инструкции nx-mv v14–18 архивированы.
