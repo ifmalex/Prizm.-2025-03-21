@@ -94,6 +94,7 @@ npm run audit:packages
 npm run ci:verify
 npm run ci:browser
 npm run ci:consumer
+npm run ci:release
 ```
 
 - Для других библиотек выбирайте имя и существующую цель из их `project.json`, например `charts-base`,
@@ -143,10 +144,13 @@ npm run ci:consumer
 - Пустой совместимый PrizmUiRootModule остаётся публичным экспортом, но ng add его не внедряет:
   ненужный eager import переносит компоненты в initial bundle и ломает lazy loading.
 
-- Руководство новой линии — `docs/angular-migration/GUIDE.md`; итог и границы покрытия —
-  `docs/angular-migration/stage-8-handoff.md`. Синхронизируйте с ними README и quick start.
-- Angular 22 распространяется как GitHub Release archives `6.0.0-forge.0`; фактическая публикация
-  подтверждается успешным release workflow и публичной release URL. Registry 5.8.0 — другая линия.
+- Руководство новой линии — `docs/angular-migration/GUIDE.md`; текущий итог, доказательства выпуска
+  и дальнейшие задачи — `docs/angular-migration/STATUS.md`. Stage reports сохраняют исторические
+  контрольные точки. Синхронизируйте текущие статусы README, плана и quick start с STATUS.
+  Не выдавайте старые открытые замечания и числа проверок за результат последнего релиза.
+- Angular 22 опубликован как GitHub Release prerelease `6.0.0-forge.0`; source/runs/assets
+  зафиксированы в `docs/angular-migration/checkpoints/release-6.0.0-forge.0.json`.
+  Последующие commits main не изменяют опубликованный tag и его assets. Registry 5.8.0 — другая линия.
 - В примерах нового builder не используйте webpack-префикс `~`; fonts assets берутся из theme.
   Изменяя установку, сверьте пример с настоящим ng add и tarball consumer.
 

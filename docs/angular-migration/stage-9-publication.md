@@ -1,5 +1,10 @@
 # Этап 9: подготовка выпуска и размещение документации
 
+**Завершён 20 декабря 2026 года.** Подготовка принята в PR №5–7; сайт работает на GitHub Pages.
+[Финальный build/deploy выпуска](https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/50634901814)
+успешен. Публикация выбранного GitHub Release затем завершена на [этапе 10](stage-10-release.md).
+Общий результат и дальнейшие задачи — [STATUS](STATUS.md).
+
 **Обновление 20 декабря 2026 года:** пользователь выбрал название **Prizm Forge** и включил
 GitHub Pages с Source: GitHub Actions. [Первое размещение, attempt 2](https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/50593727985/attempts/2)
 успешно; корень сайта и прямая ссылка components/input возвращают HTTP 200.
@@ -31,31 +36,33 @@ Workflow `.github/workflows/pages.yml` отделён от read-only `angular22.
 font-face через builder: он копирует и хеширует WOFF2 в media с правильным base path.
 Публичные сгенерированные CSS пакета icons не меняются; компонентные API сохраняются.
 
-Первое включение сайта требует настройки владельца репозитория:
+## История первоначального включения
+
+До первого размещения требовалась настройка владельца репозитория:
 Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 GitHub connector не предоставляет операцию изменения Pages settings. Официальный
 [configure-pages](https://github.com/actions/configure-pages/blob/45bfe0192ca1faeb007ade9deae92b16b8254a0d/action.yml)
 требует отдельный token с admin/Pages permissions для enablement; обычный GITHUB_TOKEN
 не включает ранее выключенный сайт. Workflow не обходит это требование и не запрашивает PAT.
-Пользователь решил включить Pages позже. При выключенном сайте build проверяет artifact,
+Сначала включение было отложено; 20 декабря владелец включил Pages.
+При выключенном сайте build проверяет artifact,
 записывает явное deferred-сообщение в summary, а deploy job пропускается. API ошибки при проверке
 metadata считаются ошибками, не маскируются как выключенный hosting.
 После включения Pages можно повторить build job вместе с зависимым deploy через
 [GitHub job rerun API](https://docs.github.com/en/rest/actions/workflow-runs#re-run-a-job-from-a-workflow-run)
 или Run workflow на main. Это не требует нового product commit.
-Текущее размещение считается завершённым только после успешного deploy и проверки публичного URL.
+Критерий приёмки — успешный deploy и проверка публичного URL — выполнен; ссылки приведены выше.
 
 ## Release archives
 
 Последующее решение от 20 декабря: GitHub Release, prerelease `6.0.0-forge.0`, без npm.
-Актуальные версии и процесс выпуска описаны в [этапе 10](stage-10-release.md).
-Далее сохранена исходная контрольная точка подготовки этапа 9.
+Актуальные версии и завершённый процесс выпуска описаны в [этапе 10](stage-10-release.md).
 
-Registry/scope для пакетов ещё уточняются отдельно от hosting. Версия 5.8.0 в source manifests
-остаётся исторической; она не объявляется опубликованной Angular 22 версией.
+Source manifests и root/lock теперь используют `6.0.0-forge.0`; internal peers согласованы.
+Исторический npm 5.8.0 не является этой Angular 22 линией. Registry и dist-tag для GitHub Release не нужны.
 `release:pack` и `release:check` не публикуют npm и не выбирают номер автоматически.
 
-После выбора версии X нужно согласованно обновить root package.json/lock, все 14 source manifests
+Для следующего выпуска после выбора новой версии X нужно согласованно обновить root package.json/lock, все 14 source manifests
 и внутренние dependencies/peers, затем заново собрать и проверить библиотеки:
 
 ```sh
@@ -85,14 +92,15 @@ ng add, CSR/SSR сборки, hydration и browser сценариев без sou
 
 ## Проверки и границы
 
-Новые native regression tests проверяют static route preparation и release gates, включая
-отрицательные сценарии. TypeScript и ESLint для hosting smoke проходят. Production Pages build
-подготовлен. Локально прошли 19 native tests и 21 browser test в Chromium/Firefox/WebKit:
+Native regression tests проверяют static route preparation и release gates, включая
+отрицательные сценарии. На контрольной точке этапа 9 локально прошли 19 native tests
+и 21 browser test в Chromium/Firefox/WebKit:
 каждый браузер проверяет HTTP 200 всех 125 маршрутов и шесть сценариев загрузки/reload/assets.
-Финальные hosted результаты и ссылки фиксируются в PR после завершения.
-Hosted CI и реальный deploy не объявляются успешными по одному локальному build.
+Финальные hosted результаты, успешный deploy и публичная проверка приведены в [STATUS](STATUS.md).
+Локальная сборка отдельно не подменяет hosted evidence.
 
 Для отката сайта используйте отдельный revert PR и повторный workflow main. Нельзя публиковать
 старую Angular 18 конфигурацию Firebase или изменять upstream project ради отката форка.
-Публикационная часть R7 остаётся незавершённой до выбора release destination/version и проверки
-именно финальных архивов; зелёная проверка текущих development tarballs её не заменяет.
+Публикационная часть R7 завершена выбранным GitHub Release `6.0.0-forge.0`: финальные архивы
+проверены consumer в CI и повторно скачаны из публичного выпуска. Это подтверждение prerelease,
+а не стабильной версии или публикации npm.

@@ -1,5 +1,14 @@
 # Этап 10: GitHub Release Prizm Forge
 
+**Завершён 20 декабря 2026 года.** [Prerelease 6.0.0-forge.0](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
+опубликован из commit `b3e4d60685b7d3bdae52d9a2c2904e1b2599569d`.
+Приняты [PR №8](https://github.com/ifmalex/Prizm.-2025-03-21/pull/8) и
+[PR №9](https://github.com/ifmalex/Prizm.-2025-03-21/pull/9).
+[Main matrix](https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/50634901827) и
+[publisher](https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/50641079217) завершились успешно.
+Все 16 публичных файлов повторно скачаны и проверены. Source/runs/assets — в
+[контрольной точке](checkpoints/release-6.0.0-forge.0.json); текущий итог и дальнейшая работа — [STATUS](STATUS.md).
+
 20 декабря 2026 года пользователь выбрал GitHub Release с архивами вместо npm.
 Работа начата от main `8ac4cf26f3e07e6ff6ab5002c8fe5d2922e199de` после принятого PR №7.
 
@@ -31,5 +40,6 @@ draft становится публичным prerelease. Коллизия tag �
 уже опубликованная версия остаётся неизменной. Следующий выпуск требует новой версии config/root/packages.
 
 Для повтора используйте rerun publish job того же успешного main run; при истечении artifact
-нужно повторить исходный CI. До завершения реального workflow публикация не считается состоявшейся.
-Результаты локальных/облачных проверок и публичная release URL фиксируются в PR этого этапа.
+нужно повторить исходный CI. Для `6.0.0-forge.0` реальный workflow уже завершён;
+подробные результаты и публичная release URL зафиксированы в PR №8 и контрольной точке.
+Следующий стабильный выпуск требует отдельной обкатки и проверки новых архивов, а не переименования этого tag.
