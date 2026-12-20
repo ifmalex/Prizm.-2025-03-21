@@ -1,17 +1,17 @@
 {
   "name": "@prizm-ui/addon-query-builder",
-  "version": "5.8.0",
+  "version": "6.0.0-forge.0",
   "license": "MIT",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@angular/cdk": "^22.0.0",
     "@angular/forms": "^22.0.0",
-    "@prizm-ui/components": "^5.8.0",
-    "@prizm-ui/core": "^5.8.0",
-    "@prizm-ui/helpers": "^5.8.0",
-    "@prizm-ui/i18n": "^5.8.0",
-    "@prizm-ui/icons": "^5.8.0",
+    "@prizm-ui/components": "6.0.0-forge.0",
+    "@prizm-ui/core": "6.0.0-forge.0",
+    "@prizm-ui/helpers": "6.0.0-forge.0",
+    "@prizm-ui/i18n": "6.0.0-forge.0",
+    "@prizm-ui/icons": "6.0.0-forge.0",
     "rxjs": "^7.8.1"
   },
   "sideEffects": false,

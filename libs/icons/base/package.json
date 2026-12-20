@@ -1,6 +1,6 @@
 {
   "name": "@prizm-ui/icons",
-  "version": "5.8.0",
+  "version": "6.0.0-forge.0",
   "license": "MIT",
   "description": "Prizm UI base icon pack library http://prizm.zyfra.com",
   "private": false,
@@ -11,8 +11,8 @@
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@prizm-ui/core": "^5.8.0",
-    "@prizm-ui/helpers": "^5.8.0",
+    "@prizm-ui/core": "6.0.0-forge.0",
+    "@prizm-ui/helpers": "6.0.0-forge.0",
     "rxjs": "^7.8.1"
   },
   "dependencies": {

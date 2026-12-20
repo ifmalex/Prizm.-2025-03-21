@@ -8,8 +8,10 @@ This fork targets **Angular/CDK 22.3.2**, CLI 22.3.0, Nx 24.1.1 and TypeScript 6
 with **Node 22.22.3 / npm 11.19.0**. Angular 14–18 is preserved separately in
 `codex/legacy-angular14-18`.
 
-**The Angular 22 packages have not been released to npm.** Source manifests still say 5.8.0;
-installing that version from npm does not install this branch. See the
+**Distribution: GitHub Release archives, without npm publishing.** The first prerelease is
+`6.0.0-forge.0`; its [release page](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
+becomes available after the main CI matrix and archive publication complete.
+Installing 5.8.0 from npm does not install this branch. See the [release notes](docs/releases/6.0.0-forge.0.md) and
 [Angular 22 migration guide](docs/angular-migration/GUIDE.md) for local tarball installation,
 standalone/zoneless and NgModule/ZoneJS bootstrap, styles, deprecated API and rollback.
 The [migration plan](ANGULAR_MIGRATION_PLAN.md) and [handoff report](docs/angular-migration/stage-8-handoff.md)
@@ -22,6 +24,9 @@ npm run ci:verify
 npm run ci:browser
 npm run ci:consumer
 ```
+
+For release verification after `ci:verify`, run `npm run ci:release`. It checks the selected
+version and tests the exact archives that the separate release workflow publishes after main CI succeeds.
 
 For the fork's GitHub Pages build, run `npm run build:pages` followed by `npm run test:pages`.
 The separate Pages workflow checks pull requests and deploys main after Pages is enabled with

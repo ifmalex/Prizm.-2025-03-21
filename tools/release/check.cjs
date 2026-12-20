@@ -28,7 +28,7 @@ function checkPackage(pkg, version, names) {
   }
 }
 
-function checkTree(root, version) {
+function checkSources(root, version) {
   if (!semver.valid(version) || !semver.gt(version, '5.8.0'))
     throw Error('Choose an explicit release version newer than legacy 5.8.0');
   if (read(path.join(root, 'package.json')).version !== version)
@@ -42,12 +42,18 @@ function checkTree(root, version) {
   if (sources.length !== 14 || new Set(sources.map(p => p.name)).size !== 14)
     throw Error('Expected exactly 14 distinct source packages');
   const names = new Set(sources.map(p => p.name));
+  for (const pkg of sources) checkPackage(pkg, version, names);
+  return names;
+}
+
+function checkTree(root, version) {
+  const names = checkSources(root, version);
   const built = manifests(path.join(root, 'dist/libs'))
     .map(read)
     .filter(p => names.has(p.name));
   if (built.length !== names.size || new Set(built.map(p => p.name)).size !== names.size)
     throw Error('Missing or duplicate built packages');
-  for (const pkg of [...sources, ...built]) checkPackage(pkg, version, names);
+  for (const pkg of built) checkPackage(pkg, version, names);
   return names;
 }
 
@@ -171,7 +177,7 @@ async function main() {
   console.log(JSON.stringify({ version, packages: names.size, result: 'success' }));
 }
 
-module.exports = { checkPackage, checkTree, checkArchives, archivePackage, checkTargets };
+module.exports = { checkPackage, checkSources, checkTree, checkArchives, archivePackage, checkTargets };
 if (require.main === module)
   main().catch(error => {
     console.error(error.message);

@@ -4,11 +4,12 @@ const { it } = require('node:test');
 const assert = require('node:assert/strict');
 const { SchematicTestRunner } = require('@angular-devkit/schematics/testing');
 const { join } = require('node:path');
+const packageVersion = require('../package.json').version;
 const runner = () =>
   new SchematicTestRunner('install', join(__dirname, '../../../dist/libs/schematics/src/collection.json'));
 function workspace(standalone, builder = '@angular/build:application') {
   const tree = Tree.empty();
-  tree.create('/package.json', JSON.stringify({ dependencies: { '@prizm-ui/install': '5.8.0' } }));
+  tree.create('/package.json', JSON.stringify({ dependencies: { '@prizm-ui/install': packageVersion } }));
   tree.create(
     '/angular.json',
     JSON.stringify({
@@ -68,7 +69,7 @@ it('installs the full peer package set and schedules setup before npm removes th
   const result = await schematic.runSchematic('ng-add', { project: 'demo' }, workspace(true));
   const packages = JSON.parse(result.readContent('/package.json')).dependencies;
   for (const name of ['core', 'components', 'helpers', 'theme', 'i18n', 'icons'])
-    assert.equal(packages[`@prizm-ui/${name}`], '5.8.0');
+    assert.equal(packages[`@prizm-ui/${name}`], packageVersion);
   assert.equal(packages['@prizm-ui/install'], undefined);
   assert.deepEqual(
     schematic.tasks.map(task => task.name),

@@ -47,4 +47,14 @@ jobs:
       - name: Verify browser interactions
         run: npm run ci:browser
       - name: Verify installed tarballs in Angular 22 consumers
-        run: npm run ci:consumer
+        id: release
+        run: npm run ci:release
+      - name: Save the exact verified release archives
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prizm-forge-release
+          path: dist/release/${{ steps.release.outputs.version }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
