@@ -76,3 +76,15 @@ for (const route of [
     expect(failures).toEqual([]);
   });
 }
+
+test('current version preserves the project path, query and fragment', async ({ page }) => {
+  await page.goto(basePath + 'components/input?lang=en#example');
+  await page.locator('prizm-version-manager .select-block tui-select').click();
+  const link = page.locator('a.version-link').filter({ hasText: 'Angular 22' }).first();
+  await expect(link).toHaveAttribute('href', page.url());
+  const target = new URL(page.url());
+  expect(target.pathname).toContain(basePath + 'components/input');
+  expect(target.search).toBe('?lang=en');
+  expect(target.hash).toBe('#example');
+  expect((await page.request.get(target.href)).status()).toBe(200);
+});

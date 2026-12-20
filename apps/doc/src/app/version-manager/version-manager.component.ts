@@ -40,10 +40,10 @@ export class VersionManagerComponent {
 
   public getVersionHref(version: PrizmVersionMeta): string {
     if (version.version === PRIZM_CURRENT_VERSION) {
-      return `${this.locationRef.origin}${this.router.url}${this.locationRef.search}`;
+      return this.locationRef.href;
     }
     if (version.baseHref) {
-      return `${this.locationRef.origin}/${version.baseHref}${this.router.url}${this.locationRef.search}`;
+      return `${this.locationRef.origin}/${version.baseHref}${this.router.url}`;
     } else {
       return version.link?.().href;
     }
