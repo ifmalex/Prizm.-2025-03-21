@@ -9,7 +9,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 })
 export class ForDevelopersComponent {
   public readonly angular22Checks = `npm ci --strict-peer-deps --no-audit --no-fund
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run ci:verify
 npm run ci:browser
 npm run ci:consumer`;
