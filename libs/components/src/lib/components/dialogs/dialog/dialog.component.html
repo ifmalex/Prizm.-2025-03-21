@@ -1,4 +1,12 @@
-<div class="host" [prizmTheme]="theme" prizmFocusTrap>
+<div
+  class="host"
+  [prizmTheme]="theme"
+  role="dialog"
+  [attr.aria-label]="accessibleName"
+  [attr.aria-modal]="context.backdrop === false ? null : 'true'"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
+>
   <ng-container *polymorphOutlet="context.outerHeader as data; context: context">
     @if (context.header || context.outerHeader) {
       <div class="header prizm-font-title-h4">
@@ -26,7 +34,7 @@
     }
   </ng-container>
 
-  <div class="content prizm-font-main-body-14">
+  <div class="content prizm-font-main-body-14" tabindex="-1" cdkFocusInitial>
     <prizm-scrollbar class="scrollbar" [visibility]="context.scrollbarVisibility ?? 'auto'">
       <div *polymorphOutlet="$any(context.content) as text; context: $any(context)">
         {{ text }}

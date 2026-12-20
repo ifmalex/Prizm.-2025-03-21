@@ -42,6 +42,8 @@ export interface PrizmDialogBaseOptions {
 
 export interface PrizmDialogOptions<O = unknown, DATA = unknown> extends PrizmDialogBaseOptions {
   readonly size: PrizmDialogSize;
+  /** Accessible name for custom or missing headers. Defaults to the text header. */
+  readonly ariaLabel?: string;
   readonly required: boolean;
   readonly closeWord?: string;
   readonly closeable: boolean;

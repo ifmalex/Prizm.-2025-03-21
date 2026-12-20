@@ -108,7 +108,7 @@ export class Showcase {
   }
   openDialog(): void {
     this.dialog
-      .open('Consumer dialog content', { header: 'Consumer dialog', closeable: true, dismissible: true })
+      .open('Consumer dialog content', { header: 'Consumer dialog', ariaLabel: 'Consumer dialog details', closeable: true, dismissible: true })
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe();
   }

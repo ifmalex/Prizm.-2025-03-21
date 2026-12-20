@@ -82,7 +82,9 @@ test('dialog closes through Escape, waits for DOM removal and restores focus', a
   const trigger = page.getByRole('button', { name: 'Open dialog' });
   await trigger.click();
   const overlay = page.locator('prizm-overlay');
-  await expect(overlay.getByText('Consumer dialog', { exact: true })).toBeVisible();
+  const dialog = overlay.getByRole('dialog', { name: 'Consumer dialog details', exact: true });
+  await expect(dialog).toHaveAttribute('aria-modal', 'true');
+  await expect(dialog.getByText('Consumer dialog', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(overlay).toHaveCount(0);
   await expect(trigger).toBeFocused();

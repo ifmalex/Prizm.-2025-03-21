@@ -1,3 +1,4 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ANIMATION_MODULE_TYPE,
@@ -24,7 +25,6 @@ import {
 import {
   PolymorphContent,
   PolymorphModule,
-  PrizmFocusTrapDirective,
   PrizmHintOnOverflowDirective,
 } from '../../../directives';
 import { PrizmAbstractTestId } from '../../../abstract/interactive';
@@ -46,7 +46,7 @@ import { prizmIconsXmark } from '@prizm-ui/icons/full/source';
     PolymorphModule,
     PrizmThemeModule,
     PrizmButtonComponent,
-    PrizmFocusTrapDirective,
+    CdkTrapFocus,
     PrizmToTypePipe,
     PrizmScrollbarModule,
     PrizmHintOnOverflowDirective, PrizmActionLabelDirective
@@ -71,6 +71,12 @@ export class PrizmDialogComponent<O = unknown, DATA = unknown> extends PrizmAbst
 
   @Input()
   public close!: () => void;
+
+  protected get accessibleName(): string | null {
+    const { ariaLabel, header, outerHeader } = this.context;
+    const title = outerHeader || header;
+    return ariaLabel?.trim() || (typeof title === 'string' && title.trim()) || null;
+  }
 
   get theme(): PrizmTheme {
     return this.context.theme!;

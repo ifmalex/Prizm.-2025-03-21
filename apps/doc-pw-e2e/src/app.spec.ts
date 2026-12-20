@@ -49,7 +49,14 @@ test('dialog closes with Escape and restores focus', async ({ page }) => {
   const trigger = page.locator('prizm-dialog-service-example').getByRole('button', { name: 'Show Dialog' });
   await trigger.click();
   const overlay = page.locator('prizm-overlay');
-  await expect(overlay.getByText('Header', { exact: true })).toBeVisible();
+  const dialog = overlay.getByRole('dialog', { name: 'Header', exact: true });
+  await expect(dialog.getByText('Header', { exact: true })).toBeVisible();
+  await expect(dialog).not.toHaveAttribute('aria-modal', 'true');
+  await expect.poll(() => dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  for (const key of ['Shift+Tab', 'Shift+Tab', 'Tab', 'Tab']) {
+    await page.keyboard.press(key);
+    await expect.poll(() => dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  }
   await page.keyboard.press('Escape');
   await expect(overlay).toHaveCount(0);
   await expect(trigger).toBeFocused();
