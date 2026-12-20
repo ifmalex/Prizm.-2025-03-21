@@ -2,9 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased — Angular 22 line (fork)
+## [6.0.0-forge.0 — Angular 22 prerelease](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
 
-These changes are not a published 5.8.0 release. Angular 14–18 remains in
+Prizm Forge is distributed as GitHub Release archives after the main CI matrix succeeds,
+without npm publication. All 14 package versions and internal peers use 6.0.0-forge.0.
+Angular 14–18 remains in
 `codex/legacy-angular14-18`; the new line targets Angular/CDK 22.3.2, CLI 22.3.0,
 Nx 24.1.1, TypeScript 6.0.3 and Node 22.22.3/npm 11.19.0.
 
@@ -15,8 +17,8 @@ Nx 24.1.1, TypeScript 6.0.3 and Node 22.22.3/npm 11.19.0.
 - Replaced removed dynamic component/DI APIs, active legacy template directives and Prizm
   animation bindings; fixed projection, table colspan and nested drag/drop regressions.
 - Preserved public Prizm selectors, inputs/outputs and exports. Twenty legacy animation
-  triggers remain deprecated compatibility exports; documentation reflection/CDK internals
-  and the deprecated Webpack documentation builder remain documented risks.
+  triggers remain deprecated compatibility exports. Documentation metadata and drag/drop use
+  public Angular/CDK APIs; the deprecated Webpack builder has been replaced by application builder.
 - Corrected published styles exports, AST ESM output, installer package/dependencies/fonts,
   setup-before-cleanup order and unnecessary eager root-module injection.
 - Added strict CI, package audits and real installed-tarball consumers for standalone/zoneless

@@ -1,8 +1,19 @@
 <prizm-doc-page class="info-page" header="Быстрый старт">
   <p class="prizm-space_top-0">
-    Новая линия Prizm проверена на Angular/CDK 22.3.2, Node 22.22.3 и npm 11.19.0. Проверены локальные
-    tarball, настоящий ng add, standalone/zoneless, NgModule/ZoneJS и SSR/hydration. Пакеты этой ветки ещё не
-    опубликованы в npm: версия 5.8.0 в исходниках не является новым релизом Angular 22.
+    Prizm Forge проверен на Angular/CDK 22.3.2, Node 22.22.3 и npm 11.19.0. Первый предварительный выпуск —
+    6.0.0-forge.0, распространяемый архивами GitHub Release без публикации npm. Проверены настоящий ng add,
+    standalone/zoneless, NgModule/ZoneJS и SSR/hydration.
+  </p>
+  <p>
+    <a
+      href="https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Архивы Prizm Forge 6.0.0-forge.0</a
+    >
+    появляются после завершения проверок и публикации. Скачайте 14 tgz, manifest.json и SHA256SUMS в один
+    каталог; установите пакеты из manifest по руководству ниже. Обычный ng add без локальных архивов
+    устанавливает другую линию из npm.
   </p>
   <h2>Проверить Angular 22 из исходников</h2>
   <prizm-doc-code [code]="angular22Checks"></prizm-doc-code>
@@ -24,8 +35,8 @@
   <h1 class="prizm-space_top-0">Справочно: установка прежних опубликованных версий:</h1>
 
   <p class="prizm-space_top-0">
-    Инструкции ниже относятся к прежним релизам Angular 14–18. Для Angular 22 используйте руководство и
-    локальные архивы выше:
+    Инструкции ниже относятся к прежним релизам Angular 14–18. Для Angular 22 используйте руководство и архивы
+    GitHub Release выше:
   </p>
 
   <prizm-doc-code code="ng add @prizm-ui/install"></prizm-doc-code>
