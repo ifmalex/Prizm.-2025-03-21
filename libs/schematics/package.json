@@ -1,6 +1,7 @@
 {
   "name": "@prizm-ui/install",
   "version": "5.8.0",
+  "license": "MIT",
   "description": "Package installer @prizm-ui/* , Angular schematic ng-add",
   "schematics": "./src/collection.json",
   "private": false,

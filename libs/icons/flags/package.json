@@ -1,6 +1,7 @@
 {
   "name": "@prizm-ui/flag-icons",
   "version": "5.8.0",
+  "license": "MIT",
   "description": "Prizm UI flags icon pack library http://prizm.zyfra.com",
   "private": false,
   "publishConfig": {
