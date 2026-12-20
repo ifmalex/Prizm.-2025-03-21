@@ -41,11 +41,25 @@
   border: none;
   background: transparent;
   padding: 0;
-  &:focus-visible { outline: 2px solid var(--prizm-background-stroke-focus); }
+  &:focus-visible {
+    outline: 2px solid var(--prizm-background-stroke-focus);
+  }
   color: white;
   cursor: pointer;
 
   &:hover {
     color: var(--prizm-index-plan);
   }
+}
+
+.fork-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  text-decoration: none;
+  white-space: nowrap;
 }

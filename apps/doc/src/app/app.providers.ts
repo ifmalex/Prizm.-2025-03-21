@@ -27,7 +27,7 @@ import { PrizmLanguageName, PrizmLanguageSwitcher } from '@prizm-ui/i18n';
 import { distinctUntilChanged, map, switchMap } from 'rxjs/operators';
 
 export const DEFAULT_TABS = [`Examples`, `Live demo`, `Setup`, `How to use`];
-const TITLE_PREFIX = 'Prizm UI: ';
+const TITLE_PREFIX = 'Prizm Forge: ';
 
 export const APP_PROVIDERS = [
   Title,
