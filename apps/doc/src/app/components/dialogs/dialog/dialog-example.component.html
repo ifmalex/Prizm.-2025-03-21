@@ -1,6 +1,9 @@
 <prizm-doc-page header="Dialog">
   <div class="page-description" description>
     Our dialog component is a modal window that can be used to display information or ask for user input.
+    A text header names the dialog. For a template or an empty header, set ariaLabel to a short
+    description of the action. Tab and Shift+Tab stay within the dialog until it closes.
+    Set backdrop to false to omit the modal announcement.
   </div>
   <ng-template prizmDocPageTab>
     <prizm-doc-example id="base" [stackblitzVersions]="null" [content]="exampleBasic" heading="Base">
