@@ -30,7 +30,7 @@
 - Проверочный workflow остаётся read-only, не публикует npm и не выполняет Deploy.
   Upstream Firebase project/targets и doc:deploy удалены; hosting форка настраивается отдельно.
   Уведомления запускаются отдельно через `workflow_run` и используют только скрипт default branch.
-  Версия npm-релиза, internal peers и dist-tag по-прежнему требуют отдельного release-решения.
+  Выбран выпуск GitHub Release archives `6.0.0-forge.0`; npm publishing и dist-tag не используются.
 
 Эти инструкции действуют во всём репозитории. Перед изменениями прочитайте
 [CONTRIBUTING.md](CONTRIBUTING.md), [CODESTYLE.md](CODESTYLE.md), конфигурацию затронутого проекта и
@@ -145,8 +145,8 @@ npm run ci:consumer
 
 - Руководство новой линии — `docs/angular-migration/GUIDE.md`; итог и границы покрытия —
   `docs/angular-migration/stage-8-handoff.md`. Синхронизируйте с ними README и quick start.
-- Angular 22 архивы пока локальные. Не описывайте registry 5.8.0 как эту миграцию.
-  Перед выпуском отдельно согласуйте версию, internal peer ranges, registry/dist-tag и проверки.
+- Angular 22 распространяется как GitHub Release archives `6.0.0-forge.0`; фактическая публикация
+  подтверждается успешным release workflow и публичной release URL. Registry 5.8.0 — другая линия.
 - В примерах нового builder не используйте webpack-префикс `~`; fonts assets берутся из theme.
   Изменяя установку, сверьте пример с настоящим ng add и tarball consumer.
 
@@ -229,3 +229,7 @@ npm run ci:consumer
   root/lock и внутренних зависимостях. Проверяется содержимое настоящих tgz, integrity и SHA256SUMS.
   Архивы переносятся вместе с portable manifest.json; `ci:consumer -- --manifest=PATH` проверяет
   именно эти архивы без повторной упаковки. Публикация и scope выбираются отдельно от hosting.
+- Для GitHub Release используется `tools/release/config.json`. Root/lock, все 14 версий и
+  internal peers обновляются вместе. `ci:release` проверяет именно сохраняемые archives.
+  Publisher запускается только после успешной main push matrix и скачивает artifact того же run.
+  Не заменяйте его артефактами PR и не перезаписывайте уже опубликованные assets/tag.

@@ -1,9 +1,10 @@
 # Переход на Prizm Forge для Angular 22
 
-Руководство для новой линии форка `ifmalex/Prizm.-2025-03-21`, обновлено 6 декабря 2026 года.
+Руководство для новой линии форка `ifmalex/Prizm.-2025-03-21`, обновлено 20 декабря 2026 года.
 Текущие исправления и результаты проверок: [отчёт](remediation-progress.md).
-Angular 22 пакеты этой ветки **ещё не опубликованы в npm**. Значение `5.8.0` в локальных
-package.json не обозначает новый выпущенный релиз. `ng add @prizm-ui/install` без локального
+Angular 22 пакеты распространяются как GitHub Release archives версии `6.0.0-forge.0`, без npm.
+Публикация автоматическая после успешной main CI; [процесс и статус](stage-10-release.md).
+`ng add @prizm-ui/install` без локального
 архива устанавливает опубликованный пакет из registry и не является способом получить эту ветку.
 
 ## Поддерживаемая линия и окружение
@@ -73,10 +74,13 @@ node tools/angular-migration/consumer/pack.cjs /absolute/path/prizm-tarballs
 # Выполняется из корня вашего Angular 22 приложения.
 node - /absolute/path/prizm-tarballs/manifest.json <<'NODE'
 const fs = require('node:fs');
-const manifest = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const path = require('node:path');
+const manifestFile = path.resolve(process.argv[2]);
+const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 pkg.dependencies ||= {};
-for (const item of manifest) pkg.dependencies[item.name] = 'file:' + item.filename;
+for (const item of manifest)
+  pkg.dependencies[item.name] = 'file:' + path.resolve(path.dirname(manifestFile), item.filename);
 Object.assign(pkg.dependencies, {
   '@angular/cdk': '22.3.2',
   '@angular/animations': '22.3.2',

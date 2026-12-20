@@ -1,6 +1,6 @@
 {
   "name": "@prizm-ui/charts",
-  "version": "5.8.0",
+  "version": "6.0.0-forge.0",
   "license": "MIT",
   "private": false,
   "publishConfig": {
@@ -10,9 +10,9 @@
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@prizm-ui/theme": "^5.8.0",
-    "@prizm-ui/helpers": "^5.8.0",
-    "@prizm-ui/core": "^5.8.0"
+    "@prizm-ui/theme": "6.0.0-forge.0",
+    "@prizm-ui/helpers": "6.0.0-forge.0",
+    "@prizm-ui/core": "6.0.0-forge.0"
   },
   "dependencies": {
     "tslib": "^2.3.0",

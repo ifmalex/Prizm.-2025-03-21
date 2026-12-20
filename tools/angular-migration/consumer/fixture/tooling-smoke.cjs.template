@@ -34,8 +34,8 @@ const { PrizmAstCodeTaskProcessor } = require('@prizm-ui/ast/code');
       devDependencies: {
         nx: '24.1.1',
         prettier: '3.8.1',
-        '@prizm-ui/nx-plugin': '5.8.0',
-        '@prizm-ui/nx-mv': '5.8.0',
+        '@prizm-ui/nx-plugin': require('@prizm-ui/nx-plugin/package.json').version,
+        '@prizm-ui/nx-mv': require('@prizm-ui/nx-mv/package.json').version,
       },
     })
   );

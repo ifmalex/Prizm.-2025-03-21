@@ -1,6 +1,6 @@
 {
   "name": "@prizm-ui/sdk",
-  "version": "5.8.0",
+  "version": "6.0.0-forge.0",
   "license": "MIT",
   "husky": {
     "hooks": {
@@ -47,7 +47,8 @@
     "build:pages": "node tools/pages/build.cjs",
     "test:pages": "tsc --project tools/pages/tsconfig.json --noEmit && playwright test --config tools/pages/playwright.config.cjs",
     "release:pack": "node tools/release/pack.cjs",
-    "release:check": "node tools/release/check.cjs"
+    "release:check": "node tools/release/check.cjs",
+    "ci:release": "node tools/release/verify-consumer.cjs"
   },
   "private": true,
   "dependencies": {
