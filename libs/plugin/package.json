@@ -1,6 +1,7 @@
 {
   "name": "@prizm-ui/nx-plugin",
   "version": "5.8.0",
+  "license": "MIT",
   "main": "src/index.js",
   "private": false,
   "publishConfig": {

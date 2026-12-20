@@ -1,6 +1,7 @@
 {
   "name": "@prizm-ui/icons-loader",
   "version": "5.8.0",
+  "license": "MIT",
   "private": false,
   "publishConfig": {
     "access": "public",

@@ -14,6 +14,8 @@ const packages = [];
 for (const file of walk(path.join(repo, 'dist/libs')).filter(f => path.basename(f) === 'package.json')) {
   const pkg = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (!pkg.name?.startsWith('@prizm-ui/')) continue;
+  // npm packs from dist, so the repository-level notice is otherwise omitted.
+  fs.copyFileSync(path.join(repo, 'LICENSE'), path.join(path.dirname(file), 'LICENSE'));
   const result = spawnSync(
     ...npmCommand(['pack', '--json', '--ignore-scripts', '--pack-destination', destination]),
     { cwd: path.dirname(file), encoding: 'utf8' }

@@ -1,6 +1,7 @@
 {
   "name": "@prizm-ui/icons",
   "version": "5.8.0",
+  "license": "MIT",
   "description": "Prizm UI base icon pack library http://prizm.zyfra.com",
   "private": false,
   "publishConfig": {

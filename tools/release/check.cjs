@@ -17,6 +17,7 @@ function manifests(directory) {
 function checkPackage(pkg, version, names) {
   if (pkg.version !== version) throw Error(`${pkg.name}: expected ${version}, got ${pkg.version}`);
   if (pkg.private) throw Error(`${pkg.name}: release package is private`);
+  if (pkg.license !== 'MIT') throw Error(`${pkg.name}: expected MIT license metadata`);
   for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
     for (const [name, range] of Object.entries(pkg[field] || {})) {
       if (!names.has(name)) continue;
@@ -54,14 +55,15 @@ async function archivePackage(file) {
   const extract = tar.extract();
   const files = new Set();
   let pkg;
+  let license;
   extract.on('entry', (header, stream, next) => {
     if (header.type === 'file') files.add(header.name);
     const chunks = [];
     let size = 0;
     stream.on('data', chunk => {
-      if (header.name !== 'package/package.json') return;
+      if (!['package/package.json', 'package/LICENSE'].includes(header.name)) return;
       size += chunk.length;
-      if (size > 2 * 1024 * 1024) extract.destroy(Error('Oversized package manifest'));
+      if (size > 2 * 1024 * 1024) extract.destroy(Error('Oversized package notice or manifest'));
       else chunks.push(chunk);
     });
     stream.on('end', () => {
@@ -69,6 +71,10 @@ async function archivePackage(file) {
         if (header.name === 'package/package.json') {
           if (pkg || header.type !== 'file') throw Error('Invalid or duplicate package manifest');
           pkg = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        }
+        if (header.name === 'package/LICENSE') {
+          if (license !== undefined || header.type !== 'file') throw Error('Invalid or duplicate LICENSE');
+          license = Buffer.concat(chunks).toString('utf8');
         }
         next();
       } catch (error) {
@@ -78,7 +84,7 @@ async function archivePackage(file) {
   });
   await pipeline(fs.createReadStream(file), createGunzip(), extract);
   if (!pkg) throw Error(`No package/package.json in ${file}`);
-  return { pkg, files };
+  return { pkg, files, license };
 }
 
 function checkTargets(pkg, files) {
@@ -141,9 +147,11 @@ async function checkArchives(manifestFile, version, names) {
       throw Error(`Integrity mismatch: ${row.filename}`);
     if (row.shasum !== digest('sha1').toString('hex')) throw Error(`Shasum mismatch: ${row.filename}`);
     if (row.version !== version) throw Error(`Release manifest version mismatch: ${row.name}`);
-    const { pkg, files } = await archivePackage(file);
+    const { pkg, files, license } = await archivePackage(file);
     if (pkg.name !== row.name) throw Error(`Archive identity mismatch: ${row.name}`);
     checkPackage(pkg, version, names);
+    if (license !== fs.readFileSync(path.resolve(__dirname, '../../LICENSE'), 'utf8'))
+      throw Error(`${pkg.name}: archive LICENSE must preserve the repository notice`);
     checkTargets(pkg, files);
     checksums.push(`${digest('sha256').toString('hex')}  ${row.filename}`);
   }
