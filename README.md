@@ -1,4 +1,8 @@
-# Prizm UI
+# Prizm Forge
+
+Prizm Forge is an independently maintained fork of [Prizm](https://github.com/zyfra/Prizm).
+
+[Documentation](https://ifmalex.github.io/Prizm.-2025-03-21/) · [Migration guide](docs/angular-migration/GUIDE.md)
 
 This fork targets **Angular/CDK 22.3.2**, CLI 22.3.0, Nx 24.1.1 and TypeScript 6.0.3,
 with **Node 22.22.3 / npm 11.19.0**. Angular 14–18 is preserved separately in
