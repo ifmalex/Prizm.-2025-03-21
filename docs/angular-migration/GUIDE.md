@@ -1,9 +1,10 @@
 # Переход на Prizm Forge для Angular 22
 
 Руководство для новой линии форка `ifmalex/Prizm.-2025-03-21`, обновлено 20 декабря 2026 года.
-Текущие исправления и результаты проверок: [отчёт](remediation-progress.md).
+Итог, доказательства выпуска и дальнейшая работа: [STATUS](STATUS.md).
 Angular 22 пакеты распространяются как GitHub Release archives версии `6.0.0-forge.0`, без npm.
-Публикация автоматическая после успешной main CI; [процесс и статус](stage-10-release.md).
+Релиз [опубликован](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
+после успешной main CI; [процесс и доказательства](stage-10-release.md).
 `ng add @prizm-ui/install` без локального
 архива устанавливает опубликованный пакет из registry и не является способом получить эту ветку.
 
@@ -25,9 +26,9 @@ Peer ranges некоторых пакетов шире проверенной pa
 `46ea28acebd3a3cd3850a7cc7042107683930210`; повторная проверка всей старой матрицы не заявляется.
 Angular 19–21 были промежуточными контрольными точками миграции, а не новой матрицей выпуска.
 
-## Установить и проверить эту ветку
+## Проверить SDK из исходников
 
-В checkout ветки итогового PR, с указанными Node/npm:
+В checkout `v6.0.0-forge.0`, с указанными Node/npm (main может содержать последующие изменения):
 
 ```sh
 npm ci --strict-peer-deps --no-audit --no-fund
@@ -55,19 +56,47 @@ npm run ci:consumer
 как самостоятельный Angular workspace; каталог не удаляется runner автоматически.
 Для запуска документации форка используйте `npm start` в checkout.
 
-CI задаёт эту же матрицу на Ubuntu, Windows и macOS. Фактически завершённые проверки и
-их границы перечислены в [отчёте устранения несовместимостей](remediation-progress.md).
+CI выполняет эту матрицу на Ubuntu, Windows и macOS. Завершённые проверки выпуска и
+их границы перечислены в [STATUS](STATUS.md).
 Во время работы consumer runner не изменяйте его `node_modules` и не пересобирайте каталог,
 который в данный момент обслуживает браузерные тесты.
 
-Для сохранения архивов в выбранном каталоге после build:
+Для проверки будущего выпуска после build используется `npm run ci:release`: упаковка,
+проверка и consumer на одном наборе архивов. Команда требует пустой выходной каталог
+`dist/release/<version>` и не перезаписывает существующие архивы. Повторно проверить сохранённые
+архивы из SDK checkout можно без повторной упаковки:
+
+```sh
+npm run release:check -- --version=6.0.0-forge.0 --manifest=dist/release/6.0.0-forge.0/manifest.json
+npm run ci:consumer -- --manifest=dist/release/6.0.0-forge.0/manifest.json
+```
+
+## Установить опубликованные архивы
+
+Скачайте из [Assets выпуска](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
+все 14 `.tgz`, `manifest.json` и `SHA256SUMS` в один каталог, например `vendor/prizm-forge`.
+Автоматические Source code archives содержат исходники; собранные библиотеки — отдельные `.tgz`.
+Если используется GitHub CLI, все assets скачиваются командой:
+
+```sh
+gh release download v6.0.0-forge.0 --repo ifmalex/Prizm.-2025-03-21 --dir vendor/prizm-forge
+```
+
+Из каталога архивов проверьте `sha256sum -c SHA256SUMS`, на macOS — `shasum -a 256 -c SHA256SUMS`.
+На Windows можно сверить каждый файл через PowerShell `Get-FileHash -Algorithm SHA256` со значением
+из SHA256SUMS. Номер версии всех архивов должен быть `6.0.0-forge.0`; не смешивайте наборы выпусков.
+Npm-организация и npm-токен не требуются.
+
+При самостоятельной сборке сохранить development archives после build можно так:
 
 ```sh
 node tools/angular-migration/consumer/pack.cjs /absolute/path/prizm-tarballs
 ```
 
-`manifest.json` содержит точные имена, пути, версии и integrity. Для собственного приложения,
-уже обновлённого до указанного Angular 22, используйте эти архивы вместо registry-версии.
+Release manifest содержит portable filenames, версии и integrity; development manifest может
+содержать абсолютные пути. Код ниже поддерживает оба варианта, разрешая путь относительно manifest.
+Для собственного приложения, уже обновлённого до указанного Angular 22, используйте архивы выбранного
+выпуска вместо registry-версии.
 Удобный способ подключить тот же полный набор пакетов без угадывания имён архивов:
 
 ```sh
@@ -107,7 +136,7 @@ npx --no-install ng add @prizm-ui/install --skip-confirmation --project=YOUR_PRO
 удаляет временный `@prizm-ui/install`, но не переписывает вашу бизнес-логику.
 Если у вас уже есть overrides этого пакета, сначала согласуйте их с приведённым исправлением.
 Архивы должны оставаться доступными при последующем npm ci; перенесите их вместе с file: путями,
-если каталог проекта или CI отличается. Это локальная проверка, не схема registry-релиза.
+если каталог проекта или CI отличается. Это установка из выбранных архивов, без npm publication.
 
 ### Известная несовместимость build dependency
 
@@ -291,16 +320,17 @@ Toast id/placement перенесены в Playwright; генераторы пр
 | DnD query-builder                              | Публичные API CDK; сортировка, вложенный перенос, возврат и запрет циклов имеют regression coverage.                                                    |
 | Builder документации                           | Application builder; собственная привязка к Webpack удалена.                                                                                           |
 | WASM build peer override                        | Описанный выше внешний конфликт, strict install с точечным override.                                                                                   |
-| Warnings и границы тестов                       | 17 прежних skips восстановлены; пустые targets не объявляются покрытием. CommonJS G2/CSS/bundle warnings остаются видимыми.                            |
+| Warnings и границы тестов                       | 17 ранее отключённых тестов восстановлены; в релизном Jest-прогоне 414 passed без skips. Пустые targets не считаются покрытием; CommonJS G2/CSS/bundle warnings остаются видимыми. |
 | Матрица и a11y                                  | Три браузера, два CSR bootstrap и SSR consumer заданы в проверках; фактические результаты — в отчёте. Все сочетания компонентов и ручной screen reader review не заявляются. |
-| Online export                                  | Текущий код не экспортируется в старый Angular 18 recipe. До отдельного npm release используется локальный consumer Angular 22.                         |
+| Online export                                  | Старый Angular 18 recipe отключён. Рабочий путь — опубликованные GitHub Release archives и локальный Angular 22 consumer; новый online recipe пока не проверен. |
 
-Проверки документации перехватывают только внешний скрипт Яндекс.Метрики, чтобы сеть аналитики
-не влияла на UI. Production analytics не изменена и этим набором не проверяется.
-Полные результаты: [этап 5](stage-5-validation.md), [этап 6](stage-6-tooling-ci.md),
-[этап 7](stage-7-consumers.md), [итог этапа 8](stage-8-handoff.md).
+Счётчик Яндекс.Метрики upstream удалён из HTML форка на этапе 9. В browser fixture сохранён
+перехват его внешнего скрипта для изоляции старых сценариев; он не означает наличие production analytics.
+Итоговые результаты — в [STATUS](STATUS.md). Исторические результаты:
+[этап 5](stage-5-validation.md), [этап 6](stage-6-tooling-ci.md),
+[этап 7](stage-7-consumers.md), [передача этапа 8](stage-8-handoff.md).
 
-## Откат и подготовка выпуска
+## Откат и последующие выпуски
 
 Для отката собственного приложения восстановите его сохранённый commit и соответствующий
 package-lock.json в отдельной ветке, выполните npm ci и прежние проверки приложения.
@@ -309,21 +339,24 @@ package-lock.json в отдельной ветке, выполните npm ci и
 `d1a7320` — контрольная точка перед этапами 7–8, а не возврат на Angular 18.
 Для старой Angular-линии используйте отдельный checkout legacy-ветки.
 
-Перед реальной npm публикацией нужен отдельный release PR: выбрать новую версию Prizm и
-согласовать internal peer ranges всех пакетов, changelog, registry/dist-tag, права и финальные
-release checks. Публикация этого checkout как уже существующего 5.8.0 недопустима.
-Текущий workflow выполняет проверки без npm publish и Deploy. Выпуск, production deploy и
-отправка PR в `zyfra/Prizm` требуют отдельного поручения; текущий итоговый PR предназначен форку.
+Первый GitHub Release опубликован; выбранный канал не требует npm registry, scope или dist-tag.
+Для следующей версии обновляйте release config, root/lock, все 14 manifests и internal peers,
+release notes и инструкции вместе. Повторите проверки новых архивов; не перемещайте старый tag
+и не заменяйте опубликованные assets. Переход на npm, если он потребуется позже, — отдельное решение
+о scope, правах и dist-tag. Исторический npm 5.8.0 не является этой Angular 22 линией.
+
+Проверочный workflow read-only; отдельные workflows уже выполняют Pages deploy и GitHub Release.
+Upstream `zyfra/Prizm` не изменялся. Обкатка в реальном приложении и стабильный выпуск описаны
+в [дальнейших задачах](STATUS.md#дальнейшие-задачи), их результат ещё не заявляется.
 
 ## Hosting и выпуск форка
 
 Старые Firebase project/targets относились к upstream `prizmui` и веткам Angular 14–18.
 Они удалены из активной конфигурации Angular 22 вместе с `doc:deploy`; история и legacy-ветка их сохраняют.
 Read-only workflow Angular 22 checks не публикует документацию. Отдельный `pages.yml` готовит
-сайт текущего форка для выбранного GitHub Pages:
-`https://ifmalex.github.io/Prizm.-2025-03-21/`. Первое включение: Settings → Pages → Build and deployment →
-Source: GitHub Actions. Подключённый GitHub connector не предоставляет изменение этой настройки;
-`configure-pages` с обычным GITHUB_TOKEN не может впервые включить Pages.
+сайт текущего форка: [GitHub Pages](https://ifmalex.github.io/Prizm.-2025-03-21/).
+Source: GitHub Actions уже включён владельцем, deploy и публичный URL проверены.
+История первоначальной настройки сохранена в [этапе 9](stage-9-publication.md).
 
 ```sh
 npm run build:pages
@@ -336,9 +369,9 @@ Browser smoke проверяет прямую загрузку, reload, стил
 на static server без SPA fallback в Chromium, Firefox и WebKit.
 Счётчик аналитики upstream в документации форка не используется.
 
-PR запускает только сборку и проверки сайта. Пока Pages выключен, main явно откладывает deploy
-и записывает причину в summary. После включения повторите build job с зависимым deploy либо
-запустите workflow вручную на main. Отдельный deploy job использует
+PR запускает только сборку и проверки сайта. На main настроенный Pages deploy работает автоматически.
+Если hosting впоследствии выключить, workflow явно отложит deploy и запишет причину в summary;
+после повторного включения можно повторить build job с зависимым deploy. Deploy использует
 `github-pages` environment и минимальные pages/OIDC permissions. Процесс не публикует npm.
-Статус первого размещения и подготовки release archives — [этап 9](stage-9-publication.md).
+Итоговые ссылки на успешные runs — в [STATUS](STATUS.md), процесс GitHub Release — в [этапе 10](stage-10-release.md).
 Шаблон release PR обновлён для Angular 22 и текущего форка; инструкции nx-mv v14–18 архивированы.

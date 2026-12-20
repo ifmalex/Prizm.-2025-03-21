@@ -1,9 +1,14 @@
 # Устранение несовместимостей Angular 22
 
+**R1–R7 и выбранная публикационная часть завершены.** Исправления приняты в PR №4,
+Pages и первый GitHub Release — в PR №5–9. [STATUS](STATUS.md) содержит итоговые source/runs,
+подтверждённое покрытие и отдельный список дальнейших задач. Далее сохранены детали исправлений
+и локальные контрольные точки, предшествовавшие выпуску.
+
 Поручение пользователя: выполнить весь план последовательно и затем полностью проверить результат.
 Новые шаги выполняются без отдельной остановки на согласование каждого пункта.
 База: принятый main fe1b1077 + опубликованный аудит bdf27907.
-Текущая стабильная Angular проверена по npm registry: 22.3.2; версия проекта ей соответствует.
+При подготовке исправлений по npm registry выбрана Angular 22.3.2; опубликованный выпуск использует эту версию.
 
 Продолжение от 20 декабря: выбран GitHub Release с архивами `6.0.0-forge.0`, без npm.
 Подготовка, проверки финальных архивов и условия публикации — [этап 10](stage-10-release.md).
@@ -16,7 +21,7 @@
 | R4: skips, TypeScript, a11y и lint                      | 17 skips восстановлены; AST factory исправлен; шесть a11y и три core ESLint rules включены после исправлений                                          |
 | R5: application builder и raw-source loading            | Application builder/dev-server/extract-i18n, типизированные raw modules, рабочий watch и stats/analyze; прямые Webpack зависимости удалены            |
 | R6: metadata/DnD/animations/toolchain                   | Source registry и публичный reflectComponentType, правильные владельцы outputs, публичные DnD связи/предикаты и DOM events; legacy API сохранён       |
-| R7: матрица/SSR/release preparation и полный прогон     | Локальные проверки завершены: три браузера, два CSR bootstrap и SSR/hydration; результаты Ubuntu/Windows/macOS публикуются в checks окончательного PR |
+| R7: матрица/SSR/release preparation и полный прогон     | Завершён: три ОС и браузера, два CSR bootstrap, SSR/hydration; финальные архивы опубликованы как GitHub Release 6.0.0-forge.0 |
 
 Публикация npm не заменяет проверку локальных release artifacts. Публичный API не удаляется молча;
 изменения источников и совместимости сопровождаются проверками поведения.
@@ -69,10 +74,10 @@
 Integrity сверяется с manifest, без source aliases/symlinks. Type checking и budgets сохранены.
 Нельзя пересобирать каталог работающего browser server или изменять его node_modules во время проверки.
 
-Hosted CI проверяется отдельно на окончательном head PR: [workflow Angular 22 checks](https://github.com/ifmalex/Prizm.-2025-03-21/actions/workflows/angular22.yml).
-Его матрица — Ubuntu, Windows и macOS, каждый с Chromium, Firefox и WebKit, `ci:verify`, `ci:browser`
-и свежим `ci:consumer`. Фактические результаты и ссылка на run фиксируются в описании PR;
-этот файл хранит локальную контрольную точку и не подменяет hosted evidence.
+Hosted CI выпуска [50634901827](https://github.com/ifmalex/Prizm.-2025-03-21/actions/runs/50634901827)
+завершился успешно: Ubuntu, Windows и macOS, каждый с Chromium, Firefox и WebKit,
+`ci:verify`, `ci:browser` и `ci:release` с consumer на финальных архивах.
+Этот файл сохраняет локальные контрольные точки; итоговые доказательства собраны в STATUS.
 
 Дополнительно исправлены отменяемая загрузка подсветки при навигации WebKit и формат module namespace
 загрузчиков. Настоящий HighlightLoader проверен unit-тестом с TypeScript/HTML/LESS; браузеры проверяют
@@ -86,7 +91,8 @@ slash-separated filenames TypeScript на Windows и не принимают с�
 
 Из активной линии удалены upstream Firebase project/targets и doc:deploy. Старые release PR templates
 Angular 14–18 заменены шаблоном Angular 22 для текущего форка; инструкции и legacy config остаются в истории.
-Hosting форка и npm release не требуются для проверки совместимости и здесь не выполнялись.
+На контрольной точке этих исправлений hosting и выпуск ещё не выполнялись.
+Впоследствии Pages и выбранный GitHub Release завершены на этапах 9–10; npm не публиковался.
 
 ## Уточнение после облачного прогона
 
@@ -131,6 +137,7 @@ WASI parser не означает, что весь native toolchain может �
 Прежние CommonJS/lint/CSS/bundle/npm deprecation warnings и пустые test targets видимы; полная WCAG-сертификация,
 ручной screen reader review и все сочетания компонентов не заявляются.
 
-Локальный номер 5.8.0 не является новым npm release. Новая версия/internal peers/dist-tag выбираются отдельно.
+Опубликован GitHub Release prerelease `6.0.0-forge.0`; root/lock и все 14 версий/internal peers согласованы.
+Исторический npm 5.8.0 не является новой линией; npm publishing и dist-tag не выбраны.
 Проверочный workflow read-only, не публикует npm и не выполняет Deploy. Служебные уведомления используют
-trusted script default branch и активируются после его merge; общую политику GitHub ослаблять не требуется.
+trusted script default branch и уже выполняются после merge; общую политику GitHub не ослабляли.

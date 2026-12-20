@@ -2,15 +2,14 @@
 
 Prizm Forge is an independently maintained fork of [Prizm](https://github.com/zyfra/Prizm).
 
-[Documentation](https://ifmalex.github.io/Prizm.-2025-03-21/) · [Migration guide](docs/angular-migration/GUIDE.md)
+[Documentation](https://ifmalex.github.io/Prizm.-2025-03-21/) · [Migration guide](docs/angular-migration/GUIDE.md) · [Completion status](docs/angular-migration/STATUS.md)
 
 This fork targets **Angular/CDK 22.3.2**, CLI 22.3.0, Nx 24.1.1 and TypeScript 6.0.3,
 with **Node 22.22.3 / npm 11.19.0**. Angular 14–18 is preserved separately in
 `codex/legacy-angular14-18`.
 
-**Distribution: GitHub Release archives, without npm publishing.** The first prerelease is
-`6.0.0-forge.0`; its [release page](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
-becomes available after the main CI matrix and archive publication complete.
+**Published prerelease: [6.0.0-forge.0](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0).**
+Download the 14 tgz archives, manifest.json and SHA256SUMS from Assets. Distribution uses GitHub Release, without npm publishing.
 Installing 5.8.0 from npm does not install this branch. See the [release notes](docs/releases/6.0.0-forge.0.md) and
 [Angular 22 migration guide](docs/angular-migration/GUIDE.md) for local tarball installation,
 standalone/zoneless and NgModule/ZoneJS bootstrap, styles, deprecated API and rollback.
@@ -29,15 +28,15 @@ For release verification after `ci:verify`, run `npm run ci:release`. It checks 
 version and tests the exact archives that the separate release workflow publishes after main CI succeeds.
 
 For the fork's GitHub Pages build, run `npm run build:pages` followed by `npm run test:pages`.
-The separate Pages workflow checks pull requests and deploys main after Pages is enabled with
-**Source: GitHub Actions**. See [publication setup and status](docs/angular-migration/stage-9-publication.md).
+The separate Pages workflow checks pull requests and deploys main; Pages is enabled with
+**Source: GitHub Actions**. See [publication history](docs/angular-migration/stage-9-publication.md).
 
 These commands build and verify this checkout without npm publishing or Deploy.
 `ci:consumer` installs 14 local archives into a temporary Angular 22 application and tests
 manual setup, ng add, generators, both change-detection modes and SSR/hydration. It uses the documented
 scoped WASM build dependency override. Run `npm start` for the application-builder documentation app.
 The verification workflow runs on Ubuntu, Windows and macOS; see the
-[remediation report](docs/angular-migration/remediation-progress.md) for completed checks and remaining release decisions.
+[completion status](docs/angular-migration/STATUS.md) for release evidence, coverage limits and follow-up work.
 
 <div id="header" align="center">
   <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExand3eG8wMmVidjNrZmNoeWpwcDJlcmlkNW5hMTN4YTlpODc0bjc2aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9tUN2jZS0mQkdR0AEl/giphy.gif" width="256"/>
