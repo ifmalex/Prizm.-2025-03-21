@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 
 test('current docs identify Angular 22 and never offer the legacy online recipe', async ({ page }) => {
   await page.goto('/components/cron');
-  await expect(page.locator('prizm-version-manager .select-block')).toContainText('Angular 22 (development)');
+  await expect(page.locator('prizm-version-manager .select-block')).toContainText('Angular 22 (6.0.0)');
   await expect(page.locator('prizm-version-manager .select-block a[href*="stackblitz"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Local Angular 22 example' }).first()).toBeVisible();
   await expect(page.locator('prizm-doc-example .icon-stackblitz')).toHaveCount(0);

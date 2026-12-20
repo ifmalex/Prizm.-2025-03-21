@@ -30,7 +30,7 @@
 - Проверочный workflow остаётся read-only, не публикует npm и не выполняет Deploy.
   Upstream Firebase project/targets и doc:deploy удалены; hosting форка настраивается отдельно.
   Уведомления запускаются отдельно через `workflow_run` и используют только скрипт default branch.
-  Выбран выпуск GitHub Release archives `6.0.0-forge.0`; npm publishing и dist-tag не используются.
+  Выбран выпуск GitHub Release archives `6.0.0`; npm publishing и dist-tag не используются.
 
 Эти инструкции действуют во всём репозитории. Перед изменениями прочитайте
 [CONTRIBUTING.md](CONTRIBUTING.md), [CODESTYLE.md](CODESTYLE.md), конфигурацию затронутого проекта и
@@ -148,7 +148,7 @@ npm run ci:release
   и дальнейшие задачи — `docs/angular-migration/STATUS.md`. Stage reports сохраняют исторические
   контрольные точки. Синхронизируйте текущие статусы README, плана и quick start с STATUS.
   Не выдавайте старые открытые замечания и числа проверок за результат последнего релиза.
-- Angular 22 опубликован как GitHub Release prerelease `6.0.0-forge.0`; source/runs/assets
+- Первый GitHub Release для Angular 22 — prerelease `6.0.0-forge.0`; source/runs/assets
   зафиксированы в `docs/angular-migration/checkpoints/release-6.0.0-forge.0.json`.
   Последующие commits main не изменяют опубликованный tag и его assets. Registry 5.8.0 — другая линия.
 - В примерах нового builder не используйте webpack-префикс `~`; fonts assets берутся из theme.

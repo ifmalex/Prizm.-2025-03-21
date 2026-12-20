@@ -28,8 +28,8 @@ export const PRIZM_LANGUAGES_META: readonly PrizmLanguageMeta[] = [
 ];
 export const PRIZM_VERSIONS_META: readonly PrizmVersionMeta[] = [
   {
-    label: 'Angular 22 (development)',
-    version: 'angular22-development',
+    label: 'Angular 22 (6.0.0)',
+    version: '6.0.0',
     stackblitz: null,
     link: () => new URL('/', typeof location === 'undefined' ? 'http://localhost:4200' : location.href),
     otherLinks: [],

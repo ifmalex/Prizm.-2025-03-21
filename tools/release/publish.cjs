@@ -109,7 +109,7 @@ async function publishRelease(request, { repository, sha, release, files, run })
     throw Error('Release tag changed before publication');
   const result = await request(`${base}/releases/${published.id}`, {
     method: 'PATCH',
-    body: { draft: false, prerelease: release.prerelease, make_latest: 'false' },
+    body: { draft: false, prerelease: release.prerelease, make_latest: release.prerelease ? 'false' : 'true' },
   });
   if (result.draft || result.tag_name !== release.tag || result.prerelease !== release.prerelease)
     throw Error('Published release metadata mismatch');

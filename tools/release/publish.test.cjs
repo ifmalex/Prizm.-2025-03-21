@@ -112,7 +112,7 @@ async function fixture(options, check) {
       return {
         draft: false,
         tag_name: release.tag,
-        prerelease: true,
+        prerelease: config.body.prerelease,
         html_url: 'https://github.com/release',
       };
     }
@@ -129,7 +129,17 @@ test('creates a draft, uploads every asset and reads back its bytes before makin
   await fixture({}, async ({ request, args, calls }) => {
     assert.equal((await publishRelease(request, args)).result, 'published');
     assert.equal(calls.at(-1).method, 'PATCH');
+    assert.equal(calls.at(-1).body.make_latest, 'false');
     assert.equal(calls.filter(call => call.method === 'POST').length, 4);
+  });
+});
+
+test('only the verified stable release becomes Latest', async () => {
+  await fixture({}, async ({ request, args, calls }) => {
+    Object.assign(args.release, { tag: 'v6.0.0', prerelease: false });
+    assert.equal((await publishRelease(request, args)).result, 'published');
+    assert.equal(calls.find(call => call.body?.draft)?.body.make_latest, 'false');
+    assert.deepEqual(calls.at(-1).body, { draft: false, prerelease: false, make_latest: 'true' });
   });
 });
 
