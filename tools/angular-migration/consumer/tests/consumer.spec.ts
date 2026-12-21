@@ -115,37 +115,31 @@ test('theme, bundled fonts and lazy SVG icons load from the installed packages',
   ).toBe(true);
 });
 
-test('accordion retains projected consumer content', async ({ page, browserName }) => {
-  // Check WebKit's link traversal mode on plain HTML before loading the component.
-  let linkKey = 'Tab';
-  if (browserName === 'webkit') {
-    await page.setContent('<input><a href="#probe">Probe</a><input>');
-    const start = page.locator('input').first();
-    const probe = page.getByRole('link');
-    await start.focus();
-    await page.keyboard.press('Tab');
-    if (!(await probe.evaluate(el => el === document.activeElement))) {
-      linkKey = 'Alt+Tab';
-      await start.focus();
-      await page.keyboard.press(linkKey);
-      await expect(probe).toBeFocused();
-    }
-  }
+test('accordion retains projected consumer content', async ({ page }) => {
   await page.goto('/components');
   const item = page.locator('prizm-accordion-item');
   const trigger = item.getByRole('button', { name: 'Details', exact: true });
   const link = item.getByRole('link', { name: 'Projected consumer content' });
+  const field = item.getByRole('textbox', { name: 'Notes' });
+  await expect(field).toHaveCount(0);
   await expect(link).toHaveCount(0);
   await trigger.press('Enter');
   await expect(link).toBeVisible();
-  await page.keyboard.press(linkKey);
+  // Text fields participate in Tab navigation even when WebKit skips links.
+  await page.keyboard.press('Tab');
+  await expect(field).toBeFocused();
+  await field.fill('Keep this value');
+  await link.focus();
   await expect(link).toBeFocused();
   await trigger.press('Space');
+  await expect(field).toHaveCount(0);
   await expect(link).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await expect
     .poll(() => item.locator('.accordion__content').evaluate(el => el.getBoundingClientRect().height))
     .toBe(0);
+  await trigger.press('Enter');
+  await expect(field).toHaveValue('Keep this value');
 });
 
 test('packaged chart draws and query-builder edits and adds conditions', async ({ page }) => {

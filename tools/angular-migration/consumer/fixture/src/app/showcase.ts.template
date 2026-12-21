@@ -73,7 +73,10 @@ import { PrizmFlagIconsComponent, PrizmFlagIconsRegistry, prizmIconFlagSvgRu } f
     <section id="icons"><prizm-icons name="wifi" /><prizm-flag-icons [name]="flagName" /></section>
     <prizm-accordion
       ><prizm-accordion-item title="Details"
-        ><ng-template prizmAccordionContent><a href="#details">Projected consumer content</a></ng-template></prizm-accordion-item
+        ><ng-template prizmAccordionContent>
+          <input aria-label="Notes" />
+          <a href="#details">Projected consumer content</a>
+        </ng-template></prizm-accordion-item
       ></prizm-accordion
     >
   `,
