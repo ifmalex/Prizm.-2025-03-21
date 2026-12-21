@@ -94,6 +94,11 @@ test('Accordnik supports search and direct song reload below the Pages project p
   expect((await page.goto(catalog))?.status()).toBe(200);
   await expect(page.locator('base')).toHaveAttribute('href', catalog);
   await expect(page.locator('.song-card')).toHaveCount(20);
+  // A slow lazy import must not let a pending search URL update cancel the song navigation.
+  await page.route('**/*.js', async route => {
+    await new Promise(resolve => setTimeout(resolve, 350));
+    await route.continue();
+  });
   await page.getByRole('textbox', { name: 'Песня или исполнитель' }).fill('Цой солнце');
   await page.getByRole('link', { name: 'Открыть: Звезда по имени Солнце' }).click();
   await expect(page).toHaveURL(new RegExp('/accordnik/#/song/kino-sun$'));
