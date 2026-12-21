@@ -9,7 +9,8 @@ const test = base.extend<{ applicationErrors: void }>({
       });
       page.on('response', response => {
         const serverErrors = response.headers()['x-prizm-ssr-errors'];
-        if (serverErrors && serverErrors !== '0') errors.push(`SSR errors: ${serverErrors} ${response.url()}`);
+        if (serverErrors && serverErrors !== '0')
+          errors.push(`SSR errors: ${serverErrors} ${response.url()}`);
         if (response.status() >= 400 && new URL(response.url()).hostname === '127.0.0.1')
           errors.push(`${response.status()} ${response.url()}`);
       });
@@ -114,12 +115,20 @@ test('theme, bundled fonts and lazy SVG icons load from the installed packages',
   ).toBe(true);
 });
 
-test('accordion retains projected consumer content', async ({ page }) => {
+test('accordion retains projected consumer content', async ({ page, browserName }) => {
   await page.goto('/components');
   const item = page.locator('prizm-accordion-item');
-  await item.locator('.accordion__header').click();
-  await expect(item.getByText('Projected consumer content', { exact: true })).toBeVisible();
-  await item.locator('.accordion__header').click();
+  const trigger = item.getByRole('button', { name: 'Details', exact: true });
+  const link = item.getByRole('link', { name: 'Projected consumer content' });
+  await expect(link).toHaveCount(0);
+  await trigger.press('Enter');
+  await expect(link).toBeVisible();
+  // macOS WebKit uses Option+Tab to include links and native controls.
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
+  await expect(link).toBeFocused();
+  await trigger.press('Space');
+  await expect(link).toHaveCount(0);
+  await expect(trigger).toBeFocused();
   await expect
     .poll(() => item.locator('.accordion__content').evaluate(el => el.getBoundingClientRect().height))
     .toBe(0);

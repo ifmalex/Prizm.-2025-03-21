@@ -1,5 +1,6 @@
 <div
   role="button"
+  [attr.aria-pressed]="(isActive$ | async) === true"
   tabindex="0"
   (keydown.enter)="$event.target === $event.currentTarget && $any($event.currentTarget).click()"
   (keydown.space)="

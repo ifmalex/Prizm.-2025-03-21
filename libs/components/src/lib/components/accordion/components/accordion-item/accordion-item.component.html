@@ -5,34 +5,28 @@
   [class.accordion_disabled]="disabled"
   [class.accordion_focused]="isAccordionFocused"
 >
-  <div
-    role="button"
-    [attr.aria-expanded]="isExpanded"
-    [attr.aria-disabled]="disabled"
-    class="accordion__header"
-    [tabindex]="disabled ? -1 : 0"
-    (click)="toggle()"
-    (keydown.enter)="$event.target === $event.currentTarget && toggle()"
-    (keydown.space)="
-      $event.target === $event.currentTarget && $event.preventDefault();
-      $event.target === $event.currentTarget && toggle()
-    "
-    (focus)="isAccordionFocused = true"
-    (focusout)="isAccordionFocused = false"
-  >
-    @if (icon) {
-      <ng-container *polymorphOutlet="icon as content; context: data">
-        <!-- TODO add type string-->
-        <prizm-icons class="header-icon" [name]="$any(content)" size="16"></prizm-icons>
-      </ng-container>
-    }
-    @if (_title) {
-      <div class="title" #elem [prizmHintOnOverflow]="_title" [prizmHintOnOverflowEl]="elem">
-        <ng-container *polymorphOutlet="_title as content; context: data">
-          {{ content }}
+  <div class="accordion__header">
+    <label class="accordion__label" [attr.for]="panelId + '-toggle'">
+      @if (icon) {
+        <ng-container *polymorphOutlet="icon as content; context: data">
+          <!-- TODO add type string-->
+          <prizm-icons class="header-icon" [name]="$any(content)" size="16"></prizm-icons>
         </ng-container>
-      </div>
-    }
+      }
+      @if (_title) {
+        <span
+          class="title"
+          [id]="panelId + '-title'"
+          #elem
+          [prizmHintOnOverflow]="_title"
+          [prizmHintOnOverflowEl]="elem"
+        >
+          <ng-container *polymorphOutlet="_title as content; context: data">
+            {{ content }}
+          </ng-container>
+        </span>
+      }
+    </label>
     @if (accordionTools) {
       <!-- Bubbling guard around native keyboard-operable controls; the wrapper performs no action. -->
       <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
@@ -56,12 +50,25 @@
         appearanceType="ghost"
         appearance="secondary"
         size="m"
-        tabindex="-1"
+        type="button"
+        [id]="panelId + '-toggle'"
+        [attr.aria-labelledby]="_title ? panelId + '-title' : null"
+        [attr.aria-expanded]="isExpanded"
+        [attr.aria-controls]="accordionContent ? panelId : null"
+        (click)="toggle()"
+        (focus)="isAccordionFocused = true"
+        (blur)="isAccordionFocused = false"
       ></button>
     </div>
   </div>
   @if (accordionContent) {
-    <div class="accordion__content" [prizmCollapse]="!isExpanded">
+    <div
+      class="accordion__content"
+      [id]="panelId"
+      [attr.aria-hidden]="!isExpanded"
+      [attr.inert]="isExpanded ? null : ''"
+      [prizmCollapse]="!isExpanded"
+    >
       <ng-container *ngTemplateOutlet="accordionContent"></ng-container>
     </div>
   }
