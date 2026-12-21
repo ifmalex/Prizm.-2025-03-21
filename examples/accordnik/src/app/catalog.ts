@@ -1,9 +1,9 @@
 import { prizmIconsProvideLazyLoader } from '@prizm-ui/icons-loader';
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { debounceTime, startWith } from 'rxjs';
+import { startWith } from 'rxjs';
 import {
   PrizmButtonComponent,
   PrizmCheckboxComponent,
@@ -161,16 +161,14 @@ export class Catalog {
       const q = params.get('q') ?? '';
       if (q !== this.query.value) this.query.setValue(q);
     });
-    this.query.valueChanges
-      .pipe(debounceTime(150), takeUntilDestroyed(inject(DestroyRef)))
-      .subscribe((q) => {
-        if (q === (this.route.snapshot.queryParamMap.get('q') ?? '')) return;
-        void this.router.navigate([], {
-          relativeTo: this.route,
-          queryParams: { q: q || null },
-          replaceUrl: true,
-        });
+    this.query.valueChanges.pipe(takeUntilDestroyed()).subscribe((q) => {
+      if (q === (this.route.snapshot.queryParamMap.get('q') ?? '')) return;
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { q: q || null },
+        replaceUrl: true,
       });
+    });
   }
   reset(): void {
     this.query.reset('');
