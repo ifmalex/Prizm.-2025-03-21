@@ -6,6 +6,8 @@ const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 if (process.versions.node !== pkg.volta.node) throw new Error(`Use Node ${pkg.volta.node}`);
 const nx = ['node_modules/nx/dist/bin/nx.js'];
 const checks = [
+  ['tools/angular-migration/check-parser.mjs', 'native'],
+  ['tools/angular-migration/check-parser.mjs', 'wasm32-wasi'],
   ['--test', '.github/scripts/issue-status.test.cjs'],
   [
     '--test',
