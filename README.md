@@ -8,9 +8,9 @@ This fork targets **Angular/CDK 22.3.2**, CLI 22.3.0, Nx 24.1.1 and TypeScript 6
 with **Node 22.22.3 / npm 11.19.0**. Angular 14–18 is preserved separately in
 `codex/legacy-angular14-18`.
 
-**Published prerelease: [6.0.0-forge.0](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0).**
+**Stable release: [6.0.0](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0).**
 Download the 14 tgz archives, manifest.json and SHA256SUMS from Assets. Distribution uses GitHub Release, without npm publishing.
-Installing 5.8.0 from npm does not install this branch. See the [release notes](docs/releases/6.0.0-forge.0.md) and
+Installing 5.8.0 from npm does not install this branch. See the [release notes](docs/releases/6.0.0.md) and
 [Angular 22 migration guide](docs/angular-migration/GUIDE.md) for local tarball installation,
 standalone/zoneless and NgModule/ZoneJS bootstrap, styles, deprecated API and rollback.
 The [migration plan](ANGULAR_MIGRATION_PLAN.md) and [handoff report](docs/angular-migration/stage-8-handoff.md)

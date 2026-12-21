@@ -1,6 +1,6 @@
 {
   "name": "@prizm-ui/helpers",
-  "version": "6.0.0-forge.0",
+  "version": "6.0.0",
   "license": "MIT",
   "description": "Library to make it easy to create Angular applications. Contains Injectables Service, RxJS utilities, directives, and standard pipes.",
   "private": false,
@@ -14,7 +14,7 @@
     "@angular/core": "^22.0.0",
     "@angular/cdk": "^22.0.0",
     "@angular/platform-browser": "^22.0.0",
-    "@prizm-ui/core": "6.0.0-forge.0",
+    "@prizm-ui/core": "6.0.0",
     "rxjs": "^7.8.1"
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 {
   "name": "@prizm-ui/icons-loader",
-  "version": "6.0.0-forge.0",
+  "version": "6.0.0",
   "license": "MIT",
   "private": false,
   "publishConfig": {
@@ -10,7 +10,7 @@
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@prizm-ui/icons": "6.0.0-forge.0"
+    "@prizm-ui/icons": "6.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

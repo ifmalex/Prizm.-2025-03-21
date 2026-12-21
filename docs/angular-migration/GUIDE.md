@@ -2,9 +2,9 @@
 
 Руководство для новой линии форка `ifmalex/Prizm.-2025-03-21`, обновлено 20 декабря 2026 года.
 Итог, доказательства выпуска и дальнейшая работа: [STATUS](STATUS.md).
-Angular 22 пакеты распространяются как GitHub Release archives версии `6.0.0-forge.0`, без npm.
-Релиз [опубликован](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
-после успешной main CI; [процесс и доказательства](stage-10-release.md).
+Angular 22 пакеты распространяются как GitHub Release archives версии `6.0.0`, без npm.
+Релиз [опубликован](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0)
+после успешной main CI. [Описание выпуска](../releases/6.0.0.md).
 `ng add @prizm-ui/install` без локального
 архива устанавливает опубликованный пакет из registry и не является способом получить эту ветку.
 
@@ -28,7 +28,7 @@ Angular 19–21 были промежуточными контрольными �
 
 ## Проверить SDK из исходников
 
-В checkout `v6.0.0-forge.0`, с указанными Node/npm (main может содержать последующие изменения):
+В checkout `v6.0.0`, с указанными Node/npm (main может содержать последующие изменения):
 
 ```sh
 npm ci --strict-peer-deps --no-audit --no-fund
@@ -67,24 +67,24 @@ CI выполняет эту матрицу на Ubuntu, Windows и macOS. За�
 архивы из SDK checkout можно без повторной упаковки:
 
 ```sh
-npm run release:check -- --version=6.0.0-forge.0 --manifest=dist/release/6.0.0-forge.0/manifest.json
-npm run ci:consumer -- --manifest=dist/release/6.0.0-forge.0/manifest.json
+npm run release:check -- --version=6.0.0 --manifest=dist/release/6.0.0/manifest.json
+npm run ci:consumer -- --manifest=dist/release/6.0.0/manifest.json
 ```
 
 ## Установить опубликованные архивы
 
-Скачайте из [Assets выпуска](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
+Скачайте из [Assets выпуска](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0)
 все 14 `.tgz`, `manifest.json` и `SHA256SUMS` в один каталог, например `vendor/prizm-forge`.
 Автоматические Source code archives содержат исходники; собранные библиотеки — отдельные `.tgz`.
 Если используется GitHub CLI, все assets скачиваются командой:
 
 ```sh
-gh release download v6.0.0-forge.0 --repo ifmalex/Prizm.-2025-03-21 --dir vendor/prizm-forge
+gh release download v6.0.0 --repo ifmalex/Prizm.-2025-03-21 --dir vendor/prizm-forge
 ```
 
 Из каталога архивов проверьте `sha256sum -c SHA256SUMS`, на macOS — `shasum -a 256 -c SHA256SUMS`.
 На Windows можно сверить каждый файл через PowerShell `Get-FileHash -Algorithm SHA256` со значением
-из SHA256SUMS. Номер версии всех архивов должен быть `6.0.0-forge.0`; не смешивайте наборы выпусков.
+из SHA256SUMS. Номер версии всех архивов должен быть `6.0.0`; не смешивайте наборы выпусков.
 Npm-организация и npm-токен не требуются.
 
 При самостоятельной сборке сохранить development archives после build можно так:
@@ -346,8 +346,7 @@ release notes и инструкции вместе. Повторите пров�
 о scope, правах и dist-tag. Исторический npm 5.8.0 не является этой Angular 22 линией.
 
 Проверочный workflow read-only; отдельные workflows уже выполняют Pages deploy и GitHub Release.
-Upstream `zyfra/Prizm` не изменялся. Обкатка в реальном приложении и стабильный выпуск описаны
-в [дальнейших задачах](STATUS.md#дальнейшие-задачи), их результат ещё не заявляется.
+Upstream `zyfra/Prizm` не изменялся. [Обкатка и выпуск](STATUS.md) описаны отдельно.
 
 ## Hosting и выпуск форка
 

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [6.0.0 — Angular 22](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0)
+
+First stable Prizm Forge release. All 14 packages use 6.0.0. Standard dialogs now expose
+an accessible name and keep keyboard focus inside. The documentation version selector preserves
+the GitHub Pages project path, search parameters and fragment.
+
 ## [6.0.0-forge.0 — Angular 22 prerelease](https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0-forge.0)
 
 Prizm Forge is distributed as GitHub Release archives after the main CI matrix succeeds,
