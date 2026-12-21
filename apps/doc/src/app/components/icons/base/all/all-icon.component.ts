@@ -5,9 +5,6 @@ import {
   PrizmInputCommonModule,
   PrizmInputTextModule,
   PrizmPaginatorComponent,
-  PrizmScrollableDirective,
-  PrizmScrollbarComponent,
-  PrizmSelectInputItemComponent,
   PrizmToastService,
   PrizmToggleComponent,
 } from '@prizm-ui/components';
@@ -19,12 +16,7 @@ import { debounceTime, map } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PrizmIfLanguageDirective } from '@prizm-ui/i18n';
-import {
-  CdkFixedSizeVirtualScroll,
-  CdkVirtualForOf,
-  CdkVirtualScrollViewport,
-  ScrollingModule,
-} from '@angular/cdk/scrolling';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { PRIZM_ICONS_NAMES } from '@prizm-ui/icons/base/names';
 import { prizmIconsFullProvideLazyLoader } from '@prizm-ui/icons-loader/full';
 import { prizmIconsProvideLazyLoader } from '@prizm-ui/icons-loader';
@@ -46,12 +38,6 @@ import { prizmIconsProvideLazyLoader } from '@prizm-ui/icons-loader';
         PrizmIfLanguageDirective,
         PrizmIconsComponent,
         PrizmIconsFullComponent,
-        CdkFixedSizeVirtualScroll,
-        CdkVirtualForOf,
-        CdkVirtualScrollViewport,
-        PrizmScrollableDirective,
-        PrizmScrollbarComponent,
-        PrizmSelectInputItemComponent,
         PrizmPaginatorComponent,
     ]
 })

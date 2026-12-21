@@ -40,7 +40,6 @@ import { debounceTime } from 'rxjs/operators';
   templateUrl: './switcher.component.html',
   styleUrls: ['./switcher.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PrizmDisabledDirective],
   providers: [
     prizmSetDefaultSize('l'),
     PrizmDestroyService,

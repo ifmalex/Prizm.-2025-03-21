@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import {
-  PrizmCallFuncPipe,
   PrizmDestroyService,
   PrizmLetDirective,
   PrizmStringifyFunc,
@@ -27,7 +26,7 @@ import {
 import { BehaviorSubject, Subject } from 'rxjs';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { PrizmDropdownHostComponent } from '../dropdown-host';
-import { PrizmDataListComponent, PrizmDataListDirective } from '../../data-list';
+import { PrizmDataListDirective } from '../../data-list';
 import { PrizmLifecycleDirective } from '../../../directives/lifecycle';
 import { PrizmNativeFocusableElement } from '../../../types/focusable-element-accessor';
 import { filter, map, skip, takeUntil, tap } from 'rxjs/operators';
@@ -48,7 +47,6 @@ import { PRIZM_TREE_SELECT_DROPDOWN_CONTROLLER } from '../tree-select/token';
 import { PrizmTreeSelectSearchDirective } from '../tree-select/search';
 import {
   PrizmChipsComponent,
-  PrizmChipsIdentityMatcherDirective,
   PrizmChipsStringifyDirective,
 } from '../../chips';
 import { PrizmTreeSelectSelectedDirective } from '../tree-select/tree-select-selected.directive';
@@ -66,14 +64,11 @@ import { PrizmTreeSelectStringifyDirective } from '../tree-select';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     AsyncPipe,
-    PrizmCallFuncPipe,
     PrizmChipsStringifyDirective,
-    PrizmChipsIdentityMatcherDirective,
     PrizmDropdownHostComponent,
     PrizmLetDirective,
     PrizmInputTextComponent,
     ReactiveFormsModule,
-    PrizmDataListComponent,
     PrizmLifecycleDirective,
     NgTemplateOutlet,
     FormsModule,

@@ -26,7 +26,6 @@ import {
 import {
   PolymorphContent,
   PolymorphModule,
-  PrizmDropdownZoneDirective,
   PrizmLifecycleDirective,
   PrizmMutationObserveDirective,
   PrizmZoneEventDirective,
@@ -49,7 +48,6 @@ import { PrizmAbstractTestId } from '../../../abstract/interactive';
 import { PrizmDropdownHostControlDirective } from './dropdown-host-control.directive';
 import { PrizmThemeModule } from '@prizm-ui/theme';
 import { PrizmZoneEventService } from '../../../directives/zone-event/zone-event.service';
-import { PrizmOverlayComponent } from '../../../modules/overlay/overlay.component';
 import { PrizmDropdownHostDirective } from './dropdown-host.directive';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 
@@ -61,14 +59,11 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
     providers: [PrizmDestroyService, PrizmZoneEventService],
     exportAs: 'prizm-dropdown-host',
     imports: [
-        PrizmDropdownHostControlDirective,
         CommonModule,
-        PrizmOverlayComponent,
         PrizmThemeModule,
         PrizmLifecycleDirective,
         PrizmZoneEventDirective,
         PolymorphModule,
-        PrizmDropdownZoneDirective,
         PrizmMutationObserveDirective,
     ]
 })

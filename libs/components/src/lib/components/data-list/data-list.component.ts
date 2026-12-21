@@ -20,7 +20,6 @@ import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { takeUntil, tap } from 'rxjs/operators';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
 import { PolymorphContent, PolymorphModule } from '../../directives';
-import { PrizmDataListDirective } from './data-list.directive';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -29,7 +28,7 @@ import { CommonModule } from '@angular/common';
     styleUrls: ['./data-list.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [PrizmDestroyService],
-    imports: [PrizmDataListDirective, CommonModule, PolymorphModule, PrizmScrollbarModule],
+    imports: [CommonModule, PolymorphModule, PrizmScrollbarModule],
     host: {
         class: 'prizm-data-list',
         '[class.default]': 'defaultStyle',

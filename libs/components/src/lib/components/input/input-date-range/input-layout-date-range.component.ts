@@ -36,7 +36,7 @@ import { PRIZM_DATE_TEXTS } from '../../../tokens/i18n';
 import { PRIZM_DATE_RANGE_VALUE_TRANSFORMER } from '../../../tokens/date-inputs-value-transformers';
 import { PrizmControlValueTransformer } from '../../../types/control-value-transformer';
 import { prizmNullableSame } from '../../../util/common/nullable-same';
-import { PrizmDestroyService, PrizmLetDirective } from '@prizm-ui/helpers';
+import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { PrizmInputControl } from '../common/base/input-control.class';
 import { PrizmInputNgControl } from '../common/base/input-ng-control.class';
 import { map } from 'rxjs/operators';
@@ -45,11 +45,7 @@ import { PrizmInputZoneDirective, PrizmInputZoneModule } from '../../../directiv
 import { prizmI18nInitWithKey } from '../../../services';
 import { CommonModule } from '@angular/common';
 import { PrizmMaskModule } from '../../../modules';
-import {
-  PolymorphOutletDirective,
-  PrizmLifecycleDirective,
-  PrizmValueAccessorDirective,
-} from '../../../directives';
+import { PrizmLifecycleDirective } from '../../../directives';
 import { PrizmInputTextModule } from '../input-text';
 import { PrizmDropdownHostComponent } from '../../dropdowns/dropdown-host';
 import { PrizmCalendarRangeComponent } from '../../calendar-range';
@@ -81,12 +77,9 @@ import { transformDateIfNeeded } from '../../../@core/date-time/date-transform-u
     PrizmMaskModule,
     PrizmInputZoneModule,
     PrizmLifecycleDirective,
-    PrizmLetDirective,
-    PolymorphOutletDirective,
     PrizmInputTextModule,
     PrizmDropdownHostComponent,
     PrizmCalendarRangeComponent,
-    PrizmValueAccessorDirective,
     FormsModule, PrizmActionLabelDirective
   ],
 })

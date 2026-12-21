@@ -1,4 +1,4 @@
-import { PolymorpheusTemplate, PolymorpheusOutlet, PolymorpheusContent } from '@taiga-ui/polymorpheus';
+import { PolymorpheusOutlet, PolymorpheusContent } from '@taiga-ui/polymorpheus';
 import { TuiSidebar } from '@taiga-ui/addon-mobile';
 import { TuiButton } from '@taiga-ui/core';
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
@@ -20,7 +20,6 @@ import { PrizmDocNavigationModule } from '../../components/navigation/navigation
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
-    PolymorpheusTemplate,
     PolymorpheusOutlet,
     TuiButton,
     TuiSidebar,

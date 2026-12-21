@@ -11,7 +11,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
-import { PrizmCallFuncPipe, PrizmDestroyService, PrizmLetDirective } from '@prizm-ui/helpers';
+import { PrizmDestroyService } from '@prizm-ui/helpers';
 import {
   PrizmInputCommonModule,
   PrizmInputControl,
@@ -19,9 +19,9 @@ import {
   PrizmInputTextComponent,
 } from '../../input';
 import { BehaviorSubject } from 'rxjs';
-import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { PrizmDropdownHostComponent } from '../dropdown-host';
-import { PrizmDataListComponent, PrizmDataListDirective } from '../../data-list';
+import { PrizmDataListDirective } from '../../data-list';
 import { PrizmLifecycleDirective } from '../../../directives/lifecycle';
 import { PrizmNativeFocusableElement } from '../../../types/focusable-element-accessor';
 import { prizmIsNativeFocused } from '../../../util';
@@ -52,14 +52,10 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     AsyncPipe,
-    PrizmCallFuncPipe,
     PrizmDropdownHostComponent,
-    PrizmLetDirective,
     PrizmInputTextComponent,
     ReactiveFormsModule,
-    PrizmDataListComponent,
     PrizmLifecycleDirective,
-    NgTemplateOutlet,
     FormsModule,
     PrizmTreeSelectDataListWrapperComponent,
     PrizmDropdownControllerDirective,

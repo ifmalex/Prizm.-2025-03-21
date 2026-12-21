@@ -2,7 +2,7 @@ import './icons-buttons-example.component.doc-metadata.generated';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsUserCard } from '@prizm-ui/icons/full/source';
-import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/components';
+import { PrizmButtonComponent } from '@prizm-ui/components';
 
 @Component({
   selector: 'prizm-icons-buttons-example',
@@ -22,7 +22,7 @@ import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/component
       }
     `,
   ],
-  imports: [PrizmButtonComponent, PrizmCounterDirective],
+  imports: [PrizmButtonComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './icons-buttons-example.component.html',
 })

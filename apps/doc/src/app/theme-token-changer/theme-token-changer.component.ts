@@ -11,7 +11,7 @@ import { PrizmAddonDocModule } from '@prizm-ui/doc';
 import { AsyncPipe } from '@angular/common';
 import { of, switchMap } from 'rxjs';
 import { debounceTime, delay, filter, map, startWith } from 'rxjs/operators';
-import { PrizmScrollbarComponent, PrizmToggleComponent } from '@prizm-ui/components';
+import { PrizmScrollbarComponent } from '@prizm-ui/components';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { ThemeTokenChangerService } from './theme-token-changer.service';
@@ -38,7 +38,6 @@ import {
     PrizmThemeModule,
     PrizmScrollbarComponent,
     PrizmIconsSvgComponent,
-    PrizmToggleComponent,
   ],
   providers: [PrizmDestroyService],
 })

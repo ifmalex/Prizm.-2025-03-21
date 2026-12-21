@@ -32,10 +32,8 @@ import { PrizmDateButton } from '../../../types';
 import { prizmI18nInitWithKey } from '../../../services';
 import { prizmIsNativeFocusedIn } from '../../../util';
 import { CommonModule } from '@angular/common';
-import { PolymorphOutletDirective, PrizmLifecycleDirective } from '../../../directives';
 import { PrizmInputTextModule } from '../input-text';
 import { PrizmDropdownHostComponent } from '../../dropdowns/dropdown-host';
-import { PrizmInputLayoutDateRelativeDirective } from './input-layout-date-relative.directive';
 import { PrizmDataListComponent } from '../../data-list';
 import { PrizmListingItemComponent } from '../../listing-item';
 import { PrizmIconsComponent } from '@prizm-ui/icons';
@@ -74,13 +72,10 @@ const MenuItems: RelativeDateMenuItems = getDefaultRelativeDateMenuItems();
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
-        PolymorphOutletDirective,
-        PrizmLifecycleDirective,
         FormsModule,
         PrizmInputTextModule,
         PrizmPluckPipe,
         ReactiveFormsModule,
-        PrizmInputLayoutDateRelativeDirective,
         PrizmDropdownHostComponent,
         PrizmDataListComponent,
         PrizmListingItemComponent,

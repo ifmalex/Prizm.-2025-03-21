@@ -44,12 +44,11 @@ import {
   PrizmMultiSelectValueTransformer,
 } from './multi-select.model';
 import { PrizmOverlayOutsidePlacement } from '../../../modules/overlay/models';
-import { PrizmScrollbarComponent, PrizmScrollbarVisibility } from '../../scrollbar';
+import { PrizmScrollbarVisibility } from '../../scrollbar';
 import { PrizmChipsModule } from '../../chips';
 import { CommonModule } from '@angular/common';
 import { PrizmDataListComponent } from '../../data-list';
 import { PrizmCheckboxComponent } from '../../checkbox';
-import { PrizmOverlayComponent } from '../../../modules/overlay/overlay.component';
 import { prizmI18nInitWithKey } from '../../../services';
 import { PRIZM_SEARCH_TEXT } from '../../../tokens/i18n';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
@@ -63,7 +62,6 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
     styleUrls: ['./input-multi-select.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        PrizmOverlayComponent,
         PolymorphOutletDirective,
         PrizmInputTextModule,
         PrizmChipsModule,
@@ -74,7 +72,6 @@ import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
         PrizmHintOnOverflowDirective,
         PrizmCallFuncPipe,
         PrizmAutoFocusDirective,
-        PrizmScrollbarComponent,
         PrizmDropdownControllerDirective,
         PrizmDataListComponent,
         PrizmCheckboxComponent,

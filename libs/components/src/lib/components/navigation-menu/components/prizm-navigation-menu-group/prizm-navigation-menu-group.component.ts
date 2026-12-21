@@ -28,7 +28,6 @@ import { PrizmHandler } from '../../../../../lib/types';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
-import { PolymorphOutletDirective } from '../../../../directives';
 import {
   PrizmAccordionComponent,
   PrizmAccordionContentDirective,
@@ -50,7 +49,6 @@ import { PrizmNavigationMenuToolbarComponent } from '../prizm-navigation-menu-to
         PrizmNavigationMenuToolbarComponent,
         PrizmNavigationMenuItemsComponent,
         PrizmAccordionContentDirective,
-        PolymorphOutletDirective,
     ]
 })
 export class PrizmNavigationMenuGroupComponent<
