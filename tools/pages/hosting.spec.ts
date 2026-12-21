@@ -107,3 +107,30 @@ test('Accordnik supports search and direct song reload below the Pages project p
   await page.getByRole('button', { name: 'На полтона выше' }).click();
   await expect(page.getByTestId('key')).toHaveText('A#m');
 });
+
+test('Angular 22 release examples load independently and provide their sources', async ({ page }) => {
+  for (const id of ['accordion', 'cron']) {
+    await page.goto(basePath + 'components/' + id + '/');
+    await expect(page.getByRole('link', { name: 'Angular 22 live example' }).first()).toHaveAttribute(
+      'href',
+      'https://ifmalex.github.io' + basePath + 'examples/#' + id
+    );
+  }
+  const url = basePath + 'examples/';
+  expect((await page.goto(url + '#cron'))?.status()).toBe(200);
+  await expect(page.locator('base')).toHaveAttribute('href', url);
+  const cron = page.locator('#cron');
+  await cron.getByRole('button', { name: 'Применить' }).click();
+  await expect(cron.locator('h3 b')).toContainText('0 0 * ? * * *');
+  await page.locator('#accordion').scrollIntoViewIfNeeded();
+  const first = page.locator('prizm-accordion-item').first();
+  await first.locator('.accordion__header').click();
+  await expect
+    .poll(() => first.locator('.accordion__content').evaluate(el => el.clientHeight))
+    .toBeGreaterThan(0);
+  const download = page.getByRole('link', { name: 'Скачать проект' });
+  await expect(download).toHaveAttribute('href', 'examples.tar.gz');
+  const response = await page.request.get(url + 'examples.tar.gz');
+  expect(response.status()).toBe(200);
+  expect((await response.body()).subarray(0, 2).toString('hex')).toBe('1f8b');
+});

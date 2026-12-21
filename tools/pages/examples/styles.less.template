@@ -1,0 +1,46 @@
+@import '@prizm-ui/theme/src/styles/styles.less';
+@import '@prizm-ui/components/src/styles/styles.less';
+
+body {
+  margin: 0;
+  background: #f2f5fa;
+  color: #172945;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+app-root {
+  display: block;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(12px, 4vw, 48px);
+}
+header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+header p {
+  color: #2755a2;
+  font-weight: 600;
+}
+header a {
+  background: #174caf;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+header a:hover { background: #103881; }
+h1, h2, header p { margin: 0; }
+h1 { font-size: clamp(24px, 4vw, 36px); }
+section {
+  background: white;
+  border: 1px solid #dfe5ef;
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 32px);
+  margin-bottom: 24px;
+  overflow: auto;
+}
+section > p { color: #4a5971; }

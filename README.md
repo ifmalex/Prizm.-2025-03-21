@@ -27,6 +27,8 @@ npm run ci:consumer
 For release verification after `ci:verify`, run `npm run ci:release`. It checks the selected
 version and tests the exact archives that the separate release workflow publishes after main CI succeeds.
 
+The [Angular 22 examples](docs/angular-migration/stage-14-examples.md) include Cron, Accordion and a downloadable project built with GitHub Release packages.
+
 For the fork's GitHub Pages build, run `npm run build:pages` followed by `npm run test:pages`.
 The separate Pages workflow checks pull requests and deploys main; Pages is enabled with
 **Source: GitHub Actions**. See [publication history](docs/angular-migration/stage-9-publication.md).

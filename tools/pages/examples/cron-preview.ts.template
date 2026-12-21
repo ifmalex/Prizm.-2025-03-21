@@ -1,0 +1,19 @@
+import { CommonModule } from '@angular/common';
+import { Component, NgModule } from '@angular/core';
+import { PrizmCronModule } from '@prizm-ui/components';
+import { PrizmCronBaseExampleComponent } from './cron-base-example.component';
+
+@NgModule({
+  imports: [CommonModule, PrizmCronModule],
+  declarations: [PrizmCronBaseExampleComponent],
+  exports: [PrizmCronBaseExampleComponent],
+})
+class CronExampleModule {}
+
+@Component({
+  selector: 'app-cron-preview',
+  standalone: true,
+  imports: [CronExampleModule],
+  template: '<prizm-cron-base-example />',
+})
+export class CronPreview {}

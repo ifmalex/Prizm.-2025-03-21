@@ -1,0 +1,50 @@
+import { Component } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AccordionPreview } from './accordion-preview';
+import { CronPreview } from './cron-preview';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [AccordionPreview, CronPreview],
+  template: `
+    <header>
+      <div>
+        <p>Prizm Forge 6.0.0 · Angular 22</p>
+        <h1>Примеры компонентов</h1>
+      </div>
+      @if (hosted) {
+        <a download href="examples.tar.gz">Скачать проект</a>
+      }
+    </header>
+    <main>
+      <section id="cron">
+        <h2>Cron</h2>
+        <p>Выберите период и проследите, как меняется выражение расписания.</p>
+        @defer (on viewport) {
+          <app-cron-preview />
+        } @placeholder {
+          <p>Загрузка Cron…</p>
+        } @error {
+          <p role="alert">Не удалось загрузить Cron. Обновите страницу.</p>
+        }
+      </section>
+      <section id="accordion">
+        <h2>Accordion</h2>
+        <p>Нажмите на заголовок, чтобы раскрыть раздел.</p>
+        @defer (on viewport) {
+          <app-accordion-preview />
+        } @placeholder {
+          <p>Загрузка Accordion…</p>
+        } @error {
+          <p role="alert">Не удалось загрузить Accordion. Обновите страницу.</p>
+        }
+      </section>
+    </main>
+  `,
+})
+class App {
+  readonly hosted = new URL(document.baseURI).pathname.endsWith('/examples/');
+}
+
+bootstrapApplication(App).catch(error => console.error(error));

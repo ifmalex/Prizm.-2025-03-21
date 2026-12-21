@@ -323,7 +323,7 @@ Toast id/placement перенесены в Playwright; генераторы пр
 | WASM build peer override                        | Описанный выше внешний конфликт, strict install с точечным override.                                                                                   |
 | Warnings и границы тестов                       | 17 ранее отключённых тестов восстановлены; в релизном Jest-прогоне 414 passed без skips. Пустые targets не считаются покрытием; CommonJS G2/CSS/bundle warnings остаются видимыми. |
 | Матрица и a11y                                  | Три браузера, два CSR bootstrap и SSR consumer заданы в проверках; фактические результаты — в отчёте. Все сочетания компонентов и ручной screen reader review не заявляются. |
-| Online export                                  | Старый Angular 18 recipe отключён. Рабочий путь — опубликованные GitHub Release archives и локальный Angular 22 consumer; новый online recipe пока не проверен. |
+| Онлайн-примеры | [Этап 14](stage-14-examples.md). Cron и Accordion на Angular 22 с архивами GitHub Release 6.0.0. Старый экспорт StackBlitz для Angular 18 остаётся отключённым. |
 
 Счётчик Яндекс.Метрики upstream удалён из HTML форка на этапе 9. В browser fixture сохранён
 перехват его внешнего скрипта для изоляции старых сценариев; он не означает наличие production analytics.

@@ -30,10 +30,10 @@
 - [x] Стабильный GitHub Release и обкатка [пилота](examples/accordnik/README.md), PR №11–15.
 - [x] 11. [Предупреждения сборки](docs/angular-migration/stage-11-build.md). Устранено 77 из 82 предупреждений. Оставшиеся пять перенесены на этап 17.
 - [x] 12. [Доступность компонентов](docs/angular-migration/stage-12-accessibility.md). Клавиатурная навигация проверена. Ручная проверка озвучивания перенесена на этап 17.
-- [ ] 13. [Проверка WASM override](docs/angular-migration/stage-13-wasm.md). При установке без lock-файла воспроизведён конфликт. Сохранить override до исправления зависимостей OXC.
-- [ ] 14. Проверить онлайн-примеры Angular 22 с архивами GitHub Release.
+- [x] 13. [Проверка WASM override](docs/angular-migration/stage-13-wasm.md). При установке без lock-файла воспроизведён конфликт. Override сохранён. Повторная проверка перенесена на этап 17.
+- [ ] 14. [Онлайн-примеры Angular 22](docs/angular-migration/stage-14-examples.md). Проверить Cron и Accordion на GitHub Pages и сборку скачиваемого проекта с архивами GitHub Release.
 
-- [ ] 17. Выполнить [ручную проверку с VoiceOver или NVDA](docs/angular-migration/stage-12-accessibility.md#manual-check). Устранить четыре предупреждения CommonJS в G2Plot (size-sensor, pdfast, d3-regression, fmin) и сократить начальную загрузку документации с 5,51 МБ до бюджета 500 кБ. Сохранить проверки графиков, замерить первый вход и переходы без подавления предупреждений.
+- [ ] 17. Повторить [проверку WASM override](docs/angular-migration/stage-13-wasm.md) с актуальными зависимостями OXC. Выполнить [ручную проверку с VoiceOver или NVDA](docs/angular-migration/stage-12-accessibility.md#manual-check). Устранить четыре предупреждения CommonJS в G2Plot (size-sensor, pdfast, d3-regression, fmin) и сократить начальную загрузку документации с 5,51 МБ до бюджета 500 кБ. Сохранить проверки графиков, замерить первый вход и переходы без подавления предупреждений.
 
 Этапы 15–16 предложены для отдельного планирования. Замена Taiga UI 4 и удаление 20 публичных
 анимаций требуют плана совместимости. Оптимизацию начальной загрузки измерять по отчёту сборки.
