@@ -1,3 +1,4 @@
+import { prizmGenerateId } from '@prizm-ui/helpers';
 import { PrizmActionLabelDirective } from '@prizm-ui/i18n';
 import {
   ChangeDetectionStrategy,
@@ -42,6 +43,8 @@ import { prizmIconsChevronsDoubleDown } from '@prizm-ui/icons/full/source';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PrizmAccordionItemComponent extends PrizmAbstractTestId implements OnDestroy {
+  protected readonly panelId = 'prizm-panel-' + prizmGenerateId();
+
   @Input() icon!: PolymorphContent<PrizmAccordionItemData>;
   @Input()
   set title(value: PolymorphContent<PrizmAccordionItemData>) {

@@ -1,3 +1,4 @@
+import { prizmGenerateId } from '@prizm-ui/helpers';
 import { Component, ChangeDetectionStrategy, Input, inject, ViewChild, ElementRef } from '@angular/core';
 import { INavigationTree } from './../../navigation.interfaces';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
@@ -18,6 +19,8 @@ import { ExpandedNavigationItemService } from '../../services/expanded-navigatio
   standalone: false,
 })
 export class PrizmNavigationItemExpandableComponent extends PrizmAbstractTestId {
+  protected readonly panelId = 'prizm-panel-' + prizmGenerateId();
+
   @ViewChild('container', { static: true }) container!: ElementRef;
 
   @Input() public deep!: number;
