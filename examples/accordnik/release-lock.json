@@ -1,0 +1,92 @@
+{
+  "version": "6.0.0",
+  "tag": "v6.0.0",
+  "prerelease": false,
+  "sourceCommit": "19f591bea5069533700993c1071174ad64f6421e",
+  "sourceTree": "715c1288c3da9ff60ec7f780864baff4db1893bb",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "size": 1310,
+      "sha256": "4af1b5cb8f8b522efa5e0cec2957731e2e35dbd99737cc582e906a524ff6513e"
+    },
+    {
+      "name": "manifest.json",
+      "size": 4403,
+      "sha256": "c20427d0297761bf40bf58f5be7fac55e8414ec5fca367a89be7ebaf4ae4d579"
+    },
+    {
+      "name": "prizm-ui-addon-query-builder-6.0.0.tgz",
+      "size": 19467,
+      "sha256": "4a514339641515d5d243bb71d419d09c96c426eb8e79e9ccfa3e87e10e8d2f47"
+    },
+    {
+      "name": "prizm-ui-ast-6.0.0.tgz",
+      "size": 69523,
+      "sha256": "bd0c201d65fd89cbfd1cb75d57e5cfa0915d763e69ec0c1d7363768f6cb43177"
+    },
+    {
+      "name": "prizm-ui-charts-6.0.0.tgz",
+      "size": 26236,
+      "sha256": "41e995aec042ff3a95b1aa2219d0f94596f4539f7af92a2f80a232a20b79e0a8"
+    },
+    {
+      "name": "prizm-ui-components-6.0.0.tgz",
+      "size": 4472556,
+      "sha256": "0d81d5cad1a863def73f13698e230350084b44d8de35a17bb4a765f0fc398705"
+    },
+    {
+      "name": "prizm-ui-core-6.0.0.tgz",
+      "size": 11651,
+      "sha256": "5427d62a4d6994b46814b21d8806198aaa92ae5273f1f1b6dd9c5e32909dba9e"
+    },
+    {
+      "name": "prizm-ui-flag-icons-6.0.0.tgz",
+      "size": 647016,
+      "sha256": "8940a3e480422bcfbb8519a9d085cf614c9acb701ba9ccaa29be0f8986cc353d"
+    },
+    {
+      "name": "prizm-ui-helpers-6.0.0.tgz",
+      "size": 50203,
+      "sha256": "863bfa330eec8d70f2e0d279d78a071a4f858abd0368027382f396ed50ca1fcd"
+    },
+    {
+      "name": "prizm-ui-i18n-6.0.0.tgz",
+      "size": 38722,
+      "sha256": "48ed33c8a2b951415d9098b49be7668d89527c904f4b2bd83d3204d2eac1e9af"
+    },
+    {
+      "name": "prizm-ui-icons-6.0.0.tgz",
+      "size": 2459742,
+      "sha256": "65d31e11013d7893d5d1725921c5e65008e86909244db64244e4c3652d824e0d"
+    },
+    {
+      "name": "prizm-ui-icons-loader-6.0.0.tgz",
+      "size": 111302,
+      "sha256": "2fb7a06a835ef5d75b18ed8a1ea54e19369f2804d2ea74da049ba5e32a2e4ad1"
+    },
+    {
+      "name": "prizm-ui-install-6.0.0.tgz",
+      "size": 7542,
+      "sha256": "5d35fc3f740822ee60510b11754af54badb8fc1f8345864d23b0a0aa06b9e066"
+    },
+    {
+      "name": "prizm-ui-nx-mv-6.0.0.tgz",
+      "size": 10956,
+      "sha256": "dac8a532f9e7a0c1395798016746ed1c563794f898a25b5ae18ae36bcd57fd8b"
+    },
+    {
+      "name": "prizm-ui-nx-plugin-6.0.0.tgz",
+      "size": 7030,
+      "sha256": "80fa45048d3e6c39270c233db651fb41bd85677c95c84bf44ae96d1bdc940c9b"
+    },
+    {
+      "name": "prizm-ui-theme-6.0.0.tgz",
+      "size": 5097621,
+      "sha256": "b4dd65e987657843121ef4c6b413874d9efb1f275629bff963f1882e19560def"
+    }
+  ],
+  "releaseId": 490721322,
+  "releaseUrl": "https://github.com/ifmalex/Prizm.-2025-03-21/releases/tag/v6.0.0",
+  "verifiedDate": "2026-12-21"
+}

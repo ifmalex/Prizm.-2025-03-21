@@ -1,0 +1,46 @@
+<button class="skip-link" type="button" (click)="skip()">Перейти к содержимому</button>
+<header class="topbar">
+  <a class="brand" routerLink="/" aria-label="Аккордник — каталог"
+    ><span class="brand-mark" aria-hidden="true">♮</span>аккордник<span class="brand-dot"
+      >.</span
+    ></a
+  >
+  <nav aria-label="Основная навигация">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      >Каталог</a
+    ><a
+      routerLink="/favorites"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      aria-label="Избранное"
+      >Избранное <span class="count" aria-hidden="true">{{ library.count() }}</span></a
+    >
+  </nav>
+  <button
+    class="theme-button"
+    type="button"
+    (click)="library.toggleTheme()"
+    [attr.aria-label]="
+      library.theme() === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'
+    "
+    [attr.aria-pressed]="library.theme() === 'dark'"
+  >
+    <span aria-hidden="true">{{ library.theme() === 'light' ? '◐' : '☀' }}</span
+    ><span class="theme-text">{{
+      library.theme() === 'light' ? 'Тёмная тема' : 'Светлая тема'
+    }}</span>
+  </button>
+</header>
+<main id="main" tabindex="-1"><router-outlet /></main>
+<footer class="footer">
+  <span>Немного практики. Много любимой музыки.</span><span>Аккордник · пилот на Prizm Forge</span>
+</footer>
+@if (!library.storageAvailable()) {
+  <p class="storage-notice" role="status">
+    Сохранение в этом браузере недоступно. Избранное будет доступно до перезагрузки.
+  </p>
+}
