@@ -116,6 +116,21 @@ test('theme, bundled fonts and lazy SVG icons load from the installed packages',
 });
 
 test('accordion retains projected consumer content', async ({ page, browserName }) => {
+  // Check WebKit's link traversal mode on plain HTML before loading the component.
+  let linkKey = 'Tab';
+  if (browserName === 'webkit') {
+    await page.setContent('<input><a href="#probe">Probe</a><input>');
+    const start = page.locator('input').first();
+    const probe = page.getByRole('link');
+    await start.focus();
+    await page.keyboard.press('Tab');
+    if (!(await probe.evaluate(el => el === document.activeElement))) {
+      linkKey = 'Alt+Tab';
+      await start.focus();
+      await page.keyboard.press(linkKey);
+      await expect(probe).toBeFocused();
+    }
+  }
   await page.goto('/components');
   const item = page.locator('prizm-accordion-item');
   const trigger = item.getByRole('button', { name: 'Details', exact: true });
@@ -123,8 +138,7 @@ test('accordion retains projected consumer content', async ({ page, browserName 
   await expect(link).toHaveCount(0);
   await trigger.press('Enter');
   await expect(link).toBeVisible();
-  // macOS WebKit uses Option+Tab to include links and native controls.
-  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
+  await page.keyboard.press(linkKey);
   await expect(link).toBeFocused();
   await trigger.press('Space');
   await expect(link).toHaveCount(0);
