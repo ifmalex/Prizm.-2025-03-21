@@ -33,8 +33,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { PrizmTreeModule } from '../../../tree';
 import { PrizmButtonComponent } from '../../../button';
-import { PolymorphOutletDirective, PrizmHintDirective, PrizmHoveredDirective } from '../../../../directives';
-import { PrizmAccordionComponent } from '../../../accordion';
+import { PrizmHintDirective, PrizmHoveredDirective } from '../../../../directives';
 import { PrizmNavigationMenuToolbarComponent } from '../prizm-navigation-menu-toolbar/prizm-navigation-menu-toolbar.component';
 import { prizmIsTextOverflow } from '../../../../util';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
@@ -52,8 +51,6 @@ import { PrizmScrollbarComponent } from '../../../scrollbar';
         PrizmTreeModule,
         PrizmButtonComponent,
         PrizmHoveredDirective,
-        PrizmAccordionComponent,
-        PolymorphOutletDirective,
         PrizmNavigationMenuGroupComponent,
         PrizmNavigationMenuToolbarComponent,
         PrizmHintDirective,

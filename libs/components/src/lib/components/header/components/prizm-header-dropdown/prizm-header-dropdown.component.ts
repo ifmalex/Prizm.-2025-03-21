@@ -4,7 +4,6 @@ import { IScreen } from './../../../navigation/navigation.interfaces';
 import { PrizmThemeModule } from '@prizm-ui/theme';
 import { PrizmDropdownHostModule } from '../../../dropdowns/dropdown-host';
 import { PrizmDataListComponent } from '../../../data-list';
-import { PrizmButtonComponent } from '../../../button';
 import { PrizmHintDirective } from '../../../../directives';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { prizmIconsFolder } from '@prizm-ui/icons/full/source';
@@ -21,7 +20,6 @@ import { prizmIsTextOverflow } from '../../../../util';
     PrizmThemeModule,
     PrizmDropdownHostModule,
     PrizmDataListComponent,
-    PrizmButtonComponent,
     PrizmHintDirective,
     PrizmIconsFullComponent,
   ],

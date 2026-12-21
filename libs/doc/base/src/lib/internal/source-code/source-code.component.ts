@@ -1,4 +1,4 @@
-import { PolymorpheusTemplate, PolymorpheusOutlet, PolymorpheusContent } from '@taiga-ui/polymorpheus';
+import { PolymorpheusOutlet, PolymorpheusContent } from '@taiga-ui/polymorpheus';
 import { TuiButton } from '@taiga-ui/core';
 import { ChangeDetectionStrategy, Component, Inject, Input } from '@angular/core';
 import { tuiPure } from '@taiga-ui/cdk';
@@ -11,7 +11,7 @@ import { PRIZM_DOC_SOURCE_CODE } from '../../tokens/source-code';
   selector: `prizm-doc-source-code`,
   templateUrl: `./source-code.template.html`,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PolymorpheusTemplate, PolymorpheusOutlet, TuiButton],
+  imports: [PolymorpheusOutlet, TuiButton],
 })
 export class PrizmDocSourceCodeComponent {
   @Input()

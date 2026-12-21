@@ -43,15 +43,13 @@ import { PRIZM_DATE_RIGHT_BUTTONS } from '../../../tokens/date-extra-buttons';
 import { PrizmDateButton } from '../../../types/date-button';
 import { PrizmInputNgControl } from '../common/base/input-ng-control.class';
 import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { PrizmDestroyService, PrizmLetDirective } from '@prizm-ui/helpers';
+import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { PrizmInputControl } from '../common';
 import { prizmI18nInitWithKey } from '../../../services';
 import { CommonModule } from '@angular/common';
 import {
-  PolymorphOutletDirective,
   PrizmLifecycleDirective,
   PrizmPreventDefaultDirective,
-  PrizmValueAccessorDirective,
 } from '../../../directives';
 import { PrizmMaskModule } from '../../../modules';
 import { PrizmCalendarModule } from '../../calendar';
@@ -82,15 +80,13 @@ import { transformDateIfNeeded } from '../../../@core/date-time/date-transform-u
         CommonModule,
         PrizmLifecycleDirective,
         PrizmMaskModule,
-        PolymorphOutletDirective,
         PrizmPreventDefaultDirective,
         PrizmCalendarModule,
         PrizmInputTextModule,
         PrizmLinkComponent,
         FormsModule,
         PrizmDropdownHostComponent,
-        PrizmValueAccessorDirective,
-        PrizmLetDirective, PrizmActionLabelDirective
+        PrizmActionLabelDirective
     ]
 })
 export class PrizmInputLayoutDateComponent extends PrizmInputNgControl<PrizmDay | null> {

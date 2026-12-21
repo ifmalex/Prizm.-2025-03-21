@@ -19,7 +19,6 @@ import { PrizmButtonComponent } from '../../../button';
 import { AsyncPipe } from '@angular/common';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
 import { PrizmCallFuncPipe, PrizmDestroyService, PrizmDisabledDirective } from '@prizm-ui/helpers';
-import { PrizmLifecycleDirective } from '../../../../directives';
 import {
   PRIZM_TREE_SELECT_ITEM_CHILDREN,
   PRIZM_TREE_SELECT_ITEM_LEVEL,
@@ -57,7 +56,6 @@ import { PrizmTreeMultiSelectModeDirective } from '../mode';
     PrizmIconsFullComponent,
     PrizmCallFuncPipe,
     AsyncPipe,
-    PrizmLifecycleDirective,
     PrizmCheckboxComponent, PrizmActionLabelDirective
   ],
 })

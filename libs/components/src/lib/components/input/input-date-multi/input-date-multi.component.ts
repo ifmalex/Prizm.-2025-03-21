@@ -23,7 +23,7 @@ import { PrizmDateButton, PrizmDateButtonContext } from '../../../types/date-but
 import { PrizmAbstractTestId } from '../../../abstract/interactive';
 import { CommonModule } from '@angular/common';
 import { PrizmInputTextModule } from '../input-text';
-import { PolymorphOutletDirective, PrizmLifecycleDirective } from '../../../directives';
+import { PrizmLifecycleDirective } from '../../../directives';
 import { ReactiveFormsModule } from '@angular/forms';
 import { PrizmDataListComponent } from '../../data-list';
 import { PrizmDropdownHostComponent } from '../../dropdowns/dropdown-host';
@@ -45,7 +45,6 @@ export type PrizmDateItemTemplate = {
         PrizmLifecycleDirective,
         ReactiveFormsModule,
         PrizmDataListComponent,
-        PolymorphOutletDirective,
         PrizmDropdownHostComponent,
         PrizmListingItemComponent, PrizmActionLabelDirective
     ]

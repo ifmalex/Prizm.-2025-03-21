@@ -14,13 +14,7 @@ import { switchMap } from 'rxjs/operators';
 import { prizmIsTextOverflow$ } from '../../../util/dom/is-textoverflow';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
-import { AsyncPipe } from '@angular/common';
-import { PrizmCallFuncPipe, PrizmLetDirective } from '@prizm-ui/helpers';
-import {
-  PrizmElementReadyDirective,
-  PrizmHintOnOverflowDirective,
-  PrizmLifecycleDirective,
-} from '../../../directives';
+import { PrizmHintOnOverflowDirective } from '../../../directives';
 import { PrizmIconsComponent } from '@prizm-ui/icons';
 import { PrizmIconsRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsXmarkMini } from '@prizm-ui/icons/base/source';
@@ -31,11 +25,6 @@ import { prizmIconsXmarkMini } from '@prizm-ui/icons/base/source';
   styleUrls: ['./chips-item.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    AsyncPipe,
-    PrizmCallFuncPipe,
-    PrizmLifecycleDirective,
-    PrizmElementReadyDirective,
-    PrizmLetDirective,
     PrizmIconsComponent,
     PrizmHintOnOverflowDirective,
   ],

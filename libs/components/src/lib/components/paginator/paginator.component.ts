@@ -25,7 +25,7 @@ import { PrizmLanguagePaginator, PrizmActionLabelDirective } from '@prizm-ui/i18
 import { PRIZM_PAGINATOR } from '../../tokens';
 import { prizmI18nInitWithKey } from '../../services';
 import { CommonModule } from '@angular/common';
-import { PrizmCallFuncPipe, PrizmLetDirective, PrizmPluckPipe } from '@prizm-ui/helpers';
+import { PrizmLetDirective, PrizmPluckPipe } from '@prizm-ui/helpers';
 import { PrizmInputSelectModule } from '../dropdowns/select';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PrizmButtonComponent } from '../button';
@@ -46,7 +46,6 @@ import { prizmDefaultProp } from '@prizm-ui/core';
     providers: [...prizmI18nInitWithKey(PRIZM_PAGINATOR, 'paginator')],
     imports: [
         CommonModule,
-        PrizmCallFuncPipe,
         PolymorphOutletDirective,
         PrizmLetDirective,
         PrizmInputSelectModule,

@@ -41,8 +41,6 @@ import { prizmCronHRToString } from '../cron-human-readable/human-readable/crons
 import { PRIZM_CALENDAR_MONTHS, PRIZM_CRON, PRIZM_MONTHS } from '../../tokens';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
-import { PrizmCronMonthPipe } from './pipes/cron-month.pipe';
-import { PrizmCronWeekPipe } from './pipes/cron-week.pipe';
 import { PrizmCronInnerModule } from './cron-inner.module';
 import { PrizmCronHumanReadablePipe } from '../cron-human-readable';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
@@ -73,8 +71,7 @@ import { AsyncPipe } from '@angular/common';
         AsyncPipe,
         PrizmCronHumanReadablePipe,
         PrizmCronInnerModule,
-        PrizmCronMonthPipe,
-        PrizmCronWeekPipe, PrizmActionLabelDirective
+        PrizmActionLabelDirective
     ]
 })
 export class PrizmCronComponent extends PrizmAbstractTestId implements OnInit, AfterViewInit {

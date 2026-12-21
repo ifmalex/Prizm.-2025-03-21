@@ -24,10 +24,8 @@ import {
   PrizmHintOnOverflowDirective,
 } from '../../../directives';
 import { PrizmTheme, PrizmThemeModule } from '@prizm-ui/theme';
-import { PrizmInputIconButtonComponent } from '../../input';
 import { PrizmButtonComponent } from '../../button';
 import { PrizmScrollbarComponent } from '../../scrollbar';
-import { PrizmOverlayComponent } from '../../../modules/overlay/overlay.component';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsXmark } from '@prizm-ui/icons/full/source';
 import { prizmI18nInitWithKey, PrizmLanguageDialogs, PrizmActionLabelDirective } from '@prizm-ui/i18n';
@@ -44,8 +42,6 @@ import { prizmI18nInitWithKey, PrizmLanguageDialogs, PrizmActionLabelDirective }
     PolymorphOutletDirective,
     PrizmThemeModule,
     PrizmToObservablePipe,
-    PrizmOverlayComponent,
-    PrizmInputIconButtonComponent,
     PrizmButtonComponent,
     PrizmFocusTrapDirective,
     PrizmScrollbarComponent,

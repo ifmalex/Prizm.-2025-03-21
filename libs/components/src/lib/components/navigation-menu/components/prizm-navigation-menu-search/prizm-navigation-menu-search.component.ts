@@ -13,7 +13,6 @@ import { ReactiveFormsModule, UntypedFormControl } from '@angular/forms';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { debounceTime, takeUntil } from 'rxjs/operators';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
-import { PrizmButtonComponent } from '../../../button';
 import { PrizmInputCommonModule } from '../../../input/common/input-common.module';
 import { PrizmInputTextComponent } from '../../../input';
 
@@ -23,7 +22,7 @@ import { PrizmInputTextComponent } from '../../../input';
     styleUrls: ['./prizm-navigation-menu-search.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [PrizmDestroyService],
-    imports: [PrizmButtonComponent, ReactiveFormsModule, PrizmInputCommonModule, PrizmInputTextComponent, PrizmActionLabelDirective]
+    imports: [ReactiveFormsModule, PrizmInputCommonModule, PrizmInputTextComponent, PrizmActionLabelDirective]
 })
 export class PrizmNavigationMenuSearchComponent extends PrizmAbstractTestId implements AfterViewInit {
   @ViewChild('searchInput', {

@@ -1,6 +1,6 @@
 import './filled-buttons-example.component.doc-metadata.generated';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/components';
+import { PrizmButtonComponent } from '@prizm-ui/components';
 
 @Component({
   selector: 'prizm-filled-buttons-example',
@@ -23,6 +23,6 @@ import { PrizmButtonComponent, PrizmCounterDirective } from '@prizm-ui/component
     `,
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [PrizmButtonComponent, PrizmCounterDirective],
+  imports: [PrizmButtonComponent],
 })
 export class PrizmFilledButtonsExampleComponent {}

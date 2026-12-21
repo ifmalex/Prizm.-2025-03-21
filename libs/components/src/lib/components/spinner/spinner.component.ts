@@ -12,14 +12,13 @@ import {
 import { prizmIsNativeFocusedIn } from '../../util/is-native-focused-in';
 import { PrizmSize, prizmSizeBigger } from '../../util/size-bigger';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
-import { PolymorphOutletDirective } from '../../directives/polymorph';
 
 @Component({
     selector: 'prizm-spinner',
     templateUrl: './spinner.component.html',
     styleUrls: ['./spinner.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, PolymorphOutletDirective]
+    imports: [CommonModule]
 })
 export class PrizmSpinnerComponent extends PrizmAbstractTestId {
   @Input()

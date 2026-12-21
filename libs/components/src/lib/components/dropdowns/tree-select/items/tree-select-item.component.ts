@@ -34,7 +34,6 @@ import { PRIZM_TREE_SELECT_DROPDOWN_CONTROLLER } from '../token';
 import { PrizmTreeSelectSelectedDirective } from '../tree-select-selected.directive';
 import { PrizmTreeSelectIsOpenedDirective } from '../tree-select-is-opened.directive';
 import { PrizmTreeSelectSearchDirective } from '../search';
-import { PrizmLifecycleDirective } from '../../../../directives';
 
 @Component({
   selector: 'prizm-input-tree-select-item',
@@ -54,7 +53,7 @@ import { PrizmLifecycleDirective } from '../../../../directives';
     PrizmIconsFullComponent,
     PrizmCallFuncPipe,
     AsyncPipe,
-    PrizmLifecycleDirective, PrizmActionLabelDirective
+    PrizmActionLabelDirective
   ],
 })
 export class PrizmTreeSelectItemComponent<T> extends PrizmAbstractTestId implements OnInit {

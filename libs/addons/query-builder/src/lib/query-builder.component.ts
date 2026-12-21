@@ -53,7 +53,6 @@ import {
   PrizmDataListComponent,
   PrizmDropdownHostComponent,
   PrizmListingItemComponent,
-  PrizmScrollbarComponent,
   PrizmSwitcherComponent,
   PrizmSwitcherItemComponent,
   PrizmToggleComponent,
@@ -103,7 +102,6 @@ type Node = ExpressionNode | ConditionNode;
     PrizmSwitcherItemComponent,
     PrizmDataListComponent,
     PrizmListingItemComponent,
-    PrizmScrollbarComponent,
   ],
   hostDirectives: [
     {

@@ -9,7 +9,7 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { PrizmDataListDirective, PrizmDataListWrapperComponent } from '../../data-list';
+import { PrizmDataListDirective } from '../../data-list';
 import { PrizmAbstractTestId } from '@prizm-ui/core';
 import { PrizmTreeSelectItemsDirective } from './tree-select-items.directive';
 import { PRIZM_TREE_SELECT_ITEMS_VIEW_CONTAINER_REF } from './token';
@@ -31,7 +31,6 @@ import { FormsModule } from '@angular/forms';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     NgTemplateOutlet,
-    PrizmDataListWrapperComponent,
     PrizmInputTextComponent,
     PolymorphOutletDirective,
     FormsModule,

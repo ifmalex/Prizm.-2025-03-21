@@ -33,15 +33,12 @@ import { prizmI18nInitWithKey } from '../../../services';
 import { CommonModule } from '@angular/common';
 import {
   PolymorphOutletDirective,
-  PrizmDropdownControllerDirective,
   PrizmLifecycleDirective,
-  PrizmValueAccessorDirective,
 } from '../../../directives';
 import { PrizmMaskModule } from '../../../modules';
 import { PrizmDataListComponent } from '../../data-list';
 import { PrizmDropdownHostComponent } from '../../dropdowns/dropdown-host';
 import { PrizmInputTextModule } from '../input-text';
-import { PrizmButtonComponent } from '../../button';
 import { PrizmListingItemComponent } from '../../listing-item';
 import { PrizmIconsFullRegistry } from '@prizm-ui/icons/core';
 import { prizmIconsClock } from '@prizm-ui/icons/full/source';
@@ -67,12 +64,9 @@ import { prizmIconsClock } from '@prizm-ui/icons/full/source';
         PrizmLifecycleDirective,
         PrizmMaskModule,
         PrizmDataListComponent,
-        PrizmDropdownControllerDirective,
         PrizmDropdownHostComponent,
         PrizmInputTextModule,
-        PrizmButtonComponent,
         FormsModule,
-        PrizmValueAccessorDirective,
         PrizmListingItemComponent,
         PolymorphOutletDirective, PrizmActionLabelDirective
     ]

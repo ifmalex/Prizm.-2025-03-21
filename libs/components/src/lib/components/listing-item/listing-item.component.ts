@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
 import { PrizmAbstractTestId } from '../../abstract/interactive';
-import { PolymorphOutletDirective } from '../../directives';
 import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 
 @Component({
@@ -8,7 +7,6 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
   templateUrl: './listing-item.component.html',
   styleUrls: ['./listing-item.component.less'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PolymorphOutletDirective],
 })
 export class PrizmListingItemComponent extends PrizmAbstractTestId {
   @HostBinding('class.disabled')

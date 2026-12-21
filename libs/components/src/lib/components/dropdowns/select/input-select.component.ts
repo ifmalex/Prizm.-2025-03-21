@@ -72,7 +72,6 @@ import {
 import { PrizmOverlayOutsidePlacement } from '../../../modules/overlay';
 import { PrizmInputNgControl } from '../../input/common/base/input-ng-control.class';
 import { PrizmScrollbarVisibility } from '../../scrollbar';
-import { PrizmInputSelectOptionDirective } from './input-select-option.directive';
 import { PrizmInputSelectOptionService } from './input-select-option.service';
 import { PrizmChipsModule } from '../../chips';
 import { CommonModule } from '@angular/common';
@@ -80,7 +79,6 @@ import {
   PrizmAutoFocusDirective,
   PrizmDropdownControllerDirective,
   PrizmFocusableDirective,
-  PrizmHintDirective,
   PrizmLifecycleDirective,
 } from '../../../directives';
 import { PrizmDataListComponent } from '../../data-list';
@@ -88,8 +86,6 @@ import { prizmWatch } from '../../../observables';
 import { PrizmSelectInputItemComponent } from './input-select-item.component';
 import { PrizmInputSelectDataListDirective } from './input-select-data-list.directive';
 import { BooleanInput } from '@angular/cdk/coercion';
-import { PrizmScrollbarDirective } from '../../scrollbar/scrollbar.directive';
-import { PrizmOverlayComponent } from '../../../modules/overlay/overlay.component';
 import { PRIZM_SEARCH_TEXT } from '../../../tokens';
 import { prizmI18nInitWithKey } from '../../../services';
 import { PrizmIconsFullComponent } from '@prizm-ui/icons';
@@ -102,8 +98,6 @@ import { prizmIconsMagnifyingGlass, prizmIconsTriangleDown } from '@prizm-ui/ico
     styleUrls: ['./input-select.component.less'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        PrizmOverlayComponent,
-        PrizmInputSelectOptionDirective,
         PolymorphOutletDirective,
         PrizmInputTextModule,
         PrizmChipsModule,
@@ -112,16 +106,13 @@ import { prizmIconsMagnifyingGlass, prizmIconsTriangleDown } from '@prizm-ui/ico
         CommonModule,
         PrizmLetDirective,
         PrizmAutoFocusDirective,
-        PrizmHintDirective,
         PrizmCallFuncPipe,
-        PrizmScrollbarDirective,
         PrizmDropdownControllerDirective,
         PrizmLifecycleDirective,
         PrizmDataListComponent,
         PrizmSelectInputItemComponent,
         PrizmDropdownHostComponent,
         PrizmToObservablePipe,
-        PrizmInputSelectOptionDirective,
         PrizmIconsFullComponent,
         PrizmFocusableDirective, PrizmActionLabelDirective
     ],
