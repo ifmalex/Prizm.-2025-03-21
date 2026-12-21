@@ -1,0 +1,65 @@
+{
+  "name": "accordnik",
+  "version": "0.1.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false",
+    "vendor:fetch": "node tools/vendor.mjs",
+    "e2e": "playwright test",
+    "verify:packages": "node tools/audit-packages.mjs",
+    "preview": "node tools/serve.mjs",
+    "check": "npm run verify:packages && npm run test && npm run build -- --stats-json && npm run verify:build && npm run e2e",
+    "verify:build": "node tools/audit-build.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@11.19.0",
+  "dependencies": {
+    "@angular/animations": "22.3.2",
+    "@angular/cdk": "22.3.2",
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/forms": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/router": "22.3.2",
+    "@prizm-ui/components": "file:vendor/prizm-forge/prizm-ui-components-6.0.0.tgz",
+    "@prizm-ui/core": "file:vendor/prizm-forge/prizm-ui-core-6.0.0.tgz",
+    "@prizm-ui/helpers": "file:vendor/prizm-forge/prizm-ui-helpers-6.0.0.tgz",
+    "@prizm-ui/i18n": "file:vendor/prizm-forge/prizm-ui-i18n-6.0.0.tgz",
+    "@prizm-ui/icons": "file:vendor/prizm-forge/prizm-ui-icons-6.0.0.tgz",
+    "@prizm-ui/icons-loader": "file:vendor/prizm-forge/prizm-ui-icons-loader-6.0.0.tgz",
+    "@prizm-ui/theme": "file:vendor/prizm-forge/prizm-ui-theme-6.0.0.tgz",
+    "rxjs": "7.8.1",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.0",
+    "@angular/cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.2",
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "jsdom": "31.0.0",
+    "less": "^4.2.0",
+    "prettier": "3.8.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.0"
+  },
+  "description": "Аккордник — пилотное приложение для обкатки Prizm Forge",
+  "engines": {
+    "node": ">=22.22.3 <23",
+    "npm": ">=11.19.0 <12"
+  },
+  "volta": {
+    "node": "22.22.3",
+    "npm": "11.19.0"
+  },
+  "overrides": {
+    "@oxc-parser/binding-wasm32-wasi": {
+      "@emnapi/core": "2.0.0-beta.3",
+      "@emnapi/runtime": "2.0.0-beta.3"
+    }
+  }
+}

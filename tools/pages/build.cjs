@@ -20,3 +20,23 @@ for (const args of [
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
+
+// Keep the pilot on its own Angular CLI and released packages, outside the SDK dependency graph.
+const { npmCommand } = require('../angular-migration/npm-command.cjs');
+const pilot = path.join(root, 'examples/accordnik');
+for (const args of [
+  ['run', 'vendor:fetch'],
+  ['ci', '--strict-peer-deps', '--no-audit', '--no-fund'],
+  ['run', 'verify:packages'],
+  ['run', 'build', '--', '--base-href=' + basePath + 'accordnik/'],
+]) {
+  const result = spawnSync(...npmCommand(args), { cwd: pilot, stdio: 'inherit' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) process.exit(result.status ?? 1);
+}
+const { cpSync } = require('node:fs');
+cpSync(path.join(pilot, 'dist/accordnik/browser'), path.join(root, 'dist/apps/doc/accordnik'), {
+  recursive: true,
+  force: false,
+  errorOnExist: true,
+});

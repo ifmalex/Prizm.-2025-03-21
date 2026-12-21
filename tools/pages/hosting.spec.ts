@@ -88,3 +88,17 @@ test('current version preserves the project path, query and fragment', async ({ 
   expect(target.hash).toBe('#example');
   expect((await page.request.get(target.href)).status()).toBe(200);
 });
+
+test('Accordnik supports search and direct song reload below the Pages project path', async ({ page }) => {
+  const catalog = basePath + 'accordnik/';
+  expect((await page.goto(catalog))?.status()).toBe(200);
+  await expect(page.locator('base')).toHaveAttribute('href', catalog);
+  await expect(page.locator('.song-card')).toHaveCount(20);
+  await page.getByRole('textbox', { name: 'Песня или исполнитель' }).fill('Цой солнце');
+  await page.getByRole('link', { name: 'Открыть: Звезда по имени Солнце' }).click();
+  await expect(page).toHaveURL(new RegExp('/accordnik/#/song/kino-sun$'));
+  expect((await page.reload())?.status()).toBe(200);
+  await expect(page.locator('app-chord-diagram')).toHaveCount(4);
+  await page.getByRole('button', { name: 'На полтона выше' }).click();
+  await expect(page.getByTestId('key')).toHaveText('A#m');
+});
