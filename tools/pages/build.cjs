@@ -1,4 +1,4 @@
-const { spawnSync } = require('node:child_process');
+const { spawnSync, execFileSync } = require('node:child_process');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
 // Repository-owned config, also used by the static hosting smoke tests.
@@ -40,3 +40,5 @@ cpSync(path.join(pilot, 'dist/accordnik/browser'), path.join(root, 'dist/apps/do
   force: false,
   errorOnExist: true,
 });
+
+execFileSync(process.execPath, [path.join(__dirname, 'examples/build.cjs'), basePath], { stdio: 'inherit' });

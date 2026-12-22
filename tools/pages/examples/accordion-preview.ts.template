@@ -1,0 +1,19 @@
+import { CommonModule } from '@angular/common';
+import { Component, NgModule } from '@angular/core';
+import { PrizmAccordionModule } from '@prizm-ui/components';
+import { AccordionBasicExampleComponent } from './accordion-basic-example.component';
+
+@NgModule({
+  imports: [CommonModule, PrizmAccordionModule],
+  declarations: [AccordionBasicExampleComponent],
+  exports: [AccordionBasicExampleComponent],
+})
+class AccordionExampleModule {}
+
+@Component({
+  selector: 'app-accordion-preview',
+  standalone: true,
+  imports: [AccordionExampleModule],
+  template: '<prizm-accordion-basic-example />',
+})
+export class AccordionPreview {}
