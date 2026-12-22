@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { USER_AGENT } from '@ng-web-apis/common';
+import { WA_USER_AGENT } from '@ng-web-apis/common';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { Subject } from 'rxjs';
 import { PrizmResizeService } from '../../../services/resize.service';
@@ -24,7 +24,7 @@ describe('PrizmProgressColorSegmentsDirective host style', () => {
     });
     await TestBed.configureTestingModule({
       imports: [TestHostComponent],
-      providers: [{ provide: USER_AGENT, useValue: 'Chrome/140.0.0.0' }],
+      providers: [{ provide: WA_USER_AGENT, useValue: 'Chrome/140.0.0.0' }],
       errorOnUnknownProperties: true,
     }).compileComponents();
     const fixture = TestBed.createComponent(TestHostComponent);

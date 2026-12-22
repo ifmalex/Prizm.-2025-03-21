@@ -1,5 +1,5 @@
 import { Directive, inject } from '@angular/core';
-import { INTERSECTION_ROOT_MARGIN, IntersectionObserverService } from '@ng-web-apis/intersection-observer';
+import { WA_INTERSECTION_ROOT_MARGIN, IntersectionObserverService } from '@ng-web-apis/intersection-observer';
 import { PrizmTestIdDirective } from '@prizm-ui/helpers';
 
 @Directive({
@@ -7,7 +7,7 @@ import { PrizmTestIdDirective } from '@prizm-ui/helpers';
     providers: [
         IntersectionObserverService,
         {
-            provide: INTERSECTION_ROOT_MARGIN,
+            provide: WA_INTERSECTION_ROOT_MARGIN,
             useValue: `0px 10000px 10000px 10000px`,
         },
     ],

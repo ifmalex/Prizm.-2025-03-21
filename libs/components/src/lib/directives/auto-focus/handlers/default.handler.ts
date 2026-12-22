@@ -1,5 +1,5 @@
 import { Directive, ElementRef, Inject, Optional, Self } from '@angular/core';
-import { ANIMATION_FRAME } from '@ng-web-apis/common';
+import { WA_ANIMATION_FRAME } from '@ng-web-apis/common';
 import { Observable, race, timer } from 'rxjs';
 import { map, skipWhile, take, throttleTime } from 'rxjs/operators';
 import { PRIZM_POLLING_TIME } from '../../../constants/polling-time';
@@ -18,7 +18,7 @@ export class PrizmDefaultAutofocusHandler extends AbstractPrizmAutofocusHandler 
     @Inject(PRIZM_FOCUSABLE_ITEM_ACCESSOR)
     prizmFocusableComponent: PrizmFocusableElementAccessor | null,
     @Inject(ElementRef) elementRef: ElementRef<HTMLElement>,
-    @Inject(ANIMATION_FRAME) private readonly animationFrame$: Observable<number>
+    @Inject(WA_ANIMATION_FRAME) private readonly animationFrame$: Observable<number>
   ) {
     super(prizmFocusableComponent, elementRef);
   }

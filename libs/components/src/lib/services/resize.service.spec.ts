@@ -1,7 +1,7 @@
 import { ElementRef } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { ANIMATION_FRAME } from '@ng-web-apis/common';
-import { RESIZE_OBSERVER_SUPPORT } from '@ng-web-apis/resize-observer';
+import { WA_ANIMATION_FRAME } from '@ng-web-apis/common';
+import { WA_RESIZE_OBSERVER_SUPPORT } from '@ng-web-apis/resize-observer';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { Subject } from 'rxjs';
 import { PrizmResizeService } from './resize.service';
@@ -14,8 +14,8 @@ describe('PrizmResizeService without native ResizeObserver', () => {
         PrizmResizeService,
         PrizmDestroyService,
         { provide: ElementRef, useValue: new ElementRef(document.createElement('div')) },
-        { provide: RESIZE_OBSERVER_SUPPORT, useValue: false },
-        { provide: ANIMATION_FRAME, useValue: frames },
+        { provide: WA_RESIZE_OBSERVER_SUPPORT, useValue: false },
+        { provide: WA_ANIMATION_FRAME, useValue: frames },
       ],
     });
     const changed = jest.fn();

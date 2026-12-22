@@ -1,5 +1,5 @@
 import { inject, InjectionToken } from '@angular/core';
-import { USER_AGENT } from '@ng-web-apis/common';
+import { WA_USER_AGENT } from '@ng-web-apis/common';
 
 // https://stackoverflow.com/a/11381730/2706426 http://detectmobilebrowsers.com/
 const firstRegex =
@@ -9,6 +9,6 @@ const secondRegex =
 
 export const PRIZM_IS_MOBILE = new InjectionToken<boolean>(`Mobile browser detection`, {
   factory: (): boolean =>
-    firstRegex.test(inject(USER_AGENT).toLowerCase()) ||
-    secondRegex.test(inject(USER_AGENT).slice(0, 4).toLowerCase()),
+    firstRegex.test(inject(WA_USER_AGENT).toLowerCase()) ||
+    secondRegex.test(inject(WA_USER_AGENT).slice(0, 4).toLowerCase()),
 });

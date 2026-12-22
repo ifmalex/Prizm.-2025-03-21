@@ -1,6 +1,6 @@
 import { ViewportScroller } from '@angular/common';
 import { Directive, ElementRef, Inject, Input, NgZone, Optional, Renderer2, DOCUMENT } from '@angular/core';
-import { ANIMATION_FRAME, WINDOW } from '@ng-web-apis/common';
+import { WA_ANIMATION_FRAME, WA_WINDOW } from '@ng-web-apis/common';
 import { fromEvent, merge, Observable } from 'rxjs';
 import { map, switchMap, takeUntil, throttleTime } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
@@ -29,13 +29,13 @@ export class PrizmScrollbarDirective {
     @Inject(NgZone) ngZone: NgZone,
     @Inject(Renderer2) renderer: Renderer2,
     @Inject(PrizmDestroyService) destroy$: Observable<void>,
-    @Inject(ANIMATION_FRAME) animationFrame$: Observable<number>,
+    @Inject(WA_ANIMATION_FRAME) animationFrame$: Observable<number>,
     @Inject(PRIZM_ELEMENT_REF) private readonly wrapper: ElementRef<HTMLElement>,
     @Optional()
     @Inject(PRIZM_SCROLL_REF)
     private readonly container: ElementRef<HTMLElement> | null,
     @Inject(DOCUMENT) private readonly documentRef: Document,
-    @Inject(WINDOW) private readonly windowRef: Window,
+    @Inject(WA_WINDOW) private readonly windowRef: Window,
     @Inject(ElementRef) private readonly elementRef: ElementRef<HTMLElement>,
     @Inject(ViewportScroller) private readonly viewportScroller: ViewportScroller
   ) {

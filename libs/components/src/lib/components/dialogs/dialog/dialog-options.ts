@@ -1,7 +1,7 @@
 import { ElementRef, InjectionToken, Provider, DOCUMENT } from '@angular/core';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { merge, Observable, Subject } from 'rxjs';
-import { WINDOW } from '@ng-web-apis/common';
+import { WA_WINDOW } from '@ng-web-apis/common';
 
 import { prizmTypedFromEvent } from '../../../observables';
 import { prizmContainsOrAfter, prizmIsCurrentTarget } from '../../../util/dom';
@@ -20,7 +20,7 @@ export const PRIZM_DIALOG_PROVIDERS: Provider[] = [
   PrizmDestroyService,
   {
     provide: PRIZM_DIALOG_CLOSE_STREAM,
-    deps: [DOCUMENT, WINDOW, ElementRef, PRIZM_DIALOGS_CLOSE, PrizmDestroyService, PrizmOverlayContentToken],
+    deps: [DOCUMENT, WA_WINDOW, ElementRef, PRIZM_DIALOGS_CLOSE, PrizmDestroyService, PrizmOverlayContentToken],
     useFactory: prizmDialogCloseStreamFactory,
   },
 ];

@@ -7,7 +7,7 @@ import {
   Input,
   ViewChild,
 } from '@angular/core';
-import { USER_AGENT, WINDOW } from '@ng-web-apis/common';
+import { WA_USER_AGENT, WA_WINDOW } from '@ng-web-apis/common';
 import { PrizmAbstractTestId, prizmDefaultProp } from '@prizm-ui/core';
 import { PRIZM_CHROMIUM_EDGE_START_VERSION } from '../../../constants/chromium';
 import { PrizmSizeS, PrizmSizesXl } from '../../../util/size-bigger';
@@ -68,8 +68,8 @@ export class PrizmProgressCircleComponent extends PrizmAbstractTestId {
   override readonly testId_ = 'ui_progress_circle';
 
   constructor(
-    @Inject(USER_AGENT) private readonly userAgent: string,
-    @Inject(WINDOW) private readonly windowRef: Window,
+    @Inject(WA_USER_AGENT) private readonly userAgent: string,
+    @Inject(WA_WINDOW) private readonly windowRef: Window,
     @Inject(ElementRef) private readonly elementRef: ElementRef<HTMLElement>
   ) {
     super();
