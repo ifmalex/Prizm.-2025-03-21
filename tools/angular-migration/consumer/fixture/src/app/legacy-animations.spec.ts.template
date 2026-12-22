@@ -1,0 +1,86 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import type { AnimationTransitionMetadata, AnimationTriggerMetadata } from '@angular/animations';
+import * as sdk from '@prizm-ui/components';
+
+// Fixed public API of the 6.0.0 archives. Do not derive the expected names from the build under test.
+const triggers = {
+  prizmFadeIn: sdk.prizmFadeIn,
+  prizmFadeInTop: sdk.prizmFadeInTop,
+  prizmFadeInBottom: sdk.prizmFadeInBottom,
+  prizmHeightCollapse: sdk.prizmHeightCollapse,
+  prizmWidthCollapse: sdk.prizmWidthCollapse,
+  prizmScaleIn: sdk.prizmScaleIn,
+  prizmSlideInLeft: sdk.prizmSlideInLeft,
+  prizmSlideInRight: sdk.prizmSlideInRight,
+  prizmSlideInTop: sdk.prizmSlideInTop,
+  prizmSlideInBottom: sdk.prizmSlideInBottom,
+  prizmFadeInList: sdk.prizmFadeInList,
+  prizmHeightCollapseList: sdk.prizmHeightCollapseList,
+  prizmWidthCollapseList: sdk.prizmWidthCollapseList,
+  prizmScaleInList: sdk.prizmScaleInList,
+  prizmSlideInLeftList: sdk.prizmSlideInLeftList,
+  prizmSlideInRightList: sdk.prizmSlideInRightList,
+  prizmSlideInTopList: sdk.prizmSlideInTopList,
+  prizmSlideInBottomList: sdk.prizmSlideInBottomList,
+  prizmSlideIn: sdk.prizmSlideIn,
+  prizmDropdownAnimation: sdk.prizmDropdownAnimation,
+} satisfies Record<string, AnimationTriggerMetadata>;
+
+@Component({
+  animations: Object.values(triggers),
+  template: '@if (visible()) { <span [@prizmFadeIn]="options">Legacy consumer</span> }',
+})
+class LegacyHost {
+  readonly visible = signal(true);
+  readonly options: sdk.PrizmDurationOptions = { value: 'open', params: { duration: 10 } };
+}
+
+describe('Prizm 6 animation compatibility', () => {
+  for (const [name, trigger] of Object.entries(triggers)) {
+    it('preserves ' + name, () => {
+      expect(trigger.name).toBe(name);
+      const transitions = trigger.definitions as AnimationTransitionMetadata[];
+      const expressions = transitions.map(step => step.expr);
+      if (name === 'prizmDropdownAnimation') {
+        expect(expressions).toEqual([
+          '* => fadeInTop',
+          '* => fadeInBottom',
+          'fadeInBottom => *',
+          'fadeInTop => *',
+        ]);
+      } else if (name === 'prizmSlideIn') {
+        expect(expressions).toEqual(['* => left', 'left => *', '* => right', 'right => *']);
+      } else if (name.endsWith('List')) {
+        expect(expressions).toEqual(['* => *']);
+        expect(transitions[0].animation).toMatchObject(
+          [':enter', ':leave'].map(selector => ({
+            selector,
+            options: { optional: true },
+            animation: [{}, { timings: 300 }],
+          }))
+        );
+      } else {
+        expect(expressions).toEqual([':enter', ':leave']);
+      }
+      for (const step of transitions) {
+        expect(step.options?.params).toEqual(
+          name === 'prizmSlideInTop' ? { duration: 300, start: '100%', end: 0 } : { duration: 300 }
+        );
+      }
+    });
+  }
+
+  it('registers the triggers and toggles a bound element with a legacy provider', async () => {
+    TestBed.configureTestingModule({ imports: [LegacyHost], providers: [provideNoopAnimations()] });
+    const fixture = TestBed.createComponent(LegacyHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.textContent).toContain('Legacy consumer');
+    fixture.componentInstance.visible.set(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('span')).toBeNull();
+  });
+});

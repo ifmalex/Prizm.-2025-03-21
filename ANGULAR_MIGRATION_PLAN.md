@@ -33,9 +33,14 @@
 - [x] 13. [Проверка WASM override](docs/angular-migration/stage-13-wasm.md). При установке без lock-файла воспроизведён конфликт. Override сохранён. Повторная проверка перенесена на этап 17.
 - [x] 14. [Онлайн-примеры Angular 22](docs/angular-migration/stage-14-examples.md). Проверены Cron, Accordion и скачиваемый проект с архивами GitHub Release. StackBlitz перенесён на этап 17.
 
-- [ ] 15. [Проверка совместимости с Taiga UI 5](docs/angular-migration/stage-15-taiga.md). Оценить зависимости, сборку документации и влияние на SDK.
-- [ ] 16. Подготовить план совместимости для 20 публичных анимаций. Удаление API требует отдельного согласования.
-- [ ] 17. Проверить [экспорт Angular 22 в StackBlitz](docs/angular-migration/stage-14-examples.md#stackblitz). Повторить [проверку WASM override](docs/angular-migration/stage-13-wasm.md) с актуальными зависимостями OXC. Выполнить [ручную проверку с VoiceOver или NVDA](docs/angular-migration/stage-12-accessibility.md#manual-check). Устранить четыре предупреждения CommonJS в G2Plot (size-sensor, pdfast, d3-regression, fmin) и сократить начальную загрузку документации с 5,51 МБ до бюджета 500 кБ. Сохранить проверки графиков, замерить первый вход и переходы без подавления предупреждений.
+- [x] 15. [Проверка совместимости с Taiga UI 5](docs/angular-migration/stage-15-taiga.md). Сохранена версия 4.111.0. Обновление перенесено на этап 17.
+- [ ] 16. [План совместимости для 20 публичных анимаций](docs/angular-migration/stage-16-animations.md). Удаление API требует отдельного согласования.
+- [ ] 17. Отложенные задачи
+  - [ ] Обновить Taiga UI по [плану этапа 15](docs/angular-migration/stage-15-taiga.md), проверить строгое разрешение зависимостей, сборку, документацию и потребителей SDK.
+  - [ ] Проверить [экспорт Angular 22 в StackBlitz](docs/angular-migration/stage-14-examples.md#stackblitz).
+  - [ ] Повторить [проверку WASM override](docs/angular-migration/stage-13-wasm.md) с актуальными зависимостями OXC.
+  - [ ] Выполнить [ручную проверку с VoiceOver или NVDA](docs/angular-migration/stage-12-accessibility.md#manual-check).
+  - [ ] Устранить четыре предупреждения CommonJS в G2Plot (size-sensor, pdfast, d3-regression, fmin) и сократить начальную загрузку документации с 5,51 МБ до бюджета 500 кБ. Сохранить проверки графиков, замерить первый вход и переходы без подавления предупреждений.
 
 Оптимизацию начальной загрузки измерять по отчёту сборки.
 
