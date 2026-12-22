@@ -247,6 +247,8 @@ Angular 22 по умолчанию использует OnPush. В сущест�
 
 ### Шаблоны и анимации
 
+[Карта 20 устаревших триггеров и пример замены prizmFadeIn](stage-16-animations.md).
+
 До: `*ngIf`, `*ngFor="let row of rows; trackBy: byId"`.
 После: `@if (visible) { ... }`, `@for (row of rows; track row.id) { ... }`.
 Официальная [миграция control flow](https://angular.dev/reference/migrations/control-flow)
