@@ -144,7 +144,7 @@ Scoped override выше совпадает с проверенным root overr
 optional WASM peer: `@oxc-parser/binding-wasm32-wasi@0.158.0` запрашивает alpha `@emnapi/core`,
 которую не принимает `@napi-rs/wasm-runtime@1.2.7`. Без него чистая strict-установка
 этого toolchain без lock-файла завершилась ERESOLVE даже при обновлении Angular Build до 22.3.2.
-Подробности приведены в [отчёте этапа 13](stage-13-wasm.md). Не используйте force/legacy-peer-deps и не правьте
+См. [результаты этапа 17.6 и команду повторной проверки](stage-17-6-wasm.md). Не используйте force/legacy-peer-deps и не правьте
 node_modules. Удалять override следует после отдельной проверки исправленного upstream toolchain.
 
 ## Ручное подключение стилей и компонентов
