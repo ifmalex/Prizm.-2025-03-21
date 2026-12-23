@@ -37,9 +37,9 @@
 - [x] 16. [План совместимости для 20 публичных анимаций](docs/angular-migration/stage-16-animations.md). Все 20 триггеров сохраняются до следующего согласованного мажорного релиза.
 - [ ] 17. Совместимость и оптимизация
   - [x] 17.1. [Подготовить Web APIs к переходу на Taiga UI 5](docs/angular-migration/stage-17-web-apis.md). Перевести импорты, совместимые с обеими версиями, проверить DI таблицы и сохранить 20 триггеров.
-  - [ ] Обновить Taiga UI по [плану этапа 15](docs/angular-migration/stage-15-taiga.md), проверить строгое разрешение зависимостей, сборку, документацию и потребителей SDK.
-  - [ ] Проверить [экспорт Angular 22 в StackBlitz](docs/angular-migration/stage-14-examples.md#stackblitz).
-  - [ ] Повторить [проверку WASM override](docs/angular-migration/stage-13-wasm.md) с актуальными зависимостями OXC.
+  - [ ] 17.2–17.4. Отложено. Обновить Taiga UI по [плану этапа 15](docs/angular-migration/stage-15-taiga.md), проверить строгое разрешение зависимостей, сборку, документацию и потребителей SDK.
+  - [ ] 17.5. Проверить [экспорт Angular 22 в StackBlitz](docs/angular-migration/stage-14-examples.md#stackblitz).
+  - [x] 17.6. [Повторная проверка WASM override](docs/angular-migration/stage-17-6-wasm.md). Конфликт подтверждён даже для OXC 0.164.0. Сохраняем override до исправления зависимостей.
   - [ ] Выполнить [ручную проверку с VoiceOver или NVDA](docs/angular-migration/stage-12-accessibility.md#manual-check).
   - [ ] Устранить четыре предупреждения CommonJS в G2Plot (size-sensor, pdfast, d3-regression, fmin) и сократить начальную загрузку документации с 5,51 МБ до бюджета 500 кБ. Сохранить проверки графиков, замерить первый вход и переходы без подавления предупреждений.
 
