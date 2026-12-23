@@ -11,7 +11,7 @@ import {
   Optional,
   DOCUMENT,
 } from '@angular/core';
-import { ANIMATION_FRAME } from '@ng-web-apis/common';
+import { WA_ANIMATION_FRAME } from '@ng-web-apis/common';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map, startWith, throttleTime } from 'rxjs/operators';
 import { prizmZoneOptimized } from '../../observables';
@@ -69,7 +69,7 @@ export class PrizmScrollControlsComponent extends PrizmAbstractTestId {
     @Optional()
     @Inject(PRIZM_SCROLL_REF)
     private readonly scrollRef: ElementRef<HTMLElement> | null,
-    @Inject(ANIMATION_FRAME) private readonly animationFrame$: Observable<number>
+    @Inject(WA_ANIMATION_FRAME) private readonly animationFrame$: Observable<number>
   ) {
     super();
   }

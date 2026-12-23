@@ -1,5 +1,5 @@
 import { ElementRef, InjectionToken, NgZone, Optional, Renderer2, Self } from '@angular/core';
-import { ANIMATION_FRAME, WINDOW } from '@ng-web-apis/common';
+import { WA_ANIMATION_FRAME, WA_WINDOW } from '@ng-web-apis/common';
 import { Observable } from 'rxjs';
 import { PRIZM_FOCUSABLE_ITEM_ACCESSOR } from '../../tokens/focusable-item-accessor';
 import { PRIZM_IS_IOS } from '../../tokens/is-ios';
@@ -34,10 +34,10 @@ export const PRIZM_AUTOFOCUS_PROVIDERS = [
     deps: [
       [new Optional(), new Self(), PRIZM_FOCUSABLE_ITEM_ACCESSOR],
       ElementRef,
-      ANIMATION_FRAME,
+      WA_ANIMATION_FRAME,
       Renderer2,
       NgZone,
-      WINDOW,
+      WA_WINDOW,
       PRIZM_IS_IOS,
     ],
   },

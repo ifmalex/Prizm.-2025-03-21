@@ -8,7 +8,7 @@ import {
   Input,
 } from '@angular/core';
 import { PRIZM_IS_IOS, PRIZM_SCROLL_REF } from '../../tokens';
-import { CSS, USER_AGENT } from '@ng-web-apis/common';
+import { WA_CSS, WA_USER_AGENT } from '@ng-web-apis/common';
 import { prizmIsFirefox } from '../../util/browser';
 import { PRIZM_SCROLL_INTO_VIEW, PRIZM_SCROLLABLE } from '../../constants/events';
 import { prizmGetElementOffset } from '../../util/dom';
@@ -80,9 +80,9 @@ export class PrizmScrollbarComponent extends PrizmAbstractTestId {
 
   constructor(
     private readonly hoveredService: PrizmHoveredService,
-    @Inject(CSS) private readonly cssRef: any,
+    @Inject(WA_CSS) private readonly cssRef: any,
     private readonly elementRef: ElementRef,
-    @Inject(USER_AGENT) private readonly userAgent: string,
+    @Inject(WA_USER_AGENT) private readonly userAgent: string,
     @Inject(PRIZM_IS_IOS) private readonly isIos: boolean
   ) {
     super();

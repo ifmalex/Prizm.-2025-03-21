@@ -12,7 +12,7 @@ import {
 import { PrizmDestroyService } from '@prizm-ui/helpers';
 import { fromEvent } from 'rxjs';
 import { debounceTime, takeUntil } from 'rxjs/operators';
-import { WINDOW } from '@ng-web-apis/common';
+import { WA_WINDOW } from '@ng-web-apis/common';
 
 @Directive({
   selector: 'textarea[prizmInput]',
@@ -48,7 +48,7 @@ export class PrizmTextareaDirective implements AfterViewInit {
     @Host() private elementRef: ElementRef<HTMLTextAreaElement>,
     @Attribute('autoSize') private autoSize: any,
     private destroy$: PrizmDestroyService,
-    @Inject(WINDOW) private readonly windowRef: Window
+    @Inject(WA_WINDOW) private readonly windowRef: Window
   ) {
     this.elementRef.nativeElement.rows = 1;
   }

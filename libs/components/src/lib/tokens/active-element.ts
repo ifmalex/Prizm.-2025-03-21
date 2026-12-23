@@ -1,5 +1,5 @@
 import { inject, InjectionToken, DOCUMENT } from '@angular/core';
-import { WINDOW } from '@ng-web-apis/common';
+import { WA_WINDOW } from '@ng-web-apis/common';
 import { merge, Observable, of, timer } from 'rxjs';
 import {
   distinctUntilChanged,
@@ -24,7 +24,7 @@ export const PRIZM_ACTIVE_ELEMENT = new InjectionToken<Observable<EventTarget | 
   {
     factory: (): Observable<any> => {
       const removedElement$ = inject(PRIZM_REMOVED_ELEMENT);
-      const windowRef = inject(WINDOW);
+      const windowRef = inject(WA_WINDOW);
       const documentRef = inject(DOCUMENT);
       const focusout$ = prizmTypedFromEvent(windowRef, `focusout`);
       const focusin$ = prizmTypedFromEvent(windowRef, `focusin`);

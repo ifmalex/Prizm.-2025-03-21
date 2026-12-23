@@ -1,9 +1,9 @@
 import { ElementRef, Inject, Injectable, NgZone } from '@angular/core';
-import { ANIMATION_FRAME } from '@ng-web-apis/common';
+import { WA_ANIMATION_FRAME } from '@ng-web-apis/common';
 import {
-  RESIZE_OBSERVER_SUPPORT,
-  RESIZE_OPTION_BOX,
-  ResizeObserverService,
+  WA_RESIZE_OBSERVER_SUPPORT,
+  WA_RESIZE_OPTION_BOX,
+  WaResizeObserverService,
 } from '@ng-web-apis/resize-observer';
 import { Observable, throwError } from 'rxjs';
 import {
@@ -23,14 +23,14 @@ import { PRIZM_POLLING_TIME } from '../constants/polling-time';
 import { PRIZM_EMPTY_ARRAY } from '@prizm-ui/core';
 
 @Injectable()
-export class PrizmResizeService extends ResizeObserverService {
+export class PrizmResizeService extends WaResizeObserverService {
   constructor(
     @Inject(ElementRef) elementRef: ElementRef<HTMLElement>,
     @Inject(NgZone) ngZone: NgZone,
     @Inject(PrizmDestroyService) destroy$: Observable<void>,
-    @Inject(RESIZE_OBSERVER_SUPPORT) support: boolean,
-    @Inject(RESIZE_OPTION_BOX) box: ResizeObserverBoxOptions,
-    @Inject(ANIMATION_FRAME) animationFrame$: Observable<number>
+    @Inject(WA_RESIZE_OBSERVER_SUPPORT) support: boolean,
+    @Inject(WA_RESIZE_OPTION_BOX) box: ResizeObserverBoxOptions,
+    @Inject(WA_ANIMATION_FRAME) animationFrame$: Observable<number>
   ) {
     super();
 

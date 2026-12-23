@@ -34,8 +34,9 @@
 - [x] 14. [Онлайн-примеры Angular 22](docs/angular-migration/stage-14-examples.md). Проверены Cron, Accordion и скачиваемый проект с архивами GitHub Release. StackBlitz перенесён на этап 17.
 
 - [x] 15. [Проверка совместимости с Taiga UI 5](docs/angular-migration/stage-15-taiga.md). Сохранена версия 4.111.0. Обновление перенесено на этап 17.
-- [ ] 16. [План совместимости для 20 публичных анимаций](docs/angular-migration/stage-16-animations.md). Удаление API требует отдельного согласования.
-- [ ] 17. Отложенные задачи
+- [x] 16. [План совместимости для 20 публичных анимаций](docs/angular-migration/stage-16-animations.md). Все 20 триггеров сохраняются до следующего согласованного мажорного релиза.
+- [ ] 17. Совместимость и оптимизация
+  - [x] 17.1. [Подготовить Web APIs к переходу на Taiga UI 5](docs/angular-migration/stage-17-web-apis.md). Перевести импорты, совместимые с обеими версиями, проверить DI таблицы и сохранить 20 триггеров.
   - [ ] Обновить Taiga UI по [плану этапа 15](docs/angular-migration/stage-15-taiga.md), проверить строгое разрешение зависимостей, сборку, документацию и потребителей SDK.
   - [ ] Проверить [экспорт Angular 22 в StackBlitz](docs/angular-migration/stage-14-examples.md#stackblitz).
   - [ ] Повторить [проверку WASM override](docs/angular-migration/stage-13-wasm.md) с актуальными зависимостями OXC.

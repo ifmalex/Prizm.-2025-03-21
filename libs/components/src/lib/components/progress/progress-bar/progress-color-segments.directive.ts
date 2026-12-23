@@ -1,6 +1,6 @@
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Directive, ElementRef, Inject, Input } from '@angular/core';
-import { USER_AGENT } from '@ng-web-apis/common';
+import { WA_USER_AGENT } from '@ng-web-apis/common';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { PrizmDestroyService } from '@prizm-ui/helpers';
@@ -50,6 +50,6 @@ export class PrizmProgressColorSegmentsDirective {
   constructor(
     @Inject(ElementRef) private readonly elementRef: ElementRef<HTMLProgressElement>,
     @Inject(PrizmResizeService) private readonly resize$: Observable<unknown>,
-    @Inject(USER_AGENT) private readonly userAgent: string
+    @Inject(WA_USER_AGENT) private readonly userAgent: string
   ) {}
 }
